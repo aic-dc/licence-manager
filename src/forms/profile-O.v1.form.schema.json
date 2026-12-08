@@ -1,0 +1,665 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Openness form",
+ "description": "Kept where the Deployment holds Openness: the Operations Pack. It identifies no natural person, save one named in a professional capacity, and no Recipient (O.3.10). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-profile"
+  },
+  "profile": {
+   "const": "O"
+  },
+  "code_and_weights": {
+   "title": "Code and weights",
+   "description": "For each AI capability: where its code and weights are open, and under which open licence.",
+   "x-clause": "O.3.2, O.4.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "capability": {
+      "type": "string"
+     },
+     "provides": {
+      "enum": [
+       "code and weights",
+       "code",
+       "weights"
+      ]
+     },
+     "open_licence": {
+      "type": "string"
+     },
+     "address": {
+      "title": "Stable public address",
+      "description": "",
+      "x-clause": "O.3.2",
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "capability",
+     "provides",
+     "open_licence",
+     "address"
+    ]
+   },
+   "default": []
+  },
+  "required_and_not_ours": {
+   "title": "Required by the code and not ours to publish",
+   "description": "Identified by name, version, and the terms of its use.",
+   "x-clause": "O.3.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "terms_of_use": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "terms_of_use"
+    ]
+   },
+   "default": []
+  },
+  "information_layer": {
+   "title": "What the information layer comprises",
+   "description": "The data, protected works, and guidelines, standards, and documented practice the Deployment works with. Sources are described and none is reproduced.",
+   "x-clause": "O.3.3",
+   "type": "string"
+  },
+  "acquired": {
+   "title": "Sources acquired",
+   "description": "",
+   "x-clause": "O.3.3(a)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "supplier": {
+      "type": "string"
+     },
+     "terms_of_use": {
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "description": "Data: size, languages, subject domains, populations. Protected works: class, and the right or exception relied on. Guidelines and standards: field, source, edition or date.",
+      "x-clause": "O.3.3",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "supplier",
+     "terms_of_use"
+    ]
+   },
+   "default": []
+  },
+  "collected": {
+   "title": "Sources collected",
+   "description": "From the open internet: the domains. From those who take up the product or service: the fact of the use and its terms.",
+   "x-clause": "O.3.3(b)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "origin"
+    ]
+   },
+   "default": []
+  },
+  "produced": {
+   "title": "Bodies produced",
+   "description": "",
+   "x-clause": "O.3.3(c)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "body": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "opened",
+       "retained"
+      ]
+     },
+     "terms": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "body",
+     "status"
+    ]
+   },
+   "default": []
+  },
+  "delivered": {
+   "title": "What reaches whom",
+   "description": "Each class of party reached, and what reached it.",
+   "x-clause": "O.3.3(d)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "class_of_party": {
+      "type": "string"
+     },
+     "what_reached_it": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "class_of_party",
+     "what_reached_it"
+    ]
+   },
+   "default": []
+  },
+  "methods": {
+   "title": "Rules, models, and methods",
+   "description": "",
+   "x-clause": "O.3.3(e)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "method": {
+      "type": "string"
+     },
+     "field": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "edition_or_date": {
+      "type": "string"
+     },
+     "reference": {
+      "title": "Where our own states it",
+      "description": "The part of the code or of the specification.",
+      "x-clause": "O.3.3(e)",
+      "type": "string"
+     }
+    },
+    "required": [
+     "method",
+     "field"
+    ]
+   },
+   "default": []
+  },
+  "inferences": {
+   "title": "What is inferred about parties",
+   "description": "",
+   "x-clause": "O.3.3(f)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "kind_of_inference": {
+      "type": "string"
+     },
+     "from_what": {
+      "type": "string"
+     },
+     "by_which_method": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "opened",
+       "retained"
+      ]
+     }
+    },
+    "required": [
+     "kind_of_inference",
+     "from_what",
+     "by_which_method",
+     "status"
+    ]
+   },
+   "default": []
+  },
+  "specifications": {
+   "title": "Specifications",
+   "description": "One for each AI capability. For a decision or recommendation: the main factors and their relative importance.",
+   "x-clause": "O.3.4, O.1.7",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "capability": {
+      "type": "string"
+     },
+     "specification": {
+      "type": "string",
+      "format": "uri-reference"
+     },
+     "main_factors": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "capability",
+     "specification"
+    ]
+   },
+   "default": []
+  },
+  "how_incidents_are_found": {
+   "title": "How incidents are found",
+   "description": "The means by which the Deployment notices that an AI capability has departed from its specification or done harm. They reach at least every category of grave incident.",
+   "x-clause": "O.3.4, O.6.1",
+   "type": "string"
+  },
+  "evaluations": {
+   "title": "Evaluations",
+   "description": "Every evaluation of an AI capability against its specification. One is made before its first supply (O.5.2(a), O.1.13), before a material change to it or to its specification takes effect, on finding a change its supplier made that had already taken effect, and once in each year besides (O.5.2).",
+   "x-clause": "O.3.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "capability": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "performed_by": {
+      "title": "Performed by",
+      "description": "A person is named only in a professional capacity.",
+      "x-clause": "O.3.5, O.3.10",
+      "type": "string"
+     },
+     "criteria_and_method": {
+      "type": "string"
+     },
+     "results": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "capability",
+     "date",
+     "performed_by",
+     "criteria_and_method",
+     "results"
+    ]
+   },
+   "default": []
+  },
+  "incidents": {
+   "title": "Incidents",
+   "description": "Each incident is entered as it is found, with its date, the capability, and its grade (O.6.3). Its description and effect go in with it, and the cure once complete. Where the description would show how to trigger a fault not yet cured, the three go in when the cure is complete, and within 90 days of the finding (O.6.4).",
+   "x-clause": "O.3.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "found": {
+      "type": "string",
+      "format": "date"
+     },
+     "capability": {
+      "type": "string"
+     },
+     "grade": {
+      "enum": [
+       "ordinary",
+       "grave"
+      ]
+     },
+     "description": {
+      "type": "string"
+     },
+     "effect": {
+      "type": "string"
+     },
+     "cure": {
+      "title": "Cure",
+      "description": "Once complete.",
+      "x-clause": "O.6.4",
+      "type": "string"
+     }
+    },
+    "required": [
+     "found",
+     "capability",
+     "grade",
+     "description",
+     "effect"
+    ]
+   },
+   "default": []
+  },
+  "how_to_report_an_incident": {
+   "title": "How to report an incident",
+   "description": "Where and how anyone can report a departure or a harm. The reporter is told what became of the report, with reasons, within 30 days.",
+   "x-clause": "O.3.6, O.6.2",
+   "type": "string"
+  },
+  "incident_reports": {
+   "title": "Incident reports received",
+   "description": "Each report made, and what became of it. The reporter is not identified (O.3.10).",
+   "x-clause": "O.3.6, O.6.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "received": {
+      "type": "string",
+      "format": "date"
+     },
+     "report": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "received",
+     "report"
+    ]
+   },
+   "default": []
+  },
+  "withholdings": {
+   "title": "Withholdings",
+   "description": "Each detail kept out of this record because a law commands it. A command the Deployer sought, consented to, or can lift does not count (O.7.1). Each withholding is reviewed at every yearly assurance, and the detail goes into its record when the command lapses.",
+   "x-clause": "O.7.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "command_of_law": {
+      "title": "Command of law",
+      "description": "By instrument and provision.",
+      "x-clause": "O.7.2",
+      "type": "string"
+     },
+     "covers": {
+      "type": "string"
+     },
+     "why_required": {
+      "type": "string"
+     },
+     "reviews": {
+      "title": "Reviews",
+      "description": "Each review, with its date.",
+      "x-clause": "O.7.2",
+      "type": "string"
+     }
+    },
+    "required": [
+     "command_of_law",
+     "covers",
+     "why_required"
+    ]
+   },
+   "default": []
+  },
+  "interaction_pack": {
+   "title": "The Interaction Pack",
+   "description": "What each person who takes up the product or service can obtain about their own interactions.",
+   "x-clause": "O.3.7, O.8",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "holds": {
+     "type": "string"
+    },
+    "identifies_the_recipient": {
+     "type": "string"
+    },
+    "open_to": {
+     "type": "string"
+    },
+    "provided_retained_and_erased": {
+     "type": "string"
+    },
+    "how_to_obtain_or_erase": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "holds",
+    "open_to",
+    "how_to_obtain_or_erase"
+   ]
+  },
+  "how_to_ask_a_question": {
+   "title": "How to ask a question",
+   "description": "Where and how anyone can put a question on the working of an AI capability.",
+   "x-clause": "O.3.8(a), O.9.1",
+   "type": "string"
+  },
+  "questions": {
+   "title": "Questions and answers",
+   "description": "Each question submitted and the answer given. An answer is given with reasons within 30 days, and shows the part of the operation the question touches or names the withholding that covers it. The person who asked is not identified (O.3.10).",
+   "x-clause": "O.3.8(a), O.9.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "question": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ]
+   },
+   "default": []
+  },
+  "how_to_make_a_complaint": {
+   "title": "How to make a complaint",
+   "description": "Where and how anyone can complain of a failure under this profile (O.11.1).",
+   "x-clause": "O.3.8(b), O.11.2",
+   "type": "string"
+  },
+  "complaints": {
+   "title": "Complaints",
+   "description": "Each complaint made and how it was decided. A complaint is decided, with reasons, within 30 days of its making (O.11.2). The person who complained is not identified (O.3.10).",
+   "x-clause": "O.3.8(b)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "complaint": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "complaint"
+    ]
+   },
+   "default": []
+  },
+  "requirements_received": {
+   "title": "Required of us by another licence",
+   "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+   "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "set_by": {
+      "type": "string"
+     },
+     "position": {
+      "title": "Its position",
+      "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+      "x-clause": "UT.7.5",
+      "enum": [
+       "upstream supplier",
+       "downstream operator"
+      ]
+     },
+     "its_licence_page": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "set_by",
+     "position"
+    ]
+   },
+   "default": []
+  },
+  "limits_of_law": {
+   "title": "Limits set by law",
+   "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+   "x-clause": "UT.0.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "type": "string"
+     },
+     "law": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "limit",
+     "law"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  },
+  "certifications": {
+   "title": "Yearly assurance",
+   "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+   "x-clause": "UT.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the financial year assured.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "title": "Independent auditor",
+      "description": "No where the Deployer certifies itself as a small operator.",
+      "x-clause": "UT.9.4",
+      "type": "boolean",
+      "default": true
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "by",
+     "file"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "profile",
+  "information_layer",
+  "how_incidents_are_found",
+  "how_to_report_an_incident",
+  "interaction_pack",
+  "how_to_ask_a_question",
+  "how_to_make_a_complaint"
+ ]
+}

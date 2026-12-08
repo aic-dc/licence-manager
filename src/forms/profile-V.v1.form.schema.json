@@ -1,0 +1,349 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Value form",
+ "description": "Kept where the Deployment holds Value. The remittance rate and the Selected Area are read from the signed Declaration. Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-profile"
+  },
+  "profile": {
+   "const": "V"
+  },
+  "currency": {
+   "title": "Currency of this form",
+   "description": "Every amount below is in this currency (ISO code, for example EUR).",
+   "x-clause": "V.4.1",
+   "type": "string",
+   "pattern": "^[A-Z]{3}$"
+  },
+  "areas_selected": {
+   "title": "The areas selected",
+   "description": "Each area that makes up the Selected Area the Declaration states: a territory that a public administration administers as a unit. A postal code is not such a unit; name the municipality, district, or region it lies in. With each, the measurement its selection rested on.",
+   "x-clause": "V.4.1(a), (b), V.1.1, V.2.3",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "country": {
+      "title": "Country",
+      "description": "",
+      "x-clause": "V.1.1",
+      "type": "string"
+     },
+     "administrative_unit": {
+      "title": "Administrative unit",
+      "description": "Its official name. For a whole country, the country again.",
+      "x-clause": "V.1.1",
+      "type": "string"
+     },
+     "level": {
+      "title": "Level",
+      "description": "For example: municipality, county, province, state.",
+      "x-clause": "V.1.1",
+      "type": "string"
+     },
+     "official_code": {
+      "title": "Official code",
+      "description": "The code the administration or the national statistics office gives the unit, where there is one (for example ISO 3166-2).",
+      "x-clause": "V.1.1",
+      "type": "string"
+     },
+     "measurement_source": {
+      "title": "Source of the measurement",
+      "description": "",
+      "x-clause": "V.4.1(b), V.2.3",
+      "type": "string"
+     },
+     "measured_on": {
+      "title": "Date of the measurement",
+      "description": "",
+      "x-clause": "V.4.1(b)",
+      "type": "string",
+      "format": "date"
+     },
+     "share_for_the_area": {
+      "title": "Share below the line, the area",
+      "description": "",
+      "x-clause": "V.1.3",
+      "type": "string"
+     },
+     "share_for_the_world": {
+      "title": "Share below the line, the world",
+      "description": "",
+      "x-clause": "V.1.3",
+      "type": "string"
+     }
+    },
+    "required": [
+     "country",
+     "administrative_unit",
+     "measurement_source",
+     "measured_on",
+     "share_for_the_area",
+     "share_for_the_world"
+    ]
+   },
+   "default": []
+  },
+  "scheme": {
+   "title": "The scheme and its distributor",
+   "description": "",
+   "x-clause": "V.4.1(c)",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "scheme": {
+     "type": "string"
+    },
+    "distributor": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "scheme",
+    "distributor"
+   ]
+  },
+  "remittance_schedule": {
+   "title": "Schedule of the remittance",
+   "description": "",
+   "x-clause": "V.4.1(d), V.3.2",
+   "type": "string"
+  },
+  "report_cadence": {
+   "title": "How often the distributor reports",
+   "description": "",
+   "x-clause": "V.4.1(d), V.4.2",
+   "type": "string"
+  },
+  "how_to_make_a_complaint": {
+   "title": "How to make a complaint",
+   "description": "",
+   "x-clause": "V.4.1(e), V.5.2",
+   "type": "string"
+  },
+  "years": {
+   "title": "Year by year",
+   "description": "No member of the beneficiary population is identified.",
+   "x-clause": "V.4.1(f) to (h)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the Year of Operation.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "revenue": {
+      "title": "Deployment revenue",
+      "description": "The gross revenue on which the remittance ran.",
+      "x-clause": "V.1.8",
+      "type": "number",
+      "minimum": 0
+     },
+     "share_of_larger_offer": {
+      "title": "Share of a larger offer",
+      "description": "Only where the product or service earns no revenue of its own: how its share is determined.",
+      "x-clause": "V.1.8",
+      "type": "string"
+     },
+     "contributed": {
+      "title": "Amounts contributed",
+      "description": "",
+      "x-clause": "V.4.1(g)",
+      "type": "number",
+      "minimum": 0
+     },
+     "complaints": {
+      "title": "Complaints",
+      "description": "",
+      "x-clause": "V.4.1(h), V.5.2",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "complaint": {
+         "type": "string"
+        },
+        "disposition": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "complaint"
+       ]
+      },
+      "default": []
+     }
+    },
+    "required": [
+     "year_ending",
+     "revenue",
+     "contributed"
+    ]
+   },
+   "default": []
+  },
+  "distribution_reports": {
+   "title": "Distribution reports",
+   "description": "The distributor's own report, published unaltered.",
+   "x-clause": "V.4.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "period_ending": {
+      "type": "string",
+      "format": "date"
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "period_ending",
+     "file"
+    ]
+   },
+   "default": []
+  },
+  "requirements_received": {
+   "title": "Required of us by another licence",
+   "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+   "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "set_by": {
+      "type": "string"
+     },
+     "position": {
+      "title": "Its position",
+      "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+      "x-clause": "UT.7.5",
+      "enum": [
+       "upstream supplier",
+       "downstream operator"
+      ]
+     },
+     "its_licence_page": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "set_by",
+     "position"
+    ]
+   },
+   "default": []
+  },
+  "limits_of_law": {
+   "title": "Limits set by law",
+   "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+   "x-clause": "UT.0.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "type": "string"
+     },
+     "law": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "limit",
+     "law"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  },
+  "certifications": {
+   "title": "Yearly assurance",
+   "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+   "x-clause": "UT.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the financial year assured.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "title": "Independent auditor",
+      "description": "No where the Deployer certifies itself as a small operator.",
+      "x-clause": "UT.9.4",
+      "type": "boolean",
+      "default": true
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "by",
+     "file"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "profile",
+  "currency",
+  "areas_selected",
+  "scheme",
+  "remittance_schedule",
+  "report_cadence",
+  "how_to_make_a_complaint"
+ ]
+}

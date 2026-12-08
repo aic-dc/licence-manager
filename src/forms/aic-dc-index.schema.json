@@ -1,0 +1,95 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-index.schema.json",
+ "title": "AIC-DC index - the document at /.well-known/aic-dc",
+ "description": "UT.5.1(b): the Deployer's index of its Deployments and, for each, the entries of the Deployment Declaration as executed and the records the licence page carries, for crawling and comparison by any registry or party without prearrangement. One document per domain; a Deployer with several Deployments lists each. Published Form of the release v0.9.16. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "format_version",
+  "deployer",
+  "deployments"
+ ],
+ "properties": {
+  "format": {
+   "const": "aic-dc-index"
+  },
+  "format_version": {
+   "const": "1"
+  },
+  "schema": {
+   "type": "string",
+   "format": "uri"
+  },
+  "deployer": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The Deployer's legal name, as its Declarations state it."
+  },
+  "generated": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "deployments": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "deliverable",
+     "code",
+     "universal_terms",
+     "page",
+     "notation",
+     "signed_declaration",
+     "declaration",
+     "record"
+    ],
+    "properties": {
+     "deliverable": {
+      "type": "string"
+     },
+     "code": {
+      "type": "string",
+      "pattern": "^AIC-DC(-R?S?O?G?A?V?)?$",
+      "description": "UT.2.20: the letters of the Profiles held at the Core, in the order R S O G A V; the bare prefix where none is held at the Core."
+     },
+     "universal_terms": {
+      "type": "string"
+     },
+     "page": {
+      "type": "string",
+      "format": "uri",
+      "description": "The licence page (UT.5.1(a))."
+     },
+     "notation": {
+      "type": "string",
+      "format": "uri",
+      "description": "The notation page the licence page links to (UT.5.1(a))."
+     },
+     "signed_declaration": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Deployment Declaration as executed, the signed document."
+     },
+     "declaration_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "record_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "declaration": {
+      "$ref": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-declaration.schema.json"
+     },
+     "record": {
+      "$ref": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-licence-record.schema.json"
+     }
+    }
+   }
+  }
+ }
+}

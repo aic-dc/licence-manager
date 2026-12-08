@@ -1,0 +1,833 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "AIC-DC Licence - Deployment Declaration, data file",
+ "description": "For AIC-DC Universal Terms v1. Working draft, 29 November 2026; built ahead of the wording of corrections D220 and D221.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-declaration"
+  },
+  "universal_terms": {
+   "const": "v1",
+   "default": "v1"
+  },
+  "entries": {
+   "title": "What the Declaration states",
+   "description": "Prepared before signing, or entered at upload from the signed scan.",
+   "x-clause": "UT.3.1",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "issue": {
+     "title": "Issue",
+     "description": "",
+     "x-clause": "UT.8, UT.14.1",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "enum": [
+        "first issue",
+        "re-issue"
+       ]
+      },
+      "replaces_declaration_dated": {
+       "title": "Replacing the declaration dated",
+       "description": "Only for a re-issue.",
+       "x-clause": "UT.8",
+       "type": "string",
+       "format": "date"
+      }
+     },
+     "required": [
+      "kind"
+     ],
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "kind": {
+          "const": "re-issue"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "replaces_declaration_dated"
+        ]
+       }
+      }
+     ]
+    },
+    "deployer": {
+     "title": "Issued by",
+     "description": "",
+     "x-clause": "UT.3.1(a)",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "legal_name": {
+       "title": "Legal name",
+       "description": "",
+       "x-clause": "UT.3.1(a)",
+       "type": "string",
+       "minLength": 1
+      },
+      "legal_form_and_registration": {
+       "title": "Legal form and registration number",
+       "description": "",
+       "x-clause": "UT.3.1(a)",
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "legal_name",
+      "legal_form_and_registration"
+     ]
+    },
+    "deliverable": {
+     "title": "The product or service that the Deployment produces",
+     "description": "Schedule 1.",
+     "x-clause": "UT.3.1(a), UT.2.9",
+     "type": "string",
+     "minLength": 1
+    },
+    "profiles": {
+     "title": "The profiles of the licence",
+     "description": "Schedule 2.",
+     "x-clause": "UT.3.1(c)",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "R": {
+       "title": "R   Reciprocity",
+       "description": "Leave the whole box out where the Deployment does not take this profile.",
+       "x-clause": "UT.3.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "module_version": {
+         "title": "Version of the module",
+         "description": "Printed on the form; not typed.",
+         "x-clause": "UT.17.9",
+         "const": "v1",
+         "default": "v1"
+        },
+        "upstream": {
+         "title": "Upstream",
+         "description": "Ticked where the profile is required of suppliers.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "core": {
+         "title": "Core",
+         "description": "Ticked where the Deployment itself holds the profile.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "downstream": {
+         "title": "Downstream",
+         "description": "Ticked where the profile is required of operators supplied.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "parameter_values": {
+         "title": "Parameter value",
+         "description": "",
+         "x-clause": "R.11.1",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "the remuneration rate": {
+           "title": "the remuneration rate",
+           "description": "No less than 5 per cent. Write the value in words as it is to be signed, for example: 5 per cent.",
+           "x-clause": "R.11.1",
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "required": []
+        }
+       },
+       "required": [
+        "module_version",
+        "upstream",
+        "core",
+        "downstream"
+       ],
+       "anyOf": [
+        {
+         "properties": {
+          "upstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "upstream"
+         ]
+        },
+        {
+         "properties": {
+          "core": {
+           "const": true
+          }
+         },
+         "required": [
+          "core"
+         ]
+        },
+        {
+         "properties": {
+          "downstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "downstream"
+         ]
+        }
+       ]
+      },
+      "S": {
+       "title": "S   Sustainability",
+       "description": "Leave the whole box out where the Deployment does not take this profile.",
+       "x-clause": "UT.3.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "module_version": {
+         "title": "Version of the module",
+         "description": "Printed on the form; not typed.",
+         "x-clause": "UT.17.9",
+         "const": "v1",
+         "default": "v1"
+        },
+        "upstream": {
+         "title": "Upstream",
+         "description": "Ticked where the profile is required of suppliers.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "core": {
+         "title": "Core",
+         "description": "Ticked where the Deployment itself holds the profile.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "downstream": {
+         "title": "Downstream",
+         "description": "Ticked where the profile is required of operators supplied.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "parameter_values": {
+         "title": "Parameter values",
+         "description": "",
+         "x-clause": "S.10.1",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "the regeneration rate for climate change": {
+           "title": "the regeneration rate for climate change",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for ocean acidification": {
+           "title": "the regeneration rate for ocean acidification",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for freshwater change": {
+           "title": "the regeneration rate for freshwater change",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for land-system change": {
+           "title": "the regeneration rate for land-system change",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for biosphere integrity": {
+           "title": "the regeneration rate for biosphere integrity",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for novel entities": {
+           "title": "the regeneration rate for novel entities",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for biogeochemical flows": {
+           "title": "the regeneration rate for biogeochemical flows",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the regeneration rate for atmospheric aerosol loading": {
+           "title": "the regeneration rate for atmospheric aerosol loading",
+           "description": "No less than 0 per cent. Write the value in words as it is to be signed, for example: 0 per cent.",
+           "x-clause": "S.10.1",
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "required": []
+        }
+       },
+       "required": [
+        "module_version",
+        "upstream",
+        "core",
+        "downstream"
+       ],
+       "anyOf": [
+        {
+         "properties": {
+          "upstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "upstream"
+         ]
+        },
+        {
+         "properties": {
+          "core": {
+           "const": true
+          }
+         },
+         "required": [
+          "core"
+         ]
+        },
+        {
+         "properties": {
+          "downstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "downstream"
+         ]
+        }
+       ]
+      },
+      "O": {
+       "title": "O   Openness",
+       "description": "Leave the whole box out where the Deployment does not take this profile.",
+       "x-clause": "UT.3.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "module_version": {
+         "title": "Version of the module",
+         "description": "Printed on the form; not typed.",
+         "x-clause": "UT.17.9",
+         "const": "v1",
+         "default": "v1"
+        },
+        "upstream": {
+         "title": "Upstream",
+         "description": "Ticked where the profile is required of suppliers.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "core": {
+         "title": "Core",
+         "description": "Ticked where the Deployment itself holds the profile.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "downstream": {
+         "title": "Downstream",
+         "description": "Ticked where the profile is required of operators supplied.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "module_version",
+        "upstream",
+        "core",
+        "downstream"
+       ],
+       "anyOf": [
+        {
+         "properties": {
+          "upstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "upstream"
+         ]
+        },
+        {
+         "properties": {
+          "core": {
+           "const": true
+          }
+         },
+         "required": [
+          "core"
+         ]
+        },
+        {
+         "properties": {
+          "downstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "downstream"
+         ]
+        }
+       ]
+      },
+      "G": {
+       "title": "G   Governance",
+       "description": "Leave the whole box out where the Deployment does not take this profile.",
+       "x-clause": "UT.3.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "module_version": {
+         "title": "Version of the module",
+         "description": "Printed on the form; not typed.",
+         "x-clause": "UT.17.9",
+         "const": "v1",
+         "default": "v1"
+        },
+        "upstream": {
+         "title": "Upstream",
+         "description": "Ticked where the profile is required of suppliers.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "core": {
+         "title": "Core",
+         "description": "Ticked where the Deployment itself holds the profile.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "downstream": {
+         "title": "Downstream",
+         "description": "Ticked where the profile is required of operators supplied.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        }
+       },
+       "required": [
+        "module_version",
+        "upstream",
+        "core",
+        "downstream"
+       ],
+       "anyOf": [
+        {
+         "properties": {
+          "upstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "upstream"
+         ]
+        },
+        {
+         "properties": {
+          "core": {
+           "const": true
+          }
+         },
+         "required": [
+          "core"
+         ]
+        },
+        {
+         "properties": {
+          "downstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "downstream"
+         ]
+        }
+       ]
+      },
+      "A": {
+       "title": "A   Access",
+       "description": "Leave the whole box out where the Deployment does not take this profile.",
+       "x-clause": "UT.3.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "module_version": {
+         "title": "Version of the module",
+         "description": "Printed on the form; not typed.",
+         "x-clause": "UT.17.9",
+         "const": "v1",
+         "default": "v1"
+        },
+        "upstream": {
+         "title": "Upstream",
+         "description": "Ticked where the profile is required of suppliers.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "core": {
+         "title": "Core",
+         "description": "Ticked where the Deployment itself holds the profile.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "downstream": {
+         "title": "Downstream",
+         "description": "Ticked where the profile is required of operators supplied.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "parameter_values": {
+         "title": "Parameter value",
+         "description": "",
+         "x-clause": "A.5.1",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "the per-person Allowance": {
+           "title": "the per-person Allowance",
+           "description": "Write the value in words as it is to be signed.",
+           "x-clause": "A.5.1",
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "required": []
+        }
+       },
+       "required": [
+        "module_version",
+        "upstream",
+        "core",
+        "downstream"
+       ],
+       "anyOf": [
+        {
+         "properties": {
+          "upstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "upstream"
+         ]
+        },
+        {
+         "properties": {
+          "core": {
+           "const": true
+          }
+         },
+         "required": [
+          "core"
+         ]
+        },
+        {
+         "properties": {
+          "downstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "downstream"
+         ]
+        }
+       ]
+      },
+      "V": {
+       "title": "V   Value",
+       "description": "Leave the whole box out where the Deployment does not take this profile.",
+       "x-clause": "UT.3.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "module_version": {
+         "title": "Version of the module",
+         "description": "Printed on the form; not typed.",
+         "x-clause": "UT.17.9",
+         "const": "v1",
+         "default": "v1"
+        },
+        "upstream": {
+         "title": "Upstream",
+         "description": "Ticked where the profile is required of suppliers.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "core": {
+         "title": "Core",
+         "description": "Ticked where the Deployment itself holds the profile.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "downstream": {
+         "title": "Downstream",
+         "description": "Ticked where the profile is required of operators supplied.",
+         "x-clause": "UT.2.21",
+         "type": "boolean",
+         "default": false
+        },
+        "parameter_values": {
+         "title": "Parameter values",
+         "description": "",
+         "x-clause": "V.6.1",
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "the remittance rate": {
+           "title": "the remittance rate",
+           "description": "No less than 5 per cent. Write the value in words as it is to be signed, for example: 5 per cent.",
+           "x-clause": "V.6.1",
+           "type": "string",
+           "minLength": 1
+          },
+          "the Selected Area": {
+           "title": "the Selected Area",
+           "description": "Write the value in words as it is to be signed.",
+           "x-clause": "V.6.1",
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "required": []
+        }
+       },
+       "required": [
+        "module_version",
+        "upstream",
+        "core",
+        "downstream"
+       ],
+       "anyOf": [
+        {
+         "properties": {
+          "upstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "upstream"
+         ]
+        },
+        {
+         "properties": {
+          "core": {
+           "const": true
+          }
+         },
+         "required": [
+          "core"
+         ]
+        },
+        {
+         "properties": {
+          "downstream": {
+           "const": true
+          }
+         },
+         "required": [
+          "downstream"
+         ]
+        }
+       ]
+      }
+     },
+     "required": [],
+     "minProperties": 1
+    },
+    "published_at": {
+     "title": "Publication of the licence and its records",
+     "description": "Schedule 3.",
+     "x-clause": "UT.3.1(d), UT.5.1",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "domain": {
+       "title": "The internet domain",
+       "description": "",
+       "x-clause": "UT.5.1",
+       "type": "string",
+       "minLength": 1
+      },
+      "page": {
+       "title": "The address of the page",
+       "description": "",
+       "x-clause": "UT.5.1(a)",
+       "type": "string",
+       "format": "uri"
+      }
+     },
+     "required": [
+      "domain",
+      "page"
+     ]
+    }
+   },
+   "required": [
+    "issue",
+    "deployer",
+    "deliverable",
+    "profiles",
+    "published_at"
+   ]
+  },
+  "signed": {
+   "title": "The signed Declaration",
+   "description": "Entered at upload. The scan is shown whole on the licence page.",
+   "x-clause": "UT.3.2, UT.0.2",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "scan": {
+     "title": "The signed scan",
+     "description": "The signed Declaration, every page, as one PDF.",
+     "x-clause": "UT.3.2",
+     "type": "string",
+     "format": "uri-reference"
+    },
+    "date": {
+     "title": "Date of signing",
+     "description": "As written on the signed paper.",
+     "x-clause": "UT.0.2",
+     "type": "string",
+     "format": "date"
+    },
+    "place": {
+     "title": "Place",
+     "description": "As written on the signed paper.",
+     "x-clause": "UT.3.2",
+     "type": "string",
+     "minLength": 1
+    },
+    "signatories": {
+     "title": "Signed by",
+     "description": "As they appear on the signed paper.",
+     "x-clause": "UT.3.2",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "office": {
+        "type": "string",
+        "minLength": 1
+       },
+       "as": {
+        "enum": [
+         "signatory",
+         "witness"
+        ],
+        "default": "signatory"
+       }
+      },
+      "required": [
+       "name",
+       "as"
+      ]
+     }
+    }
+   },
+   "required": [
+    "scan",
+    "date",
+    "place",
+    "signatories"
+   ]
+  },
+  "confirmed": {
+   "title": "Confirmation",
+   "description": "The person who has set the entries beside the signed scan and found that they agree.",
+   "x-clause": "UT.5.3",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "office": {
+     "type": "string",
+     "minLength": 1
+    },
+    "on": {
+     "title": "Confirmed on",
+     "description": "",
+     "x-clause": "",
+     "type": "string",
+     "format": "date"
+    },
+    "entries_agree_with_signed_scan": {
+     "title": "The entries agree with the signed scan",
+     "description": "Ticked by the person named.",
+     "x-clause": "",
+     "const": true
+    }
+   },
+   "required": [
+    "name",
+    "office",
+    "on",
+    "entries_agree_with_signed_scan"
+   ]
+  }
+ },
+ "required": [
+  "form",
+  "universal_terms",
+  "entries"
+ ],
+ "dependentRequired": {
+  "confirmed": [
+   "signed"
+  ]
+ }
+}

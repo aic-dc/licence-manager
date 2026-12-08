@@ -1,0 +1,15 @@
+{
+ "note": "The versions a form is printed with: the labels of the published clauses the Manager is built on, brought level when the clauses change. The form files keep their own name, v1.",
+ "release": "1",
+ "built_on": "2 December 2026",
+ "universal_terms": "v0.9.16",
+ "modules": {
+  "R": "v0.9.16",
+  "S": "v0.9.12",
+  "O": "v0.9.16",
+  "G": "v0.9.12",
+  "A": "v0.9.14",
+  "V": "v0.9.13"
+ },
+ "form_files": "v1"
+}

@@ -1,0 +1,245 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Access form",
+ "description": "Kept where the Deployment holds Access. The envelope is read from the signed Declaration. The record identifies no person (A.3.1). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-profile"
+  },
+  "profile": {
+   "const": "A"
+  },
+  "volume_rules": {
+   "title": "Volume rules in force",
+   "description": "The rules by which the allowance is administered. Leave empty where the envelope is unlimited.",
+   "x-clause": "A.3.1, A.1.5, A.2.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "rule": {
+      "type": "string"
+     },
+     "in_force_from": {
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "rule"
+    ]
+   },
+   "default": []
+  },
+  "how_to_make_a_complaint": {
+   "title": "How to make a complaint",
+   "description": "",
+   "x-clause": "A.3.1, A.4.2",
+   "type": "string"
+  },
+  "years": {
+   "title": "Year by year",
+   "description": "Numbers only: no person is identified.",
+   "x-clause": "A.3.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the Year of Operation.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "suspended_and_terminated": {
+      "title": "Envelopes suspended and terminated",
+      "description": "By basis.",
+      "x-clause": "A.2.9",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "action": {
+         "enum": [
+          "suspended",
+          "terminated"
+         ]
+        },
+        "basis": {
+         "type": "string"
+        },
+        "number": {
+         "type": "integer",
+         "minimum": 0
+        }
+       },
+       "required": [
+        "action",
+        "basis",
+        "number"
+       ]
+      },
+      "default": []
+     },
+     "complaints": {
+      "title": "Complaints",
+      "description": "By disposition.",
+      "x-clause": "A.4.2",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "disposition": {
+         "type": "string"
+        },
+        "number": {
+         "type": "integer",
+         "minimum": 0
+        }
+       },
+       "required": [
+        "disposition",
+        "number"
+       ]
+      },
+      "default": []
+     }
+    },
+    "required": [
+     "year_ending"
+    ]
+   },
+   "default": []
+  },
+  "requirements_received": {
+   "title": "Required of us by another licence",
+   "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+   "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "set_by": {
+      "type": "string"
+     },
+     "position": {
+      "title": "Its position",
+      "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+      "x-clause": "UT.7.5",
+      "enum": [
+       "upstream supplier",
+       "downstream operator"
+      ]
+     },
+     "its_licence_page": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "set_by",
+     "position"
+    ]
+   },
+   "default": []
+  },
+  "limits_of_law": {
+   "title": "Limits set by law",
+   "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+   "x-clause": "UT.0.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "type": "string"
+     },
+     "law": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "limit",
+     "law"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  },
+  "certifications": {
+   "title": "Yearly assurance",
+   "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+   "x-clause": "UT.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the financial year assured.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "title": "Independent auditor",
+      "description": "No where the Deployer certifies itself as a small operator.",
+      "x-clause": "UT.9.4",
+      "type": "boolean",
+      "default": true
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "by",
+     "file"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "profile",
+  "how_to_make_a_complaint"
+ ]
+}

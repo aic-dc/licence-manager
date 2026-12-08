@@ -1,0 +1,18 @@
+import asyncio
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1100,"height":1400}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('F4',{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deployer.legal_name='X'; S.decl.entries.deployer.legal_form_and_registration='y'; S.deployment.founding_documents=[{title:'Articles'}]; S.deployment.ai_capabilities=[{name:'Claude',version:'2',part:'Mastermind',supplied:false},{name:'Bloom',version:'1',part:'Forecast',supplied:false},{name:'Third'}]; goId('ident');}""")
+    await pg.wait_for_timeout(500)
+    st="[...document.querySelectorAll('.item')].map(d=>d.querySelector('.it').textContent+':'+(d.classList.contains('shut')?'shut':'open'))"
+    print("arrive:", await pg.evaluate(st)); print("cards:", await pg.evaluate("[...document.querySelectorAll('details.sec')].map(d=>d.querySelector('.ti').textContent.slice(0,15)+':'+d.open)"))
+    await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
+    await pg.locator(".item .ih").nth(0).click(); print("click first:", await pg.evaluate(st))
+    await pg.get_by_role("button", name="Add entry").first.click(); await pg.wait_for_timeout(200); print("added:", await pg.evaluate(st))
+    await pg.screenshot(path="/tmp/it.png", full_page=True); print(errs); await b.close()
+asyncio.run(main())

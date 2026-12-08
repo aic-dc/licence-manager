@@ -1,0 +1,28 @@
+import asyncio
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1320,"height":1000}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
+    E=pg.evaluate
+    await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R115'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='F'; S.decl.entries.deployer.legal_name='B'; S.supplied=true; S.moneyRevenue=true; ensureP('A').core=true; goId('prep-A')}""")
+    await pg.wait_for_timeout(400)
+    vr = "[...document.querySelectorAll('details.sec .ti')].some(t=>/Volume rules/i.test(t.textContent))"
+    print("155b before:", await E(vr))
+    await pg.get_by_label("An allowance").check(); await pg.wait_for_timeout(300)
+    await pg.get_by_role("spinbutton", name="Quantity").fill("50"); await pg.get_by_label("Unit", exact=True).fill("queries"); await pg.get_by_label("Period").select_option("day"); await pg.wait_for_timeout(400)
+    print("155b after:", await E(vr), await E("todoItems().some(x=>/Volume rules/i.test(x[1]))"))
+    await E("S.mode='issued'; S.decl.signed.date='2026-12-01'; S.published='2026-12-01'; S.issued={on:'2026-12-01'}; goId('events')"); await pg.wait_for_timeout(300)
+    await E("S._newEv={kind:'a-envelope', date:'2026-12-03'}; draw()"); await pg.wait_for_timeout(300)
+    sels=pg.locator("#view select")
+    n=await sels.count(); labels=[await E(f"(document.querySelectorAll('#view select')[{i}].closest('.f')||{{}}).textContent?.slice(0,30)") for i in range(n)]
+    bsel=[i for i,l in enumerate(labels) if l and 'basis' in l.lower() or (l and 'ground' in l.lower())]
+    asel=[i for i,l in enumerate(labels) if l and 'What was done' in l]
+    await sels.nth(bsel[0]).select_option("ground"); await pg.wait_for_timeout(200)
+    await pg.locator("#view select").nth(asel[0]).select_option("ended"); await pg.wait_for_timeout(200)
+    print("155a enter:", await E("!document.querySelector('#view button.btn:not(.ghost):not(.quiet)')?.disabled"), await E("[...document.querySelectorAll('#view button')].filter(b=>b.textContent==='Enter it').map(b=>b.disabled)"))
+    print(errs); await b.close()
+asyncio.run(main())

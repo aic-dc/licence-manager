@@ -1,0 +1,600 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Sustainability form",
+ "description": "Kept where the Deployment holds Sustainability. The regeneration rates are read from the signed Declaration. The record identifies no natural person (S.8.1). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-profile"
+  },
+  "profile": {
+   "const": "S"
+  },
+  "material_layer": {
+   "title": "What the material layer comprises",
+   "description": "The energy, water, and materials drawn in; the emissions, effluent, waste, noise, and light given off; the land, water bodies, and ecosystems occupied or altered.",
+   "x-clause": "S.8.1(a), S.3.2",
+   "type": "string"
+  },
+  "delivery_layer": {
+   "title": "What the delivery layer comprises",
+   "description": "The use and disposal of the product or service, from its leaving the Deployment to its end.",
+   "x-clause": "S.8.1(a), S.3.2",
+   "type": "string"
+  },
+  "use_and_disposal_assumptions": {
+   "title": "Assumptions on use and disposal",
+   "description": "The assumptions on which the use and disposal of the product or service are reckoned.",
+   "x-clause": "S.8.1(b), S.6.1(d)",
+   "type": "string"
+  },
+  "methods": {
+   "title": "Method for each boundary",
+   "description": "One line for each boundary the Deployment bears on.",
+   "x-clause": "S.8.1(b)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "boundary": {
+      "title": "Boundary",
+      "description": "One of the eight.",
+      "x-clause": "S.3.1",
+      "enum": [
+       "climate change",
+       "ocean acidification",
+       "freshwater change",
+       "land-system change",
+       "biosphere integrity",
+       "novel entities",
+       "biogeochemical flows",
+       "atmospheric aerosol loading"
+      ]
+     },
+     "unit": {
+      "title": "Unit",
+      "description": "Only where the module leaves the unit to the record.",
+      "x-clause": "S.3.1",
+      "type": "string"
+     },
+     "method": {
+      "title": "Method applied",
+      "description": "",
+      "x-clause": "S.6.1",
+      "type": "string"
+     },
+     "standard": {
+      "title": "Standard applied",
+      "description": "With its edition.",
+      "x-clause": "S.6.2",
+      "type": "string"
+     },
+     "departure": {
+      "title": "Departure from the standard",
+      "description": "Any departure, or leave empty.",
+      "x-clause": "S.6.2",
+      "type": "string"
+     }
+    },
+    "required": [
+     "boundary",
+     "method"
+    ]
+   },
+   "default": []
+  },
+  "ozone_depleting_substances": {
+   "title": "Ozone-depleting substances held",
+   "description": "Each substance held in equipment, and what becomes of it when the equipment is serviced or retired.",
+   "x-clause": "S.8.1(c), S.3.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "substance": {
+      "type": "string"
+     },
+     "equipment": {
+      "type": "string"
+     },
+     "at_service_or_retirement": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "substance",
+     "at_service_or_retirement"
+    ]
+   },
+   "default": []
+  },
+  "baselines": {
+   "title": "Baselines",
+   "description": "Each baseline established for a burdened environment, with its date.",
+   "x-clause": "S.8.1(d), S.6.3",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "environment": {
+      "type": "string"
+     },
+     "boundary": {
+      "title": "Boundary",
+      "description": "One of the eight.",
+      "x-clause": "S.3.1",
+      "enum": [
+       "climate change",
+       "ocean acidification",
+       "freshwater change",
+       "land-system change",
+       "biosphere integrity",
+       "novel entities",
+       "biogeochemical flows",
+       "atmospheric aerosol loading"
+      ]
+     },
+     "established": {
+      "type": "string",
+      "format": "date"
+     },
+     "baseline": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "environment",
+     "established",
+     "baseline"
+    ]
+   },
+   "default": []
+  },
+  "years": {
+   "title": "Year by year",
+   "description": "One entry for each Year of Operation.",
+   "x-clause": "S.8.1(e) to (j)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the Year of Operation.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "burdens": {
+      "title": "Burdens",
+      "description": "Each burden of the year, in its absolute quantity.",
+      "x-clause": "S.8.1(e)",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "boundary": {
+         "title": "Boundary",
+         "description": "One of the eight.",
+         "x-clause": "S.3.1",
+         "enum": [
+          "climate change",
+          "ocean acidification",
+          "freshwater change",
+          "land-system change",
+          "biosphere integrity",
+          "novel entities",
+          "biogeochemical flows",
+          "atmospheric aerosol loading"
+         ]
+        },
+        "quantity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "unit": {
+         "type": "string"
+        },
+        "period": {
+         "type": "string"
+        },
+        "since_issue": {
+         "title": "Quantity since the licence was issued",
+         "description": "",
+         "x-clause": "S.8.1(e), UT.0.2",
+         "type": "number",
+         "minimum": 0
+        },
+        "environment": {
+         "title": "Burdened environment",
+         "description": "The feature by name.",
+         "x-clause": "S.1.5",
+         "type": "string"
+        },
+        "reach": {
+         "title": "Extent of its reach, with the reason",
+         "description": "",
+         "x-clause": "S.1.5",
+         "type": "string"
+        },
+        "basis": {
+         "title": "How measured, or on what basis estimated",
+         "description": "",
+         "x-clause": "S.6.1",
+         "type": "string"
+        },
+        "uncertainty": {
+         "title": "Uncertainty",
+         "description": "The uncertainty, or the word: unestablished.",
+         "x-clause": "S.6.1, S.6.3",
+         "type": "string"
+        },
+        "discharged_by": {
+         "title": "Recovery that discharges it",
+         "description": "The recovery's identifier. Leave empty where the burden stands undischarged.",
+         "x-clause": "S.4.2(f)",
+         "type": "string"
+        },
+        "effects_on_people": {
+         "title": "Effects known on the people there",
+         "description": "",
+         "x-clause": "S.8.1(e)",
+         "type": "string"
+        }
+       },
+       "required": [
+        "boundary",
+        "quantity",
+        "unit",
+        "environment",
+        "basis",
+        "uncertainty"
+       ]
+      },
+      "default": []
+     },
+     "recoveries": {
+      "title": "Recoveries admitted",
+      "description": "",
+      "x-clause": "S.8.1(f), S.4.2",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "identifier": {
+         "type": "string"
+        },
+        "boundary": {
+         "title": "Boundary",
+         "description": "One of the eight.",
+         "x-clause": "S.3.1",
+         "enum": [
+          "climate change",
+          "ocean acidification",
+          "freshwater change",
+          "land-system change",
+          "biosphere integrity",
+          "novel entities",
+          "biogeochemical flows",
+          "atmospheric aerosol loading"
+         ]
+        },
+        "environment": {
+         "type": "string"
+        },
+        "period": {
+         "type": "string"
+        },
+        "quantity": {
+         "type": "number",
+         "minimum": 0
+        },
+        "unit": {
+         "type": "string"
+        },
+        "surplus": {
+         "title": "Stands as surplus",
+         "description": "",
+         "x-clause": "S.4.2",
+         "type": "boolean",
+         "default": false
+        },
+        "monitoring": {
+         "title": "Duration of its monitoring",
+         "description": "",
+         "x-clause": "S.4.4",
+         "type": "string"
+        },
+        "shared_with": {
+         "title": "Other operations contributing, and the share counted here",
+         "description": "",
+         "x-clause": "S.4.2(e)",
+         "type": "string"
+        },
+        "effects_on_people": {
+         "title": "Effects known on the people there",
+         "description": "",
+         "x-clause": "S.8.1(f)",
+         "type": "string"
+        }
+       },
+       "required": [
+        "identifier",
+        "boundary",
+        "environment",
+        "quantity",
+        "unit"
+       ]
+      },
+      "default": []
+     },
+     "balances": {
+      "title": "Balance on each boundary",
+      "description": "",
+      "x-clause": "S.8.1(g), S.4.1, S.4.5",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "boundary": {
+         "title": "Boundary",
+         "description": "One of the eight.",
+         "x-clause": "S.3.1",
+         "enum": [
+          "climate change",
+          "ocean acidification",
+          "freshwater change",
+          "land-system change",
+          "biosphere integrity",
+          "novel entities",
+          "biogeochemical flows",
+          "atmospheric aerosol loading"
+         ]
+        },
+        "balance": {
+         "enum": [
+          "neutral",
+          "regenerative at the declared rate or above",
+          "in overshoot",
+          "unestablished"
+         ]
+        }
+       },
+       "required": [
+        "boundary",
+        "balance"
+       ]
+      },
+      "default": []
+     },
+     "recovery_losses": {
+      "title": "Losses of a recovery's performance",
+      "description": "",
+      "x-clause": "S.8.1(h), S.4.4",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "recovery": {
+         "type": "string"
+        },
+        "loss_found": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "recovery",
+        "loss_found"
+       ]
+      },
+      "default": []
+     },
+     "improvements_assessment": {
+      "title": "Assessment of possible improvements",
+      "description": "The assessment of the year, as a file.",
+      "x-clause": "S.8.1(i), S.7.1",
+      "type": "string",
+      "format": "uri-reference"
+     },
+     "questions_and_complaints": {
+      "title": "Questions and complaints",
+      "description": "Each with its answer or disposition, worded so that no person can be identified.",
+      "x-clause": "S.8.1(j), UT.9.3, S.9.2",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "enum": [
+          "question",
+          "complaint"
+         ]
+        },
+        "matter": {
+         "type": "string"
+        },
+        "answer": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "kind",
+        "matter"
+       ]
+      },
+      "default": []
+     }
+    },
+    "required": [
+     "year_ending"
+    ]
+   },
+   "default": []
+  },
+  "supporting_records": {
+   "title": "Supporting records",
+   "description": "What the entries rest on: source data and calculation for a quantity; evidence, sub-contract terms, contributions, and monitoring for a recovery; evidence for an environment or baseline. No natural person is identified.",
+   "x-clause": "S.8.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "supports": {
+      "title": "The entry it supports",
+      "description": "",
+      "x-clause": "S.8.2",
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "supports",
+     "title",
+     "file"
+    ]
+   },
+   "default": []
+  },
+  "requirements_received": {
+   "title": "Required of us by another licence",
+   "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+   "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "set_by": {
+      "type": "string"
+     },
+     "position": {
+      "title": "Its position",
+      "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+      "x-clause": "UT.7.5",
+      "enum": [
+       "upstream supplier",
+       "downstream operator"
+      ]
+     },
+     "its_licence_page": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "set_by",
+     "position"
+    ]
+   },
+   "default": []
+  },
+  "limits_of_law": {
+   "title": "Limits set by law",
+   "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+   "x-clause": "UT.0.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "type": "string"
+     },
+     "law": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "limit",
+     "law"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  },
+  "certifications": {
+   "title": "Yearly assurance",
+   "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+   "x-clause": "UT.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the financial year assured.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "title": "Independent auditor",
+      "description": "No where the Deployer certifies itself as a small operator.",
+      "x-clause": "UT.9.4",
+      "type": "boolean",
+      "default": true
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "by",
+     "file"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "profile",
+  "material_layer",
+  "delivery_layer"
+ ]
+}

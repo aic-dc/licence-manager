@@ -1,0 +1,269 @@
+{
+ "format": "aic-dc-index",
+ "format_version": "1",
+ "schema": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-index.schema.json",
+ "deployer": "Example Flowers B.V.",
+ "generated": "2026-12-05T13:04:48Z",
+ "deployments": [
+  {
+   "deliverable": "Fresh cut flowers, grown and dispatched by an automated operation",
+   "code": "AIC-DC-RV",
+   "universal_terms": "v0.9.16",
+   "page": "https://flowers.example/aic-dc/flowers",
+   "notation": "https://flowers.example/aic-dc/notation.html",
+   "signed_declaration": "https://flowers.example/aic-dc/declaration-signed.pdf",
+   "declaration_url": "https://flowers.example/aic-dc/declaration.json",
+   "record_url": "https://flowers.example/aic-dc/licence-record.json",
+   "declaration": {
+    "form": "aic-dc-declaration",
+    "schema": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-declaration.schema.json",
+    "universal_terms": "v0.9.16",
+    "entries": {
+     "issue": {
+      "kind": "first issue"
+     },
+     "deployer": {
+      "legal_name": "Example Flowers B.V.",
+      "legal_form_and_registration": "besloten vennootschap, KvK 00000000"
+     },
+     "profiles": {
+      "R": {
+       "module_version": "v0.9.16",
+       "upstream": false,
+       "core": true,
+       "downstream": false,
+       "parameter_values": {
+        "the remuneration rate": "5 per cent"
+       }
+      },
+      "V": {
+       "module_version": "v0.9.13",
+       "upstream": false,
+       "core": true,
+       "downstream": false,
+       "parameter_values": {
+        "the remittance rate": "5 per cent",
+        "the Selected Area": "Siaya County, Kenya"
+       }
+      },
+      "S": {
+       "upstream": true,
+       "core": false,
+       "downstream": false
+      }
+     },
+     "published_at": {
+      "domain": "flowers.example",
+      "page": "https://flowers.example/aic-dc/flowers"
+     },
+     "deliverable": "Fresh cut flowers, grown and dispatched by an automated operation"
+    },
+    "signed": {
+     "signatories": [
+      {
+       "as": "signatory",
+       "name": "A. Example",
+       "office": "Managing director"
+      }
+     ],
+     "place": "Amsterdam",
+     "date": "2027-11-12",
+     "scan": "declaration-signed.pdf"
+    }
+   },
+   "record": {
+    "format": "aic-dc-licence-record",
+    "schema": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-licence-record.schema.json",
+    "universal_terms": "v0.9.16",
+    "marks": {
+     "independent_assurance_current": false,
+     "suspended": []
+    },
+    "generated": "2026-12-05T13:04:48Z",
+    "signed": {
+     "signatories": [
+      {
+       "as": "signatory",
+       "name": "A. Example",
+       "office": "Managing director"
+      }
+     ],
+     "place": "Amsterdam",
+     "date": "2027-11-12",
+     "scan": "declaration-signed.pdf"
+    },
+    "issue": {
+     "kind": "first issue"
+    },
+    "deployer": {
+     "legal_name": "Example Flowers B.V.",
+     "legal_form_and_registration": "besloten vennootschap, KvK 00000000"
+    },
+    "deliverable": "Fresh cut flowers, grown and dispatched by an automated operation",
+    "published_at": {
+     "domain": "flowers.example",
+     "page": "https://flowers.example/aic-dc/flowers"
+    },
+    "code": "AIC-DC-RV",
+    "matrix": [
+     {
+      "profile": "R",
+      "upstream": false,
+      "core": true,
+      "downstream": false
+     },
+     {
+      "profile": "S",
+      "upstream": true,
+      "core": false,
+      "downstream": false
+     },
+     {
+      "profile": "V",
+      "upstream": false,
+      "core": true,
+      "downstream": false
+     }
+    ],
+    "declared": [
+     {
+      "profile": "R",
+      "upstream": false,
+      "core": true,
+      "downstream": false,
+      "in_words": "the core only",
+      "module_version": "v0.9.16",
+      "parameter_values": {
+       "the remuneration rate": "5 per cent"
+      }
+     },
+     {
+      "profile": "S",
+      "upstream": true,
+      "core": false,
+      "downstream": false,
+      "in_words": "upstream only"
+     },
+     {
+      "profile": "V",
+      "upstream": false,
+      "core": true,
+      "downstream": false,
+      "in_words": "the core only",
+      "module_version": "v0.9.13",
+      "parameter_values": {
+       "the remittance rate": "5 per cent",
+       "the Selected Area": "Siaya County, Kenya"
+      }
+     }
+    ],
+    "deployment": {
+     "form": "aic-dc-deployment",
+     "supply_agreements": [
+      {
+       "form": "General terms of sale",
+       "dealing": "sale of flowers to retailers",
+       "refers_to_licence": true,
+       "applied_from": "2027-11-12"
+      }
+     ],
+     "financial_year_closes": {
+      "month": 12,
+      "day": 31
+     },
+     "address_for_notices": "licence@flowers.example",
+     "ai_capabilities": [
+      {
+       "name": "Bloom forecaster",
+       "part": "Forecasts demand",
+       "applied_from": "2027-11-12"
+      }
+     ],
+     "evoked_parties": [
+      {
+       "who": "Every Recipient of Fresh cut flowers, grown and dispatched by an automated operation",
+       "determined_by": "Those who take it under General terms of sale (sale of flowers to retailers)",
+       "clause": "UT.2.19",
+       "applied_from": "2027-11-12"
+      },
+      {
+       "who": "Every Upstream Supplier the Requirement reaches",
+       "determined_by": "The Requirement of Sustainability of Upstream Suppliers",
+       "clause": "UT.2.19, UT.7",
+       "applied_from": "2027-11-12"
+      },
+      {
+       "who": "Every Contributor",
+       "determined_by": "The Reciprocity Profile held",
+       "clause": "R.2.3, R.2.4",
+       "applied_from": "2027-11-12"
+      },
+      {
+       "who": "Every member of the Beneficiary Population",
+       "determined_by": "Residents of the Selected Area: Siaya County, Kenya",
+       "clause": "V.2.4",
+       "applied_from": "2027-11-12"
+      },
+      {
+       "who": "Example Income Foundation",
+       "determined_by": "The Distributor under the Contract",
+       "clause": "V.2.4",
+       "applied_from": "2027-11-12"
+      }
+     ],
+     "declarations": [
+      {
+       "signed": "2027-11-12",
+       "published": "2027-11-15",
+       "document": "declaration-signed.pdf",
+       "data": "declaration.json"
+      }
+     ]
+    },
+    "profiles": {
+     "R": {
+      "form": "aic-dc-profile",
+      "profile": "R",
+      "reviewer": {
+       "name": "Example Review Institute",
+       "appointed": "2027-11-15",
+       "basis_of_selection": "An adjudication body with no engagement by the Deployer in the preceding year."
+      },
+      "currency": "EUR",
+      "first_allocation_period_ends_with": "2028-Q4"
+     },
+     "V": {
+      "form": "aic-dc-profile",
+      "profile": "V",
+      "scheme": {
+       "scheme": "An example basic income",
+       "distributor": "Example Income Foundation"
+      },
+      "areas_selected": [
+       {
+        "country": "Kenya",
+        "administrative_unit": "Siaya County",
+        "level": "county",
+        "official_code": "KE-38",
+        "measurement_source": "ILLUSTRATION ONLY",
+        "measured_on": "2026-01-01",
+        "share_for_the_area": 30,
+        "share_for_the_world": 9,
+        "applied_from": "2027-11-12"
+       }
+      ],
+      "currency": "EUR",
+      "remittance_schedule": "Quarterly, within 30 days of the quarter's end",
+      "report_cadence": "yearly"
+     }
+    },
+    "earlier_states": [
+     {
+      "date": "2026-12-05",
+      "data": "history/licence-record-2026-12-05.json"
+     }
+    ]
+   }
+  }
+ ]
+}

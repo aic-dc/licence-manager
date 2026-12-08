@@ -1,0 +1,3892 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-licence-record.schema.json",
+ "title": "AIC-DC - the machine-readable version of one licence page",
+ "description": "UT.5.1(b), UT.5.2, UT.5.3: what the licence page of one Deployment carries, and nothing else. Published Form of the release v0.9.16. Where it and the Deployment Declaration as executed differ, the Declaration governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "universal_terms",
+  "generated",
+  "signed",
+  "deployer",
+  "deliverable",
+  "published_at",
+  "code",
+  "matrix",
+  "declared",
+  "deployment",
+  "profiles"
+ ],
+ "properties": {
+  "format": {
+   "const": "aic-dc-licence-record"
+  },
+  "schema": {
+   "type": "string",
+   "format": "uri",
+   "description": "The schema this record follows (A.5.2)."
+  },
+  "universal_terms": {
+   "type": "string",
+   "pattern": "^v[0-9.]+$"
+  },
+  "generated": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "signed": {
+   "title": "The signed Declaration",
+   "description": "Entered at upload. The scan is shown whole on the licence page.",
+   "x-clause": "UT.3.2, UT.0.2",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "scan": {
+     "title": "The signed scan",
+     "description": "The signed Declaration, every page, as one PDF.",
+     "x-clause": "UT.3.2",
+     "type": "string",
+     "format": "uri-reference"
+    },
+    "date": {
+     "title": "Date of signing",
+     "description": "As written on the signed paper.",
+     "x-clause": "UT.0.2",
+     "type": "string",
+     "format": "date"
+    },
+    "place": {
+     "title": "Place",
+     "description": "As written on the signed paper.",
+     "x-clause": "UT.3.2",
+     "type": "string",
+     "minLength": 1
+    },
+    "signatories": {
+     "title": "Signed by",
+     "description": "As they appear on the signed paper.",
+     "x-clause": "UT.3.2",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "office": {
+        "type": "string",
+        "minLength": 1
+       },
+       "as": {
+        "enum": [
+         "signatory",
+         "witness"
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "as"
+      ]
+     }
+    }
+   },
+   "required": [
+    "scan",
+    "date",
+    "place",
+    "signatories"
+   ]
+  },
+  "issue": {
+   "title": "Issue",
+   "description": "",
+   "x-clause": "UT.8, UT.14.1",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "first issue",
+      "re-issue"
+     ]
+    },
+    "replaces_declaration_dated": {
+     "title": "Replacing the declaration dated",
+     "description": "Only for a re-issue.",
+     "x-clause": "UT.8",
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "re-issue"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "replaces_declaration_dated"
+      ]
+     }
+    }
+   ]
+  },
+  "deployer": {
+   "title": "Issued by",
+   "description": "",
+   "x-clause": "UT.3.1(a)",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "legal_name": {
+     "title": "Legal name",
+     "description": "",
+     "x-clause": "UT.3.1(a)",
+     "type": "string",
+     "minLength": 1
+    },
+    "legal_form_and_registration": {
+     "title": "Legal form and registration number",
+     "description": "",
+     "x-clause": "UT.3.1(a)",
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "legal_name",
+    "legal_form_and_registration"
+   ]
+  },
+  "deliverable": {
+   "title": "The product or service that the Deployment produces",
+   "description": "Schedule 1.",
+   "x-clause": "UT.3.1(a), UT.2.9",
+   "type": "string",
+   "minLength": 1
+  },
+  "published_at": {
+   "title": "Publication of the licence and its records",
+   "description": "Schedule 3.",
+   "x-clause": "UT.3.1(d), UT.5.1",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "domain": {
+     "title": "The internet domain",
+     "description": "",
+     "x-clause": "UT.5.1",
+     "type": "string",
+     "minLength": 1
+    },
+    "page": {
+     "title": "The address of the page",
+     "description": "",
+     "x-clause": "UT.5.1(a)",
+     "type": "string",
+     "format": "uri"
+    }
+   },
+   "required": [
+    "domain",
+    "page"
+   ]
+  },
+  "code": {
+   "type": "string",
+   "pattern": "^AIC-DC(-R?S?O?G?A?V?)?$",
+   "description": "UT.2.20: the letters of the Profiles held at the Core, in the order R S O G A V; the bare prefix where none is held at the Core."
+  },
+  "matrix": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "profile",
+     "upstream",
+     "core",
+     "downstream"
+    ],
+    "properties": {
+     "profile": {
+      "type": "string",
+      "enum": [
+       "R",
+       "S",
+       "O",
+       "G",
+       "A",
+       "V"
+      ]
+     },
+     "upstream": {
+      "type": "boolean"
+     },
+     "core": {
+      "type": "boolean"
+     },
+     "downstream": {
+      "type": "boolean"
+     }
+    }
+   },
+   "description": "UT.2.22: the Deployment Matrix, a row for each Profile the Declaration states; a Profile not listed stands as a row of open positions."
+  },
+  "declared": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "profile",
+     "upstream",
+     "core",
+     "downstream",
+     "in_words"
+    ],
+    "properties": {
+     "profile": {
+      "type": "string",
+      "enum": [
+       "R",
+       "S",
+       "O",
+       "G",
+       "A",
+       "V"
+      ]
+     },
+     "upstream": {
+      "type": "boolean"
+     },
+     "core": {
+      "type": "boolean"
+     },
+     "downstream": {
+      "type": "boolean"
+     },
+     "in_words": {
+      "type": "string",
+      "enum": [
+       "the core only",
+       "upstream and the core",
+       "the core and downstream",
+       "the full chain",
+       "upstream only",
+       "downstream only",
+       "upstream and downstream, the core a neutral coordinator",
+       "no position"
+      ],
+      "description": "The prose form of the pattern (Appendix B.3), which governs where a mark does not render (B.5)."
+     },
+     "module_version": {
+      "type": "string"
+     },
+     "parameter_values": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "description": "UT.5.2(b): the Matrix with each pattern's prose form, and, for a Profile held at the Core, its Module version and Parameters."
+  },
+  "earlier_declarations": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "x-clause": "UT.5.2(a), UT.9.1"
+  },
+  "final_declaration": {
+   "type": "object",
+   "x-clause": "UT.12",
+   "properties": {
+    "kind": {
+     "type": "string"
+    },
+    "ends": {
+     "type": "string",
+     "format": "date"
+    },
+    "shown": {
+     "type": "string",
+     "format": "date"
+    },
+    "document": {
+     "type": "string",
+     "format": "uri-reference"
+    }
+   }
+  },
+  "deployment": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Deployment form",
+   "description": "Kept by the Deployer's team for one Deployment: what belongs to no one profile. The Deployer, the product or service, the web addresses, and the profiles are NOT entered here: they are read from the signed Declaration. Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "form": {
+     "const": "aic-dc-deployment"
+    },
+    "address_for_notices": {
+     "title": "Address for notices",
+     "description": "Where anyone can send the Deployer a notice, a question, or a complaint about this Deployment.",
+     "x-clause": "UT.15.2, UT.5.2(h)",
+     "type": "string"
+    },
+    "financial_year_closes": {
+     "title": "Close of the financial year",
+     "description": "The day and month on which the Deployer's financial year closes, as its accounts keep it.",
+     "x-clause": "UT.2.25",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "day": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 31
+      },
+      "month": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      }
+     }
+    },
+    "declarations": {
+     "title": "The Deployment Declarations",
+     "x-clause": "UT.5.2(a), UT.9.1",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "signed": {
+        "type": "string",
+        "format": "date"
+       },
+       "published": {
+        "type": "string",
+        "format": "date"
+       },
+       "document": {
+        "type": "string",
+        "format": "uri-reference"
+       },
+       "data": {
+        "type": "string",
+        "format": "uri-reference"
+       }
+      }
+     }
+    },
+    "founding_documents": {
+     "title": "Founding documents of the Deployer",
+     "description": "The instruments that constitute the Deployer, such as its articles or statutes, and any other instrument under which it is constituted. One line for each, listed by title; their contents are not published.",
+     "x-clause": "UT.4.2, UT.12.4, G.2.8",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string",
+        "format": "date"
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      }
+     }
+    },
+    "supply_agreements": {
+     "title": "Agreements under which the product or service is supplied",
+     "description": "One line for each form of agreement, however many parties take it up. No party is named and no contents are shown.",
+     "x-clause": "UT.2.26, UT.3.3(a), UT.4.1",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "form": {
+        "title": "Form of agreement",
+        "description": "For example: general terms of sale; a supply agreement; internal service rules.",
+        "x-clause": "UT.5.2(c)",
+        "type": "string"
+       },
+       "dealing": {
+        "title": "The dealing it covers",
+        "description": "What is supplied under it, and to what kind of party.",
+        "x-clause": "UT.5.2(c)",
+        "type": "string"
+       },
+       "refers_to_licence": {
+        "title": "Refers to the licence",
+        "description": "Yes where the agreement names this licence by reference. No where it does not yet.",
+        "x-clause": "UT.0.4, UT.2.26",
+        "type": "boolean"
+       },
+       "reason_if_not": {
+        "title": "If not, why",
+        "description": "The reason the reference is outstanding, for example an existing contract not yet renewed.",
+        "x-clause": "UT.4.1, UT.7.4",
+        "type": "string"
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      },
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "refers_to_licence": {
+           "const": false
+          }
+         }
+        },
+        "then": {}
+       }
+      ]
+     }
+    },
+    "shared_layers": {
+     "title": "Layers shared with other operations",
+     "description": "Where a layer is drawn from a larger whole, the basis on which the Deployment's share is reckoned, as between independent parties.",
+     "x-clause": "UT.4.2, UT.4.1",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "layer": {
+        "enum": [
+         "material",
+         "contribution",
+         "information",
+         "economic",
+         "delivery"
+        ]
+       },
+       "basis": {
+        "type": "string"
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      }
+     }
+    },
+    "ai_capabilities": {
+     "title": "AI capabilities at work",
+     "description": "Every AI capability the Deployment uses, kept current. Leave the supplier out for a capability the Deployer makes itself.",
+     "x-clause": "UT.2.23",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "version": {
+        "type": "string"
+       },
+       "part": {
+        "title": "Its part in the Deployment",
+        "description": "What it does here.",
+        "x-clause": "UT.2.23",
+        "type": "string"
+       },
+       "supplier": {
+        "title": "Supplier",
+        "description": "Only for a capability another party supplies.",
+        "x-clause": "UT.2.23, UT.2.16",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "related_party": {
+          "title": "A related party",
+          "description": "Yes where the supplier is related to the Deployer.",
+          "x-clause": "UT.2.15",
+          "type": "boolean"
+         },
+         "its_licence_page": {
+          "title": "Its own AIC-DC licence page",
+          "description": "Where the supplier has a licence of its own, the address of its page.",
+          "x-clause": "UT.2.23",
+          "type": "string",
+          "format": "uri"
+         }
+        }
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      }
+     }
+    },
+    "notices": {
+     "title": "Notices posted",
+     "description": "A notice of an intended weakening of the licence, of its withdrawal, or of the Deployment ceasing. Never removed.",
+     "x-clause": "UT.8.2, UT.12.5, UT.5.2(f)",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "enum": [
+         "weakening",
+         "withdrawal",
+         "cessation"
+        ]
+       },
+       "intended_change": {
+        "type": "string"
+       },
+       "posted": {
+        "type": "string",
+        "format": "date"
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      }
+     }
+    },
+    "judgments": {
+     "title": "Judgments and awards",
+     "description": "The operative part of every judgment or award on an obligation under the licence. Never removed.",
+     "x-clause": "UT.16.4, UT.5.2(g)",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "forum": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string",
+        "format": "date"
+       },
+       "operative_part": {
+        "type": "string"
+       },
+       "file": {
+        "type": "string",
+        "format": "uri-reference"
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      }
+     }
+    },
+    "withheld": {
+     "title": "Withheld on command of law",
+     "description": "Anything left out of this form because a law commands it, described without disclosing it, with the command.",
+     "x-clause": "UT.0.6",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "what": {
+        "type": "string"
+       },
+       "command": {
+        "type": "string"
+       },
+       "applied_from": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       },
+       "ceased": {
+        "type": "string",
+        "format": "date",
+        "x-clause": "UT.9.1"
+       }
+      }
+     }
+    },
+    "evoked_parties": {
+     "title": "Evoked Parties",
+     "description": "Composed from the records, never entered: the classes the Deployment evokes, a party named only where no agreement with the Deployer carries it notice of the Declaration.",
+     "x-clause": "UT.5.2(c), UT.2.19",
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "law_limits": {
+     "title": "What a command of law requires withheld",
+     "x-clause": "UT.0.6",
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "profiles": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "R": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "title": "The records of Reciprocity (AIC-DC-R)",
+     "description": "Kept where the Deployment holds Reciprocity. The remuneration rate is read from the signed Declaration. No entry identifies a Contributor (R.9.1). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "aic-dc-profile"
+      },
+      "profile": {
+       "const": "R"
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$",
+       "x-clause": "UT.3.3"
+      },
+      "ways_in": {
+       "title": "How to reach us",
+       "description": "Where a person claims recognition, submits a decision for review, and makes a complaint.",
+       "x-clause": "R.9.1(e)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "claiming_recognition": {
+         "type": "string"
+        },
+        "submitting_for_review": {
+         "type": "string"
+        },
+        "making_a_complaint": {
+         "type": "string"
+        }
+       }
+      },
+      "reviewer": {
+       "title": "The reviewer",
+       "description": "The reviewer in office, when appointed, and on what basis chosen.",
+       "x-clause": "R.9.1(c), R.8.1",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "appointed": {
+         "type": "string",
+         "format": "date"
+        },
+        "basis_of_selection": {
+         "type": "string"
+        }
+       }
+      },
+      "distributors": {
+       "title": "Distributors",
+       "description": "Any party contracted to administer payments. Empty where the Deployer pays directly.",
+       "x-clause": "R.9.1(c), R.5.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "contracted": {
+          "type": "string",
+          "format": "date"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "rule_changes": {
+       "title": "Changes to the allocation rules",
+       "description": "Leave empty while the rules are the module's own. Each modification is entered with its date and the first period it applies to.",
+       "x-clause": "R.9.1(b), R.7.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "dated": {
+          "type": "string",
+          "format": "date"
+         },
+         "modification": {
+          "type": "string"
+         },
+         "applies_from": {
+          "title": "First period it applies to",
+          "description": "A quarter, for example 2028-Q3.",
+          "x-clause": "R.7.1",
+          "type": "string",
+          "pattern": "^[0-9]{4}-Q[1-4]$"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "proposals_voted": {
+       "title": "Proposals put to the vote",
+       "description": "Each proposed change to how the pool is divided, with the votes and the result.",
+       "x-clause": "R.9.1(b), R.7.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "notified": {
+          "type": "string",
+          "format": "date"
+         },
+         "proposal": {
+          "type": "string"
+         },
+         "votes_for": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "votes_against": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "result": {
+          "enum": [
+           "carried",
+           "not carried"
+          ]
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "collective_recognitions": {
+       "title": "Collective recognitions",
+       "description": "Each shared practice recognized, by name, with the day it entered this record: it takes effect only from then.",
+       "x-clause": "R.9.1(d), R.4.7",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "practice": {
+          "type": "string"
+         },
+         "entered": {
+          "type": "string",
+          "format": "date"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "quarters": {
+       "title": "Quarter by quarter",
+       "description": "One entry for each calendar quarter, added at its close and never changed afterwards. The generator marks which quarters fall in the first allocation period.",
+       "x-clause": "R.9.1(f) to (h), R.6.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "quarter": {
+          "title": "Quarter",
+          "description": "For example 2027-Q2.",
+          "x-clause": "R.6.1",
+          "type": "string",
+          "pattern": "^[0-9]{4}-Q[1-4]$"
+         },
+         "revenue": {
+          "title": "Deployment revenue",
+          "description": "Gross revenue of the Deployment in the quarter.",
+          "x-clause": "R.1.6",
+          "type": "number",
+          "minimum": 0
+         },
+         "share_of_larger_offer": {
+          "title": "Share of a larger offer",
+          "description": "Only where the product or service earns no revenue of its own: how its share of the larger offer's price is reckoned.",
+          "x-clause": "R.1.6",
+          "type": "string"
+         },
+         "pool_accrued": {
+          "title": "Pool accrued",
+          "description": "The pool accrued on that revenue.",
+          "x-clause": "R.5.1",
+          "type": "number",
+          "minimum": 0
+         },
+         "pool_held_unpaid": {
+          "title": "Pool held and not yet paid",
+          "description": "The amount accrued and not yet paid, held in the separate account at the quarter's end.",
+          "x-clause": "R.5.1",
+          "type": "number",
+          "minimum": 0
+         },
+         "people_informed": {
+          "title": "People informed",
+          "description": "People told of this profile and how to claim.",
+          "x-clause": "R.4.1",
+          "type": "integer",
+          "minimum": 0
+         },
+         "claims": {
+          "title": "Claims",
+          "description": "Counts for the quarter.",
+          "x-clause": "R.4.3, R.4.5",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "made": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "decided_in_time": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "recognized": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "refused": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         },
+         "contributors_counted": {
+          "title": "Contributors counted",
+          "description": "The number among whom the pool is divided.",
+          "x-clause": "R.6.1",
+          "type": "integer",
+          "minimum": 0
+         },
+         "allocated": {
+          "title": "Allocation total",
+          "description": "",
+          "x-clause": "R.9.1(g)",
+          "type": "number",
+          "minimum": 0
+         },
+         "paid": {
+          "title": "Paid",
+          "description": "",
+          "x-clause": "R.9.1(g)",
+          "type": "number",
+          "minimum": 0
+         },
+         "retained": {
+          "title": "Retained",
+          "description": "Amounts held back, each with its ground.",
+          "x-clause": "R.6.5",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "amount": {
+             "type": "number",
+             "minimum": 0
+            },
+            "ground": {
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "returned_to_pool": {
+          "title": "Returned to the pool",
+          "description": "",
+          "x-clause": "R.6.7",
+          "type": "number",
+          "minimum": 0
+         },
+         "unpaid_after_due": {
+          "title": "Unpaid after the due date",
+          "description": "",
+          "x-clause": "R.6.3",
+          "type": "number",
+          "minimum": 0
+         },
+         "questions_and_complaints": {
+          "title": "Questions and complaints",
+          "description": "Each with its answer or disposition, worded so that no person can be identified.",
+          "x-clause": "R.9.1(h), UT.9.3, R.10.2",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "enum": [
+              "question",
+              "complaint"
+             ]
+            },
+            "matter": {
+             "type": "string"
+            },
+            "answer": {
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "corrections": {
+       "title": "Corrections",
+       "description": "A correction to a quarter already entered stands here, beside it; the quarter's own entry is not changed.",
+       "x-clause": "UT.10.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "quarter": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-Q[1-4]$"
+         },
+         "corrected": {
+          "type": "string",
+          "format": "date"
+         },
+         "what": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "yearly_reports": {
+       "title": "Yearly reports",
+       "description": "The reviewer's report for each financial year, and each distributor's, entered as received.",
+       "x-clause": "R.9.3, R.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "type": "string",
+          "format": "date"
+         },
+         "from": {
+          "enum": [
+           "reviewer",
+           "distributor"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requirements_received": {
+       "title": "Required of us by another licence",
+       "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+       "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "set_by": {
+          "type": "string"
+         },
+         "position": {
+          "title": "Its position",
+          "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+          "x-clause": "UT.7.5",
+          "enum": [
+           "upstream supplier",
+           "downstream operator"
+          ]
+         },
+         "its_licence_page": {
+          "type": "string",
+          "format": "uri"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "limits_of_law": {
+       "title": "Limits set by law",
+       "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+       "x-clause": "UT.0.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "limit": {
+          "type": "string"
+         },
+         "law": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withheld": {
+       "title": "Withheld on command of law",
+       "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+       "x-clause": "UT.0.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "command": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "certifications": {
+       "title": "Yearly assurance",
+       "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+       "x-clause": "UT.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the financial year assured.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "by": {
+          "type": "string"
+         },
+         "independent": {
+          "title": "Independent auditor",
+          "description": "No where the Deployer certifies itself as a small operator.",
+          "x-clause": "UT.9.4",
+          "type": "boolean"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "first_allocation_period_ends_with": {
+       "title": "The first Allocation Period ends with",
+       "type": "string",
+       "pattern": "^[0-9]{4}-Q[1-4]$"
+      }
+     }
+    },
+    "S": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "title": "The records of Sustainability (AIC-DC-S)",
+     "description": "Kept where the Deployment holds Sustainability. The regeneration rates are read from the signed Declaration. The record identifies no natural person (S.8.1). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "aic-dc-profile"
+      },
+      "profile": {
+       "const": "S"
+      },
+      "material_layer": {
+       "title": "What the material layer comprises",
+       "description": "The energy, water, and materials drawn in; the emissions, effluent, waste, noise, and light given off; the land, water bodies, and ecosystems occupied or altered.",
+       "x-clause": "S.8.1(a), S.3.2",
+       "type": "string"
+      },
+      "delivery_layer": {
+       "title": "What the delivery layer comprises",
+       "description": "The use and disposal of the product or service, from its leaving the Deployment to its end.",
+       "x-clause": "S.8.1(a), S.3.2",
+       "type": "string"
+      },
+      "use_and_disposal_assumptions": {
+       "title": "Assumptions on use and disposal",
+       "description": "The assumptions on which the use and disposal of the product or service are reckoned.",
+       "x-clause": "S.8.1(b), S.6.1(d)",
+       "type": "string"
+      },
+      "methods": {
+       "title": "Method for each boundary",
+       "description": "One line for each boundary the Deployment bears on.",
+       "x-clause": "S.8.1(b)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "boundary": {
+          "title": "Boundary",
+          "description": "One of the eight.",
+          "x-clause": "S.3.1",
+          "enum": [
+           "climate change",
+           "ocean acidification",
+           "freshwater change",
+           "land-system change",
+           "biosphere integrity",
+           "novel entities",
+           "biogeochemical flows",
+           "atmospheric aerosol loading"
+          ]
+         },
+         "unit": {
+          "title": "Unit",
+          "description": "Only where the module leaves the unit to the record.",
+          "x-clause": "S.3.1",
+          "type": "string"
+         },
+         "method": {
+          "title": "Method applied",
+          "description": "",
+          "x-clause": "S.6.1",
+          "type": "string"
+         },
+         "standard": {
+          "title": "Standard applied",
+          "description": "With its edition.",
+          "x-clause": "S.6.2",
+          "type": "string"
+         },
+         "departure": {
+          "title": "Departure from the standard",
+          "description": "Any departure, or leave empty.",
+          "x-clause": "S.6.2",
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "ozone_depleting_substances": {
+       "title": "Ozone-depleting substances held",
+       "description": "Each substance held in equipment, and what becomes of it when the equipment is serviced or retired.",
+       "x-clause": "S.8.1(c), S.3.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "substance": {
+          "type": "string"
+         },
+         "equipment": {
+          "type": "string"
+         },
+         "at_service_or_retirement": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "baselines": {
+       "title": "Baselines",
+       "description": "Each baseline established for a burdened environment, with its date.",
+       "x-clause": "S.8.1(d), S.6.3",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "environment": {
+          "type": "string"
+         },
+         "boundary": {
+          "title": "Boundary",
+          "description": "One of the eight.",
+          "x-clause": "S.3.1",
+          "enum": [
+           "climate change",
+           "ocean acidification",
+           "freshwater change",
+           "land-system change",
+           "biosphere integrity",
+           "novel entities",
+           "biogeochemical flows",
+           "atmospheric aerosol loading"
+          ]
+         },
+         "established": {
+          "type": "string",
+          "format": "date"
+         },
+         "baseline": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "years": {
+       "title": "Year by year",
+       "description": "One entry for each Year of Operation.",
+       "x-clause": "S.8.1(e) to (j)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the Year of Operation.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "burdens": {
+          "title": "Burdens",
+          "description": "Each burden of the year, in its absolute quantity.",
+          "x-clause": "S.8.1(e)",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "boundary": {
+             "title": "Boundary",
+             "description": "One of the eight.",
+             "x-clause": "S.3.1",
+             "enum": [
+              "climate change",
+              "ocean acidification",
+              "freshwater change",
+              "land-system change",
+              "biosphere integrity",
+              "novel entities",
+              "biogeochemical flows",
+              "atmospheric aerosol loading"
+             ]
+            },
+            "quantity": {
+             "type": "number",
+             "minimum": 0
+            },
+            "unit": {
+             "type": "string"
+            },
+            "period": {
+             "type": "string"
+            },
+            "since_issue": {
+             "title": "Quantity since the licence was issued",
+             "description": "",
+             "x-clause": "S.8.1(e), UT.0.2",
+             "type": "number",
+             "minimum": 0
+            },
+            "environment": {
+             "title": "Burdened environment",
+             "description": "The feature by name.",
+             "x-clause": "S.1.5",
+             "type": "string"
+            },
+            "reach": {
+             "title": "Extent of its reach, with the reason",
+             "description": "",
+             "x-clause": "S.1.5",
+             "type": "string"
+            },
+            "basis": {
+             "title": "How measured, or on what basis estimated",
+             "description": "",
+             "x-clause": "S.6.1",
+             "type": "string"
+            },
+            "uncertainty": {
+             "title": "Uncertainty",
+             "description": "The uncertainty, or the word: unestablished.",
+             "x-clause": "S.6.1, S.6.3",
+             "type": "string"
+            },
+            "discharged_by": {
+             "title": "Recovery that discharges it",
+             "description": "The recovery's identifier. Leave empty where the burden stands undischarged.",
+             "x-clause": "S.4.2(f)",
+             "type": "string"
+            },
+            "effects_on_people": {
+             "title": "Effects known on the people there",
+             "description": "",
+             "x-clause": "S.8.1(e)",
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "recoveries": {
+          "title": "Recoveries admitted",
+          "description": "",
+          "x-clause": "S.8.1(f), S.4.2",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "identifier": {
+             "type": "string"
+            },
+            "boundary": {
+             "title": "Boundary",
+             "description": "One of the eight.",
+             "x-clause": "S.3.1",
+             "enum": [
+              "climate change",
+              "ocean acidification",
+              "freshwater change",
+              "land-system change",
+              "biosphere integrity",
+              "novel entities",
+              "biogeochemical flows",
+              "atmospheric aerosol loading"
+             ]
+            },
+            "environment": {
+             "type": "string"
+            },
+            "period": {
+             "type": "string"
+            },
+            "quantity": {
+             "type": "number",
+             "minimum": 0
+            },
+            "unit": {
+             "type": "string"
+            },
+            "surplus": {
+             "title": "Stands as surplus",
+             "description": "",
+             "x-clause": "S.4.2",
+             "type": "boolean"
+            },
+            "monitoring": {
+             "title": "Duration of its monitoring",
+             "description": "",
+             "x-clause": "S.4.4",
+             "type": "string"
+            },
+            "shared_with": {
+             "title": "Other operations contributing, and the share counted here",
+             "description": "",
+             "x-clause": "S.4.2(e)",
+             "type": "string"
+            },
+            "effects_on_people": {
+             "title": "Effects known on the people there",
+             "description": "",
+             "x-clause": "S.8.1(f)",
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "balances": {
+          "title": "Balance on each boundary",
+          "description": "",
+          "x-clause": "S.8.1(g), S.4.1, S.4.5",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "boundary": {
+             "title": "Boundary",
+             "description": "One of the eight.",
+             "x-clause": "S.3.1",
+             "enum": [
+              "climate change",
+              "ocean acidification",
+              "freshwater change",
+              "land-system change",
+              "biosphere integrity",
+              "novel entities",
+              "biogeochemical flows",
+              "atmospheric aerosol loading"
+             ]
+            },
+            "balance": {
+             "enum": [
+              "neutral",
+              "regenerative at the declared rate or above",
+              "in overshoot",
+              "unestablished"
+             ]
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "recovery_losses": {
+          "title": "Losses of a recovery's performance",
+          "description": "",
+          "x-clause": "S.8.1(h), S.4.4",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "recovery": {
+             "type": "string"
+            },
+            "loss_found": {
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "improvements_assessment": {
+          "title": "Assessment of possible improvements",
+          "description": "The assessment of the year, as a file.",
+          "x-clause": "S.8.1(i), S.7.1",
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "questions_and_complaints": {
+          "title": "Questions and complaints",
+          "description": "Each with its answer or disposition, worded so that no person can be identified.",
+          "x-clause": "S.8.1(j), UT.9.3, S.9.2",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "enum": [
+              "question",
+              "complaint"
+             ]
+            },
+            "matter": {
+             "type": "string"
+            },
+            "answer": {
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "supporting_records": {
+       "title": "Supporting records",
+       "description": "What the entries rest on: source data and calculation for a quantity; evidence, sub-contract terms, contributions, and monitoring for a recovery; evidence for an environment or baseline. No natural person is identified.",
+       "x-clause": "S.8.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "supports": {
+          "title": "The entry it supports",
+          "description": "",
+          "x-clause": "S.8.2",
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requirements_received": {
+       "title": "Required of us by another licence",
+       "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+       "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "set_by": {
+          "type": "string"
+         },
+         "position": {
+          "title": "Its position",
+          "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+          "x-clause": "UT.7.5",
+          "enum": [
+           "upstream supplier",
+           "downstream operator"
+          ]
+         },
+         "its_licence_page": {
+          "type": "string",
+          "format": "uri"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "limits_of_law": {
+       "title": "Limits set by law",
+       "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+       "x-clause": "UT.0.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "limit": {
+          "type": "string"
+         },
+         "law": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withheld": {
+       "title": "Withheld on command of law",
+       "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+       "x-clause": "UT.0.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "command": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "certifications": {
+       "title": "Yearly assurance",
+       "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+       "x-clause": "UT.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the financial year assured.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "by": {
+          "type": "string"
+         },
+         "independent": {
+          "title": "Independent auditor",
+          "description": "No where the Deployer certifies itself as a small operator.",
+          "x-clause": "UT.9.4",
+          "type": "boolean"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$",
+       "x-clause": "UT.3.3"
+      }
+     }
+    },
+    "O": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "title": "The records of Openness (AIC-DC-O)",
+     "description": "Kept where the Deployment holds Openness: the Operations Pack. It identifies no natural person, save one named in a professional capacity, and no Recipient (O.3.10). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "aic-dc-profile"
+      },
+      "profile": {
+       "const": "O"
+      },
+      "code_and_weights": {
+       "title": "Code and weights",
+       "description": "For each AI capability: where its code and weights are open, and under which open licence.",
+       "x-clause": "O.3.2, O.4.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "capability": {
+          "type": "string"
+         },
+         "provides": {
+          "enum": [
+           "code and weights",
+           "code",
+           "weights"
+          ]
+         },
+         "open_licence": {
+          "type": "string"
+         },
+         "address": {
+          "title": "Stable public address",
+          "description": "",
+          "x-clause": "O.3.2",
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "required_and_not_ours": {
+       "title": "Required by the code and not ours to publish",
+       "description": "Identified by name, version, and the terms of its use.",
+       "x-clause": "O.3.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "version": {
+          "type": "string"
+         },
+         "terms_of_use": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "information_layer": {
+       "title": "What the information layer comprises",
+       "description": "The data, protected works, and guidelines, standards, and documented practice the Deployment works with. Sources are described and none is reproduced.",
+       "x-clause": "O.3.3",
+       "type": "string"
+      },
+      "acquired": {
+       "title": "Sources acquired",
+       "description": "",
+       "x-clause": "O.3.3(a)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "source": {
+          "type": "string"
+         },
+         "supplier": {
+          "type": "string"
+         },
+         "terms_of_use": {
+          "type": "string"
+         },
+         "description": {
+          "title": "Description",
+          "description": "Data: size, languages, subject domains, populations. Protected works: class, and the right or exception relied on. Guidelines and standards: field, source, edition or date.",
+          "x-clause": "O.3.3",
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "collected": {
+       "title": "Sources collected",
+       "description": "From the open internet: the domains. From those who take up the product or service: the fact of the use and its terms.",
+       "x-clause": "O.3.3(b)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "origin": {
+          "type": "string"
+         },
+         "description": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "produced": {
+       "title": "Bodies produced",
+       "description": "",
+       "x-clause": "O.3.3(c)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "body": {
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "opened",
+           "retained"
+          ]
+         },
+         "terms": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "delivered": {
+       "title": "What reaches whom",
+       "description": "Each class of party reached, and what reached it.",
+       "x-clause": "O.3.3(d)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "class_of_party": {
+          "type": "string"
+         },
+         "what_reached_it": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "methods": {
+       "title": "Rules, models, and methods",
+       "description": "",
+       "x-clause": "O.3.3(e)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "method": {
+          "type": "string"
+         },
+         "field": {
+          "type": "string"
+         },
+         "source": {
+          "type": "string"
+         },
+         "edition_or_date": {
+          "type": "string"
+         },
+         "reference": {
+          "title": "Where our own states it",
+          "description": "The part of the code or of the specification.",
+          "x-clause": "O.3.3(e)",
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "inferences": {
+       "title": "What is inferred about parties",
+       "description": "",
+       "x-clause": "O.3.3(f)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "kind_of_inference": {
+          "type": "string"
+         },
+         "from_what": {
+          "type": "string"
+         },
+         "by_which_method": {
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "opened",
+           "retained"
+          ]
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "specifications": {
+       "title": "Specifications",
+       "description": "One for each AI capability. For a decision or recommendation: the main factors and their relative importance.",
+       "x-clause": "O.3.4, O.1.7",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "capability": {
+          "type": "string"
+         },
+         "specification": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "main_factors": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "how_incidents_are_found": {
+       "title": "How incidents are found",
+       "description": "The means by which the Deployment notices that an AI capability has departed from its specification or done harm. They reach at least every category of grave incident.",
+       "x-clause": "O.3.4, O.6.1",
+       "type": "string"
+      },
+      "evaluations": {
+       "title": "Evaluations",
+       "description": "Every evaluation of an AI capability against its specification. One is made before its first supply (O.5.2(a), O.1.13), before a material change to it or to its specification takes effect, on finding a change its supplier made that had already taken effect, and once in each year besides (O.5.2).",
+       "x-clause": "O.3.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "capability": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "performed_by": {
+          "title": "Performed by",
+          "description": "A person is named only in a professional capacity.",
+          "x-clause": "O.3.5, O.3.10",
+          "type": "string"
+         },
+         "criteria_and_method": {
+          "type": "string"
+         },
+         "results": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "incidents": {
+       "title": "Incidents",
+       "description": "Each incident is entered as it is found, with its date, the capability, and its grade (O.6.3). Its description and effect go in with it, and the cure once complete. Where the description would show how to trigger a fault not yet cured, the three go in when the cure is complete, and within 90 days of the finding (O.6.4).",
+       "x-clause": "O.3.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "found": {
+          "type": "string",
+          "format": "date"
+         },
+         "capability": {
+          "type": "string"
+         },
+         "grade": {
+          "enum": [
+           "ordinary",
+           "grave"
+          ]
+         },
+         "description": {
+          "type": "string"
+         },
+         "effect": {
+          "type": "string"
+         },
+         "cure": {
+          "title": "Cure",
+          "description": "Once complete.",
+          "x-clause": "O.6.4",
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "how_to_report_an_incident": {
+       "title": "How to report an incident",
+       "description": "Where and how anyone can report a departure or a harm. The reporter is told what became of the report, with reasons, within 30 days.",
+       "x-clause": "O.3.6, O.6.2",
+       "type": "string"
+      },
+      "incident_reports": {
+       "title": "Incident reports received",
+       "description": "Each report made, and what became of it. The reporter is not identified (O.3.10).",
+       "x-clause": "O.3.6, O.6.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "received": {
+          "type": "string",
+          "format": "date"
+         },
+         "report": {
+          "type": "string"
+         },
+         "disposition": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withholdings": {
+       "title": "Withholdings",
+       "description": "Each detail kept out of this record because a law commands it. A command the Deployer sought, consented to, or can lift does not count (O.7.1). Each withholding is reviewed at every yearly assurance, and the detail goes into its record when the command lapses.",
+       "x-clause": "O.7.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "command_of_law": {
+          "title": "Command of law",
+          "description": "By instrument and provision.",
+          "x-clause": "O.7.2",
+          "type": "string"
+         },
+         "covers": {
+          "type": "string"
+         },
+         "why_required": {
+          "type": "string"
+         },
+         "reviews": {
+          "title": "Reviews",
+          "description": "Each review, with its date.",
+          "x-clause": "O.7.2",
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "interaction_pack": {
+       "title": "The Interaction Pack",
+       "description": "What each person who takes up the product or service can obtain about their own interactions.",
+       "x-clause": "O.3.7, O.8",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "holds": {
+         "type": "string"
+        },
+        "identifies_the_recipient": {
+         "type": "string"
+        },
+        "open_to": {
+         "type": "string"
+        },
+        "provided_retained_and_erased": {
+         "type": "string"
+        },
+        "how_to_obtain_or_erase": {
+         "type": "string"
+        }
+       }
+      },
+      "how_to_ask_a_question": {
+       "title": "How to ask a question",
+       "description": "Where and how anyone can put a question on the working of an AI capability.",
+       "x-clause": "O.3.8(a), O.9.1",
+       "type": "string"
+      },
+      "questions": {
+       "title": "Questions and answers",
+       "description": "Each question submitted and the answer given. An answer is given with reasons within 30 days, and shows the part of the operation the question touches or names the withholding that covers it. The person who asked is not identified (O.3.10).",
+       "x-clause": "O.3.8(a), O.9.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "question": {
+          "type": "string"
+         },
+         "answer": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "how_to_make_a_complaint": {
+       "title": "How to make a complaint",
+       "description": "Where and how anyone can complain of a failure under this profile (O.11.1).",
+       "x-clause": "O.3.8(b), O.11.2",
+       "type": "string"
+      },
+      "complaints": {
+       "title": "Complaints",
+       "description": "Each complaint made and how it was decided. A complaint is decided, with reasons, within 30 days of its making (O.11.2). The person who complained is not identified (O.3.10).",
+       "x-clause": "O.3.8(b)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "complaint": {
+          "type": "string"
+         },
+         "disposition": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requirements_received": {
+       "title": "Required of us by another licence",
+       "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+       "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "set_by": {
+          "type": "string"
+         },
+         "position": {
+          "title": "Its position",
+          "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+          "x-clause": "UT.7.5",
+          "enum": [
+           "upstream supplier",
+           "downstream operator"
+          ]
+         },
+         "its_licence_page": {
+          "type": "string",
+          "format": "uri"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "limits_of_law": {
+       "title": "Limits set by law",
+       "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+       "x-clause": "UT.0.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "limit": {
+          "type": "string"
+         },
+         "law": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withheld": {
+       "title": "Withheld on command of law",
+       "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+       "x-clause": "UT.0.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "command": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "certifications": {
+       "title": "Yearly assurance",
+       "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+       "x-clause": "UT.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the financial year assured.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "by": {
+          "type": "string"
+         },
+         "independent": {
+          "title": "Independent auditor",
+          "description": "No where the Deployer certifies itself as a small operator.",
+          "x-clause": "UT.9.4",
+          "type": "boolean"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$",
+       "x-clause": "UT.3.3"
+      }
+     }
+    },
+    "G": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "title": "The records of Governance (AIC-DC-G)",
+     "description": "Kept where the Deployment holds Governance. The number of Affected Groups is counted from the list the Charter states. Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "aic-dc-profile"
+      },
+      "profile": {
+       "const": "G"
+      },
+      "kept_by": {
+       "title": "Kept by",
+       "description": "Fixed by the module: the Governance Body maintains this record.",
+       "x-clause": "G.6.2",
+       "type": "string",
+       "enum": [
+        "the Governance Body",
+        "the Deployer, until the Body first convenes; from then the Governance Body"
+       ]
+      },
+      "charter": {
+       "title": "The Charter",
+       "description": "",
+       "x-clause": "G.6.2, G.2.6",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "file": {
+         "type": "string",
+         "format": "uri-reference"
+        },
+        "adopted": {
+         "type": "string",
+         "format": "date"
+        }
+       }
+      },
+      "affected_groups": {
+       "title": "Affected groups",
+       "description": "As the Charter states them. Their number is the module's parameter and is counted from this list.",
+       "x-clause": "G.2.6, G.1.2, G.8.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "group": {
+          "type": "string"
+         },
+         "layers": {
+          "title": "Layers that run through its circumstances",
+          "description": "",
+          "x-clause": "G.1.2",
+          "type": "array",
+          "items": {
+           "enum": [
+            "material",
+            "contribution",
+            "information",
+            "economic",
+            "delivery"
+           ]
+          },
+          "uniqueItems": true
+         },
+         "seats": {
+          "title": "Size of its delegation",
+          "description": "",
+          "x-clause": "G.2.6",
+          "type": "integer",
+          "minimum": 1
+         },
+         "stated_from": {
+          "title": "Stated by the Charter from",
+          "description": "",
+          "x-clause": "G.2.3",
+          "type": "string",
+          "format": "date"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "charter_amendments": {
+       "title": "Amendments of the Charter",
+       "description": "",
+       "x-clause": "G.2.9, G.3.3, G.4.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "dated": {
+          "type": "string",
+          "format": "date"
+         },
+         "amendment": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "convenings": {
+       "title": "Convenings held",
+       "description": "",
+       "x-clause": "G.6.2, G.2.11",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "called": {
+          "enum": [
+           "appointed by the Charter",
+           "called by the Body"
+          ]
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "selections": {
+       "title": "Selections",
+       "description": "Each selection to a seat, and any challenge to it.",
+       "x-clause": "G.6.2, G.2.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "group": {
+          "type": "string"
+         },
+         "selection": {
+          "type": "string"
+         },
+         "challenge": {
+          "type": "string"
+         },
+         "disposition": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requests_of_the_managing_organ": {
+       "title": "Requests of the managing organ",
+       "description": "",
+       "x-clause": "G.6.2, G.3.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "request": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "decisions": {
+       "title": "Decisions",
+       "description": "Each with the Body's composition at its date and the votes by seat.",
+       "x-clause": "G.6.2, G.3, G.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "kind": {
+          "enum": [
+           "trigger decision",
+           "mandated decision"
+          ]
+         },
+         "matter": {
+          "type": "string"
+         },
+         "disposition": {
+          "type": "string"
+         },
+         "composition": {
+          "type": "string"
+         },
+         "votes_by_seat": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "assessments": {
+       "title": "Assessments",
+       "description": "The Body's yearly findings.",
+       "x-clause": "G.6.2, G.5.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "findings": {
+          "type": "string"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "inclusion_appeals": {
+       "title": "Inclusion appeals",
+       "description": "",
+       "x-clause": "G.6.2, G.2.14",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "group": {
+          "type": "string"
+         },
+         "disposition": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requirements_received": {
+       "title": "Required of us by another licence",
+       "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+       "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "set_by": {
+          "type": "string"
+         },
+         "position": {
+          "title": "Its position",
+          "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+          "x-clause": "UT.7.5",
+          "enum": [
+           "upstream supplier",
+           "downstream operator"
+          ]
+         },
+         "its_licence_page": {
+          "type": "string",
+          "format": "uri"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "limits_of_law": {
+       "title": "Limits set by law",
+       "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+       "x-clause": "UT.0.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "limit": {
+          "type": "string"
+         },
+         "law": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withheld": {
+       "title": "Withheld on command of law",
+       "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+       "x-clause": "UT.0.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "command": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "certifications": {
+       "title": "Yearly assurance",
+       "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+       "x-clause": "UT.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the financial year assured.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "by": {
+          "type": "string"
+         },
+         "independent": {
+          "title": "Independent auditor",
+          "description": "No where the Deployer certifies itself as a small operator.",
+          "x-clause": "UT.9.4",
+          "type": "boolean"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$",
+       "x-clause": "UT.3.3"
+      }
+     }
+    },
+    "A": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "title": "The records of Access (AIC-DC-A)",
+     "description": "Kept where the Deployment holds Access. The envelope is read from the signed Declaration. The record identifies no person (A.3.1). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "aic-dc-profile"
+      },
+      "profile": {
+       "const": "A"
+      },
+      "volume_rules": {
+       "title": "Volume rules in force",
+       "description": "The rules by which the allowance is administered. Leave empty where the envelope is unlimited.",
+       "x-clause": "A.3.1, A.1.5, A.2.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "rule": {
+          "type": "string"
+         },
+         "in_force_from": {
+          "type": "string",
+          "format": "date"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "how_to_make_a_complaint": {
+       "title": "How to make a complaint",
+       "description": "",
+       "x-clause": "A.3.1, A.4.2",
+       "type": "string"
+      },
+      "years": {
+       "title": "Year by year",
+       "description": "Numbers only: no person is identified.",
+       "x-clause": "A.3.1",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the Year of Operation.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "suspended_and_terminated": {
+          "title": "Envelopes suspended and terminated",
+          "description": "By basis.",
+          "x-clause": "A.2.9",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "action": {
+             "enum": [
+              "suspended",
+              "terminated"
+             ]
+            },
+            "basis": {
+             "type": "string"
+            },
+            "number": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "complaints": {
+          "title": "Complaints",
+          "description": "By disposition.",
+          "x-clause": "A.4.2",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "disposition": {
+             "type": "string"
+            },
+            "number": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requirements_received": {
+       "title": "Required of us by another licence",
+       "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+       "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "set_by": {
+          "type": "string"
+         },
+         "position": {
+          "title": "Its position",
+          "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+          "x-clause": "UT.7.5",
+          "enum": [
+           "upstream supplier",
+           "downstream operator"
+          ]
+         },
+         "its_licence_page": {
+          "type": "string",
+          "format": "uri"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "limits_of_law": {
+       "title": "Limits set by law",
+       "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+       "x-clause": "UT.0.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "limit": {
+          "type": "string"
+         },
+         "law": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withheld": {
+       "title": "Withheld on command of law",
+       "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+       "x-clause": "UT.0.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "command": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "certifications": {
+       "title": "Yearly assurance",
+       "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+       "x-clause": "UT.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the financial year assured.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "by": {
+          "type": "string"
+         },
+         "independent": {
+          "title": "Independent auditor",
+          "description": "No where the Deployer certifies itself as a small operator.",
+          "x-clause": "UT.9.4",
+          "type": "boolean"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$",
+       "x-clause": "UT.3.3"
+      }
+     }
+    },
+    "V": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "title": "The records of Value (AIC-DC-V)",
+     "description": "Kept where the Deployment holds Value. The remittance rate and the Selected Area are read from the signed Declaration. Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "aic-dc-profile"
+      },
+      "profile": {
+       "const": "V"
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$",
+       "x-clause": "UT.3.3"
+      },
+      "areas_selected": {
+       "title": "The areas selected",
+       "description": "Each area that makes up the Selected Area the Declaration states: a territory that a public administration administers as a unit. A postal code is not such a unit; name the municipality, district, or region it lies in. With each, the measurement its selection rested on.",
+       "x-clause": "V.4.1(a), (b), V.1.1, V.2.3",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "country": {
+          "title": "Country",
+          "description": "",
+          "x-clause": "V.1.1",
+          "type": "string"
+         },
+         "administrative_unit": {
+          "title": "Administrative unit",
+          "description": "Its official name. For a whole country, the country again.",
+          "x-clause": "V.1.1",
+          "type": "string"
+         },
+         "level": {
+          "title": "Level",
+          "description": "For example: municipality, county, province, state.",
+          "x-clause": "V.1.1",
+          "type": "string"
+         },
+         "official_code": {
+          "title": "Official code",
+          "description": "The code the administration or the national statistics office gives the unit, where there is one (for example ISO 3166-2).",
+          "x-clause": "V.1.1",
+          "type": "string"
+         },
+         "measurement_source": {
+          "title": "Source of the measurement",
+          "description": "",
+          "x-clause": "V.4.1(b), V.2.3",
+          "type": "string"
+         },
+         "measured_on": {
+          "title": "Date of the measurement",
+          "description": "",
+          "x-clause": "V.4.1(b)",
+          "type": "string",
+          "format": "date"
+         },
+         "share_for_the_area": {
+          "title": "Share below the line, the area",
+          "description": "",
+          "x-clause": "V.1.3",
+          "type": "number"
+         },
+         "share_for_the_world": {
+          "title": "Share below the line, the world",
+          "description": "",
+          "x-clause": "V.1.3",
+          "type": "number"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "scheme": {
+       "title": "The scheme and its distributor",
+       "description": "",
+       "x-clause": "V.4.1(c)",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "scheme": {
+         "type": "string"
+        },
+        "distributor": {
+         "type": "string"
+        }
+       }
+      },
+      "remittance_schedule": {
+       "title": "Schedule of the remittance",
+       "description": "",
+       "x-clause": "V.4.1(d), V.3.2",
+       "type": "string"
+      },
+      "report_cadence": {
+       "title": "How often the distributor reports",
+       "description": "",
+       "x-clause": "V.4.1(d), V.4.2",
+       "type": "string"
+      },
+      "how_to_make_a_complaint": {
+       "title": "How to make a complaint",
+       "description": "",
+       "x-clause": "V.4.1(e), V.5.2",
+       "type": "string"
+      },
+      "years": {
+       "title": "Year by year",
+       "description": "No member of the beneficiary population is identified.",
+       "x-clause": "V.4.1(f) to (h)",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the Year of Operation.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "revenue": {
+          "title": "Deployment revenue",
+          "description": "The gross revenue on which the remittance ran.",
+          "x-clause": "V.1.8",
+          "type": "number",
+          "minimum": 0
+         },
+         "share_of_larger_offer": {
+          "title": "Share of a larger offer",
+          "description": "Only where the product or service earns no revenue of its own: how its share is determined.",
+          "x-clause": "V.1.8",
+          "type": "string"
+         },
+         "contributed": {
+          "title": "Amounts contributed",
+          "description": "",
+          "x-clause": "V.4.1(g)",
+          "type": "number",
+          "minimum": 0
+         },
+         "complaints": {
+          "title": "Complaints",
+          "description": "",
+          "x-clause": "V.4.1(h), V.5.2",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "complaint": {
+             "type": "string"
+            },
+            "disposition": {
+             "type": "string"
+            },
+            "applied_from": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            },
+            "ceased": {
+             "type": "string",
+             "format": "date",
+             "x-clause": "UT.9.1"
+            }
+           }
+          }
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "distribution_reports": {
+       "title": "Distribution reports",
+       "description": "The distributor's own report, published unaltered.",
+       "x-clause": "V.4.2",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "period_ending": {
+          "type": "string",
+          "format": "date"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "requirements_received": {
+       "title": "Required of us by another licence",
+       "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+       "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "set_by": {
+          "type": "string"
+         },
+         "position": {
+          "title": "Its position",
+          "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+          "x-clause": "UT.7.5",
+          "enum": [
+           "upstream supplier",
+           "downstream operator"
+          ]
+         },
+         "its_licence_page": {
+          "type": "string",
+          "format": "uri"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "limits_of_law": {
+       "title": "Limits set by law",
+       "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+       "x-clause": "UT.0.5",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "limit": {
+          "type": "string"
+         },
+         "law": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "withheld": {
+       "title": "Withheld on command of law",
+       "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+       "x-clause": "UT.0.6",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "command": {
+          "type": "string"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      },
+      "certifications": {
+       "title": "Yearly assurance",
+       "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+       "x-clause": "UT.9.4",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "year_ending": {
+          "title": "Year ending",
+          "description": "The last day of the financial year assured.",
+          "x-clause": "UT.2.25",
+          "type": "string",
+          "format": "date"
+         },
+         "by": {
+          "type": "string"
+         },
+         "independent": {
+          "title": "Independent auditor",
+          "description": "No where the Deployer certifies itself as a small operator.",
+          "x-clause": "UT.9.4",
+          "type": "boolean"
+         },
+         "file": {
+          "type": "string",
+          "format": "uri-reference"
+         },
+         "applied_from": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         },
+         "ceased": {
+          "type": "string",
+          "format": "date",
+          "x-clause": "UT.9.1"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "x-clause": "UT.5.2(d)"
+  },
+  "assurance": {
+   "type": "array",
+   "x-clause": "UT.5.2(e), UT.9.4",
+   "items": {
+    "type": "object",
+    "properties": {
+     "year_ending": {
+      "type": "string"
+     },
+     "profile": {
+      "type": "string",
+      "enum": [
+       "R",
+       "S",
+       "O",
+       "G",
+       "A",
+       "V"
+      ]
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "type": "boolean"
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    }
+   }
+  },
+  "marks": {
+   "type": "object",
+   "x-clause": "UT.1.5, UT.5.2(f)",
+   "description": "Where a permission to use the marks is suspended, or independent assurance is not current: the notice this licence requires posted."
+  },
+  "ceased_entries": {
+   "type": "object",
+   "x-clause": "UT.9.1",
+   "description": "Entries no longer current, each with the date from which it ceased, kept on the record."
+  },
+  "corrections": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "x-clause": "UT.9.1"
+  },
+  "earlier_states": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "data": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    }
+   },
+   "x-clause": "UT.9.1"
+  },
+  "ended": {
+   "type": "object",
+   "x-clause": "UT.12"
+  }
+ }
+}

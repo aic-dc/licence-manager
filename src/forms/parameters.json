@@ -1,0 +1,148 @@
+{
+ "source": "The AIC-DC Clauses, draft Standard v0.9",
+ "modules": [
+  {
+   "letter": "R",
+   "name": "Reciprocity",
+   "clause": "R.11.1",
+   "parameters": [
+    "the remuneration rate"
+   ],
+   "parameter_info": [
+    {
+     "name": "the remuneration rate",
+     "floor": true,
+     "floor_text": "5 per cent",
+     "not_the_deployers_to_set": false
+    }
+   ]
+  },
+  {
+   "letter": "S",
+   "name": "Sustainability",
+   "clause": "S.10.1",
+   "parameters": [
+    "the regeneration rate for climate change",
+    "the regeneration rate for ocean acidification",
+    "the regeneration rate for freshwater change",
+    "the regeneration rate for land-system change",
+    "the regeneration rate for biosphere integrity",
+    "the regeneration rate for novel entities",
+    "the regeneration rate for biogeochemical flows",
+    "the regeneration rate for atmospheric aerosol loading"
+   ],
+   "parameter_info": [
+    {
+     "name": "the regeneration rate for climate change",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for ocean acidification",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for freshwater change",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for land-system change",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for biosphere integrity",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for novel entities",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for biogeochemical flows",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the regeneration rate for atmospheric aerosol loading",
+     "floor": true,
+     "floor_text": "0 per cent",
+     "not_the_deployers_to_set": false
+    }
+   ]
+  },
+  {
+   "letter": "O",
+   "name": "Openness",
+   "clause": "O.12.1",
+   "parameters": [],
+   "parameter_info": []
+  },
+  {
+   "letter": "G",
+   "name": "Governance",
+   "clause": "G.8.1",
+   "parameters": [
+    "the number of Affected Groups"
+   ],
+   "parameter_info": [
+    {
+     "name": "the number of Affected Groups",
+     "floor": false,
+     "floor_text": null,
+     "not_the_deployers_to_set": true
+    }
+   ]
+  },
+  {
+   "letter": "A",
+   "name": "Access",
+   "clause": "A.5.1",
+   "parameters": [
+    "the per-person Allowance"
+   ],
+   "parameter_info": [
+    {
+     "name": "the per-person Allowance",
+     "floor": false,
+     "floor_text": null,
+     "not_the_deployers_to_set": false
+    }
+   ]
+  },
+  {
+   "letter": "V",
+   "name": "Value",
+   "clause": "V.6.1",
+   "parameters": [
+    "the remittance rate",
+    "the Selected Area"
+   ],
+   "parameter_info": [
+    {
+     "name": "the remittance rate",
+     "floor": true,
+     "floor_text": "5 per cent",
+     "not_the_deployers_to_set": false
+    },
+    {
+     "name": "the Selected Area",
+     "floor": false,
+     "floor_text": null,
+     "not_the_deployers_to_set": false
+    }
+   ]
+  }
+ ]
+}

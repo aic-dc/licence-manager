@@ -1,0 +1,351 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Deployment form",
+ "description": "Kept by the Deployer's team for one Deployment: what belongs to no one profile. The Deployer, the product or service, the web addresses, and the profiles are NOT entered here: they are read from the signed Declaration. Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-deployment"
+  },
+  "address_for_notices": {
+   "title": "Address for notices",
+   "description": "Where anyone can send the Deployer a notice, a question, or a complaint about this Deployment.",
+   "x-clause": "UT.15.2, UT.5.2(h)",
+   "type": "string"
+  },
+  "financial_year_closes": {
+   "title": "Close of the financial year",
+   "description": "The day and month on which the Deployer's financial year closes, as its accounts keep it.",
+   "x-clause": "UT.2.25",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "day": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 31
+    },
+    "month": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    }
+   },
+   "required": [
+    "day",
+    "month"
+   ]
+  },
+  "declarations": {
+   "title": "Declarations signed",
+   "description": "Every signed Declaration of this Deployment, the first and each later one, oldest first. The newest is the one in force.",
+   "x-clause": "UT.0.2, UT.8, UT.14.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "signed": {
+      "title": "Signed on",
+      "description": "The date of signing written on the Declaration.",
+      "x-clause": "UT.0.2",
+      "type": "string",
+      "format": "date"
+     },
+     "published": {
+      "title": "Published on",
+      "description": "The day it was put on the licence page.",
+      "x-clause": "UT.0.2",
+      "type": "string",
+      "format": "date"
+     },
+     "document": {
+      "title": "The signed document",
+      "description": "The signed Declaration, as a file.",
+      "x-clause": "UT.3.2",
+      "type": "string",
+      "format": "uri-reference"
+     },
+     "data": {
+      "title": "Its data file",
+      "description": "The same Declaration as a data file.",
+      "x-clause": "UT.5.1(b)",
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "signed",
+     "document",
+     "data"
+    ]
+   },
+   "default": []
+  },
+  "founding_documents": {
+   "title": "Founding documents of the Deployer",
+   "description": "The instruments that constitute the Deployer, such as its articles or statutes, and any other instrument under which it is constituted. One line for each, listed by title; their contents are not published.",
+   "x-clause": "UT.4.2, UT.12.4, G.2.8",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "title"
+    ]
+   },
+   "default": []
+  },
+  "supply_agreements": {
+   "title": "Agreements under which the product or service is supplied",
+   "description": "One line for each form of agreement, however many parties take it up. No party is named and no contents are shown.",
+   "x-clause": "UT.2.26, UT.3.3(a), UT.4.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "form": {
+      "title": "Form of agreement",
+      "description": "For example: general terms of sale; a supply agreement; internal service rules.",
+      "x-clause": "UT.5.2(c)",
+      "type": "string"
+     },
+     "dealing": {
+      "title": "The dealing it covers",
+      "description": "What is supplied under it, and to what kind of party.",
+      "x-clause": "UT.5.2(c)",
+      "type": "string"
+     },
+     "refers_to_licence": {
+      "title": "Refers to the licence",
+      "description": "Yes where the agreement names this licence by reference. No where it does not yet.",
+      "x-clause": "UT.0.4, UT.2.26",
+      "type": "boolean",
+      "default": true
+     },
+     "reason_if_not": {
+      "title": "If not, why",
+      "description": "The reason the reference is outstanding, for example an existing contract not yet renewed.",
+      "x-clause": "UT.4.1, UT.7.4",
+      "type": "string"
+     }
+    },
+    "required": [
+     "form",
+     "dealing",
+     "refers_to_licence"
+    ],
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "refers_to_licence": {
+         "const": false
+        }
+       },
+       "required": [
+        "refers_to_licence"
+       ]
+      },
+      "then": {
+       "required": [
+        "reason_if_not"
+       ]
+      }
+     }
+    ]
+   },
+   "default": []
+  },
+  "shared_layers": {
+   "title": "Layers shared with other operations",
+   "description": "Where a layer is drawn from a larger whole, the basis on which the Deployment's share is reckoned, as between independent parties.",
+   "x-clause": "UT.4.2, UT.4.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "layer": {
+      "enum": [
+       "material",
+       "contribution",
+       "information",
+       "economic",
+       "delivery"
+      ]
+     },
+     "basis": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "layer",
+     "basis"
+    ]
+   },
+   "default": []
+  },
+  "ai_capabilities": {
+   "title": "AI capabilities at work",
+   "description": "Every AI capability the Deployment uses, kept current. Leave the supplier out for a capability the Deployer makes itself.",
+   "x-clause": "UT.2.23",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "part": {
+      "title": "Its part in the Deployment",
+      "description": "What it does here.",
+      "x-clause": "UT.2.23",
+      "type": "string"
+     },
+     "supplier": {
+      "title": "Supplier",
+      "description": "Only for a capability another party supplies.",
+      "x-clause": "UT.2.23, UT.2.16",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "related_party": {
+        "title": "A related party",
+        "description": "Yes where the supplier is related to the Deployer.",
+        "x-clause": "UT.2.15",
+        "type": "boolean",
+        "default": false
+       },
+       "its_licence_page": {
+        "title": "Its own AIC-DC licence page",
+        "description": "Where the supplier has a licence of its own, the address of its page.",
+        "x-clause": "UT.2.23",
+        "type": "string",
+        "format": "uri"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "version",
+     "part"
+    ]
+   },
+   "default": []
+  },
+  "notices": {
+   "title": "Notices posted",
+   "description": "A notice of an intended weakening of the licence, of its withdrawal, or of the Deployment ceasing. Never removed.",
+   "x-clause": "UT.8.2, UT.12.5, UT.5.2(f)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "weakening",
+       "withdrawal",
+       "cessation"
+      ]
+     },
+     "intended_change": {
+      "type": "string"
+     },
+     "posted": {
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "kind",
+     "intended_change",
+     "posted"
+    ]
+   },
+   "default": []
+  },
+  "judgments": {
+   "title": "Judgments and awards",
+   "description": "The operative part of every judgment or award on an obligation under the licence. Never removed.",
+   "x-clause": "UT.16.4, UT.5.2(g)",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "forum": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "operative_part": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "forum",
+     "date"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything left out of this form because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "address_for_notices",
+  "declarations"
+ ]
+}

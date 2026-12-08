@@ -1,0 +1,28 @@
+{
+ "note": "The layers each profile is reckoned on, as its Module states (R.2.2, S.3.2, O.3.3, A.2, V.2). Governance names no single layer: an Affected Group may be found on any (G.1.2).",
+ "R": [
+  "contribution",
+  "information",
+  "economic"
+ ],
+ "S": [
+  "material",
+  "delivery"
+ ],
+ "O": [
+  "information"
+ ],
+ "G": [
+  "material",
+  "contribution",
+  "information",
+  "economic",
+  "delivery"
+ ],
+ "A": [
+  "delivery"
+ ],
+ "V": [
+  "economic"
+ ]
+}

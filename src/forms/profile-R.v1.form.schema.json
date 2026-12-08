@@ -1,0 +1,564 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Reciprocity form",
+ "description": "Kept where the Deployment holds Reciprocity. The remuneration rate is read from the signed Declaration. No entry identifies a Contributor (R.9.1). Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-profile"
+  },
+  "profile": {
+   "const": "R"
+  },
+  "currency": {
+   "title": "Currency of this form",
+   "description": "Every amount below is in this currency (ISO code, for example EUR).",
+   "x-clause": "R.9.1",
+   "type": "string",
+   "pattern": "^[A-Z]{3}$"
+  },
+  "ways_in": {
+   "title": "How to reach us",
+   "description": "Where a person claims recognition, submits a decision for review, and makes a complaint.",
+   "x-clause": "R.9.1(e)",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "claiming_recognition": {
+     "type": "string"
+    },
+    "submitting_for_review": {
+     "type": "string"
+    },
+    "making_a_complaint": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "claiming_recognition",
+    "submitting_for_review",
+    "making_a_complaint"
+   ]
+  },
+  "reviewer": {
+   "title": "The reviewer",
+   "description": "The reviewer in office, when appointed, and on what basis chosen.",
+   "x-clause": "R.9.1(c), R.8.1",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "appointed": {
+     "type": "string",
+     "format": "date"
+    },
+    "basis_of_selection": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "appointed",
+    "basis_of_selection"
+   ]
+  },
+  "distributors": {
+   "title": "Distributors",
+   "description": "Any party contracted to administer payments. Empty where the Deployer pays directly.",
+   "x-clause": "R.9.1(c), R.5.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "contracted": {
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "name",
+     "contracted"
+    ]
+   },
+   "default": []
+  },
+  "rule_changes": {
+   "title": "Changes to the allocation rules",
+   "description": "Leave empty while the rules are the module's own. Each modification is entered with its date and the first period it applies to.",
+   "x-clause": "R.9.1(b), R.7.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "dated": {
+      "type": "string",
+      "format": "date"
+     },
+     "modification": {
+      "type": "string"
+     },
+     "applies_from": {
+      "title": "First period it applies to",
+      "description": "A quarter, for example 2028-Q3.",
+      "x-clause": "R.7.1",
+      "type": "string",
+      "pattern": "^[0-9]{4}-Q[1-4]$"
+     }
+    },
+    "required": [
+     "dated",
+     "modification"
+    ]
+   },
+   "default": []
+  },
+  "proposals_voted": {
+   "title": "Proposals put to the vote",
+   "description": "Each proposed change to how the pool is divided, with the votes and the result.",
+   "x-clause": "R.9.1(b), R.7.2",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "notified": {
+      "type": "string",
+      "format": "date"
+     },
+     "proposal": {
+      "type": "string"
+     },
+     "votes_for": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "votes_against": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "result": {
+      "enum": [
+       "carried",
+       "not carried"
+      ]
+     }
+    },
+    "required": [
+     "notified",
+     "proposal",
+     "votes_for",
+     "votes_against",
+     "result"
+    ]
+   },
+   "default": []
+  },
+  "collective_recognitions": {
+   "title": "Collective recognitions",
+   "description": "Each shared practice recognized, by name, with the day it entered this record: it takes effect only from then.",
+   "x-clause": "R.9.1(d), R.4.7",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "practice": {
+      "type": "string"
+     },
+     "entered": {
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "practice",
+     "entered"
+    ]
+   },
+   "default": []
+  },
+  "quarters": {
+   "title": "Quarter by quarter",
+   "description": "One entry for each calendar quarter, added at its close and never changed afterwards. The generator marks which quarters fall in the first allocation period.",
+   "x-clause": "R.9.1(f) to (h), R.6.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "quarter": {
+      "title": "Quarter",
+      "description": "For example 2027-Q2.",
+      "x-clause": "R.6.1",
+      "type": "string",
+      "pattern": "^[0-9]{4}-Q[1-4]$"
+     },
+     "revenue": {
+      "title": "Deployment revenue",
+      "description": "Gross revenue of the Deployment in the quarter.",
+      "x-clause": "R.1.6",
+      "type": "number",
+      "minimum": 0
+     },
+     "share_of_larger_offer": {
+      "title": "Share of a larger offer",
+      "description": "Only where the product or service earns no revenue of its own: how its share of the larger offer's price is reckoned.",
+      "x-clause": "R.1.6",
+      "type": "string"
+     },
+     "pool_accrued": {
+      "title": "Pool accrued",
+      "description": "The pool accrued on that revenue.",
+      "x-clause": "R.5.1",
+      "type": "number",
+      "minimum": 0
+     },
+     "pool_held_unpaid": {
+      "title": "Pool held and not yet paid",
+      "description": "The amount accrued and not yet paid, held in the separate account at the quarter's end.",
+      "x-clause": "R.5.1",
+      "type": "number",
+      "minimum": 0
+     },
+     "people_informed": {
+      "title": "People informed",
+      "description": "People told of this profile and how to claim.",
+      "x-clause": "R.4.1",
+      "type": "integer",
+      "minimum": 0
+     },
+     "claims": {
+      "title": "Claims",
+      "description": "Counts for the quarter.",
+      "x-clause": "R.4.3, R.4.5",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "made": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "decided_in_time": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "recognized": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "refused": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "made",
+       "decided_in_time",
+       "recognized",
+       "refused"
+      ]
+     },
+     "contributors_counted": {
+      "title": "Contributors counted",
+      "description": "The number among whom the pool is divided.",
+      "x-clause": "R.6.1",
+      "type": "integer",
+      "minimum": 0
+     },
+     "allocated": {
+      "title": "Allocation total",
+      "description": "",
+      "x-clause": "R.9.1(g)",
+      "type": "number",
+      "minimum": 0
+     },
+     "paid": {
+      "title": "Paid",
+      "description": "",
+      "x-clause": "R.9.1(g)",
+      "type": "number",
+      "minimum": 0
+     },
+     "retained": {
+      "title": "Retained",
+      "description": "Amounts held back, each with its ground.",
+      "x-clause": "R.6.5",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "amount": {
+         "type": "number",
+         "minimum": 0
+        },
+        "ground": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "amount",
+        "ground"
+       ]
+      },
+      "default": []
+     },
+     "returned_to_pool": {
+      "title": "Returned to the pool",
+      "description": "",
+      "x-clause": "R.6.7",
+      "type": "number",
+      "minimum": 0
+     },
+     "unpaid_after_due": {
+      "title": "Unpaid after the due date",
+      "description": "",
+      "x-clause": "R.6.3",
+      "type": "number",
+      "minimum": 0
+     },
+     "questions_and_complaints": {
+      "title": "Questions and complaints",
+      "description": "Each with its answer or disposition, worded so that no person can be identified.",
+      "x-clause": "R.9.1(h), UT.9.3, R.10.2",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "enum": [
+          "question",
+          "complaint"
+         ]
+        },
+        "matter": {
+         "type": "string"
+        },
+        "answer": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "kind",
+        "matter"
+       ]
+      },
+      "default": []
+     }
+    },
+    "required": [
+     "quarter",
+     "revenue",
+     "pool_accrued",
+     "pool_held_unpaid",
+     "people_informed",
+     "claims",
+     "contributors_counted",
+     "allocated",
+     "paid",
+     "returned_to_pool",
+     "unpaid_after_due"
+    ]
+   },
+   "default": []
+  },
+  "corrections": {
+   "title": "Corrections",
+   "description": "A correction to a quarter already entered stands here, beside it; the quarter's own entry is not changed.",
+   "x-clause": "UT.10.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "quarter": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-Q[1-4]$"
+     },
+     "corrected": {
+      "type": "string",
+      "format": "date"
+     },
+     "what": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "quarter",
+     "corrected",
+     "what"
+    ]
+   },
+   "default": []
+  },
+  "yearly_reports": {
+   "title": "Yearly reports",
+   "description": "The reviewer's report for each financial year, and each distributor's, entered as received.",
+   "x-clause": "R.9.3, R.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "type": "string",
+      "format": "date"
+     },
+     "from": {
+      "enum": [
+       "reviewer",
+       "distributor"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "from",
+     "file"
+    ]
+   },
+   "default": []
+  },
+  "requirements_received": {
+   "title": "Required of us by another licence",
+   "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+   "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "set_by": {
+      "type": "string"
+     },
+     "position": {
+      "title": "Its position",
+      "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+      "x-clause": "UT.7.5",
+      "enum": [
+       "upstream supplier",
+       "downstream operator"
+      ]
+     },
+     "its_licence_page": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "set_by",
+     "position"
+    ]
+   },
+   "default": []
+  },
+  "limits_of_law": {
+   "title": "Limits set by law",
+   "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+   "x-clause": "UT.0.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "type": "string"
+     },
+     "law": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "limit",
+     "law"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  },
+  "certifications": {
+   "title": "Yearly assurance",
+   "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+   "x-clause": "UT.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the financial year assured.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "title": "Independent auditor",
+      "description": "No where the Deployer certifies itself as a small operator.",
+      "x-clause": "UT.9.4",
+      "type": "boolean",
+      "default": true
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "by",
+     "file"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "profile",
+  "currency",
+  "ways_in",
+  "reviewer"
+ ]
+}

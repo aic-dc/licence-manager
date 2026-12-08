@@ -1,0 +1,425 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Governance form",
+ "description": "Kept where the Deployment holds Governance. The number of Affected Groups is counted from the list the Charter states. Working draft 5 of 29 November 2026, corrected on 1 December 2026: clause references follow the Universal Terms as they stand after the round of that day, and the Deployment form no longer asks for the declared scope, the documents that show how the Deployment works, the dealings with related parties, or the documents that place the Deployment. The second of these runs ahead of the Clauses, which list the drawing documents until the change ruled on 1 December is landed.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "form": {
+   "const": "aic-dc-profile"
+  },
+  "profile": {
+   "const": "G"
+  },
+  "kept_by": {
+   "title": "Kept by",
+   "description": "Fixed by the module: the Governance Body maintains this record.",
+   "x-clause": "G.6.2",
+   "const": "the Governance Body",
+   "default": "the Governance Body"
+  },
+  "charter": {
+   "title": "The Charter",
+   "description": "",
+   "x-clause": "G.6.2, G.2.6",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "file": {
+     "type": "string",
+     "format": "uri-reference"
+    },
+    "adopted": {
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "required": [
+    "file",
+    "adopted"
+   ]
+  },
+  "affected_groups": {
+   "title": "Affected groups",
+   "description": "As the Charter states them. Their number is the module's parameter and is counted from this list.",
+   "x-clause": "G.2.6, G.1.2, G.8.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "group": {
+      "type": "string"
+     },
+     "layers": {
+      "title": "Layers that run through its circumstances",
+      "description": "",
+      "x-clause": "G.1.2",
+      "type": "array",
+      "items": {
+       "enum": [
+        "material",
+        "contribution",
+        "information",
+        "economic",
+        "delivery"
+       ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+     },
+     "seats": {
+      "title": "Size of its delegation",
+      "description": "",
+      "x-clause": "G.2.6",
+      "type": "integer",
+      "minimum": 1
+     },
+     "stated_from": {
+      "title": "Stated by the Charter from",
+      "description": "",
+      "x-clause": "G.2.3",
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "group",
+     "layers"
+    ]
+   },
+   "default": []
+  },
+  "charter_amendments": {
+   "title": "Amendments of the Charter",
+   "description": "",
+   "x-clause": "G.2.9, G.3.3, G.4.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "dated": {
+      "type": "string",
+      "format": "date"
+     },
+     "amendment": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "dated",
+     "amendment"
+    ]
+   },
+   "default": []
+  },
+  "convenings": {
+   "title": "Convenings held",
+   "description": "",
+   "x-clause": "G.6.2, G.2.11",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "called": {
+      "enum": [
+       "appointed by the Charter",
+       "called by the Body"
+      ]
+     }
+    },
+    "required": [
+     "date",
+     "called"
+    ]
+   },
+   "default": []
+  },
+  "selections": {
+   "title": "Selections",
+   "description": "Each selection to a seat, and any challenge to it.",
+   "x-clause": "G.6.2, G.2.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "group": {
+      "type": "string"
+     },
+     "selection": {
+      "type": "string"
+     },
+     "challenge": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "group",
+     "selection"
+    ]
+   },
+   "default": []
+  },
+  "requests_of_the_managing_organ": {
+   "title": "Requests of the managing organ",
+   "description": "",
+   "x-clause": "G.6.2, G.3.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "request": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "request"
+    ]
+   },
+   "default": []
+  },
+  "decisions": {
+   "title": "Decisions",
+   "description": "Each with the Body's composition at its date and the votes by seat.",
+   "x-clause": "G.6.2, G.3, G.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "kind": {
+      "enum": [
+       "trigger decision",
+       "mandated decision"
+      ]
+     },
+     "matter": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string"
+     },
+     "composition": {
+      "type": "string"
+     },
+     "votes_by_seat": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "kind",
+     "matter",
+     "disposition",
+     "composition",
+     "votes_by_seat"
+    ]
+   },
+   "default": []
+  },
+  "assessments": {
+   "title": "Assessments",
+   "description": "The Body's yearly findings.",
+   "x-clause": "G.6.2, G.5.1",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "findings": {
+      "type": "string"
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "date",
+     "findings"
+    ]
+   },
+   "default": []
+  },
+  "inclusion_appeals": {
+   "title": "Inclusion appeals",
+   "description": "",
+   "x-clause": "G.6.2, G.2.14",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "group": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "group"
+    ]
+   },
+   "default": []
+  },
+  "requirements_received": {
+   "title": "Required of us by another licence",
+   "description": "Each supplier or operator whose own licence requires this profile of this Deployment. Take a line out when that requirement ends. The mark i follows from this list.",
+   "x-clause": "UT.7.5, UT.7.6, UT.8.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "set_by": {
+      "type": "string"
+     },
+     "position": {
+      "title": "Its position",
+      "description": "A supplier of an AI capability we draw on, or an operator we supply.",
+      "x-clause": "UT.7.5",
+      "enum": [
+       "upstream supplier",
+       "downstream operator"
+      ]
+     },
+     "its_licence_page": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "set_by",
+     "position"
+    ]
+   },
+   "default": []
+  },
+  "limits_of_law": {
+   "title": "Limits set by law",
+   "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
+   "x-clause": "UT.0.5",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "type": "string"
+     },
+     "law": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "limit",
+     "law"
+    ]
+   },
+   "default": []
+  },
+  "withheld": {
+   "title": "Withheld on command of law",
+   "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
+   "x-clause": "UT.0.6",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "command": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "command"
+    ]
+   },
+   "default": []
+  },
+  "certifications": {
+   "title": "Yearly assurance",
+   "description": "For each financial year, the certification that this profile's records are true and complete in every material respect: an independent auditor's, or the Deployer's own where it is a small operator for this profile.",
+   "x-clause": "UT.9.4",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "year_ending": {
+      "title": "Year ending",
+      "description": "The last day of the financial year assured.",
+      "x-clause": "UT.2.25",
+      "type": "string",
+      "format": "date"
+     },
+     "by": {
+      "type": "string"
+     },
+     "independent": {
+      "title": "Independent auditor",
+      "description": "No where the Deployer certifies itself as a small operator.",
+      "x-clause": "UT.9.4",
+      "type": "boolean",
+      "default": true
+     },
+     "file": {
+      "type": "string",
+      "format": "uri-reference"
+     }
+    },
+    "required": [
+     "year_ending",
+     "by",
+     "file"
+    ]
+   },
+   "default": []
+  }
+ },
+ "required": [
+  "form",
+  "profile",
+  "charter",
+  "affected_groups"
+ ]
+}
