@@ -8,7 +8,7 @@ It is published by AI Commons, free of charge, under the Apache License 2.0. Wha
 
 ## Try it
 
-Open **https://aic-dc.github.io/licence-manager/** in Chrome or Edge on a computer, or download `docs/index.html` and open the file. It is one self-contained page.
+Open **https://licencemanager.aic-dc.net/** in Chrome or Edge on a computer, or download `docs/index.html` and open the file. It is one self-contained page.
 
 Safari and Firefox cannot yet keep a folder for the page, so it says at once to use Chrome or Edge.
 
