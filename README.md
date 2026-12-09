@@ -4,7 +4,7 @@
 
 The Licence Manager helps an organization prepare and keep a licence under the Deployment Commitments of the AI Commons (AIC-DC). It identifies the deployment, records the Commitments it takes on and the Requirements it sets for its suppliers and operators, prepares the Deployment Declaration for signing, checks the signed scan against what was prepared, builds the licence page to publish, and keeps track of what falls due once the licence is issued.
 
-It is published by AI Commons, free of charge, under the Apache License 2.0, and was developed by Claude models (Anthropic): Claude Opus 5.5. What a team signs is what binds it: the signed Deployment Declaration governs over anything the tool shows, and using the tool is no approval of a licence by anyone.
+It is published by the AI Commons DC Working Group, free of charge, under the Apache License 2.0, and was developed by Claude models (Anthropic): Claude Opus 5.5. What a team signs is what binds it: the signed Deployment Declaration governs over anything the tool shows, and using the tool is no approval of a licence by anyone.
 
 ## Try it
 
