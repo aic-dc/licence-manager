@@ -613,10 +613,17 @@ a.clref,a.stdref{color:#185fa5;text-decoration:underline dotted;text-underline-o
 a.clref:hover,a.stdref:hover{color:#0c4480;text-decoration-style:solid}
 
 header.top{display:block;height:auto;max-width:var(--col);margin:0 auto;padding:28px var(--gut) 0;background:none;border:0;box-sizing:border-box}
-header.top .topin{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid #E8E8E4}
-header.top .topsp{flex:1}
-header.top .site{font-family:var(--serif);font-size:1.15rem;color:#181816}
-.host{position:static}
+/* The top line is aic-dc.net's (legal-effect.css .top/.tl/.lockup/.aic): the DC mark 28px beside "AIC Deployment
+   Commitments" in the sans at 19px, the AI Commons wordmark 38px high, 22px down to the rule. The same structure too: the
+   button and the lockup grouped (.tl), the wordmark apart, spread by space-between; where the line is too narrow it wraps
+   and the wordmark takes its own line, at the left. */
+header.top .topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-bottom:22px;border-bottom:1px solid #E8E8E4}
+header.top .tl{display:flex;align-items:center;gap:14px;min-width:0}
+header.top .site{gap:10px;min-height:44px;font-family:var(--sans);font-size:19px;color:#181816}
+header.top .site:hover{color:#181816}header.top .site:hover span{color:#185fa5}
+header.top .site img{width:28px;height:28px}
+.host{position:static;display:flex;align-items:center;min-height:44px}
+header.top .host img{height:38px;width:auto}
 
 .paint{grid-column:1/-1;height:10px;background:center 45%/cover no-repeat}
 .appbar{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid #E8E8E4;background:#fff}
@@ -673,7 +680,7 @@ body.atstart .wrap{max-width:none}
 .cover-credit{max-width:560px;margin:8px 0 0 auto}
 @media (max-width:60rem){
  :root{--gut:18px}
- header.top{padding-top:16px}header.top .topin{flex-wrap:wrap;gap:14px 16px;padding-bottom:22px}
+ header.top{padding-top:16px}
  .app{display:block;margin:12px var(--gut) 0;border-radius:10px}
  .appbar{padding:10px 16px}.appbar .apphere{display:none}
  .rail{padding:0 16px;background:#F7F6F2;border-right:0;border-bottom:1px solid #E8E8E4}
@@ -687,7 +694,7 @@ body.atstart .wrap{max-width:none}
  .coverhere{position:static;display:block;margin:0 0 18px}
  .cover .firstgo{flex-wrap:wrap;gap:8px 18px}.cover .firstgo p{white-space:normal}
  .cflink{display:inline-flex;align-items:center;min-height:44px}
- header.top .site{min-width:0;font-size:1rem}.host img{height:38px}
+ header.top .site{min-width:0}
  body.atstart .pagefoot{display:none}
 }
 @media print{header.top,.paint,.sitefoot{display:none!important}}
@@ -695,7 +702,7 @@ body.atstart .wrap{max-width:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><div class="dcm-wrap"><button class="dcm-btn" type="button" aria-expanded="false" aria-controls="dcm-panel" aria-label="Menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#181816" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button><div id="dcm-panel" class="dcm-panel" role="navigation" aria-label="Site" hidden><a href="https://decks.aic-dc.net/">Decks and Worksheets</a><a href="https://licencemanager.aic-dc.net/" aria-current="page">Licence Manager</a><a href="https://aic-dc.net/legal-effect/">Legal Effect across Jurisdictions</a><div class="dcm-sep"></div><a href="https://aic-dc.net/standard/">Standard</a><div class="dcm-sep"></div><a class="dcm-home" href="https://aic-dc.net/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#181816" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.2 9 3l6.5 5.2"/><path d="M4.5 7v7.5h3.5v-4h2v4h3.5V7"/></svg><span>AIC-DC Homepage</span></a></div></div><a class="site" href="https://aic-dc.net/" target="_blank" rel="noopener"><span id="mark"></span><span>AIC Deployment Commitments</span></a><span class="topsp"></span><a class="host" href="https://ai-commons.org" target="_blank" rel="noopener" aria-label="AI Commons" id="host"></a></div></header>
+<header class="top"><div class="topin"><div class="tl"><div class="dcm-wrap"><button class="dcm-btn" type="button" aria-expanded="false" aria-controls="dcm-panel" aria-label="Menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#181816" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button><div id="dcm-panel" class="dcm-panel" role="navigation" aria-label="Site" hidden><a href="https://decks.aic-dc.net/">Decks and Worksheets</a><a href="https://licencemanager.aic-dc.net/" aria-current="page">Licence Manager</a><a href="https://aic-dc.net/legal-effect/">Legal Effect across Jurisdictions</a><div class="dcm-sep"></div><a href="https://aic-dc.net/standard/">Standard</a><div class="dcm-sep"></div><a class="dcm-home" href="https://aic-dc.net/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#181816" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.2 9 3l6.5 5.2"/><path d="M4.5 7v7.5h3.5v-4h2v4h3.5V7"/></svg><span>AIC-DC Homepage</span></a></div></div><a class="site" href="https://aic-dc.net/" target="_blank" rel="noopener"><span id="mark"></span><span>AIC Deployment Commitments</span></a></div><a class="host" href="https://ai-commons.org" target="_blank" rel="noopener" aria-label="AI Commons" id="host"></a></div></header>
 <div class="app">
  <div class="paint" id="paint" aria-hidden="true"></div>
  <div class="appbar"><button class="brand" type="button" id="brand" title="All my licences">Licence Manager</button><span class="apphere">Works on this computer: nothing is sent anywhere</span></div>
