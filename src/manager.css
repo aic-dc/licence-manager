@@ -473,7 +473,7 @@ body.atstart .wrap{max-width:none}
 .cover-credit{max-width:560px;margin:8px 0 0 auto}
 @media (max-width:60rem){
  :root{--gut:18px}
- header.top{padding-top:16px}header.top .topin{padding-bottom:12px}
+ header.top{padding-top:16px}header.top .topin{flex-wrap:wrap;gap:14px 16px;padding-bottom:22px}
  .app{display:block;margin:12px var(--gut) 0;border-radius:10px}
  .appbar{padding:10px 16px}.appbar .apphere{display:none}
  .rail{padding:0 16px;background:#F7F6F2;border-right:0;border-bottom:1px solid #E8E8E4}
@@ -487,8 +487,7 @@ body.atstart .wrap{max-width:none}
  .coverhere{position:static;display:block;margin:0 0 18px}
  .cover .firstgo{flex-wrap:wrap;gap:8px 18px}.cover .firstgo p{white-space:normal}
  .cflink{display:inline-flex;align-items:center;min-height:44px}
- header.top .site{min-width:0;font-size:1rem}.host img{height:1.1rem}
+ header.top .site{min-width:0;font-size:1rem}.host img{height:38px}
  body.atstart .pagefoot{display:none}
 }
-@media (max-width:30rem){header.top .site>span:last-child{display:none}}
 @media print{header.top,.paint,.sitefoot{display:none!important}}
