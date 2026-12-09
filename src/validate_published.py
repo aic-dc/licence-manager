@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE.
 """Checks a website package against the machine-readable format of the Published Forms. Usage: python3 validate_published.py <unzipped package> [forms folder]"""
 import json, sys, jsonschema
 from referencing import Registry, Resource

@@ -4,13 +4,22 @@
 
 The Licence Manager helps an organization prepare and keep a licence under the Deployment Commitments of the AI Commons (AIC-DC). It identifies the deployment, records the Commitments it takes on and the Requirements it sets for its suppliers and operators, prepares the Deployment Declaration for signing, checks the signed scan against what was prepared, builds the licence page to publish, and keeps track of what falls due once the licence is issued.
 
-It is published by AI Commons, free of charge, under the Apache License 2.0. What a team signs is what binds it: the signed Deployment Declaration governs over anything the tool shows, and using the tool is no approval of a licence by anyone.
+It is published by AI Commons, free of charge, under the Apache License 2.0, and was developed by Claude models (Anthropic): Claude Opus 5.5. What a team signs is what binds it: the signed Deployment Declaration governs over anything the tool shows, and using the tool is no approval of a licence by anyone.
 
 ## Try it
 
 Open **https://licencemanager.aic-dc.net/** in Chrome or Edge on a computer, or download `docs/index.html` and open the file. It is one self-contained page.
 
 Safari and Firefox cannot yet keep a folder for the page, so it says at once to use Chrome or Edge.
+
+## Use the code in your own organization
+
+The Apache License 2.0 lets anyone use, change and redistribute the code, including inside their own systems, provided they keep the licence and the `NOTICE` with it (see `LICENSE`). To take a copy:
+
+- **Fork** the repository on GitHub (the *Fork* button at the top of this page) to keep your own version that can follow later changes here; or
+- **Download** it: the green *Code* button, then *Download ZIP*; or clone it with `git clone https://github.com/aic-dc/licence-manager.git`.
+
+The page is one HTML file. Build it as below and serve it from any web server of your own **over https** (browsers let a page keep a folder only over a secure connection), or open the built file directly from a computer in Chrome or Edge. Changes that would help everyone are welcome as pull requests; questions go to Issues.
 
 ## It sends nothing anywhere
 

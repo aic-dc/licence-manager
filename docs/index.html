@@ -1,5 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  AIC-DC Licence Manager
+  Copyright 2026 AI Commons DCWG
+  Developed by Claude models (Anthropic): Claude Opus 5.5.
+
+  Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+  except in compliance with the License. You may obtain a copy of the License at
+  http://www.apache.org/licenses/LICENSE-2.0
+  Unless required by applicable law or agreed to in writing, software distributed under the
+  License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+  either express or implied. See the License for the specific language governing permissions
+  and limitations under the License.
+
+  Bundled: PDF.js (Apache License 2.0); the fonts AICDC Serif (a renamed subset of Lora), DM Mono and DejaVu Sans under their
+  own licences; no right is granted in the AIC-DC marks. Source, NOTICE and licences:
+  https://github.com/aic-dc/licence-manager
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -179,6 +196,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:1re
 .app{min-height:calc(100vh - 3.6rem)}main{padding-top:2.4rem}
 .rail .brand{font-size:1.3rem;margin:0 0 1.3rem;display:block;text-align:left}
 @media (max-width:60rem){.site{font-size:1rem}.host img{height:1.15rem}main{padding-top:1.4rem}.rail .brand{margin-bottom:.7rem}}
+/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE. */
 
 .secline{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--faint);margin:.2rem 0 1.2rem}
 .rail li.mode{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--az);padding:.2rem .6rem .5rem}
@@ -525,7 +543,7 @@ details.due .pt.lic{background:#F1F1EC;color:#55555a}
 
 #view{position:relative}
 #view:has(>.ripart)>*:not(.ripart){position:relative;z-index:1}
-.ripart{position:absolute;right:calc(-1 * clamp(1rem,4vw,3.2rem));bottom:-2rem;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
+ .ripart{position:fixed;right:0;bottom:0;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
 .pick .plw{display:flex;flex-direction:column;align-items:center;gap:.45rem}
 svg.reach{width:4rem;height:1.6rem;overflow:visible}
 svg.reach .rg{fill:none;stroke:#7FA8D6;stroke-width:1.4}
@@ -1050,6 +1068,7 @@ function drawDecl(v) {
   refresh();
 }
 
+/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE. */
 const UNNAMED = "A licence not yet named";
 
 const RUNNING = {deployment: ["declarations", "notices", "judgments"], R: ["proposals_voted", "collective_recognitions", "quarters", "corrections", "yearly_reports", "certifications"], S: ["years", "certifications"], O: ["incidents", "incident_reports", "questions", "complaints", "certifications"], G: ["charter_amendments", "convenings", "selections", "requests_of_the_managing_organ", "decisions", "assessments", "inclusion_appeals", "certifications"], A: ["years", "certifications"], V: ["years", "distribution_reports", "certifications"]};
@@ -1442,7 +1461,7 @@ function drawStart(v) {
   const bad = [!CAN.folder && NO_FOLDER, !CAN.store && "This window forgets everything when it closes. Open the page in an ordinary window, not a private one.", !CAN.pdf && "This browser cannot read PDF files. Use a current Chrome or Edge."].filter(Boolean);
   const grid = h("div", {class: "tiles"}), lead = h("p", {class: "lead"}, "The Licence Manager runs in your browser and saves everything to a folder you choose. Pick one on a shared drive that is backed up.");
   const newTile = known => known ? h("button", {type: "button", class: "tile new", onclick: () => choose(v)}, h("span", {class: "plus"}, "+"), h("span", {class: "tn"}, "Choose another folder"), h("span", {class: "ts"}, "A shared, backed-up drive is best")) : h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: () => choose(v)}, "Choose folder"), h("p", {class: "small muted"}, "A shared, backed-up drive is best"));
-  R(v, h("div", {class: "kicker"}, "AIC-DC Licence Manager"), h("h1", {}, "Choose a folder for your licences"), lead, h("ul", {class: "assure3"}, h("li", {}, h("span", {class: "ic"}, "◱"), "Runs in your browser"), h("li", {}, h("span", {class: "ic"}, "▣"), "Saves to your folder"), h("li", {}, h("span", {class: "ic"}, "⊘"), "Nothing is sent anywhere")), h("p", {class: "small muted browsers"}, "Works in Chrome and Edge, and other browsers built on Chromium, on a computer. Safari and Firefox cannot yet keep a folder."),   h("p", {class: "small muted selfsay"}, SELF_SAY),   h("p", {class: "small selfsay status"}, STATUS_SAY),
+  R(v, h("div", {class: "kicker"}, "AIC-DC Licence Manager"), h("h1", {}, "Choose a folder for your licences"), lead, h("ul", {class: "assure3"}, h("li", {}, h("span", {class: "ic"}, "◱"), "Runs in your browser"), h("li", {}, h("span", {class: "ic"}, "▣"), "Saves to your folder"), h("li", {}, h("span", {class: "ic"}, "⊘"), "Nothing is sent anywhere")), h("p", {class: "small muted browsers"}, "Works in Chrome and Edge, and other browsers built on Chromium, on a computer. Safari and Firefox cannot yet keep a folder."),   h("p", {class: "small muted selfsay"}, SELF_SAY),   h("p", {class: "small selfsay status"}, STATUS_SAY),   madeLine("small muted selfsay"),
     bad.length ? h("div", {class: "card warncard"}, bad.map(x => h("p", {style: "margin:.2rem 0"}, x))) : null,
     CAN.folder && grid,
     CAN.folder && store.legacy ? h("p", {class: "small muted"}, store.legacy + (store.legacy === 1 ? " licence kept in this browser by an earlier version moves" : " licences kept in this browser by an earlier version move") + " into the folder you choose.") : null);
@@ -2084,13 +2103,13 @@ function draw0() { window._paintBal = null; const v = document.getElementById("v
 
 const HELP_ADDRESS = "wg@aic-dc.net";
 
-  const STATUS_SAY = "An evaluation build for the draft Standard v0.9: the Clauses are not yet released, and a licence should not be issued on it."; const SELF_SAY = "The Licence Manager is one way of preparing and keeping an AIC-DC licence. What you sign is what binds you: the signed declaration governs over anything shown here. Using this tool is no approval of your licence by anyone.";
+    const REPO_URL = "https://github.com/aic-dc/licence-manager"; const MADE_SAY = "Free and open source under the Apache License 2.0, published by AI Commons. Developed by Claude models (Anthropic): Claude Opus 5.5."; const madeLine = cls => h("p", {class: cls}, MADE_SAY + " ", h("a", {href: REPO_URL, target: "_blank", rel: "noopener"}, "Source code and licence")); const STATUS_SAY = "An evaluation build for the draft Standard v0.9: the Clauses are not yet released, and a licence should not be issued on it."; const SELF_SAY = "The Licence Manager is one way of preparing and keeping an AIC-DC licence. What you sign is what binds you: the signed declaration governs over anything shown here. Using this tool is no approval of your licence by anyone.";
 
 const TERMS = {"Open Envelope": "The product at the highest level offered to anyone, open to every Person free of charge, with its volume the only limit a Deployer may set (Access).", "Interaction Pack": "The record of a Recipient's interactions with the product, provided to that Recipient (Openness, O.8.1).", "Beneficiary Population": "Every natural person resident in the Selected Area; residence is the only criterion (Value).", "Selected Area": "The area the Value Profile serves: every Area selected under V.2.3.", "Burdened Environment": "The place a Burden reaches, as far as the evidence shows its effect - the whole Earth where that is the planet (Sustainability).", "Burdened Party": "A party whose life, health, livelihood or property depends on a Burdened Environment, and any natural entity there that its law makes a legal person (Sustainability)."};
 const HELP_WORDS = [["Profile", "One of six modules a Deployment may commit to: Reciprocity, Sustainability, Openness, Governance, Access, and Value."], ["Commitment", "A Profile you take on for your own Deployment: it binds you (UT.2.13)."], ["Requirement", "A Profile you require of your Upstream Suppliers or of the Downstream Operators building on your product: it is carried by a term in your agreement with them (UT.2.14)."], ["Parameter", "A value the Deployment Declaration states for a Profile, such as a rate; the Module sets its minimum."], ["The Deployment Declaration", "The document the Deployer signs. Signing it issues the licence; it is published within three days."], ...Object.entries(TERMS).map(([k, v]) => [k.charAt(0) + k.slice(1).toLowerCase(), v])];
 function openHelp() { const old = document.getElementById("helpbox"); if (old) old.remove(); const close = () => { const t = document.getElementById("helpbox"); if (t) t.remove(); };
   document.body.append(h("div", {id: "helpbox", class: "todo", role: "dialog", "aria-label": "Help", onclick: ev => { if (ev.target.id === "helpbox") close(); }}, h("div", {class: "todo-in"}, h("div", {class: "row", style: "justify-content:space-between;align-items:baseline"}, h("h2", {}, "Help"), h("button", {type: "button", class: "btn quiet", onclick: close}, "Close")),
-    h("h3", {}, "What the tool is"), h("p", {class: "small"}, "The Licence Manager prepares an AIC-DC licence for a Deployment, keeps the licence and its records in a folder you choose, and builds the licence page you publish. It runs in your browser: nothing you enter is sent anywhere."), h("p", {class: "small"}, SELF_SAY), h("p", {class: "small"}, STATUS_SAY),
+    h("h3", {}, "What the tool is"), h("p", {class: "small"}, "The Licence Manager prepares an AIC-DC licence for a Deployment, keeps the licence and its records in a folder you choose, and builds the licence page you publish. It runs in your browser: nothing you enter is sent anywhere."), h("p", {class: "small"}, SELF_SAY), h("p", {class: "small"}, STATUS_SAY), madeLine("small"),
     h("h3", {}, "The steps"), h("p", {class: "small"}, "Adopting the licence: identify the Deployment, list its agreements, choose your Commitments and Requirements, prepare each Commitment, place each Requirement in your agreements, note what the law limits, then take the Deployment Declaration for signing, bring it back signed, and publish. Managing the licence: what falls due, the records of each year, and the events that change it. Each step names the section of the Standard it follows; the list of what is still to do opens from the top of the steps."),
     h("h3", {}, "The words"), h("dl", {class: "small helpwords"}, HELP_WORDS.flatMap(([w, d]) => [h("dt", {}, w), h("dd", {}, d)])),
     h("p", {class: "small", style: "margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.8rem"}, "A question this page does not answer: write to the Working Group at ", h("a", {href: "mailto:" + HELP_ADDRESS + "?subject=" + encodeURIComponent("Help with the AIC-DC Licence Manager")}, HELP_ADDRESS), ", from your own mail program.")))); }

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE.
 """Builds the machine-readable format of the Published Forms (UT.2.2, UT.5.1(b)) from the form files, so that the published
 schemas and the forms the Manager asks with can never drift apart. Writes, into the forms folder:
   aic-dc-index.schema.json           - the document at /.well-known/aic-dc

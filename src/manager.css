@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE. */
 
 .secline{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--faint);margin:.2rem 0 1.2rem}
 .rail li.mode{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--az);padding:.2rem .6rem .5rem}
@@ -344,7 +345,7 @@ details.due .pt.lic{background:#F1F1EC;color:#55555a}
 
 #view{position:relative}
 #view:has(>.ripart)>*:not(.ripart){position:relative;z-index:1}
-.ripart{position:absolute;right:calc(-1 * clamp(1rem,4vw,3.2rem));bottom:-2rem;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
+ .ripart{position:fixed;right:0;bottom:0;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
 .pick .plw{display:flex;flex-direction:column;align-items:center;gap:.45rem}
 svg.reach{width:4rem;height:1.6rem;overflow:visible}
 svg.reach .rg{fill:none;stroke:#7FA8D6;stroke-width:1.4}
