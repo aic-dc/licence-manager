@@ -623,7 +623,8 @@ header.top .site{font-family:var(--serif);font-size:1.15rem;color:#181816}
 .appbar .brand{background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--verm)}
 .appbar .brand:hover{color:#a51308}
 .appbar .apphere{margin-left:auto;font-size:13.5px;color:#5a5a58}
-.appbar .apphere::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2F6F4F;margin-right:8px;vertical-align:1px}
+.coverhere{position:absolute;top:28px;right:32px;z-index:1;font-family:var(--sans);font-size:13.5px;color:#5a5a58}
+.appbar .apphere::before,.coverhere::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2F6F4F;margin-right:8px;vertical-align:1px}
 
 .app{max-width:calc(var(--col) - 2 * var(--gut));margin:24px auto 0;box-sizing:border-box;display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0;min-height:0;background:#fff;border:1px solid #DAD9D3;border-radius:14px;overflow:clip;box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 28px rgba(0,0,0,.05)}
 .rail{background:#F7F6F2;border:0;border-right:1px solid #E8E8E4;padding:24px 18px 2rem;position:sticky;top:0;height:auto;max-height:100vh;overflow:auto;color:#2a2a28;align-self:stretch}
@@ -683,6 +684,7 @@ body.atstart .wrap{max-width:none}
  .cover-credit{max-width:300px}
  .cover .tiles{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
  .cover .cin>:not(.tiles){max-width:none}
+ .coverhere{position:static;display:block;margin:0 0 18px}
  .cover .firstgo{flex-wrap:wrap;gap:8px 18px}.cover .firstgo p{white-space:normal}
  .cflink{display:inline-flex;align-items:center;min-height:44px}
  header.top .site{min-width:0;font-size:1rem}.host img{height:1.1rem}
@@ -1566,12 +1568,12 @@ function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   
 
 function drawStart(v) {
   const bad = [!CAN.folder && NO_FOLDER, !CAN.store && "This window forgets everything when it closes. Open the page in an ordinary window, not a private one.", !CAN.pdf && "This browser cannot read PDF files. Use a current Chrome or Edge."].filter(Boolean);
-  const grid = h("div", {class: "tiles"}), lead = h("p", {class: "lead"}, "Prepare, issue and keep an AIC-DC licence. It runs in your browser and saves everything to a folder you choose, best one on a shared drive that is backed up; nothing is sent anywhere.");
+  const grid = h("div", {class: "tiles"}), lead = h("p", {class: "lead"}, "Prepare, issue and keep an AIC-DC licence. It runs in your browser and saves everything to a folder you choose, best one on a shared drive that is backed up.");
   const newTile = known => known ? h("button", {type: "button", class: "tile new", onclick: () => choose(v)}, h("span", {class: "plus"}, "+"), h("span", {class: "tn"}, "Choose another folder"), h("span", {class: "ts"}, "A shared, backed-up drive is best")) : h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: () => choose(v)}, "Choose folder"), h("p", {class: "small muted"}, "A shared, backed-up drive is best"));
 
   document.body.classList.add("atstart");
   const fold = (name, ...kids) => h("details", {class: "cfold"}, h("summary", {}, name), ...kids);
-  R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("div", {class: "cin"},
+  R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("span", {class: "apphere coverhere"}, "Works on this computer: nothing is sent anywhere")  , h("div", {class: "cin"},
     h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), lead,
     bad.length ? h("div", {class: "card warncard"}, bad.map(x => h("p", {style: "margin:.2rem 0"}, x))) : null,
     CAN.folder && grid,

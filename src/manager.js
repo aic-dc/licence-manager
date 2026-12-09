@@ -399,12 +399,12 @@ function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   
 
 function drawStart(v) {
   const bad = [!CAN.folder && NO_FOLDER, !CAN.store && "This window forgets everything when it closes. Open the page in an ordinary window, not a private one.", !CAN.pdf && "This browser cannot read PDF files. Use a current Chrome or Edge."].filter(Boolean);
-  const grid = h("div", {class: "tiles"}), lead = h("p", {class: "lead"}, "Prepare, issue and keep an AIC-DC licence. It runs in your browser and saves everything to a folder you choose, best one on a shared drive that is backed up; nothing is sent anywhere.");
+  const grid = h("div", {class: "tiles"}), lead = h("p", {class: "lead"}, "Prepare, issue and keep an AIC-DC licence. It runs in your browser and saves everything to a folder you choose, best one on a shared drive that is backed up.");
   const newTile = known => known ? h("button", {type: "button", class: "tile new", onclick: () => choose(v)}, h("span", {class: "plus"}, "+"), h("span", {class: "tn"}, "Choose another folder"), h("span", {class: "ts"}, "A shared, backed-up drive is best")) : h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: () => choose(v)}, "Choose folder"), h("p", {class: "small muted"}, "A shared, backed-up drive is best"));
 
   document.body.classList.add("atstart");
   const fold = (name, ...kids) => h("details", {class: "cfold"}, h("summary", {}, name), ...kids);
-  R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("div", {class: "cin"},
+  R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("span", {class: "apphere coverhere"}, "Works on this computer: nothing is sent anywhere")  , h("div", {class: "cin"},
     h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), lead,
     bad.length ? h("div", {class: "card warncard"}, bad.map(x => h("p", {style: "margin:.2rem 0"}, x))) : null,
     CAN.folder && grid,
