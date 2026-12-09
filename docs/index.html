@@ -542,8 +542,8 @@ aside.corner:focus-visible{outline:2px solid var(--az);outline-offset:2px}
 details.due .pt.lic{background:#F1F1EC;color:#55555a}
 
 #view{position:relative}
-#view:has(>.ripart)>*:not(.ripart){position:relative;z-index:1}
- .ripart{position:fixed;right:0;bottom:0;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
+ #view{isolation:isolate}
+ .ripart{position:fixed;right:0;bottom:0;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
 .pick .plw{display:flex;flex-direction:column;align-items:center;gap:.45rem}
 svg.reach{width:4rem;height:1.6rem;overflow:visible}
 svg.reach .rg{fill:none;stroke:#7FA8D6;stroke-width:1.4}
@@ -2083,8 +2083,8 @@ function reachFig(p, animate) { const NS = "http://www.w3.org/2000/svg", svg = d
   const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", "30"); c.setAttribute("cy", "12"); c.setAttribute("r", "3.6"); c.setAttribute("class", p.core ? "src on" : "src"); svg.append(c); return svg; }
 function decorate() { const v = document.getElementById("view"); if (!v) return; v.querySelectorAll(":scope > .ripart").forEach(x => x.remove());
   const art = () => v.prepend(h("div", {class: "ripart", "aria-hidden": "true", style: "background-image:url(" + RIP_URL + ")"}));
-    const h1 = (v.querySelector("h1") || {}).textContent || ""; if (/^Choose a folder for your licences/.test(h1) || (HOME && /licences/i.test(h1) && !v.querySelector(".lic"))) art();
-    if (S && S._justIssued && S.at === "due") { delete S._justIssued; art(); const k = v.querySelector(".kicker"); if (k && !reduceMotion()) { const r = k.getBoundingClientRect(), b = h("div", {class: "burst", "aria-hidden": "true", style: "left:" + (r.left + 40 + window.scrollX) + "px;top:" + (r.top + r.height / 2 + window.scrollY) + "px"}, h("i"), h("i"), h("i")); document.body.append(b); setTimeout(() => b.remove(), 1600); } }
+    art();
+    if (S && S._justIssued && S.at === "due") { delete S._justIssued; const k = v.querySelector(".kicker"); if (k && !reduceMotion()) { const r = k.getBoundingClientRect(), b = h("div", {class: "burst", "aria-hidden": "true", style: "left:" + (r.left + 40 + window.scrollX) + "px;top:" + (r.top + r.height / 2 + window.scrollY) + "px"}, h("i"), h("i"), h("i")); document.body.append(b); setTimeout(() => b.remove(), 1600); } }
     if (S && S._newEvId) { const id = S._newEvId; v.querySelectorAll("[data-ev='" + id + "'], details.due[data-id='ev-" + id + "']").forEach(x => x.classList.add("ripplein")); if (S.at === "due") delete S._newEvId; }
     document.querySelectorAll(".rail .n.pulse").forEach(x => x.classList.remove("pulse")); if (S && !HOME && S.mode !== "issued") { const nx = todoItems().find(x => whenOf(x) === "before"); if (nx) { const b = [...document.querySelectorAll("#steps li button")].find(bt => bt.dataset.step === nx[0]); const n = b && b.querySelector(".n"); if (n) n.classList.add("pulse"); } } }
 function draw() { draw0(); setTimeout(decorate, 30); }

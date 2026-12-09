@@ -344,8 +344,8 @@ aside.corner:focus-visible{outline:2px solid var(--az);outline-offset:2px}
 details.due .pt.lic{background:#F1F1EC;color:#55555a}
 
 #view{position:relative}
-#view:has(>.ripart)>*:not(.ripart){position:relative;z-index:1}
- .ripart{position:fixed;right:0;bottom:0;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
+ #view{isolation:isolate}
+ .ripart{position:fixed;right:0;bottom:0;width:min(52vw,560px);aspect-ratio:210/296;background:no-repeat right bottom/contain;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(to top left,#000 35%,transparent 80%);mask-image:linear-gradient(to top left,#000 35%,transparent 80%)}
 .pick .plw{display:flex;flex-direction:column;align-items:center;gap:.45rem}
 svg.reach{width:4rem;height:1.6rem;overflow:visible}
 svg.reach .rg{fill:none;stroke:#7FA8D6;stroke-width:1.4}
