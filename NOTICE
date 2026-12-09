@@ -33,6 +33,15 @@ Third-party components bundled in the page and in this repository:
     Copyright 2003 Bitstream, Inc.; Copyright 2006 Tavmjong Bah; DejaVu changes are in the
     public domain. Bitstream Vera and Arev font licences (licenses/DejaVu-Fonts-License.txt).
 
+  Source Sans 3, Latin and Latin Extended subsets, renamed AICDC Sans (src/aicdc-sans-*.woff2)
+    Copyright Adobe, with Reserved Font Name 'Source'. SIL Open Font License 1.1
+    (licenses/OFL-1.1-Source-Serif-4-and-Source-Sans-3.txt).
+
+  Robert Delaunay, Rythme n° 1, décoration pour le Salon des Tuileries, 1938, Musée d'Art moderne
+    de Paris, AMVP 2574 (src/rythme-n1-cover.jpg, src/rythme-n1-strip.jpg, details of the painting).
+    The painting is in the public domain (the painter died in 1941); a faithful reproduction of it carries
+    no copyright of its own (Directive (EU) 2019/790, Article 14).
+
   Source Serif 4 and Source Sans 3, subsets embedded in src/declaration-template.docx
     Copyright Adobe, with Reserved Font Name 'Source'. SIL Open Font License 1.1
     (licenses/OFL-1.1-Source-Serif-4-and-Source-Sans-3.txt).

@@ -196,24 +196,30 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:1re
 .app{min-height:calc(100vh - 3.6rem)}main{padding-top:2.4rem}
 .rail .brand{font-size:1.3rem;margin:0 0 1.3rem;display:block;text-align:left}
 @media (max-width:60rem){.site{font-size:1rem}.host img{height:1.15rem}main{padding-top:1.4rem}.rail .brand{margin-bottom:.7rem}}
+/*SITEMCSS*/
+/*SITEFCSS*/
 /*MCSS*/
 </style>
 </head>
 <body>
-<header class="top"><a class="site" href="https://aic-dc.net/" target="_blank" rel="noopener"><span id="mark"></span><span>AIC Deployment Commitments</span></a><a class="host" href="https://ai-commons.org" target="_blank" rel="noopener" aria-label="AI Commons" id="host"></a></header>
+<header class="top"><div class="topin"><div class="dcm-wrap">/*SITEMBTN*//*SITEMPANEL*/</div><a class="site" href="https://aic-dc.net/" target="_blank" rel="noopener"><span id="mark"></span><span>AIC Deployment Commitments</span></a><span class="topsp"></span><a class="host" href="https://ai-commons.org" target="_blank" rel="noopener" aria-label="AI Commons" id="host"></a></div></header>
 <div class="app">
- <nav class="rail" aria-label="Steps"><button class="brand" type="button" id="brand" title="All my licences">Licence Manager</button><div id="fmenu"></div><ol id="steps"></ol>
+ <div class="paint" id="paint" aria-hidden="true"></div>
+ <div class="appbar"><button class="brand" type="button" id="brand" title="All my licences">Licence Manager</button><span class="apphere">Works on this computer: nothing is sent anywhere</span></div>
+ <nav class="rail" aria-label="Steps"><div id="fmenu"></div><ol id="steps"></ol>
   <div class="foot"><button id="home" type="button">All my licences</button><div class="saved" id="saved">Nothing is sent anywhere.</div></div></nav>
  <main><div class="wrap" id="view"></div></main>
 </div>
+<div class="sitefoot">/*SITEFOOT*/</div>
 <script type="text/plain" id="pdfjs">/*PDFJS*/</script>
 <script type="text/plain" id="pdfjsw">/*PDFJSW*/</script>
 <datalist id="countries"></datalist><datalist id="currencies"></datalist>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
+/*SITEMJS*/
 const DATA = /*DATA*/;
-const {SCHEMAS, PARAMS, REL, LAYERS, PAGE_FONTS, DOCX, MARK, WORDMARK, RIPPLES} = DATA;
+const {SCHEMAS, PARAMS, REL, LAYERS, PAGE_FONTS, DOCX, MARK, WORDMARK, RIPPLES, COVER_IMG, STRIP_IMG, MINI_IMG} = DATA;
 const NAMES = {R:"Reciprocity",S:"Sustainability",O:"Openness",G:"Governance",A:"Access",V:"Value"}, LETTERS = "RSOGAV".split("");
 const REC_NAME = {R: "The reciprocity record", S: "The sustainability record", O: "The Operations Pack", G: "The governance record", A: "The access record", V: "The remittance record"};
 const WORDS = {"010":"the core only","110":"upstream and the core","011":"the core and downstream","111":"the full chain","100":"upstream only","001":"downstream only","101":"upstream and downstream, the core a neutral coordinator"};
