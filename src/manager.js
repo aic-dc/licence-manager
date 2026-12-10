@@ -398,8 +398,9 @@ function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   
   paint(); }
 
 function coverShell(v, ...body) { document.body.classList.add("atstart");
-  R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("span", {class: "pill cver", title: "The Universal Terms this Manager works to"}, REL.universal_terms), h("span", {class: "apphere coverhere"}, "Works on this computer: nothing is sent anywhere")  ,
-    h("div", {class: "cin"}, h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), ...body)),
+  R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("span", {class: "apphere coverhere"}, "Works on this computer: nothing is sent anywhere")  ,
+    h("div", {class: "cin"}, h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), ...body),
+    h("div", {class: "ccorner"}, h("span", {class: "pill cver", title: "The Universal Terms this Manager works to"}, REL.universal_terms), ...coverLinks())  ),
     h("p", {class: "credit cover-credit"}, "Image: Robert Delaunay, ", h("i", {}, "Rythme n° 1"), ", 1938.")); }
 const coverLinks = () => [h("a", {href: "#help", class: "cflink", onclick: ev => { ev.preventDefault(); openHelp(); }}, "Help"), h("a", {href: REPO_URL, target: "_blank", rel: "noopener", class: "cflink"}, "GitHub")  ];
 function drawStart(v) {
@@ -408,27 +409,26 @@ function drawStart(v) {
   const newTile = known => known ? h("button", {type: "button", class: "tile new", onclick: () => choose(v)}, h("span", {class: "plus"}, "+"), h("span", {class: "tn"}, "Choose another folder"), h("span", {class: "ts"}, "A shared, backed-up drive is best")) : h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: () => choose(v)}, "Choose folder"), h("p", {class: "small muted"}, "A shared, backed-up drive is best"));
 
   const fold = (name, ...kids) => h("details", {class: "cfold"}, h("summary", {}, name), ...kids);
-  coverShell(v, lead, h("p", {class: "small cdeck"}, "Still deciding whether to adopt? The workshop ", h("a", {href: "https://decks.aic-dc.net/chapter-5-1/", target: "_blank", rel: "noopener"}, h("i", {}, "Should we adopt an AIC-DC licence?")), " takes a team through that decision.")  ,
+  coverShell(v, lead, h("div", {class: "cfolds"}, fold("Which browsers", h("p", {class: "small muted browsers"}, "Works in Chrome and Edge, and other browsers built on Chromium, on a computer. Safari and Firefox cannot yet keep a folder.")))  ,
     bad.length ? h("div", {class: "card warncard"}, bad.map(x => h("p", {style: "margin:.2rem 0"}, x))) : null,
     CAN.folder && grid,
     CAN.folder && store.legacy ? h("p", {class: "small muted"}, store.legacy + (store.legacy === 1 ? " licence kept in this browser by an earlier version moves" : " licences kept in this browser by an earlier version move") + " into the folder you choose.") : null,
-    h("div", {class: "cfolds"}, fold("Which browsers", h("p", {class: "small muted browsers"}, "Works in Chrome and Edge, and other browsers built on Chromium, on a computer. Safari and Firefox cannot yet keep a folder.")), coverLinks()));
+    null);
   if (!CAN.folder) return; R(grid, newTile(false));
   otherFolders().then(list => { if (!list.length) return; lead.textContent = "Open the folder that holds your licences, or choose another. Everything stays in that folder.";
     R(grid, ...list.map(r => h("div", {class: "tile-wrap"}, h("button", {type: "button", class: "tile", title: "Open “" + r.name + "”", onclick: () => switchTo(r)}, h("span", {class: "fold"}), h("span", {class: "tn"}, r.name), r.last && h("span", {class: "ts"}, "Last opened " + nice(r.last))), h("button", {type: "button", class: "forget", title: "Forget this folder here (nothing in it is touched)", "aria-label": "Forget “" + r.name + "” here", onclick: async () => { await forgetFolder(r); drawStart(v); }}, "×"))), newTile(true)); });
 }
 async function drawHome(v) {
   v.className = "wrap";
-  if (!store.kind) { if (store.pending) return coverShell(v, h("p", {class: "lead"}, "Your licences are in the folder “" + store.pending.name + "”."), h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: async () => { try { await store.regrant(); } catch (e) {} await followHash(); draw(); }}, "Open my folder"), h("p", {class: "small muted"}, "For your safety the browser asks again, once in each visit.")), (() => { const box = h("div"); otherFolders().then(list => { const rest = []; (async () => { for (const r of list) { try { if (!(await r.handle.isSameEntry(store.pending))) rest.push(r); } catch (e) {} } R(box, rest.length ? [h("p", {class: "small muted"}, "Or open another folder used here:"), h("div", {class: "row"}, rest.map(r => h("button", {type: "button", class: "btn quiet", onclick: () => switchTo(r)}, r.name)))] : null); })(); }); return box; })(), h("div", {class: "cfolds"}, h("a", {href: "#", class: "cflink", onclick: ev => { ev.preventDefault(); store.pending = null; draw(); }}, "Use another folder"), coverLinks())); return drawStart(v); }
+  if (!store.kind) { if (store.pending) return coverShell(v, h("p", {class: "lead"}, "Your licences are in the folder “" + store.pending.name + "”."), h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: async () => { try { await store.regrant(); } catch (e) {} await followHash(); draw(); }}, "Open my folder"), h("p", {class: "small muted"}, "For your safety the browser asks again, once in each visit.")), (() => { const box = h("div"); otherFolders().then(list => { const rest = []; (async () => { for (const r of list) { try { if (!(await r.handle.isSameEntry(store.pending))) rest.push(r); } catch (e) {} } R(box, rest.length ? [h("p", {class: "small muted"}, "Or open another folder used here:"), h("div", {class: "row"}, rest.map(r => h("button", {type: "button", class: "btn quiet", onclick: () => switchTo(r)}, r.name)))] : null); })(); }); return box; })(), h("div", {class: "cfolds"}, h("a", {href: "#", class: "cflink", onclick: ev => { ev.preventDefault(); store.pending = null; draw(); }}, "Use another folder"))); return drawStart(v); }
   let list = []; try { list = await store.list(); } catch (e) { toast("The folder could not be read."); }
   if (!HOME) return;
   const fm = h("div", {class: "cfm"}); drawFolderMenu(fm);
   coverShell(v, h("div", {class: "cfrow"}, h("span", {class: "cfk"}, "Your licences in"), fm),
     !list.length && h("p", {class: "lead"}, "No licence here yet. Start the first one: the Manager will guide you through the steps."),
-    !list.length && h("p", {class: "small cdeck"}, "Still deciding whether to adopt? The workshop ", h("a", {href: "https://decks.aic-dc.net/chapter-5-1/", target: "_blank", rel: "noopener"}, h("i", {}, "Should we adopt an AIC-DC licence?")), " takes a team through that decision."),
     h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: () => newLicence()}, "Start a new licence")),
     list.length ? h("div", {class: "clist"}, list.map(o => { const st = stateOf(o); return h("button", {type: "button", class: "lic", onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : ""))); })) : null,
-    folderLine(v), h("div", {class: "cfolds"}, coverLinks()));
+    folderLine(v));
 }
 function folderLine(v) {
   if (!store.safety) return h("p", {class: "card warncard small", style: "margin-top:2rem"}, "Nobody has confirmed yet that “" + store.dir.name + "” is kept safe. ", h("a", {href: "#", onclick: ev => { ev.preventDefault(); drawSafety(v); }}, "Check it now"), ".");
