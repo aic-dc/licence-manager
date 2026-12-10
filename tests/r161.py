@@ -21,7 +21,7 @@ async def main():
     await pg.click(".cover .clist .lic:has-text('Fresh cut flowers')"); await pg.wait_for_timeout(500)
     await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(300)
     t = await pg.locator(".rail .fmenu .fpop").inner_text(); print("folder menu:", " | ".join(t.split()))
-    assert "Import" not in t and "Export" not in t and "A new folder" in t and "Close this folder" in t and "Other folder" in t
+    assert "Import" not in t and "Export" not in t and "A new folder" in t and "×" not in t and "Close this folder" in t and "open another" in t.lower() and t.lower().index("close this folder") < t.lower().index("open another") < t.lower().index("a new folder")
     await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(200)
     await pg.click(".rail .lsw>summary"); await pg.wait_for_timeout(500)
     items = await pg.locator(".rail .lsw .lsi .lst").all_inner_texts(); print("licences:", items); assert "Route planning" in items and "Fresh cut flowers" in items and "Start a new licence" in items
