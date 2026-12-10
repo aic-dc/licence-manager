@@ -32,7 +32,7 @@ async def main():
     await (await d.value).save_as("/tmp/hand.zip"); print("handover:", zipfile.ZipFile("/tmp/hand.zip").namelist())
     await pg.click("text=Record the transfer"); await pg.wait_for_timeout(200)
     await pg.evaluate("goHome()"); await pg.wait_for_timeout(300)
-    await pg.set_input_files(".fmenu input[type=file]", "/tmp/hand.zip"); await pg.wait_for_timeout(800)
+    await pg.set_input_files(".cover input[type=file]", "/tmp/hand.zip"); await pg.wait_for_timeout(800)
     print("successor:", await pg.evaluate("[S.at,S.mode,JSON.stringify(S.reissue).slice(0,120),JSON.stringify(S.decl.entries.deployer),!!(S.history.scans&&Object.keys(S.history.scans).length)]"))
     await pg.screenshot(path=O+"23-successor.png"); await pg.evaluate("goId('choose')"); await pg.wait_for_timeout(200); await pg.screenshot(path=O+"24-successor-choose.png")
     lst=await pg.evaluate("store.list().then(l=>l.map(x=>[x.id,stateOf(x).status]))"); print(lst)
