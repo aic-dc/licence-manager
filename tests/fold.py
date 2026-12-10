@@ -14,6 +14,7 @@ async def main():
       for (const x of hs) await remember_folder(x); store.me='Amara'; store.dir=null; store.kind=null; store.pending=null; HOME=true; draw();}""")
     await pg.wait_for_timeout(600)
     tab = await pg.evaluate("getComputedStyle(document.querySelector('.cover .tile:not(.new)'),'::before').content"); print("tab:", tab); assert tab not in ("none", "normal")
+    cr = await pg.evaluate("(()=>{const c=document.querySelector('.cover-credit'); return [getComputedStyle(c).writingMode, Math.round(c.getBoundingClientRect().left) >= Math.round(document.querySelector('.cover').getBoundingClientRect().right)]})()"); print("credit upright beside the panel:", cr); assert cr == ["vertical-rl", True], cr
     await pg.click(".tile[title='Open “AIC-DC licences”']"); await pg.wait_for_timeout(120)
     ghosts = await pg.evaluate("document.querySelectorAll('.flyghost').length"); print("gliding:", ghosts); assert ghosts == 1
     await pg.wait_for_timeout(900); assert await pg.evaluate("document.querySelectorAll('.flyghost').length") == 0

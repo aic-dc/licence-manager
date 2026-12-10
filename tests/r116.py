@@ -7,6 +7,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1320,"height":1000}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
+    await pg.evaluate("PRE_RELEASE=false")
     E=pg.evaluate
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R116'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='F'; S.decl.entries.deployer.legal_name='B'; S.supplied=true; S.moneyRevenue=true; for (const l of 'RSOGAV') ensureP(l).core=true; S.deployment.ai_capabilities=[{name:'Scheduler', role:'plans'}]; S.profiles.O={evaluations:[{capability:'Scheduler'}]}; goId('ident')}""")
     await pg.wait_for_timeout(400)

@@ -23,11 +23,11 @@ async def main():
     assert all(m in ("", "✓", "!") for m in marks), marks
     assert await pg.locator("#steps li.mode").count() == 0
     assert await pg.locator(".todo-top .bar").count() == 0
-    assert await pg.locator("#steps .rh", has_text="optional").count() == 1
-    assert await pg.locator("#steps .rh", has_text="after signing").count() == 2
+    assert await pg.locator("#steps .rh", has_text="optional").count() == 0 and await pg.locator("#steps li.grp", has_text="Deployment scope").count() == 1
+    assert await pg.locator("#steps .rh", has_text="at release").count() == 4
     br = await pg.evaluate("(()=>{const b=document.querySelector('#steps .n');const r=getComputedStyle(b);return [r.borderRadius,r.width,r.height]})()"); print("n box:", br); assert br == ["3px","13px","13px"], br
     assert await pg.locator("#brand svg.bhome").count() == 1
-    assert await pg.locator(".todo-top", has_text="before you can sign").count() == 1
+    assert await pg.locator(".todo-top").count() == 0
     bg = await pg.evaluate("[getComputedStyle(document.querySelector('#paint')).backgroundImage.slice(0,80), getComputedStyle(document.querySelector('.app>.paintc')).backgroundImage.slice(0,80)]"); assert bg[0] == bg[1] and bg[0].startswith('url('), bg
     await pg.click("#brand"); await pg.wait_for_timeout(400); assert await pg.evaluate("HOME") is True
     print("errors:", errs); assert not errs, errs

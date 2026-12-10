@@ -7,10 +7,11 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1320,"height":1000}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
+    await pg.evaluate("PRE_RELEASE=false")
     E=pg.evaluate
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R111'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='F'; S.decl.entries.deployer.legal_name='B'; S.supplied=true; S.moneyRevenue=true; for (const l of 'RSOGAV') ensureP(l).core=true; goId('ident')}""")
     await pg.wait_for_timeout(300)
-    print("146a:", await E("(()=>{const b=[...document.querySelectorAll('button')].find(x=>/already signed/.test(x.textContent)); const c=getComputedStyle(b); return [b.className, c.backgroundColor, c.borderTopColor]})()"))
+    print("146a:", await E("[...document.querySelectorAll('button')].filter(x=>/already signed/.test(x.textContent)).length"))
     print("146f:", await E("(()=>{const F=pageFront(record()); return [F.head('R'), F.head('V'), F.third('V')]})()"))
     await E("goId('prep-R')"); await pg.wait_for_timeout(300)
     print("146b:", await E("""(()=>{const s=[...document.querySelectorAll('details.sec')].find(d=>/reviewer/i.test(d.querySelector('.ti').textContent)); return [s.querySelector('.grid').className, [...s.querySelectorAll('.f')].filter(f=>f.style.display!=='none').length]})()"""))

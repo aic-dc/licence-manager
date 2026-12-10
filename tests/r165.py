@@ -19,6 +19,9 @@ async def main():
     await pg.click(".licrow:has-text('Test - Skyrockets') .eye"); await pg.wait_for_timeout(800)
     lk = (await pg.locator(".cover .lhead .lk").inner_text()).lower(); print("heading:", lk); assert lk == "licences in this folder", lk; assert await pg.locator(".cover .clist .licrow").count() - await pg.locator(".cover details.aside .licrow").count() == 1
     assert await pg.locator(".cover details.aside summary").inner_text() == "Hidden (1)"
+    await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(1300); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(500)
+    hid = await pg.evaluate("[document.querySelector('#lichead .lmcard .lhid>summary').textContent, [...document.querySelectorAll('#lichead .lmcard .lhid .fn')].map(x=>x.textContent)]"); print("licence menu hidden fold:", hid); assert hid == ["Hidden (1)", ["Test - Skyrockets"]], hid
+    await pg.click("#brand"); await pg.wait_for_timeout(700)
     await pg.click(".licrow:has-text('Fresh cut flowers') .eye"); await pg.wait_for_timeout(800)
     lk = (await pg.locator(".cover .lhead .lk").inner_text()).lower(); print("all hidden:", lk); assert lk == "licences in this folder", lk; assert await pg.locator(".cover .clist .licrow").count() - await pg.locator(".cover details.aside .licrow").count() == 0; assert await pg.locator(".cover details.aside summary").inner_text() == "Hidden (2)"
     await pg.click(".cover details.aside summary"); await pg.wait_for_timeout(200)

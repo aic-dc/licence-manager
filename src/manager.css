@@ -712,3 +712,14 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 #lichead .lmcard .fk{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86;margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8}
 #lichead .lmcard .none{font-family:var(--sans);font-size:13px;color:#8a8a86;margin:4px 10px 6px}
 @media (max-width:60rem){#lichead:not([hidden]){grid-template-columns:minmax(0,1fr) auto}#lichead .lsvg{display:none}#lichead .lsw2{position:relative;left:auto;top:auto;transform:none}#lichead .lmcard{right:0}}
+
+.cover .clist .lic:not(.newlic) .lt{font-family:var(--serif);font-weight:400;font-size:19.5px;line-height:1.25;color:#181816}
+
+#lichead .lmcard .lhid>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-family:var(--sans);font-size:13.5px;color:#6a6a66}
+#lichead .lmcard .lhid>summary::-webkit-details-marker{display:none}#lichead .lmcard .lhid>summary::before{content:"\25B8";font-size:10px;color:#8a8a86;width:34px;text-align:center}
+#lichead .lmcard .lhid[open]>summary::before{content:"\25BE"}#lichead .lmcard .lhid>summary:hover{background:#F2F6FB}
+#lichead .lmcard .lhid .fi .fn{color:#5a5a58}
+#lichead .lmcard{max-height:min(70vh,560px);overflow:auto}
+
+@media (min-width:60.01rem){#view{position:relative}.cover-credit{position:absolute;right:-26px;top:213px;margin:0;max-width:none;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;z-index:2}}
+

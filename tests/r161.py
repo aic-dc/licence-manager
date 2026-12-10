@@ -19,11 +19,8 @@ async def main():
       await pg.wait_for_timeout(900); await pg.click("#brand"); await pg.wait_for_timeout(500)
     sh = await pg.evaluate("getComputedStyle(document.querySelector('.cover .clist .lic:not(.newlic)')).boxShadow"); print("card shadow:", sh[:60]); assert sh != "none"
     await pg.click(".cover .clist .lic:has-text('Fresh cut flowers')"); await pg.wait_for_timeout(500)
-    await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(300)
-    t = await pg.locator(".rail .fmenu .fpop").inner_text(); print("folder menu:", " | ".join(t.split()))
-    assert "Import" not in t and "Export" not in t and "A new folder" in t and "×" not in t and "Close this folder" in t and "open another" in t.lower() and t.lower().index("close this folder") < t.lower().index("open another") < t.lower().index("a new folder")
-    assert await pg.locator(".rail .fmenu .fmcard .fic svg").count() >= 3
-    await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(200)
+    assert await pg.evaluate("document.getElementById('fmenu').childElementCount") == 0
+    assert await pg.locator(".todo-top").count() == 0 and await pg.locator("#home").count() == 0
     assert await pg.locator(".rail .lsw").count() == 0
     head = await pg.evaluate("[document.querySelector('#lichead .lk2').textContent, document.querySelector('#lichead .lt').textContent, !!document.querySelector('#lichead .lopen .lsvg')]"); print("head:", head); assert head == ["Licence", "Fresh cut flowers", True], head
     await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(500)
@@ -31,6 +28,7 @@ async def main():
     await pg.click("#lichead .lmcard .fi:has-text('Route planning')"); await pg.wait_for_timeout(900)
     assert await pg.evaluate("stateOf(S).title") == "Route planning"
     assert (await pg.inner_text("#lichead .lt")).strip() == "Route planning"
+    assert await pg.evaluate("S.at") == "ident"
     await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(400); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(700)
     assert await pg.evaluate("HOME") and await pg.locator(".cover .clist .licrow").count() == 2
     print("errors:", errs); assert not errs, errs

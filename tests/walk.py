@@ -10,6 +10,7 @@ async def main():
     b=await p.chromium.launch(); ctx=await b.new_context(viewport={"width":1360,"height":900},accept_downloads=True); pg=await ctx.new_page()
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300])); pg.on("console",lambda m: errs.append("CONSOLE "+m.text[:300]) if m.type=="error" else None)
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(500)
+    await pg.evaluate("PRE_RELEASE=false")
     await pg.screenshot(path=O+"01-start.png",full_page=True)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={confirmed_on:'2026-11-29',by:'Test'}; HOME=true; draw();}"""); await pg.wait_for_timeout(300)
     await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
@@ -35,6 +36,9 @@ async def main():
     await pg.get_by_label("Sustainability: a Requirement of Upstream Suppliers").check(); await pg.wait_for_timeout(150)
     await pg.screenshot(path=O+"03-choose.png",full_page=True)
     await pg.locator(".nav .btn").click(); await pg.wait_for_timeout(250); print("now at", await pg.evaluate("S.at"))
+    while await pg.evaluate("S.at") in ("map", "scope"):
+      if await pg.evaluate("S.at") == "scope": await pg.evaluate("S.scopeDocs={}; scopeLayers().forEach(ly=>S.scopeDocs[ly]=[{title:'Records kept by the operations team'}]); draw()"); await pg.wait_for_timeout(200)
+      await pg.locator(".nav .btn").click(); await pg.wait_for_timeout(250); print("now at", await pg.evaluate("S.at"))
     print("at:", await pg.evaluate("S.at"))
     await pg.locator("text=the minimum, 5 per cent").first.click()
     await pg.evaluate("""()=>{S.deployment.currency='EUR'; Object.assign(S.profiles.R,{currency:'EUR',ways_in:{claiming_recognition:'https://flowers.example/aic-dc/claim',submitting_for_review:'review@review.example',making_a_complaint:'licence@flowers.example'},reviewer:{name:'Example Review Institute',appointed:'2027-11-15',basis_of_selection:'An adjudication body with no engagement by the Deployer in the preceding year.'}}); draw();}""")
