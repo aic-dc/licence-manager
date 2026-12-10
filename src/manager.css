@@ -573,3 +573,8 @@ body.atstart .wrap{max-width:none}
 body.atstart .app>.paintc{display:none}
 @media (max-width:74.9rem){.app>.paintc{display:none}}
 @media (min-width:75rem){body:not(.atstart) #view>h1,body:not(.atstart) #view>p.lead,body:not(.atstart) #view>.secline{max-width:calc(100% - 180px)}}
+
+.cover,.cover.ctop{padding-top:96px}
+.cover .chome{position:absolute;top:24px;left:28px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:none;color:var(--verm);cursor:pointer}
+.cover .chome:hover{color:#a51308;background:rgba(211,25,10,.06)}.cover .chome:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+@media (max-width:60rem){.cover,.cover.ctop{padding-top:24px}.cover .chome{position:static;order:0;align-self:flex-start;margin:0 0 10px -6px}}
