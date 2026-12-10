@@ -1,0 +1,6 @@
+# How GitHub counts the languages: the tool is a web page, so its Python build scripts and walks,
+# the built copy of the page and the bundled PDF.js are left out of the count.
+*.py linguist-detectable=false
+docs/** linguist-generated
+src/pdf.min.js linguist-vendored
+src/pdf.worker.min.js linguist-vendored

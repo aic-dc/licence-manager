@@ -43,7 +43,7 @@ playwright install chromium
 tests/run_all.sh
 ```
 
-Each of the 47 walks drives the built page through one part of the work (adopting a licence from an empty folder to issue, the life of an issued licence, each Profile's records, the gates and the panels) and prints what it saw. A walk that finds the page wrong stops with an error. The walk `life` deliberately tries to reach a server and prints the refusal, which is the content security policy at work.
+Each of the 52 walks drives the built page through one part of the work (adopting a licence from an empty folder to issue, the life of an issued licence, each Profile's records, the gates and the panels) and prints what it saw. A walk that finds the page wrong stops with an error. The walk `life` deliberately tries to reach a server and prints the refusal, which is the content security policy at work.
 
 ## What is in this repository
 
@@ -52,9 +52,9 @@ Each of the 47 walks drives the built page through one part of the work (adoptin
 | `src/` | the page's source: template, script, styles, the form files (`src/forms`), the Declaration template, the bundled fonts and PDF.js |
 | `published-forms/` | the Published Forms the tool produces (schemas, the notation page, an example), which are **not** under the Apache licence: see the README there |
 | `docs/` | the built page, served by GitHub Pages |
-| `tests/` | the 47 walks and their fixtures |
+| `tests/` | the 52 walks and their fixtures |
 | `licenses/` | the licences of the bundled fonts |
 
 ## Licence
 
-© AI Commons DC Working Group, 2026. The code is under the Apache License 2.0 (`LICENSE`). The Published Forms fall under UT.17.11 of the AIC-DC Clauses and the fonts under their own licences; no right is granted in the AIC-DC marks or the AI Commons wordmark (see `NOTICE` and `THIRD-PARTY-NOTICES.md`). The tool was developed by Claude models (Anthropic): Claude Opus 5.5.
+© AI Commons DC Working Group, 2026. The code is under the Apache License 2.0 (`LICENSE`). The Published Forms fall under [UT.17.11 of the AIC-DC Universal Terms](https://aic-dc.net/standard/chapter-3/#clause-UT.17.11) in [The Deployment Commitments Standard](https://aic-dc.net/standard/) (pre-release edition, Chapter 3), and the fonts under their own licences; no right is granted in the AIC-DC marks or the AI Commons wordmark (see `NOTICE` and `THIRD-PARTY-NOTICES.md`). The tool was developed by Claude models (Anthropic): Claude Opus 5.5.

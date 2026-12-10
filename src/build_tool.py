@@ -30,7 +30,7 @@ RIPPLES = open("ripples.svg", encoding="utf-8").read()
 data = {"SCHEMAS": SCH, "PARAMS": J("parameters.json"), "REL": REL, "LAYERS": {k: v for k, v in J("layers.json").items() if k != "note"}, "PAGE_FONTS": marks, "DOCX": docx, "MARK": MARK, "WORDMARK": WORDMARK, "RIPPLES": RIPPLES}
 jpg = lambda f: "data:image/jpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
 data["COVER_IMG"] = jpg("rythme-n1-cover.jpg"); data["STRIP_IMG"] = jpg("rythme-n1-strip.jpg"); data["MINI_IMG"] = jpg("rythme-n1-mini.jpg")
-SITE = {k: open(os.path.join("site", f), encoding="utf-8").read() for k, f in [("MBTN", "menu-button.html"), ("MPANEL", "menu-panel.html"), ("MCSS", "menu.css"), ("MJS", "menu.js"), ("FOOT", "footer.html"), ("FCSS", "footer.css")]}
+SITE = {k: open(os.path.join("site", f), encoding="utf-8").read() for k, f in [("MBTN", "menu-button.html"), ("MPANEL", "menu-panel.html"), ("MCSS", "menu.css"), ("MJS", "menu.js"), ("FOOT", "footer.html"), ("FCSS", "footer.css"), ("LCSS", "line.css")]}
 t = open("tool.template.html", encoding="utf-8").read()
 assert t.count("/*FONTS*/") == 1 and t.count("/*DATA*/") == 1 and t.count("/*PDFJS*/") == 1
 t = t.replace("/*PDFJS*/", open("pdf.min.js", encoding="utf-8").read()).replace("/*PDFJSW*/", open("pdf.worker.min.js", encoding="utf-8").read())

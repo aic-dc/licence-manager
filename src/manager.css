@@ -400,7 +400,7 @@ button.lk{background:none;border:0;padding:0;color:var(--az);cursor:pointer;font
 .card.diffs .seg{grid-template-columns:1fr!important}.card.diffs .seg button{overflow-wrap:anywhere;word-break:break-word;width:100%}
 .conflict.wide{margin:1.4rem 3.2rem .4rem;max-width:52rem;grid-template-columns:1fr}.conflict.wide .btn{justify-self:start}
 
-:root{--sans:"AICDC Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--verm:#d3190a;--paper:#FAFAF7;--col:1200px;--gut:40px}
+:root{--sans:"AICDC Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--verm:#d3190a;--paper:#FAFAF7;--gut:40px;--col:calc(var(--dc-line,1120px) + 2 * var(--gut))}
 body{font-family:var(--sans);background:var(--paper);color:#2a2a28}
 h1,h2,h3,.lead,.ctitle~.lead{font-family:var(--serif)}
 button,input,select,textarea,.btn,.toast,.okline,.probs,.lic,.tile,.rail,.rail .brand,.rail .foot button,input[type=text],input[type=date],input[type=number],select,textarea{font-family:var(--sans)}
@@ -453,6 +453,8 @@ body.atstart .rail,body.atstart .paint,body.atstart .appbar{display:none}
 
 body.atstart .app{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;max-width:calc(var(--col) - 2 * var(--gut))}
 body.atstart .app{grid-template-columns:minmax(0,1fr)}
+
+.app,body.atstart .app{width:calc(100% - 2 * var(--gut))}
 body.atstart main{padding:0}
 body.atstart .wrap{max-width:none}
 .cover{position:relative;min-height:720px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #ECECE8;padding:72px 64px;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
