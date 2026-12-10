@@ -12,7 +12,7 @@ async def main():
     assert await h() == "", await h()
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw();}""")
     await pg.wait_for_timeout(300); print("folder page:", await h()); assert await h() == "#/licences"
-    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(300)
+    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Example Flowers B.V.")
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")

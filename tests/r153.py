@@ -18,7 +18,7 @@ async def main():
     st = await pg.evaluate("[store.kind, [...document.querySelectorAll('.cover .tiles .tile .tn')].map(x=>x.textContent), document.querySelectorAll('.cover .fhead').length]"); print("after home:", st); assert st == [None, ["F", "A new folder"], 0], st
     await pg.click(".cover .tiles .tile[title='Open “F”']"); await pg.wait_for_timeout(500); assert await pg.evaluate("store.kind") == "folder"
     await pg.evaluate("store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw()"); await pg.wait_for_timeout(400)
-    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(500)
+    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
     marks = await pg.evaluate("[...document.querySelectorAll('#steps .n')].map(x=>x.textContent)"); print("marks:", marks)
     assert all(m in ("", "✓", "!") for m in marks), marks
     assert await pg.locator("#steps li.mode").count() == 0

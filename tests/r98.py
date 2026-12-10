@@ -10,7 +10,7 @@ async def main():
     E=pg.evaluate
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R98'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Fresh cut flowers'; S.decl.entries.deployer.legal_name='Bloom BV'; S.supplied=true; S.moneyRevenue=true; ['R','V','O'].forEach(l=>{ensureP(l).core=true}); goId('ident');}""")
     await pg.wait_for_timeout(300)
-    print("46 rail:", await E("document.querySelector('.rail .licname').innerText.replace(/\\n/g,' / ')"))
+    print("46 head:", await E("document.querySelector('#lichead').innerText.replace(/\\n/g,' / ')"))
     print("47 chips:", await E("[...document.querySelectorAll('#view .st')].map(x=>x.textContent)"), await E("document.querySelectorAll('#view .need.dot').length>0"))
     print("43 state before tick:", await E("stateOf(S).status")); await E("S.sentForSigning='2026-12-03'"); print("43 after:", await E("stateOf(S).status"))
     await E("S.moneyRevenue=false; gateMoved()"); print("44:", await E("[['R','V','O'].map(l=>!!(S.decl.entries.profiles[l]||{}).core), S.setAside, document.getElementById('toast').textContent]"))

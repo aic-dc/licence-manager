@@ -24,7 +24,7 @@ async def main():
       const hs=[]; for (let i=1;i<=3;i++) hs.push(await root.getDirectoryHandle('Test folder'+i,{create:true}));
       for (const x of hs) await remember_folder(x); await store.useDir(hs[2]); store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw();}""")
     await pg.wait_for_timeout(400)
-    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(400); await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(300)
+    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000); await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(300)
     fams = await pg.evaluate("[...new Set([...document.querySelectorAll('.rail .fmenu *')].filter(e=>e.childElementCount===0 && e.textContent.trim()).map(e=>getComputedStyle(e).fontFamily.split(',')[0]))]")
     sans = await pg.evaluate("getComputedStyle(document.querySelector('.appbar .apphere')).fontFamily.split(',')[0]")
     print("faces in the bar's menu:", fams, "the site's sans:", sans); assert fams == [sans], fams

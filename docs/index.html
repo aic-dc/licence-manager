@@ -863,6 +863,55 @@ body.atstart .app>.paintc{display:none}
 .cover .fswp .fk{margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8}
 .cover .fswp .fi.add .fic{background:#F2F6FB}
 
+.rail .fmenu .fmcard{padding:5px}
+.rail .fmenu .fmcard{background:#fff;border:1px solid #E1E7EE;border-radius:12px;padding:6px;box-shadow:0 2px 6px rgba(24,24,22,.05),0 16px 40px rgba(24,24,22,.12)}
+.rail .fmenu .fmcard .fi{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;box-sizing:border-box;background:none;border:0;padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;color:#181816;font-size:15px;line-height:1.3}
+.rail .fmenu .fmcard .fi .fic{grid-row:span 2;width:34px;height:34px;border-radius:8px;background:#F2F6FB;display:flex;align-items:center;justify-content:center;color:#C8102E}
+.rail .fmenu .fmcard .fi:not(:has(.fs2)) .fic{grid-row:auto}
+.rail .fmenu .fmcard .fi .fic svg{display:block}
+.rail .fmenu .fmcard .fi .fn{grid-column:2;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail .fmenu .fmcard .fi .fs2{grid-column:2;margin-top:1px;font-size:12.5px;color:#8a8a86}
+.rail .fmenu .fmcard .fi:hover,.rail .fmenu .fmcard .fi:focus-visible{background:#F2F6FB;outline:none}.rail .fmenu .fmcard .fi:hover .fic{background:#fff;box-shadow:0 0 0 1px #DCE6F0}
+.rail .fmenu .fmcard .fclose .fn{font-weight:500}.rail .fmenu .fmcard .add .fn{color:var(--az)}
+.rail .fmenu .fmcard .fk{margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8;text-transform:uppercase}
+.rail .fmenu .fmcard .none{font-size:13px;color:#8a8a86;margin:4px 10px 6px}
+
+.openghost{position:fixed;z-index:60;pointer-events:none;box-sizing:border-box;background:#fff;border:1px solid #CFCFC9;border-radius:10px;box-shadow:0 2px 4px rgba(24,24,22,.06),0 10px 24px rgba(24,95,165,.12);padding:18px 22px;overflow:hidden;font-family:var(--sans)}
+.openghost.grow{transition:left .42s cubic-bezier(.4,0,.2,1),top .42s cubic-bezier(.4,0,.2,1),width .42s cubic-bezier(.4,0,.2,1),height .42s cubic-bezier(.4,0,.2,1),border-radius .42s,box-shadow .42s,border-color .42s;box-shadow:0 1px 2px rgba(24,24,22,.04);border-color:#E6E6E0}
+.openghost.done{opacity:0;transition:opacity .3s ease}
+.openghost.newg{background:#f4f8fd;border:1.5px dashed rgba(24,95,165,.45)}.openghost.newg.grow{background:#fff;border-style:solid;border-color:#E6E6E0}
+.openghost .og-t{display:block;font-weight:600;font-size:17.5px;color:#181816;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s ease}
+.openghost.newg .og-t{font-weight:400;color:var(--az)}
+.cover.leaving .cin{opacity:.0;transition:opacity .22s ease}
+
+#lichead{position:relative;z-index:2;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #ECECE8}
+#lichead[hidden]{display:none}
+#lichead .lt{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.2;color:#181816;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body:not(.atstart) #view h1:not(.ctitle){font-size:clamp(1.35rem,2.4vw,1.7rem)}
+.flytitle{position:fixed;z-index:61;pointer-events:none;margin:0;transform-origin:0 0;white-space:normal}
+.flytitle.go{transition:transform .45s cubic-bezier(.4,0,.2,1)}
+@media (max-width:60rem){#lichead .lt{max-width:none}}
+
+#lichead:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 170px;column-gap:16px;align-items:center}
+#lichead .lk2{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a86;margin-bottom:6px}
+#lichead .who{font-family:var(--sans);font-size:13px;color:#8a8a86;margin-top:6px}
+#lichead .lopen{position:relative;display:flex;justify-content:center;z-index:3}
+#lichead .lsw2{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-family:var(--sans)}
+#lichead .lsw2>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid #B9C9DA;border-radius:8px;background:#fff;color:#185fa5;font-size:13.5px;box-shadow:0 1px 2px rgba(24,24,22,.06)}
+#lichead .lsw2>summary::-webkit-details-marker{display:none}#lichead .lsw2>summary::after{content:"\25BE";font-size:11px}
+#lichead .lsw2[open]>summary{border-color:var(--az);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+#lichead .lmcard{position:absolute;z-index:40;top:calc(100% + 6px);right:-60px;width:min(340px,calc(100vw - 48px));background:#fff;border:1px solid #E1E7EE;border-radius:12px;padding:6px;box-shadow:0 2px 6px rgba(24,24,22,.05),0 16px 40px rgba(24,24,22,.12)}
+#lichead .lmcard .fi{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;box-sizing:border-box;background:none;border:0;padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;color:#181816;font-size:15px;line-height:1.3;font-family:var(--sans)}
+#lichead .lmcard .fi .fic{grid-row:span 2;width:34px;height:34px;border-radius:8px;background:#F2F6FB;display:flex;align-items:center;justify-content:center;color:#C8102E}
+#lichead .lmcard .fi:not(:has(.fs2)) .fic{grid-row:auto}#lichead .lmcard .fi .fic svg{display:block}
+#lichead .lmcard .fi .fn{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lichead .lmcard .fi .fs2{grid-column:2;margin-top:1px;font-size:12.5px;color:#8a8a86}
+#lichead .lmcard .fi:hover,#lichead .lmcard .fi:focus-visible{background:#F2F6FB;outline:none}#lichead .lmcard .fi:hover .fic{background:#fff;box-shadow:0 0 0 1px #DCE6F0}
+#lichead .lmcard .fclose .fn{font-weight:500}#lichead .lmcard .add .fn{color:var(--az)}
+#lichead .lmcard .fk{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86;margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8}
+#lichead .lmcard .none{font-family:var(--sans);font-size:13px;color:#8a8a86;margin:4px 10px 6px}
+@media (max-width:60rem){#lichead:not([hidden]){grid-template-columns:minmax(0,1fr) auto}#lichead .lsvg{display:none}#lichead .lsw2{position:relative;left:auto;top:auto;transform:none}#lichead .lmcard{right:0}}
+
 </style>
 </head>
 <body>
@@ -872,7 +921,7 @@ body.atstart .app>.paintc{display:none}
  <div class="appbar"><button class="brand" type="button" id="brand" title="The Licence Manager's cover: all your licences"><svg class="bhome" aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.2 9 3l6.5 5.2"/><path d="M4.5 7v7.5h3.5v-4h2v4h3.5V7"/></svg>Licence Manager</button><span class="apphere">Works on your drive: nothing is sent anywhere</span></div>
  <nav class="rail" aria-label="Steps"><div id="fmenu"></div><ol id="steps"></ol>
   <div class="foot"><button id="home" type="button">All my licences</button><div class="saved" id="saved"></div></div></nav>
- <main><div class="wrap" id="view"></div></main>
+ <main><div class="wrap lichead" id="lichead" hidden></div><div class="wrap" id="view"></div></main>
 </div>
 <div class="sitefoot"><footer class="dcf"><span class="dcf-cr">© AI Commons DC Working Group, 2026</span><a href="https://aic-dc.net/">AIC Deployment Commitments</a></footer></div>
 <script type="text/plain" id="pdfjs">/**
@@ -1795,7 +1844,7 @@ async function drawHome(v) {
   const imp = h("label", {class: "qa"}, "Import licences", h("input", {type: "file", multiple: true, accept: ".json,application/json,.zip", hidden: true, onchange: async ev => { const fs = [...ev.target.files]; ev.target.value = ""; for (const f of fs) await bringIn(f); }}));
   const exp = h("button", {type: "button", class: "qa", title: store.lastCopy ? "Last exported " + nice(store.lastCopy) : "Every licence here, in one file to keep elsewhere", onclick: () => copyEverything()}, "Export all");
   const aside = list.filter(setAsideOf), live = list.filter(o => !setAsideOf(o));
-  const nw = h("button", {type: "button", class: "lic newlic", onclick: () => newLicence()}, h("span", {class: "plus", "aria-hidden": "true"}, "+"), list.length ? h("span", {class: "lt"}, "Start a new licence") : h("span", {class: "nlt"}, h("span", {class: "lt"}, "Start a new licence"), h("span", {class: "ls"}, "Start the first one: the Manager will guide you through the steps.")));
+  const nw = h("button", {type: "button", class: "lic newlic", onclick: ev => openWithCard(ev.currentTarget, "Start a new licence", true, () => newLicence())}, h("span", {class: "plus", "aria-hidden": "true"}, "+"), list.length ? h("span", {class: "lt"}, "Start a new licence") : h("span", {class: "nlt"}, h("span", {class: "lt"}, "Start a new licence"), h("span", {class: "ls"}, "Start the first one: the Manager will guide you through the steps.")));
   coverShell(v, h("div", {class: "fhead"}, h("div", {class: "fht"}, h("span", {class: "fk2"}, "Folder")  , h("span", {class: "fname", title: store.dir.name}, store.dir.name), h("span", {class: "fsafe" + (warn || !safeOK(store.safety) ? " no" : "")}, safe, h("a", {href: "#", onclick: ev => { ev.preventDefault(); HOME = true; drawSafety(v); }}, warn || !safeOK(store.safety) ? "Check it now" : "Check again"))), h("div", {class: "fopen"}, svgEl(OPEN_FOLDER), sw)),
     h("div", {class: "lhead"}, h("span", {class: "lk"}, "Licences in this folder")  , h("span", {class: "la"}, imp, list.length ? [h("span", {class: "sep", "aria-hidden": "true"}, "·"), exp] : null)),
     h("div", {class: "clist"}, nw, live.map(o => licCard(o, v)), aside.length ? h("details", {class: "aside"}, h("summary", {}, "Hidden (" + aside.length + ")")  , h("div", {class: "clist"}, aside.map(o => licCard(o, v, true)))) : null));
@@ -1810,7 +1859,7 @@ const EYE_ON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 2
 const svgEl = src => { const t = document.createElement("span"); t.innerHTML = src; return t.firstChild; };
 async function markAside(o, on) { try { const full = await store.load(o.id); if (on) full.setAside = today(); else delete full.setAside; await store.save(full); toast(on ? "“" + stateOf(full).title + "” is hidden, at the foot of the list." : "“" + stateOf(full).title + "” is back in the list."); } catch (e) { toast("That licence could not be changed just now."); } HOME = true; draw(); }
 function licCard(o, v, inAside) { const st = stateOf(o), draft = isDraft(o);
-  const card = h("button", {type: "button", class: "lic" + (inAside ? " lic-aside" : ""), onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : "")));
+  const card = h("button", {type: "button", class: "lic" + (inAside ? " lic-aside" : ""), onclick: ev => openWithCard(ev.currentTarget, st.title, false, () => openLicence(o.id))}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : "")));
   const eye = draft && !o.ended && !o.transferred ? h("button", {type: "button", class: "eye", title: inAside ? "Show this draft in the list again" : "Hide this draft, at the foot of the list (nothing is deleted)", "aria-label": (inAside ? "Show “" : "Hide “") + st.title + "”", onclick: ev => { ev.stopPropagation(); markAside(o, !inAside); }}, svgEl(inAside ? EYE_ON : EYE_OFF)) : null;
   return h("div", {class: "licrow"}, card, eye); }
 
@@ -1818,7 +1867,42 @@ const OPEN_FOLDER = '<svg class="fosvg" viewBox="0 0 160 124" width="150" height
 const POWER_ICON = '<svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.2 5.4a6.2 6.2 0 1 0 7.6 0"/><path d="M10 2.6v6.6"/></svg>';
 const MINI_FOLDER = '<svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2h9a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5z" fill="#F6F9FC" stroke="#8FB0D1" stroke-width="1.2"/></svg>';
 const MINI_FOLDER_NEW = '<svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M1.5 3.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2h9a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="#185fa5" stroke-width="1.2" stroke-dasharray="2.4 2"/><path d="M11 7.5v6M8 10.5h6" stroke="#185fa5" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+function paintLicHead(on) { const el = document.getElementById("lichead"); if (!el) return; if (!on || HOME || !S) { el.hidden = true; R(el); return; } el.hidden = false; const st = stateOf(S);
+  R(el, h("div", {class: "lhl"}, h("div", {class: "lk2"}, "Licence"), h("div", {class: "lt", title: st.title}, st.title), h("div", {class: "who"}, licWho(st))), h("div", {class: "lopen"}, svgEl(LIC_STRIPS), licMenu())); }
+
+const licWho = st => [st.who, st.code, st.status].filter(Boolean).join(" · ");
+const LIC_STRIPS = '<svg class="lsvg" viewBox="0 0 160 116" width="150" height="109" aria-hidden="true"><rect x="22" y="8" width="128" height="30" rx="7" fill="#EEF3F8" stroke="#C3D3E3" stroke-width="1.2"/><rect x="14" y="26" width="136" height="32" rx="7" fill="#F3F7FB" stroke="#B9CBDD" stroke-width="1.2"/><rect x="4" y="46" width="150" height="62" rx="9" fill="#fff" stroke="#8FB0D1" stroke-width="1.4"/><rect x="4" y="46" width="7" height="62" rx="3" fill="#8FB0D1"/></svg>';
+const MINI_STRIP = '<svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="1.5" y="3.5" width="19" height="11" rx="3" fill="#F6F9FC" stroke="#8FB0D1" stroke-width="1.2"/><rect x="1.5" y="3.5" width="3" height="11" rx="1.5" fill="#8FB0D1"/></svg>';
+const MINI_STRIP_NEW = '<svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="1.5" y="3.5" width="19" height="11" rx="3" fill="none" stroke="#185fa5" stroke-width="1.2" stroke-dasharray="2.4 2"/><path d="M11 6.5v5M8.5 9h5" stroke="#185fa5" stroke-width="1.4" stroke-linecap="round"/></svg>';
+function licMenu() { const others = h("div", {}, h("p", {class: "none"}, "Reading the folder…"));
+  const det = h("details", {class: "lsw2", ontoggle: async () => { if (!det.open) return; const off = e2 => { if (!det.contains(e2.target)) { det.open = false; document.removeEventListener("mousedown", off); } }; document.addEventListener("mousedown", off);
+      let all = []; try { all = store.kind === "folder" ? await store.list() : []; } catch (e) {} all = all.filter(o => o.id !== S.id); all = [...all.filter(o => !setAsideOf(o)), ...all.filter(setAsideOf)];
+      R(others, all.length ? all.map(o => { const so = stateOf(o); return h("button", {type: "button", class: "fi", role: "menuitem", title: so.title, onclick: async () => { det.open = false; await saveNow(); await openLicence(o.id); }}, h("span", {class: "fic"}, svgEl(MINI_STRIP)), h("span", {class: "fn"}, so.title), h("span", {class: "fs2"}, setAsideOf(o) && !o.ended && !o.transferred ? "Hidden" : so.status)); }) : h("p", {class: "none"}, "No other licence here yet.")); },
+    onkeydown: ev => { if (ev.key === "Escape") { det.open = false; det.querySelector("summary").focus(); } }},
+    h("summary", {title: "Close this licence, open another, or start a new one"}, "Licence"),
+    h("div", {class: "lmcard", role: "menu"}, h("button", {type: "button", class: "fi fclose", role: "menuitem", onclick: () => { det.open = false; goHome(); }}, h("span", {class: "fic"}, svgEl(POWER_ICON)), h("span", {class: "fn"}, "Close this licence"), h("span", {class: "fs2"}, "Back to the folder's licences; all is saved")),
+      h("p", {class: "fk"}, "Open another"), others,
+      h("button", {type: "button", class: "fi add", role: "menuitem", onclick: async () => { det.open = false; await saveNow(); newLicence(); }}, h("span", {class: "fic"}, svgEl(MINI_STRIP_NEW)), h("span", {class: "fn"}, "Start a new licence"))));
+  return det; }
 let FLY = null;
+
+async function openWithCard(el, title, isNew, go) { const app = document.querySelector(".app"); if (!el || !app || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return go();
+  const r = el.getBoundingClientRect(), a = app.getBoundingClientRect(), top = Math.max(a.top, 0), bot = Math.min(a.bottom, innerHeight); if (!a.width || bot - top < 80) return go();
+  const at = (x, y, w, hh) => "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + hh + "px";
+  const ghost = h("div", {class: "openghost" + (isNew ? " newg" : ""), "aria-hidden": "true"}, h("span", {class: "og-t"}, title)); ghost.style.cssText = at(r.left, r.top, r.width, r.height); document.body.append(ghost);
+  el.style.visibility = "hidden"; const cov = document.querySelector(".cover"); if (cov) cov.classList.add("leaving");
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+  ghost.classList.add("grow"); ghost.style.cssText = at(a.left, top, a.width, bot - top) + ";border-radius:" + getComputedStyle(app).borderTopLeftRadius;
+  await new Promise(res => setTimeout(res, 430));
+  try { await go(); } finally { el.style.visibility = ""; if (cov) cov.classList.remove("leaving"); flyTitle(ghost.querySelector(".og-t")); ghost.classList.add("done"); setTimeout(() => ghost.remove(), 400); } }
+
+function flyTitle(from) { const real = document.querySelector("#lichead .lt"); if (!from || !real) return; const a = from.getBoundingClientRect(), b = real.getBoundingClientRect(); if (!b.width || !a.height) return;
+  const cs = getComputedStyle(real), k = a.height / b.height, fly = h("div", {class: "flytitle", "aria-hidden": "true"}, real.textContent);
+  fly.style.cssText = "left:" + b.left + "px;top:" + b.top + "px;width:" + b.width + "px;font-family:" + cs.fontFamily + ";font-size:" + cs.fontSize + ";line-height:" + cs.lineHeight + ";font-weight:" + cs.fontWeight + ";color:" + cs.color + ";letter-spacing:" + cs.letterSpacing + ";transform:translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px) scale(" + k + ")";
+  from.style.opacity = "0"; real.style.visibility = "hidden"; document.body.append(fly);
+  requestAnimationFrame(() => requestAnimationFrame(() => { fly.classList.add("go"); fly.style.transform = "none"; }));
+  setTimeout(() => { real.style.visibility = ""; fly.remove(); }, 520); }
 function flyIn(v) { const from = FLY; FLY = null; const to = v.querySelector(".fopen"), art = v.querySelector(".fopen .fosvg"); if (!from || !to || !art || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; const r = art.getBoundingClientRect(); if (!r.width) return;
   const ghost = h("div", {class: "flyghost", "aria-hidden": "true"}); ghost.style.cssText = "left:" + from.left + "px;top:" + from.top + "px;width:" + from.width + "px;height:" + from.height + "px"; document.body.append(ghost); to.style.opacity = "0";
   requestAnimationFrame(() => requestAnimationFrame(() => { ghost.style.cssText += ";left:" + r.left + "px;top:" + (r.top + 14) + "px;width:" + r.width + "px;height:" + (r.height - 14) + "px;opacity:.0"; to.style.transition = "opacity .25s ease .3s"; to.style.opacity = "1"; }));
@@ -1833,9 +1917,11 @@ function drawFolderMenu(at) { const m = at || document.getElementById("fmenu"); 
   const det = h("details", {class: "fmenu", ontoggle: ev => { if (det.open) { const off = e2 => { if (!det.contains(e2.target)) { det.open = false; document.removeEventListener("mousedown", off); } }; document.addEventListener("mousedown", off); } }, onkeydown: ev => { if (ev.key === "Escape") { det.open = false; det.querySelector("summary").focus(); } }},
     h("summary", {title: "The folder open now: " + store.dir.name}, h("span", {class: "fl"}, store.dir.name), warn && h("span", {class: "dot", title: "Not yet confirmed as kept safe"})),
 
-    h("div", {class: "fpop"}, h("div", {class: "fm2 fmc", role: "menu"}, item("Close this folder", null, () => closeFolder(), "shut"), h("hr"), h("p", {class: "fk"}, "Open another"), others, item("A new folder", null, () => { HOME = true; drawRail(); choose(v); }, "add"))));
+    h("div", {class: "fpop"}, h("div", {class: "fmcard", role: "menu"}, h("button", {type: "button", class: "fi fclose", role: "menuitem", onclick: () => { close(); closeFolder(); }}, h("span", {class: "fic"}, svgEl(POWER_ICON)), h("span", {class: "fn"}, "Close this folder"), h("span", {class: "fs2"}, "Back to the start; nothing in it changes")),
+      h("p", {class: "fk"}, "Open another"), others,
+      h("button", {type: "button", class: "fi add", role: "menuitem", onclick: () => { close(); HOME = true; drawRail(); choose(v); }}, h("span", {class: "fic"}, svgEl(MINI_FOLDER_NEW)), h("span", {class: "fn"}, "A new folder")))));
   R(m, det);
-  otherFolders().then(list => R(others, list.length ? h("div", {}, list.map(r => h("button", {type: "button", class: "mi", title: "Open “" + r.name + "”", onclick: () => { close(); switchTo(r); }}, h("span", {class: "mt"}, r.name)))  ) : h("p", {class: "none"}, "None yet."))); }
+  otherFolders().then(list => R(others, list.length ? h("div", {}, list.map(r => h("button", {type: "button", class: "fi", role: "menuitem", title: "Open “" + r.name + "”", onclick: () => { close(); switchTo(r); }}, h("span", {class: "fic"}, svgEl(MINI_FOLDER)), h("span", {class: "fn"}, r.name), r.last && h("span", {class: "fs2"}, "Last opened " + nice(r.last))))  ) : h("p", {class: "none"}, "None yet."))); }
 
 async function closeFolder() { clearTimeout(saveT); if (!HOME && store.kind) try { await store.save(S); savePending = false; } catch (e) {} const name = store.dir ? store.dir.name : "";
   store.dir = null; store.kind = null; store.pending = null; store.safety = null; try { await idb.set("kv", "kind", null); await idb.set("kv", "dir", null); } catch (e) {}
@@ -1894,7 +1980,7 @@ function openTodo() { const old = document.getElementById("todo"); if (old) old.
 const groupOf = id => S.mode === "issued" ? (["due", "events"].includes(id) ? "Now" : (id === "records" || id.startsWith("rec-")) ? "Records" : id === "assure" ? "Each year" : ["change", "transfer", "end"].includes(id) ? "Changes" : "Licence page") : ["ident", "agree", "scope"].includes(id) ? "Your Deployment" : (id === "choose" || id === "require" || id.startsWith("prep-")) ? "Your commitments" : ["notes", "law"].includes(id) ? "Records" : "Issue";
 const SHORT = {due: "What falls due", events: "Something happened", records: "Records of the Deployment", assure: "Assurance", change: "Change the licence", transfer: "Pass it on", end: "End it", page: "Licence page", ident: "Identify", agree: "Carrying Documents", scope: "Scope by Scope Layer", choose: "Choose Profiles", require: "Require of others", notes: "Notes", law: "Limits of law", declare: "Declaration", scan: "Sign", decl: "Check the scan", publish: "Publish"};
 const shortT = x => x.id.startsWith("prep-") || x.id.startsWith("rec-") ? NAMES[x.id.split("-")[1]] : SHORT[x.id] || x.t;
-function drawRail() { drawRail0(); drawFold(); }
+function drawRail() { drawRail0(); drawFold(); const lt = document.querySelector("#lichead .lt"), lw = document.querySelector("#lichead .who"); if (lt && S && !HOME) { const st = stateOf(S); lt.textContent = st.title; lt.title = st.title; if (lw) lw.textContent = licWho(st); }   }
 
 function licSwitch(st0) { const list = h("div", {class: "lsl"}, h("p", {class: "none"}, "Reading the folder…")); const det = h("details", {class: "licname lsw", ontoggle: async () => { if (!det.open) return; const off = e2 => { if (!det.contains(e2.target)) { det.open = false; document.removeEventListener("mousedown", off); } }; document.addEventListener("mousedown", off);
     let all = []; try { all = store.kind === "folder" ? await store.list() : []; } catch (e) {} all = [...all.filter(o => !setAsideOf(o)), ...all.filter(setAsideOf)];   R(list, all.length ? all.map(o => { const so = stateOf(o), cur = o.id === S.id; return h("button", {type: "button", class: "lsi" + (cur ? " cur" : ""), "aria-current": cur ? "true" : null, onclick: async () => { det.open = false; if (cur) return; await saveNow(); await openLicence(o.id); }}, h("span", {class: "ck", "aria-hidden": "true"}, cur ? "\u2713" : ""), h("span", {class: "lst"}, so.title), h("span", {class: "lss"}, [so.who, setAsideOf(o) && !o.ended && !o.transferred ? "Hidden" : so.status].filter(Boolean).join(" \u00B7 "))); }) : h("p", {class: "none"}, "No other licence here yet.")); },
@@ -1902,7 +1988,7 @@ function licSwitch(st0) { const list = h("div", {class: "lsl"}, h("p", {class: "
   h("summary", {title: "Your licences in this folder"}, h("span", {class: "lt"}, st0.title), st0.who && h("span", {class: "lw"}, st0.who), h("span", {class: "lar", "aria-hidden": "true"}, "\u25BE")),
   h("div", {class: "lsp", role: "menu"}, h("p", {class: "fk"}, "Licences in this folder"), list, h("hr"), h("button", {type: "button", class: "lsi add", onclick: async () => { det.open = false; await saveNow(); newLicence(); }}, h("span", {class: "ck", "aria-hidden": "true"}, "+"), h("span", {class: "lst"}, "Start a new licence"))));
   return det; }
-function drawRail0() { document.querySelector(".rail").classList.toggle("athome", HOME); document.querySelector(".rail").classList.toggle("issued", !HOME && !!S && S.mode === "issued");   { const t = document.querySelector(".todo-top"); if (t) t.remove(); const ln = document.querySelector(".rail .licname"); if (ln) ln.remove(); } if (!HOME) { const st0 = stateOf(S);   document.getElementById("steps").before(licSwitch(st0));   } if (HOME) { const p = document.getElementById("todo"); if (p) p.remove(); } drawFolderMenu(); const conf = document.getElementById("conflict"); if (conf) conf.remove();
+function drawRail0() { document.querySelector(".rail").classList.toggle("athome", HOME); document.querySelector(".rail").classList.toggle("issued", !HOME && !!S && S.mode === "issued");   { const t = document.querySelector(".todo-top"); if (t) t.remove(); const ln = document.querySelector(".rail .licname"); if (ln) ln.remove(); } if (!HOME) { const st0 = stateOf(S);     } if (HOME) { const p = document.getElementById("todo"); if (p) p.remove(); } drawFolderMenu(); const conf = document.getElementById("conflict"); if (conf) conf.remove();
   if (HOME) return R(document.getElementById("steps")); const st = steps(); if (!st.some(x => x.id === S.at)) S.at = st[0].id;
   R(document.getElementById("steps"), S.reissue && S.mode !== "issued" ? h("li", {class: "mode"}, S.reissue.locked ? "Assuming the licence" : "Re-issuing") : null    , ...st.flatMap((x, i) => { const blocked = S.mode !== "issued" && stepBlocked(x.id), done = !blocked && S.mode !== "issued" && stepDone(x.id), g = groupOf(x.id), head = g && (i === 0 || groupOf(st[i - 1].id) !== g) ? h("li", {class: "grp"}, g) : null; return [head, h("li", {class: blocked ? "blocked" : done ? "done" : x.id === "scope" ? "opt" : ""}, h("button", {type: "button", "data-step": x.id, disabled: !stepOK(x.id), "aria-current": x.id === S.at ? "step" : null, title: x.id === "scope" ? "Optional and private: nothing here is published, and nothing here is required" : blocked ? "As answered, this cannot become a licence" : S.mode === "issued" ? null : done ? "Done: everything this step asks for is entered" : !stepOK(x.id) ? "Not yet: it opens once the steps it depends on are done" : "Still open: something here is not yet entered", onclick: () => goId(x.id)}, h("span", {class: "n", "aria-hidden": "true"}, blocked ? "!" : ""), h("span", {class: "t"}, shortT(x)), x.id === "scope" ? h("small", {class: "rh"}, "optional") : S.mode !== "issued" && (x.id === "decl" || x.id === "publish") && !stepOK(x.id) ? h("small", {class: "rh"}, "after signing") : null))].filter(Boolean); }));
   if (S.mode === "issued" && !HOME) { const old = document.querySelector(".todo-top"); if (old) old.remove(); const nx = (typeof dueItems === "function" ? dueItems() : []).filter(x => x.date && x.date >= today() && !(S.done || {})[x.id]).sort((a, b) => a.date < b.date ? -1 : 1)[0]; document.getElementById("steps").before(h("div", {class: "todo-top"}, h("button", {type: "button", onclick: () => goId("due")}, nx ? "Next: " + nice(nx.date) + " · " + (/^close-/.test(nx.id) ? "the year closes" : lc1(nx.what).split(/[:;,]/)[0]) : "Nothing falls due"))); }
@@ -2444,7 +2530,7 @@ const GLYPH = {"\u00D7": "Close", "\u2715": "Close", "+": "Add", "\u2212": "Remo
 let lfN = 0, lfT; function labelFields(root) { (root || document).querySelectorAll("input:not([type=hidden]), select, textarea").forEach(e => { if (e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || (e.labels && e.labels.length)) return; const f = e.closest(".f, .prow"), lab = f && f.querySelector(":scope > label, :scope > span:first-child"); if (lab && lab.tagName === "LABEL" && !lab.htmlFor && !lab.querySelector("input, select, textarea")) { if (!e.id) e.id = "fld" + (++lfN); lab.htmlFor = e.id; } else if (lab && (lab.textContent || "").trim()) e.setAttribute("aria-label", lab.textContent.trim().slice(0, 120)); else if (e.placeholder) e.setAttribute("aria-label", e.placeholder); else if (e.title) e.setAttribute("aria-label", e.title); });
   (root || document).querySelectorAll("button, [role=button]").forEach(b => { if (b.getAttribute("aria-label") || /[A-Za-z0-9]/.test(b.textContent || "")) return; const t = (b.textContent || "").trim(); b.setAttribute("aria-label", b.title || GLYPH[t] || "More"); }); }
 try { new MutationObserver(() => { clearTimeout(lfT); lfT = setTimeout(() => { labelFields(document); try { glossTerms(document.getElementById("view")); } catch (e) {} try { linkClauses(document.getElementById("view")); } catch (e) {} }, 40); }).observe(document.documentElement, {childList: true, subtree: true}); } catch (e) {}
-function draw0() { window._paintBal = null; const v = document.getElementById("view"); if (!HOME) document.body.classList.remove("atstart");   onEdit = () => {}; closeFold(); drawRail(); syncHash(); if (store.kind === "folder" && store.dir) { const d = store.dir; gone(d).then(g => { if (g && store.dir === d) leaveGone(); }); }   if (store.kind === "folder" && store.dir && (!store.safety || !store.me)) return drawSafety(v, !!store.safety);   if (HOME) return drawHome(v); const at = S.at; v.className = "wrap" + (at === "decl" ? " full" : "");
+function draw0() { window._paintBal = null; const v = document.getElementById("view"); if (!HOME) document.body.classList.remove("atstart");   onEdit = () => {}; closeFold(); drawRail(); paintLicHead(false); syncHash(); if (store.kind === "folder" && store.dir) { const d = store.dir; gone(d).then(g => { if (g && store.dir === d) leaveGone(); }); }   if (store.kind === "folder" && store.dir && (!store.safety || !store.me)) return drawSafety(v, !!store.safety);   if (HOME) return drawHome(v); paintLicHead(true); const at = S.at; v.className = "wrap" + (at === "decl" ? " full" : "");
 
   const pre = {scope: drawScopePrivate, ident: drawIdent, choose: drawChoose, require: drawRequire, agree: drawAgree, notes: drawNotes, law: drawLaw, declare: drawDeclare};
   if (pre[at] || at.startsWith("prep-")) { if (pre[at]) pre[at](v); else drawPrep(v, at.slice(5)); if (at === "prep-G") groupHelp(v); if (at === "prep-G") { const ld = v.querySelector(".lead"); if (ld) { const cs = gFoundCard(); ld.after(...cs); } }

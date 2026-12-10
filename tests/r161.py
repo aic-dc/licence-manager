@@ -12,7 +12,7 @@ async def main():
       const hs=[]; for (const n of ['Other folder','AIC-DC licences']) hs.push(await root.getDirectoryHandle(n,{create:true})); for (const x of hs) await remember_folder(x); await store.useDir(hs[1]); store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw();}""")
     await pg.wait_for_timeout(400)
     for name,who in (("Fresh cut flowers","Example Flowers B.V."),("Route planning","Transit Lab SRL")):
-      await pg.click("text=Start a new licence"); await pg.wait_for_timeout(300)
+      await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
       await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill(who)
       await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
       await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill(name)
@@ -22,11 +22,17 @@ async def main():
     await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(300)
     t = await pg.locator(".rail .fmenu .fpop").inner_text(); print("folder menu:", " | ".join(t.split()))
     assert "Import" not in t and "Export" not in t and "A new folder" in t and "×" not in t and "Close this folder" in t and "open another" in t.lower() and t.lower().index("close this folder") < t.lower().index("open another") < t.lower().index("a new folder")
+    assert await pg.locator(".rail .fmenu .fmcard .fic svg").count() >= 3
     await pg.click(".rail .fmenu>summary"); await pg.wait_for_timeout(200)
-    await pg.click(".rail .lsw>summary"); await pg.wait_for_timeout(500)
-    items = await pg.locator(".rail .lsw .lsi .lst").all_inner_texts(); print("licences:", items); assert "Route planning" in items and "Fresh cut flowers" in items and "Start a new licence" in items
-    await pg.click(".rail .lsi:has-text('Route planning')"); await pg.wait_for_timeout(700)
+    assert await pg.locator(".rail .lsw").count() == 0
+    head = await pg.evaluate("[document.querySelector('#lichead .lk2').textContent, document.querySelector('#lichead .lt').textContent, !!document.querySelector('#lichead .lopen .lsvg')]"); print("head:", head); assert head == ["Licence", "Fresh cut flowers", True], head
+    await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(500)
+    items = await pg.locator("#lichead .lmcard .fn").all_inner_texts(); print("licence menu:", items); assert items[0] == "Close this licence" and "Route planning" in items and "Fresh cut flowers" not in items and items[-1] == "Start a new licence", items
+    await pg.click("#lichead .lmcard .fi:has-text('Route planning')"); await pg.wait_for_timeout(900)
     assert await pg.evaluate("stateOf(S).title") == "Route planning"
+    assert (await pg.inner_text("#lichead .lt")).strip() == "Route planning"
+    await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(400); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(700)
+    assert await pg.evaluate("HOME") and await pg.locator(".cover .clist .licrow").count() == 2
     print("errors:", errs); assert not errs, errs
     print("r161 PASS")
     await b.close()

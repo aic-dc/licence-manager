@@ -661,3 +661,52 @@ body.atstart .app>.paintc{display:none}
 .cover .fswp .fclose .fn{font-weight:500}
 .cover .fswp .fk{margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8}
 .cover .fswp .fi.add .fic{background:#F2F6FB}
+
+.rail .fmenu .fmcard{padding:5px}
+.rail .fmenu .fmcard{background:#fff;border:1px solid #E1E7EE;border-radius:12px;padding:6px;box-shadow:0 2px 6px rgba(24,24,22,.05),0 16px 40px rgba(24,24,22,.12)}
+.rail .fmenu .fmcard .fi{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;box-sizing:border-box;background:none;border:0;padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;color:#181816;font-size:15px;line-height:1.3}
+.rail .fmenu .fmcard .fi .fic{grid-row:span 2;width:34px;height:34px;border-radius:8px;background:#F2F6FB;display:flex;align-items:center;justify-content:center;color:#C8102E}
+.rail .fmenu .fmcard .fi:not(:has(.fs2)) .fic{grid-row:auto}
+.rail .fmenu .fmcard .fi .fic svg{display:block}
+.rail .fmenu .fmcard .fi .fn{grid-column:2;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail .fmenu .fmcard .fi .fs2{grid-column:2;margin-top:1px;font-size:12.5px;color:#8a8a86}
+.rail .fmenu .fmcard .fi:hover,.rail .fmenu .fmcard .fi:focus-visible{background:#F2F6FB;outline:none}.rail .fmenu .fmcard .fi:hover .fic{background:#fff;box-shadow:0 0 0 1px #DCE6F0}
+.rail .fmenu .fmcard .fclose .fn{font-weight:500}.rail .fmenu .fmcard .add .fn{color:var(--az)}
+.rail .fmenu .fmcard .fk{margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8;text-transform:uppercase}
+.rail .fmenu .fmcard .none{font-size:13px;color:#8a8a86;margin:4px 10px 6px}
+
+.openghost{position:fixed;z-index:60;pointer-events:none;box-sizing:border-box;background:#fff;border:1px solid #CFCFC9;border-radius:10px;box-shadow:0 2px 4px rgba(24,24,22,.06),0 10px 24px rgba(24,95,165,.12);padding:18px 22px;overflow:hidden;font-family:var(--sans)}
+.openghost.grow{transition:left .42s cubic-bezier(.4,0,.2,1),top .42s cubic-bezier(.4,0,.2,1),width .42s cubic-bezier(.4,0,.2,1),height .42s cubic-bezier(.4,0,.2,1),border-radius .42s,box-shadow .42s,border-color .42s;box-shadow:0 1px 2px rgba(24,24,22,.04);border-color:#E6E6E0}
+.openghost.done{opacity:0;transition:opacity .3s ease}
+.openghost.newg{background:#f4f8fd;border:1.5px dashed rgba(24,95,165,.45)}.openghost.newg.grow{background:#fff;border-style:solid;border-color:#E6E6E0}
+.openghost .og-t{display:block;font-weight:600;font-size:17.5px;color:#181816;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s ease}
+.openghost.newg .og-t{font-weight:400;color:var(--az)}
+.cover.leaving .cin{opacity:.0;transition:opacity .22s ease}
+
+#lichead{position:relative;z-index:2;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #ECECE8}
+#lichead[hidden]{display:none}
+#lichead .lt{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.2;color:#181816;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body:not(.atstart) #view h1:not(.ctitle){font-size:clamp(1.35rem,2.4vw,1.7rem)}
+.flytitle{position:fixed;z-index:61;pointer-events:none;margin:0;transform-origin:0 0;white-space:normal}
+.flytitle.go{transition:transform .45s cubic-bezier(.4,0,.2,1)}
+@media (max-width:60rem){#lichead .lt{max-width:none}}
+
+#lichead:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 170px;column-gap:16px;align-items:center}
+#lichead .lk2{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a86;margin-bottom:6px}
+#lichead .who{font-family:var(--sans);font-size:13px;color:#8a8a86;margin-top:6px}
+#lichead .lopen{position:relative;display:flex;justify-content:center;z-index:3}
+#lichead .lsw2{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-family:var(--sans)}
+#lichead .lsw2>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid #B9C9DA;border-radius:8px;background:#fff;color:#185fa5;font-size:13.5px;box-shadow:0 1px 2px rgba(24,24,22,.06)}
+#lichead .lsw2>summary::-webkit-details-marker{display:none}#lichead .lsw2>summary::after{content:"\25BE";font-size:11px}
+#lichead .lsw2[open]>summary{border-color:var(--az);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+#lichead .lmcard{position:absolute;z-index:40;top:calc(100% + 6px);right:-60px;width:min(340px,calc(100vw - 48px));background:#fff;border:1px solid #E1E7EE;border-radius:12px;padding:6px;box-shadow:0 2px 6px rgba(24,24,22,.05),0 16px 40px rgba(24,24,22,.12)}
+#lichead .lmcard .fi{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;box-sizing:border-box;background:none;border:0;padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;color:#181816;font-size:15px;line-height:1.3;font-family:var(--sans)}
+#lichead .lmcard .fi .fic{grid-row:span 2;width:34px;height:34px;border-radius:8px;background:#F2F6FB;display:flex;align-items:center;justify-content:center;color:#C8102E}
+#lichead .lmcard .fi:not(:has(.fs2)) .fic{grid-row:auto}#lichead .lmcard .fi .fic svg{display:block}
+#lichead .lmcard .fi .fn{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lichead .lmcard .fi .fs2{grid-column:2;margin-top:1px;font-size:12.5px;color:#8a8a86}
+#lichead .lmcard .fi:hover,#lichead .lmcard .fi:focus-visible{background:#F2F6FB;outline:none}#lichead .lmcard .fi:hover .fic{background:#fff;box-shadow:0 0 0 1px #DCE6F0}
+#lichead .lmcard .fclose .fn{font-weight:500}#lichead .lmcard .add .fn{color:var(--az)}
+#lichead .lmcard .fk{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86;margin:10px 10px 4px;padding-top:10px;border-top:1px solid #ECECE8}
+#lichead .lmcard .none{font-family:var(--sans);font-size:13px;color:#8a8a86;margin:4px 10px 6px}
+@media (max-width:60rem){#lichead:not([hidden]){grid-template-columns:minmax(0,1fr) auto}#lichead .lsvg{display:none}#lichead .lsw2{position:relative;left:auto;top:auto;transform:none}#lichead .lmcard{right:0}}

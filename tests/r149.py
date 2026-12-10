@@ -14,7 +14,7 @@ async def main():
     await pg.evaluate("(async()=>{await store.save(S); HOME=true; draw();})()"); await pg.wait_for_timeout(800)
     n = await pg.evaluate("(async()=>(await store.list()).length)()"); print("listed after an empty start:", n); assert n == 0, n
     assert await pg.locator(".cover .lic:not(.newlic)").count() == 0
-    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(500)
+    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Example Flowers B.V.")
     await pg.wait_for_timeout(1500); await pg.evaluate("(async()=>{await store.save(S); HOME=true; draw();})()"); await pg.wait_for_timeout(800)
     n = await pg.evaluate("(async()=>(await store.list()).length)()"); print("listed after a first entry:", n); assert n == 1, n

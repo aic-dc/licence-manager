@@ -1,0 +1,30 @@
+import asyncio, os
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})
+    errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; HOME=true; draw();}""")
+    await pg.wait_for_timeout(500)
+    await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(80)
+    g = await pg.evaluate("document.querySelectorAll('.openghost.newg').length"); print("new licence opening:", g); assert g == 1
+    await pg.wait_for_timeout(1000)
+    await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
+    await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
+    await pg.wait_for_timeout(1200); assert (await pg.inner_text("#lichead .lt")).strip() == "Fresh cut flowers"
+    await pg.wait_for_timeout(900); await pg.click("#brand"); await pg.wait_for_timeout(600)
+    await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(80)
+    g = await pg.evaluate("[...document.querySelectorAll('.openghost')].map(x=>x.textContent)"); print("opening:", g); assert g == ["Fresh cut flowers"], g
+    await pg.wait_for_timeout(1000)
+    left = await pg.evaluate("[document.querySelectorAll('.openghost').length, getComputedStyle(document.querySelector('.app main')).opacity, document.querySelector('.app main').className]"); print("after:", left); assert left == [0, "1", ""], left
+    assert (await pg.inner_text("#view h1")).strip() == "Identifying the Deployment"
+    head = (await pg.inner_text("#lichead .lt")).strip(); print("head:", head); assert head == "Fresh cut flowers", head
+    await pg.click("#brand"); await pg.wait_for_timeout(600); assert await pg.evaluate("document.getElementById('lichead').hidden")
+    print("errors:", errs); assert not errs, errs
+    print("enter PASS")
+    await b.close()
+asyncio.run(main())

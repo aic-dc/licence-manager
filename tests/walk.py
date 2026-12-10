@@ -12,7 +12,7 @@ async def main():
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(500)
     await pg.screenshot(path=O+"01-start.png",full_page=True)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={confirmed_on:'2026-11-29',by:'Test'}; HOME=true; draw();}"""); await pg.wait_for_timeout(300)
-    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(300)
+    await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
     async def ta(label,val): await pg.locator(f"xpath=//label[starts-with(normalize-space(.), '{label}')]/following-sibling::*[self::textarea or self::input][1]").first.fill(val)
     await ta("Legal name","Example Flowers B.V.")
     await ta("Legal form, and registration number where it has one","besloten vennootschap, KvK 00000000")
