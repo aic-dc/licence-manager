@@ -18,11 +18,16 @@ async def main():
     assert await pg.locator(".cover .lhead .lk").inner_text() == "2 LICENCES" or (await pg.locator(".cover .lhead .lk").inner_text()).lower() == "2 licences"
     await pg.click(".licrow:has-text('Test - Skyrockets') .eye"); await pg.wait_for_timeout(800)
     lk = (await pg.locator(".cover .lhead .lk").inner_text()).lower(); print("count:", lk); assert lk == "1 licence", lk
-    assert await pg.locator(".cover details.aside summary").inner_text() == "Set aside (1)"
+    assert await pg.locator(".cover details.aside summary").inner_text() == "Hidden (1)"
+    await pg.click(".licrow:has-text('Fresh cut flowers') .eye"); await pg.wait_for_timeout(800)
+    lk = (await pg.locator(".cover .lhead .lk").inner_text()).lower(); print("all hidden:", lk); assert lk == "no licence shown", lk
+    await pg.click(".cover details.aside summary"); await pg.wait_for_timeout(200)
+    await pg.click(".cover details.aside .licrow:has-text('Fresh cut flowers') .eye"); await pg.wait_for_timeout(800)
+    assert await pg.locator(".cover details.aside summary").inner_text() == "Hidden (1)"
     files = await pg.evaluate("(async()=>{const r=[]; for await (const [n] of store.dir.entries()) r.push(n); return r.sort()})()"); print("folder:", files); assert len([f for f in files if not f.endswith('.json') and not f.endswith('.txt')]) == 2
     await pg.reload(); await pg.wait_for_timeout(500)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); await store.useDir(await root.getDirectoryHandle('AIC-DC licences')); store.me='U'; store.safety={confirmed_on:'2026-12-10',by:'U'}; HOME=true; draw();}"""); await pg.wait_for_timeout(600)
-    assert await pg.locator(".cover details.aside summary").inner_text() == "Set aside (1)"
+    assert await pg.locator(".cover details.aside summary").inner_text() == "Hidden (1)"
     await pg.click(".cover details.aside summary"); await pg.wait_for_timeout(200)
     await pg.click(".cover details.aside .licrow .eye"); await pg.wait_for_timeout(800)
     lk = (await pg.locator(".cover .lhead .lk").inner_text()).lower(); print("after put back:", lk); assert lk == "2 licences" and await pg.locator(".cover details.aside").count() == 0
