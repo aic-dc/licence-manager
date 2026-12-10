@@ -539,3 +539,25 @@ body.atstart .wrap{max-width:none}
 @media (max-width:60rem){.cover.ctop{padding-top:40px}}
 .cover.ctop .cin>:not(.tiles){max-width:min(570px,calc(100% - 390px))}
 @media (max-width:60rem){.cover.ctop .cin>:not(.tiles){max-width:none}}
+
+.rail li.grp{font-family:var(--sans);font-weight:600;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#7a7a76;margin:1rem 0 .3rem .7rem}
+.rail li button{display:flex;align-items:center;gap:.6rem;border-left:3px solid transparent;border-radius:0 8px 8px 0;padding-left:.6rem}
+.rail .n,.rail .n.two,.rail li.opt .n,.rail li.done .n,.rail li button[aria-current=step] .n,.rail li.done button[aria-current=step] .n,.rail li.blocked button .n,.rail li.blocked button[aria-current=step] .n{width:1rem;min-width:1rem;height:auto;border:0;border-radius:0;background:none;padding:0;font-family:var(--sans);font-size:.9rem;font-weight:600;letter-spacing:0;text-align:center;color:#2f7d4f;box-shadow:none}
+.rail li.blocked .n,.rail li.blocked button[aria-current=step] .n{color:var(--warn)}
+.rail li.done .n::after,.rail li button[aria-current=step] .n::before,.rail .n.pulse::after{content:none;display:none;animation:none}
+.rail li.done button{color:#5a5a58}
+.rail li button[aria-current=step]{background:#fff;box-shadow:none;border-left-color:var(--az);color:#181816;font-weight:600}
+.rail li button:disabled{color:#a9a9a4}
+.rail li .rh{margin-left:auto;font-size:.76rem;font-weight:400;color:#8a8a85}
+
+.appbar .brand{display:inline-flex;align-items:center;gap:9px}.appbar .brand .bhome{flex:none;margin-top:-1px}
+.cover .ccorner .cbrowsers{font-size:13px;color:#5a5a58}
+
+.rail .n,.rail .n.two,.rail li.opt .n,.rail li.done .n,.rail li button[aria-current=step] .n,.rail li.done button[aria-current=step] .n,.rail li.blocked button .n,.rail li.blocked button[aria-current=step] .n{position:relative;width:13px;min-width:13px;height:13px;box-sizing:border-box;border:1.4px solid #9a9a95;border-radius:3px;background:none;font-size:9px;line-height:10px;font-weight:700;color:#fff;margin:0 .1rem 0 .05rem}
+.rail li.done .n,.rail li.done button[aria-current=step] .n{background:#2f7d4f;border-color:#2f7d4f}
+.rail li.done .n::after{content:"";display:block;position:absolute;left:3.2px;top:.6px;width:3.5px;height:7px;border:solid #fff;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);background:none}
+.rail li button[aria-current=step] .n{border-color:var(--az);border-width:1.8px}
+.rail li.opt .n{border-style:dashed}
+.rail li button:disabled .n{border-color:#d3d3ce}
+.rail li.blocked .n,.rail li.blocked button[aria-current=step] .n{background:var(--warn);border-color:var(--warn);color:#fff;text-align:center}
+.rail.issued #steps .n{display:none}

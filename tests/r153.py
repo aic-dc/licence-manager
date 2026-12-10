@@ -1,0 +1,26 @@
+import asyncio, os
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})
+    errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
+    assert await pg.evaluate("[...document.querySelector('.cover .ccorner').children].map(x=>x.textContent.trim())[1]") == "Works in Chrome or Edge, on a computer."
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('F',{create:true}); await store.useDir(a); store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw();}""")
+    await pg.wait_for_timeout(400); await pg.click("text=Start a new licence"); await pg.wait_for_timeout(500)
+    marks = await pg.evaluate("[...document.querySelectorAll('#steps .n')].map(x=>x.textContent)"); print("marks:", marks)
+    assert all(m in ("", "✓", "!") for m in marks), marks
+    assert await pg.locator("#steps li.mode").count() == 0
+    assert await pg.locator(".todo-top .bar").count() == 0
+    assert await pg.locator("#steps .rh", has_text="optional").count() == 1
+    assert await pg.locator("#steps .rh", has_text="after signing").count() == 2
+    br = await pg.evaluate("(()=>{const b=document.querySelector('#steps .n');const r=getComputedStyle(b);return [r.borderRadius,r.width,r.height]})()"); print("n box:", br); assert br == ["3px","13px","13px"], br
+    assert await pg.locator("#brand svg.bhome").count() == 1
+    await pg.click("#brand"); await pg.wait_for_timeout(400); assert await pg.evaluate("HOME") is True
+    print("errors:", errs); assert not errs, errs
+    print("r153 PASS")
+    await b.close()
+asyncio.run(main())
