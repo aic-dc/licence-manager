@@ -14,6 +14,10 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('F',{create:true}); await store.useDir(a); store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw();}""")
     await pg.wait_for_timeout(400); t2 = await pg.evaluate("document.querySelector('.ctitle').getBoundingClientRect().top-document.querySelector('.cover').getBoundingClientRect().top"); print("title top:", t1, t2); assert t1 == t2, (t1, t2)
     assert await pg.evaluate("(()=>{const i=document.querySelector('.cover .chome').getBoundingClientRect(),c=document.querySelector('.cover').getBoundingClientRect();return i.left-c.left<40&&i.top-c.top<40})()")
+    await pg.click(".cover .chome"); await pg.wait_for_timeout(500)
+    st = await pg.evaluate("[store.kind, [...document.querySelectorAll('.cover .tiles .tile .tn')].map(x=>x.textContent), document.querySelectorAll('.cover .fhead').length]"); print("after home:", st); assert st == [None, ["F", "A new folder"], 0], st
+    await pg.click(".cover .tiles .tile[title='Open “F”']"); await pg.wait_for_timeout(500); assert await pg.evaluate("store.kind") == "folder"
+    await pg.evaluate("store.me='T'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw()"); await pg.wait_for_timeout(400)
     await pg.click("text=Start a new licence"); await pg.wait_for_timeout(500)
     marks = await pg.evaluate("[...document.querySelectorAll('#steps .n')].map(x=>x.textContent)"); print("marks:", marks)
     assert all(m in ("", "✓", "!") for m in marks), marks
