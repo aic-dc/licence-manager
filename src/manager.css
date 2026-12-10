@@ -561,3 +561,15 @@ body.atstart .wrap{max-width:none}
 .rail li button:disabled .n{border-color:#d3d3ce}
 .rail li.blocked .n,.rail li.blocked button[aria-current=step] .n{background:var(--warn);border-color:var(--warn);color:#fff;text-align:center}
 .rail.issued #steps .n{display:none}
+
+.cover{justify-content:flex-start}
+
+.paint{background-position:0 0!important;background-size:100% auto!important}
+.app{position:relative}
+.app>.paintc{position:absolute;left:0;right:0;top:0;height:640px;z-index:0;pointer-events:none;border-radius:12px 12px 0 0;background:0 0/100% auto no-repeat;
+  -webkit-mask-image:radial-gradient(circle at 100% 0,#000 0 150px,transparent 280px);mask-image:radial-gradient(circle at 100% 0,#000 0 150px,transparent 280px)}
+.app>.appbar,.app>main,.app>.paint{position:relative;z-index:1}.app>.rail{z-index:1}
+.app>main{background:transparent}
+body.atstart .app>.paintc{display:none}
+@media (max-width:74.9rem){.app>.paintc{display:none}}
+@media (min-width:75rem){body:not(.atstart) #view>h1,body:not(.atstart) #view>p.lead,body:not(.atstart) #view>.secline{max-width:calc(100% - 180px)}}
