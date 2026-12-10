@@ -23,6 +23,7 @@ async def main():
     left = await pg.evaluate("[document.querySelectorAll('.openghost').length, getComputedStyle(document.querySelector('.app main')).opacity, document.querySelector('.app main').className]"); print("after:", left); assert left == [0, "1", ""], left
     assert (await pg.inner_text("#view h1")).strip() == "Identifying the Deployment"
     head = (await pg.inner_text("#lichead .lt")).strip(); print("head:", head); assert head == "Fresh cut flowers", head
+    fs = await pg.evaluate("(()=>{const a=getComputedStyle(document.querySelector('#lichead .lt')), b=getComputedStyle(document.querySelector('#view h1')), c=getComputedStyle(document.querySelector('.appbar .apphere')); return [parseFloat(a.fontSize) > parseFloat(b.fontSize) + 6, b.fontFamily === c.fontFamily, a.fontFamily !== b.fontFamily]})()"); print("step title quieter, in the sans:", fs); assert fs == [True, True, True], fs
     await pg.click("#brand"); await pg.wait_for_timeout(600); assert await pg.evaluate("document.getElementById('lichead').hidden")
     print("errors:", errs); assert not errs, errs
     print("enter PASS")
