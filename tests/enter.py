@@ -18,9 +18,9 @@ async def main():
     await pg.wait_for_timeout(1200); assert (await pg.inner_text("#lichead .lt")).strip() == "Fresh cut flowers"
     await pg.wait_for_timeout(900); await pg.click("#brand"); await pg.wait_for_timeout(600)
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(80)
-    g = await pg.evaluate("[...document.querySelectorAll('.openghost')].map(x=>x.textContent)"); print("opening:", g); assert g == ["Fresh cut flowers"], g
+    g = await pg.evaluate("[document.querySelectorAll('.openghost').length, [...document.querySelectorAll('.flytitle')].map(x=>x.textContent)]"); print("opening:", g); assert g == [1, ["Fresh cut flowers"]], g
     await pg.wait_for_timeout(1000)
-    left = await pg.evaluate("[document.querySelectorAll('.openghost').length, getComputedStyle(document.querySelector('.app main')).opacity, document.querySelector('.app main').className]"); print("after:", left); assert left == [0, "1", ""], left
+    left = await pg.evaluate("[document.querySelectorAll('.openghost,.flytitle').length, getComputedStyle(document.querySelector('.app main')).opacity, document.querySelector('.app main').className]"); print("after:", left); assert left == [0, "1", ""], left
     assert (await pg.inner_text("#view h1")).strip() == "Identifying the Deployment"
     head = (await pg.inner_text("#lichead .lt")).strip(); print("head:", head); assert head == "Fresh cut flowers", head
     fs = await pg.evaluate("(()=>{const a=getComputedStyle(document.querySelector('#lichead .lt')), b=getComputedStyle(document.querySelector('#view h1')), c=getComputedStyle(document.querySelector('.appbar .apphere')); return [parseFloat(a.fontSize) > parseFloat(b.fontSize) + 6, b.fontFamily === c.fontFamily, a.fontFamily !== b.fontFamily]})()"); print("step title quieter, in the sans:", fs); assert fs == [True, True, True], fs

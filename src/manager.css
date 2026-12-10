@@ -690,7 +690,7 @@ body.atstart .app>.paintc{display:none}
 body:not(.atstart) #view h1:not(.ctitle){font-family:var(--sans);font-weight:500;font-size:clamp(1.15rem,1.7vw,1.3rem);line-height:1.3;color:#2a2a28;letter-spacing:0;margin:.1rem 0 .35rem}
 body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size:15.5px;line-height:1.45;color:#5a5a58}
 .flytitle{position:fixed;z-index:61;pointer-events:none;margin:0;transform-origin:0 0;white-space:normal}
-.flytitle.go{transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.flytitle.go{transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .45s ease}
 @media (max-width:60rem){#lichead .lt{max-width:none}}
 
 #lichead:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 170px;column-gap:16px;align-items:center}

@@ -502,19 +502,23 @@ let FLY = null;
 async function openWithCard(el, title, isNew, go) { const app = document.querySelector(".app"); if (!el || !app || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return go();
   const r = el.getBoundingClientRect(), a = app.getBoundingClientRect(), top = Math.max(a.top, 0), bot = Math.min(a.bottom, innerHeight); if (!a.width || bot - top < 80) return go();
   const at = (x, y, w, hh) => "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + hh + "px";
-  const ghost = h("div", {class: "openghost" + (isNew ? " newg" : ""), "aria-hidden": "true"}, h("span", {class: "og-t"}, title)); ghost.style.cssText = at(r.left, r.top, r.width, r.height); document.body.append(ghost);
+
+  const ct = el.querySelector(".lt"), from = ct ? {r: ct.getBoundingClientRect(), cs: getComputedStyle(ct), t: ct.textContent} : null;
+  const ghost = h("div", {class: "openghost" + (isNew ? " newg" : ""), "aria-hidden": "true"}); ghost.style.cssText = at(r.left, r.top, r.width, r.height); document.body.append(ghost);
+  let t1 = null; if (from) { t1 = h("div", {class: "flytitle", "aria-hidden": "true"}, from.t); t1.style.cssText = "left:" + from.r.left + "px;top:" + from.r.top + "px;white-space:nowrap;font-family:" + from.cs.fontFamily + ";font-size:" + from.cs.fontSize + ";line-height:" + from.cs.lineHeight + ";font-weight:" + from.cs.fontWeight + ";color:" + from.cs.color; document.body.append(t1); }
   el.style.visibility = "hidden"; const cov = document.querySelector(".cover"); if (cov) cov.classList.add("leaving");
   await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
   ghost.classList.add("grow"); ghost.style.cssText = at(a.left, top, a.width, bot - top) + ";border-radius:" + getComputedStyle(app).borderTopLeftRadius;
   await new Promise(res => setTimeout(res, 430));
-  try { await go(); } finally { el.style.visibility = ""; if (cov) cov.classList.remove("leaving"); flyTitle(ghost.querySelector(".og-t")); ghost.classList.add("done"); setTimeout(() => ghost.remove(), 400); } }
+  try { await go(); } finally { el.style.visibility = ""; if (cov) cov.classList.remove("leaving"); flyTitle(t1, from); ghost.classList.add("done"); setTimeout(() => ghost.remove(), 400); } }
 
-function flyTitle(from) { const real = document.querySelector("#lichead .lt"); if (!from || !real) return; const a = from.getBoundingClientRect(), b = real.getBoundingClientRect(); if (!b.width || !a.height) return;
-  const cs = getComputedStyle(real), k = a.height / b.height, fly = h("div", {class: "flytitle", "aria-hidden": "true"}, real.textContent);
-  fly.style.cssText = "left:" + b.left + "px;top:" + b.top + "px;width:" + b.width + "px;font-family:" + cs.fontFamily + ";font-size:" + cs.fontSize + ";line-height:" + cs.lineHeight + ";font-weight:" + cs.fontWeight + ";color:" + cs.color + ";letter-spacing:" + cs.letterSpacing + ";transform:translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px) scale(" + k + ")";
-  from.style.opacity = "0"; real.style.visibility = "hidden"; document.body.append(fly);
-  requestAnimationFrame(() => requestAnimationFrame(() => { fly.classList.add("go"); fly.style.transform = "none"; }));
-  setTimeout(() => { real.style.visibility = ""; fly.remove(); }, 520); }
+function flyTitle(t1, from) { const real = document.querySelector("#lichead .lt"); if (!t1) return; if (!real || !from) { t1.remove(); return; } const b = real.getBoundingClientRect(); if (!b.width) { t1.remove(); return; }
+  const cs = getComputedStyle(real), k = parseFloat(from.cs.fontSize) / parseFloat(cs.fontSize), dx = from.r.left - b.left, dy = from.r.top - b.top;
+  const t2 = h("div", {class: "flytitle", "aria-hidden": "true"}, real.textContent);
+  t2.style.cssText = "left:" + b.left + "px;top:" + b.top + "px;width:" + b.width + "px;opacity:0;font-family:" + cs.fontFamily + ";font-size:" + cs.fontSize + ";line-height:" + cs.lineHeight + ";font-weight:" + cs.fontWeight + ";color:" + cs.color + ";transform:translate(" + dx + "px," + dy + "px) scale(" + k + ")";
+  real.style.visibility = "hidden"; document.body.append(t2);
+  requestAnimationFrame(() => requestAnimationFrame(() => { t1.classList.add("go"); t2.classList.add("go"); t1.style.transform = "translate(" + (-dx) + "px," + (-dy) + "px) scale(" + (1 / k) + ")"; t1.style.opacity = "0"; t2.style.transform = "none"; t2.style.opacity = "1"; }));
+  setTimeout(() => { real.style.visibility = ""; t1.remove(); t2.remove(); }, 520); }
 function flyIn(v) { const from = FLY; FLY = null; const to = v.querySelector(".fopen"), art = v.querySelector(".fopen .fosvg"); if (!from || !to || !art || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; const r = art.getBoundingClientRect(); if (!r.width) return;
   const ghost = h("div", {class: "flyghost", "aria-hidden": "true"}); ghost.style.cssText = "left:" + from.left + "px;top:" + from.top + "px;width:" + from.width + "px;height:" + from.height + "px"; document.body.append(ghost); to.style.opacity = "0";
   requestAnimationFrame(() => requestAnimationFrame(() => { ghost.style.cssText += ";left:" + r.left + "px;top:" + (r.top + 14) + "px;width:" + r.width + "px;height:" + (r.height - 14) + "px;opacity:.0"; to.style.transition = "opacity .25s ease .3s"; to.style.opacity = "1"; }));
