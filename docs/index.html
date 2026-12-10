@@ -823,6 +823,20 @@ body.atstart .app>.paintc{display:none}
 .cover .chome:hover{color:#a51308;background:rgba(211,25,10,.06)}.cover .chome:focus-visible{outline:2px solid var(--az);outline-offset:2px}
 @media (max-width:60rem){.cover,.cover.ctop{padding-top:24px}.cover .chome{position:static;order:0;align-self:flex-start;margin:0 0 10px -6px}}
 
+.cover .clist .licrow{position:relative}
+.cover .clist .licrow>.lic{width:100%}
+.cover .clist .licrow .eye{position:absolute;top:10px;right:10px;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:6px;background:none;color:#8a8a86;cursor:pointer}
+.cover .clist .licrow .eye:hover{color:var(--az);background:#f4f8fd}.cover .clist .licrow .eye:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+.cover details.aside{margin-top:6px}
+.cover details.aside>summary{list-style:none;cursor:pointer;font-family:var(--sans);font-size:13px;letter-spacing:.06em;color:#6a6a66;padding:6px 2px}
+.cover details.aside>summary::-webkit-details-marker{display:none}.cover details.aside>summary::before{content:"\25B8";display:inline-block;margin-right:8px;transition:transform .15s}
+.cover details.aside[open]>summary::before{transform:rotate(90deg)}
+.cover details.aside .clist{margin-top:8px}
+.cover .clist .lic.lic-aside{box-shadow:none!important;border-color:#E2E2DC!important;background:#FBFBF9!important}
+.cover .clist .lic.lic-aside .lt{font-weight:400;color:#5a5a58}
+
+@media (min-width:60.01rem){.cover .disc{top:200px;bottom:auto}}
+
 </style>
 </head>
 <body>
@@ -1756,12 +1770,24 @@ async function drawHome(v) {
   otherFolders().then(list2 => R(others, list2.map(r => h("div", {class: "fo"}, h("button", {type: "button", class: "fi", role: "menuitem", title: "Open “" + r.name + "”", onclick: () => { close(); switchTo(r); }}, h("span", {class: "ck"}), h("span", {class: "fn"}, r.name)), h("button", {type: "button", class: "x", title: "Forget this folder here (nothing in it is touched)", "aria-label": "Forget “" + r.name + "” here", onclick: async () => { await forgetFolder(r); draw(); }}, "×")))));
   const imp = h("label", {class: "qa"}, "Import licences", h("input", {type: "file", multiple: true, accept: ".json,application/json,.zip", hidden: true, onchange: async ev => { const fs = [...ev.target.files]; ev.target.value = ""; for (const f of fs) await bringIn(f); }}));
   const exp = h("button", {type: "button", class: "qa", title: store.lastCopy ? "Last exported " + nice(store.lastCopy) : "Every licence here, in one file to keep elsewhere", onclick: () => copyEverything()}, "Export all");
+  const aside = list.filter(setAsideOf), live = list.filter(o => !setAsideOf(o));
   const nw = h("button", {type: "button", class: "lic newlic", onclick: () => newLicence()}, h("span", {class: "plus", "aria-hidden": "true"}, "+"), list.length ? h("span", {class: "lt"}, "Start a new licence") : h("span", {class: "nlt"}, h("span", {class: "lt"}, "Start a new licence"), h("span", {class: "ls"}, "Start the first one: the Manager will guide you through the steps.")));
   coverShell(v, h("div", {class: "fhead"}, h("span", {class: "fico", "aria-hidden": "true"}), h("div", {class: "fht"}, h("span", {class: "fk2"}, "Your licences in"), h("span", {class: "fname", title: store.dir.name}, store.dir.name), h("span", {class: "fsafe" + (warn || !safeOK(store.safety) ? " no" : "")}, safe, h("a", {href: "#", onclick: ev => { ev.preventDefault(); HOME = true; drawSafety(v); }}, warn ? "Check it now" : "Check again"))), sw),
-    h("div", {class: "lhead"}, h("span", {class: "lk"}, list.length ? list.length + (list.length === 1 ? " licence" : " licences") : "No licence here yet"), h("span", {class: "la"}, imp, list.length ? [h("span", {class: "sep", "aria-hidden": "true"}, "·"), exp] : null)),
-    h("div", {class: "clist"}, nw, list.map(o => { const st = stateOf(o); return h("button", {type: "button", class: "lic", onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : ""))); })));
+    h("div", {class: "lhead"}, h("span", {class: "lk"}, live.length ? live.length + (live.length === 1 ? " licence" : " licences") : list.length ? "No licence in use" : "No licence here yet"), h("span", {class: "la"}, imp, list.length ? [h("span", {class: "sep", "aria-hidden": "true"}, "·"), exp] : null)),
+    h("div", {class: "clist"}, nw, live.map(o => licCard(o, v)), aside.length ? h("details", {class: "aside"}, h("summary", {}, "Set aside (" + aside.length + ")"), h("div", {class: "clist"}, aside.map(o => licCard(o, v, true)))) : null));
   v.querySelector(".cover").classList.add("ctop");
 }
+
+const isDraft = o => !(o.mode === "issued" || o.published || (o.decl && o.decl.confirmed) || o.ended || o.transferred);
+const setAsideOf = o => !!(o.ended || o.transferred || (isDraft(o) && o.setAside));
+const EYE_OFF = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/><path d="M3.5 3.5l13 13"/></svg>';
+const EYE_ON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg>';
+const svgEl = src => { const t = document.createElement("span"); t.innerHTML = src; return t.firstChild; };
+async function markAside(o, on) { try { const full = await store.load(o.id); if (on) full.setAside = today(); else delete full.setAside; await store.save(full); toast(on ? "“" + stateOf(full).title + "” is set aside, at the foot of the list." : "“" + stateOf(full).title + "” is back in the list."); } catch (e) { toast("That licence could not be changed just now."); } HOME = true; draw(); }
+function licCard(o, v, inAside) { const st = stateOf(o), draft = isDraft(o);
+  const card = h("button", {type: "button", class: "lic" + (inAside ? " lic-aside" : ""), onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : "")));
+  const eye = draft && !o.ended && !o.transferred ? h("button", {type: "button", class: "eye", title: inAside ? "Put this draft back in the list" : "Set this draft aside, at the foot of the list (nothing is deleted)", "aria-label": (inAside ? "Put back “" : "Set aside “") + st.title + "”", onclick: ev => { ev.stopPropagation(); markAside(o, !inAside); }}, svgEl(inAside ? EYE_ON : EYE_OFF)) : null;
+  return h("div", {class: "licrow"}, card, eye); }
 function folderLine(v) {
   if (!store.safety) return h("p", {class: "card warncard small", style: "margin-top:2rem"}, "Nobody has confirmed yet that “" + store.dir.name + "” is kept safe. ", h("a", {href: "#", onclick: ev => { ev.preventDefault(); drawSafety(v); }}, "Check it now"), ".");
   return null; }
@@ -1836,7 +1862,7 @@ const shortT = x => x.id.startsWith("prep-") || x.id.startsWith("rec-") ? NAMES[
 function drawRail() { drawRail0(); drawFold(); }
 
 function licSwitch(st0) { const list = h("div", {class: "lsl"}, h("p", {class: "none"}, "Reading the folder…")); const det = h("details", {class: "licname lsw", ontoggle: async () => { if (!det.open) return; const off = e2 => { if (!det.contains(e2.target)) { det.open = false; document.removeEventListener("mousedown", off); } }; document.addEventListener("mousedown", off);
-    let all = []; try { all = store.kind === "folder" ? await store.list() : []; } catch (e) {} R(list, all.length ? all.map(o => { const so = stateOf(o), cur = o.id === S.id; return h("button", {type: "button", class: "lsi" + (cur ? " cur" : ""), "aria-current": cur ? "true" : null, onclick: async () => { det.open = false; if (cur) return; await saveNow(); await openLicence(o.id); }}, h("span", {class: "ck", "aria-hidden": "true"}, cur ? "\u2713" : ""), h("span", {class: "lst"}, so.title), h("span", {class: "lss"}, [so.who, so.status].filter(Boolean).join(" \u00B7 "))); }) : h("p", {class: "none"}, "No other licence here yet.")); },
+    let all = []; try { all = store.kind === "folder" ? await store.list() : []; } catch (e) {} all = [...all.filter(o => !setAsideOf(o)), ...all.filter(setAsideOf)];   R(list, all.length ? all.map(o => { const so = stateOf(o), cur = o.id === S.id; return h("button", {type: "button", class: "lsi" + (cur ? " cur" : ""), "aria-current": cur ? "true" : null, onclick: async () => { det.open = false; if (cur) return; await saveNow(); await openLicence(o.id); }}, h("span", {class: "ck", "aria-hidden": "true"}, cur ? "\u2713" : ""), h("span", {class: "lst"}, so.title), h("span", {class: "lss"}, [so.who, setAsideOf(o) && !o.ended && !o.transferred ? "Set aside" : so.status].filter(Boolean).join(" \u00B7 "))); }) : h("p", {class: "none"}, "No other licence here yet.")); },
     onkeydown: ev => { if (ev.key === "Escape") { det.open = false; det.querySelector("summary").focus(); } }},
   h("summary", {title: "Your licences in this folder"}, h("span", {class: "lt"}, st0.title), st0.who && h("span", {class: "lw"}, st0.who), h("span", {class: "lar", "aria-hidden": "true"}, "\u25BE")),
   h("div", {class: "lsp", role: "menu"}, h("p", {class: "fk"}, "Licences in this folder"), list, h("hr"), h("button", {type: "button", class: "lsi add", onclick: async () => { det.open = false; await saveNow(); newLicence(); }}, h("span", {class: "ck", "aria-hidden": "true"}, "+"), h("span", {class: "lst"}, "Start a new licence"))));
