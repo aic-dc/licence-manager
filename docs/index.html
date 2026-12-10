@@ -583,7 +583,7 @@ aside.corner.ask .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 
 .term{text-decoration:underline dotted;text-underline-offset:.18em;cursor:help}.term:focus-visible{outline:2px solid var(--az);outline-offset:1px}
 .termdef{color:var(--muted);font-size:.92em}
-dl.helpwords dt{font-weight:600;margin-top:.6rem}dl.helpwords dd{margin:.1rem 0 0 0}
+
 .dupname p{margin:.3rem 0 0}.browsers{margin-top:.4rem}
 .card.diffs .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.card.diffs .seg button{padding:.45rem .7rem;font-size:.86rem;line-height:1.35}
 .scan .bar .wrongfile{background:none;border:0;color:var(--warn,#a4461b);text-decoration:underline;cursor:pointer;font:inherit;font-size:.8rem;padding:0}
@@ -676,15 +676,33 @@ body.atstart .wrap{max-width:none}
 .cover .ccorner{position:absolute;left:32px;bottom:26px;z-index:1;display:flex;align-items:center;gap:20px;font-family:var(--sans);font-size:14.5px}
 .cover .cver{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3a3a38;padding:4px 12px;border:1px solid #181816;border-radius:999px;background:rgba(255,255,255,.85)}
 
-.cover .cfrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-family:var(--sans);font-size:15px;color:#5a5a58}
-.cover .cfm{min-width:0;max-width:100%}
-.cover .fmenu{margin:0;font-family:var(--sans);font-size:15px}
-.cover .fmenu summary{height:40px;padding:0 12px;border-color:#DCDCD6;border-radius:8px;background:#fff;max-width:420px;box-sizing:border-box}
-.cover .fmenu summary::before{content:"";flex:none;width:18px;height:13px;border:1.5px solid var(--az);border-top-width:3.5px;border-radius:2px;box-sizing:border-box}
-.cover .fmenu summary .fl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cover .fmenu .fpop{right:auto;width:min(380px,calc(100vw - 48px))}
+.cover .fhead{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #E2E2DC;border-radius:10px;background:#fbfbf8;box-sizing:border-box;margin-top:6px}
+.cover .fhead .fico{flex:none;width:30px;height:22px;border:2px solid var(--az);border-top-width:5px;border-radius:3px;box-sizing:border-box}
+.cover .fhead .fht{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.cover .fhead .fk2,.cover .lhead .lk{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
+.cover .fhead .fname{font-family:var(--sans);font-size:17px;color:#181816;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover .fhead .fsafe{font-family:var(--sans);font-size:13px;color:#5a5a58}.cover .fhead .fsafe.no{color:var(--warn)}.cover .fhead .fsafe a{color:#185fa5}
+.cover .fsw{position:relative;flex:none;font-family:var(--sans);font-size:14px}
+.cover .fsw>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #DCDCD6;border-radius:8px;background:#fff;color:#185fa5}
+.cover .fsw>summary::-webkit-details-marker{display:none}.cover .fsw>summary::after{content:"\25BE";font-size:11px}
+.cover .fsw[open]>summary{border-color:var(--az);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+.cover .fswp{position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(360px,calc(100vw - 48px));background:#fff;border:1px solid #E2E2DC;border-radius:8px;box-shadow:0 10px 30px rgba(24,24,22,.12);padding:8px 0;font-size:15px}
+.cover .fswp .fk{margin:2px 14px 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
+.cover .fswp .fi{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;width:100%;background:none;border:0;padding:8px 14px;text-align:left;cursor:pointer;font:inherit;color:#181816;box-sizing:border-box}
+.cover .fswp button.fi:hover{background:#f4f8fd}.cover .fswp .fi .ck{width:14px;color:var(--az);flex:none}
+.cover .fswp .fi .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover .fswp .fi .fs2{flex-basis:100%;padding-left:24px;font-size:12.5px;color:#8a8a86}
+.cover .fswp .fi.cur{font-weight:600;cursor:default}.cover .fswp .fi.add{color:var(--az)}
+.cover .fswp .fo{display:flex;align-items:center}.cover .fswp .fo .fi{flex:1;min-width:0}.cover .fswp .fo .x{background:none;border:0;color:#8a8a86;font-size:17px;padding:6px 14px;cursor:pointer}.cover .fswp .fo .x:hover{color:var(--warn)}
+.cover .fswp hr{border:0;border-top:1px solid #ECECE8;margin:6px 0}
+.cover .lhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 -6px;font-family:var(--sans);font-size:14px}
+.cover .lhead .la{display:flex;gap:10px}.cover .lhead .sep{color:#bdbdb6}
+.cover .qa{background:none;border:0;padding:0;cursor:pointer;color:#185fa5;font:inherit}.cover .qa:hover{text-decoration:underline}
 .cover .clist{display:flex;flex-direction:column;gap:12px}
 .cover .clist .lic{margin:0;background:#fff}
+.cover .lic.newlic{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px;background:#f4f8fd;border:1.5px dashed rgba(24,95,165,.45);min-height:60px}
+.cover .lic.newlic:hover,.cover .lic.newlic:focus-visible{background:#e6f0fa;border-style:solid}
+.cover .lic.newlic .plus{font-size:26px;line-height:1;font-weight:300;color:var(--az)}.cover .lic.newlic .lt{color:var(--az)}
 .cover-credit{max-width:560px;margin:8px 12px 0 auto;text-align:right}
 @media (max-width:60rem){
  :root{--gut:18px}
@@ -708,6 +726,17 @@ body.atstart .wrap{max-width:none}
  body.atstart .pagefoot{display:none}
 }
 @media print{header.top,.paint,.sitefoot{display:none!important}}
+
+.thirdq{display:grid;gap:0;border:1px solid var(--hair);border-radius:.4rem;margin:.5rem 0;overflow:hidden}.thirdq .choice{margin:0;border:0;border-radius:0}.thirdq .choice.alt{border-top:1px dashed var(--hair);background:#fbfbf8;font-size:.95em}
+
+.envl{display:inline-block;width:15px;height:11px;margin-right:6px;vertical-align:-1px;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 11'%3E%3Crect x='.75' y='.75' width='13.5' height='9.5' rx='1.5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M1.2 1.4 7.5 6.2 13.8 1.4' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 11'%3E%3Crect x='.75' y='.75' width='13.5' height='9.5' rx='1.5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M1.2 1.4 7.5 6.2 13.8 1.4' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.cflink.mailhelp::after{content:none}
+
+.cover.ctop{justify-content:flex-start;padding-top:96px}
+.cover .lic.newlic .nlt{display:flex;flex-direction:column;gap:2px}.cover .lic.newlic .nlt .ls{font-size:.86rem;color:#4a6a8a}
+@media (max-width:60rem){.cover.ctop{padding-top:40px}}
+.cover.ctop .cin>:not(.tiles){max-width:min(570px,calc(100% - 390px))}
+@media (max-width:60rem){.cover.ctop .cin>:not(.tiles){max-width:none}}
 
 </style>
 </head>
@@ -1568,16 +1597,28 @@ async function switchTo(r) { try { const ok = (await r.handle.queryPermission({m
 async function forgetFolder(r) { let list = []; try { list = (await idb.get("kv", "recent")) || []; } catch (e) {} const keep = []; for (const x of list) { try { if (!(await x.handle.isSameEntry(r.handle))) keep.push(x); } catch (e) {} } await idb.set("kv", "recent", keep); drawRail(); }
 
 const SAFE_FILE = "folder-check.json";
+
+const safeText = sf => { const by = ", as " + (sf.by || "someone") + " said on " + nice(sf.confirmed_on) + ". ";
+  if (sf.on_shared_drive === undefined) return (sf.more_than_one_person_can_open_it === false ? "Reached by one person only" + (sf.backed_up_by_the_person ? ", with a backup kept" : ", with no backup recorded") : "Reached by others in the organization") + by;
+  return [sf.on_shared_drive ? "On a shared drive" : "Not on a shared drive", sf.backed_up ? "backed up" : "no backup recorded", sf.more_than_one_person_can_open_it ? "more than one person can open it" : sf.works_alone ? "one person, working alone" : "who can open it not answered"].join(", ") + by; };
+const safeOK = sf => !!sf && (sf.on_shared_drive === undefined || (sf.on_shared_drive && sf.backed_up && (sf.more_than_one_person_can_open_it || sf.works_alone)));
 async function readSafety() { try { return JSON.parse(await (await (await store.dir.getFileHandle(SAFE_FILE)).getFile()).text()); } catch (e) { return null; } }
 
-function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   const a = {who: null, backup: false}; drawFolderMenu(); v.className = "wrap";
+function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   const a = {shared: false, backup: false, who: null}; drawFolderMenu(); v.className = "wrap";
   const me = h("input", {type: "text", id: "me-in", value: store.me, autocomplete: "name", oninput: ev => { store.me = ev.target.value.trim(); idb.set("kv", "me", store.me).catch(() => {}); paint(); }});
   const out = h("div"), go = h("button", {type: "button", class: "btn", disabled: true}, nameOnly ? "Go on" : "Use this folder");
-  const paint = () => { go.disabled = !store.me || (!nameOnly && !a.who); R(out, !nameOnly && a.who === "me" ? h("div", {class: "card warncard"}, h("p", {style: "margin:0"}, "If this computer is lost, the licence's working file is lost with it. Keep a backup."), h("label", {class: "tick", style: "margin-top:.5rem"}, h("input", {type: "checkbox", checked: a.backup, onchange: ev => { a.backup = ev.target.checked; }}), "I keep a backup")) : null); };
-  go.onclick = async () => { if (!store.me) return; if (!nameOnly) { const rec = {confirmed_on: today(), by: store.me, folder: store.dir.name, who_else_can_reach_it: a.who === "others" ? "others in the organization" : "only me", more_than_one_person_can_open_it: a.who === "others", backed_up_by_the_person: a.who === "me" ? a.backup : undefined}; try { const f = await store.dir.getFileHandle(SAFE_FILE, {create: true}), w = await f.createWritable(); await w.write(JSON.stringify(rec, null, 1)); await w.close(); } catch (e) {} store.safety = rec; } draw(); };
-  const pick = (val, text) => h("label", {class: "choice slim"}, h("input", {type: "radio", name: "whoelse", onchange: () => { a.who = val; paint(); }}), h("span", {}, text));
-  R(v, h("div", {class: "kicker"}, "The folder “" + store.dir.name + "”"), h("h1", {}, nameOnly ? "Who is working here?" : "Who else can reach this folder?"),
-    nameOnly ? h("p", {class: "lead"}, "Your name is asked once in this browser, and every save in this folder carries it, so that the record shows who changed what.") : [h("p", {class: "lead"}, "Answer for the folder as it is today. Your answer is kept in the folder, with your name."), pick("others", "Others in my organization"), pick("me", "Only me"), out],
+  const sharedT = h("span", {});
+  const paint = () => { go.disabled = !store.me; if (nameOnly) return;
+    R(sharedT, a.who === "me" ? "It is on a shared or cloud drive, not only on this computer" : "It is on the organization's shared drive, not on one person's computer");
+    const miss = [!a.shared && "it is not on a shared drive", !a.backup && "it has no backup", !a.who && "nobody else can open it"].filter(Boolean);
+    R(out, miss.length ? h("div", {class: "card warncard"}, h("p", {style: "margin:0"}, a.who === "me" && !a.backup ? "If this computer is lost, the licence's working file is lost with it. Keep a backup." : "Not yet safe: " + miss.join(", ") + ". Move the folder to a place where it is, then answer again.")) : null); };
+  go.onclick = async () => { if (!store.me) return; if (!nameOnly) { const rec = {confirmed_on: today(), by: store.me, folder: store.dir.name, on_shared_drive: a.shared, backed_up: a.backup, more_than_one_person_can_open_it: a.who === "others", works_alone: a.who === "me", who_else_can_reach_it: a.who === "others" ? "others in the organization" : a.who === "me" ? "only me" : "not answered", backed_up_by_the_person: a.who === "me" ? a.backup : undefined}; try { const f = await store.dir.getFileHandle(SAFE_FILE, {create: true}), w = await f.createWritable(); await w.write(JSON.stringify(rec, null, 1)); await w.close(); } catch (e) {} store.safety = rec; } draw(); };
+  const tick = (key, label) => h("label", {class: "choice slim"}, h("input", {type: "checkbox", onchange: ev => { a[key] = ev.target.checked; paint(); }}), label);
+  const third = val => h("input", {type: "checkbox", name: "whoopen", onchange: ev => { a.who = ev.target.checked ? val : null; document.querySelectorAll("input[name=whoopen]").forEach(x => { if (x !== ev.target) x.checked = false; }); paint(); }});
+  R(v, h("div", {class: "kicker"}, "The folder “" + store.dir.name + "”"), h("h1", {}, nameOnly ? "Who is working here?" : "Is this folder safe?"),
+    nameOnly ? h("p", {class: "lead"}, "Your name is asked once in this browser, and every save in this folder carries it, so that the record shows who changed what.") : [h("p", {class: "lead"}, "Tick only what is true of this folder today. If any of the three is not, move the folder to a place where it is. Your answers are kept in the folder, with your name."),
+      tick("shared", sharedT), tick("backup", h("span", {}, "It is backed up")),
+      h("div", {class: "thirdq"}, h("label", {class: "choice slim"}, third("others"), h("span", {}, "More than one person can open it")), h("label", {class: "choice slim alt"}, third("me"), h("span", {}, "Only me: I work alone, so only I can open it"))), out],
     h("div", {class: "f", style: "max-width:22rem;margin-top:1rem"}, h("label", {for: "me-in"}, "Your name"), me),
     h("div", {class: "row", style: "margin-top:1rem"}, go, !nameOnly && h("button", {type: "button", class: "btn ghost", onclick: () => choose(v)}, "Choose another folder")));
   paint(); }
@@ -1587,7 +1628,9 @@ function coverShell(v, ...body) { document.body.classList.add("atstart");
     h("div", {class: "cin"}, h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), ...body),
     h("div", {class: "ccorner"}, h("span", {class: "pill cver", title: "The Universal Terms this Manager works to"}, REL.universal_terms), ...coverLinks())  ),
     h("p", {class: "credit cover-credit"}, "Image: Robert Delaunay, ", h("i", {}, "Rythme n° 1"), ", 1938.")); }
-const coverLinks = () => [h("a", {href: "#help", class: "cflink", onclick: ev => { ev.preventDefault(); openHelp(); }}, "Help"), h("a", {href: REPO_URL, target: "_blank", rel: "noopener", class: "cflink"}, "GitHub")  ];
+
+const helpLink = cls => h("a", {class: cls + " mailhelp", href: "mailto:" + HELP_ADDRESS + "?subject=" + encodeURIComponent("Help with the AIC-DC Licence Manager"), title: "Write to the Working Group at " + HELP_ADDRESS}, h("span", {class: "envl", "aria-hidden": "true"}), "Help");
+const coverLinks = () => [helpLink("cflink"), h("a", {href: REPO_URL, target: "_blank", rel: "noopener", class: "cflink"}, "GitHub")  ];
 function drawStart(v) {
   const bad = [!CAN.folder && NO_FOLDER, !CAN.store && "This window forgets everything when it closes. Open the page in an ordinary window, not a private one.", !CAN.pdf && "This browser cannot read PDF files. Use a current Chrome or Edge."].filter(Boolean);
   const grid = h("div", {class: "tiles"}), lead = h("p", {class: "lead"}, "Prepare, issue and keep an AIC-DC licence. It runs in your browser and saves everything to a folder you choose, best one on a shared drive that is backed up.");
@@ -1608,12 +1651,24 @@ async function drawHome(v) {
   if (!store.kind) { if (store.pending) return coverShell(v, h("p", {class: "lead"}, "Your licences are in the folder “" + store.pending.name + "”."), h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: async () => { try { await store.regrant(); } catch (e) {} await followHash(); draw(); }}, "Open my folder"), h("p", {class: "small muted"}, "For your safety the browser asks again, once in each visit.")), (() => { const box = h("div"); otherFolders().then(list => { const rest = []; (async () => { for (const r of list) { try { if (!(await r.handle.isSameEntry(store.pending))) rest.push(r); } catch (e) {} } R(box, rest.length ? [h("p", {class: "small muted"}, "Or open another folder used here:"), h("div", {class: "row"}, rest.map(r => h("button", {type: "button", class: "btn quiet", onclick: () => switchTo(r)}, r.name)))] : null); })(); }); return box; })(), h("div", {class: "cfolds"}, h("a", {href: "#", class: "cflink", onclick: ev => { ev.preventDefault(); store.pending = null; draw(); }}, "Use another folder"))); return drawStart(v); }
   let list = []; try { list = await store.list(); } catch (e) { toast("The folder could not be read."); }
   if (!HOME) return;
-  const fm = h("div", {class: "cfm"}); drawFolderMenu(fm);
-  coverShell(v, h("div", {class: "cfrow"}, h("span", {class: "cfk"}, "Your licences in"), fm),
-    !list.length && h("p", {class: "lead"}, "No licence here yet. Start the first one: the Manager will guide you through the steps."),
-    h("div", {class: "firstgo"}, h("button", {type: "button", class: "btn big", onclick: () => newLicence()}, "Start a new licence")),
-    list.length ? h("div", {class: "clist"}, list.map(o => { const st = stateOf(o); return h("button", {type: "button", class: "lic", onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : ""))); })) : null,
-    folderLine(v));
+
+  const warn = !store.safety, close = () => { sw.open = false; };
+  const safe = warn ? "Not yet checked as kept safe. " : safeText(store.safety);
+  const others = h("div");
+  const sw = h("details", {class: "fsw", ontoggle: () => { if (sw.open) { const off = e2 => { if (!sw.contains(e2.target)) { sw.open = false; document.removeEventListener("mousedown", off); } }; document.addEventListener("mousedown", off); } }, onkeydown: ev => { if (ev.key === "Escape") { sw.open = false; sw.querySelector("summary").focus(); } }},
+    h("summary", {title: "Open another folder, add one, or close this one"}, "Switch"),
+    h("div", {class: "fswp", role: "menu"}, h("p", {class: "fk"}, "Folders used here"),
+      h("div", {class: "fi cur", role: "menuitem", "aria-current": "true"}, h("span", {class: "ck"}, "✓"), h("span", {class: "fn"}, store.dir.name)), others,
+      h("button", {type: "button", class: "fi add", role: "menuitem", onclick: () => { close(); choose(v); }}, h("span", {class: "ck"}, "+"), h("span", {class: "fn"}, "Add another folder…")),
+      h("hr"), h("button", {type: "button", class: "fi", role: "menuitem", onclick: () => { close(); closeFolder(); }}, h("span", {class: "ck"}), h("span", {class: "fn"}, "Close this folder"), h("span", {class: "fs2"}, "Back to the start; nothing in it changes"))));
+  otherFolders().then(list2 => R(others, list2.map(r => h("div", {class: "fo"}, h("button", {type: "button", class: "fi", role: "menuitem", title: "Open “" + r.name + "”", onclick: () => { close(); switchTo(r); }}, h("span", {class: "ck"}), h("span", {class: "fn"}, r.name)), h("button", {type: "button", class: "x", title: "Forget this folder here (nothing in it is touched)", "aria-label": "Forget “" + r.name + "” here", onclick: async () => { await forgetFolder(r); draw(); }}, "×")))));
+  const imp = h("label", {class: "qa"}, "Import licences", h("input", {type: "file", multiple: true, accept: ".json,application/json,.zip", hidden: true, onchange: async ev => { const fs = [...ev.target.files]; ev.target.value = ""; for (const f of fs) await bringIn(f); }}));
+  const exp = h("button", {type: "button", class: "qa", title: store.lastCopy ? "Last exported " + nice(store.lastCopy) : "Every licence here, in one file to keep elsewhere", onclick: () => copyEverything()}, "Export all");
+  const nw = h("button", {type: "button", class: "lic newlic", onclick: () => newLicence()}, h("span", {class: "plus", "aria-hidden": "true"}, "+"), list.length ? h("span", {class: "lt"}, "Start a new licence") : h("span", {class: "nlt"}, h("span", {class: "lt"}, "Start a new licence"), h("span", {class: "ls"}, "Start the first one: the Manager will guide you through the steps.")));
+  coverShell(v, h("div", {class: "fhead"}, h("span", {class: "fico", "aria-hidden": "true"}), h("div", {class: "fht"}, h("span", {class: "fk2"}, "Your licences in"), h("span", {class: "fname", title: store.dir.name}, store.dir.name), h("span", {class: "fsafe" + (warn || !safeOK(store.safety) ? " no" : "")}, safe, h("a", {href: "#", onclick: ev => { ev.preventDefault(); HOME = true; drawSafety(v); }}, warn ? "Check it now" : "Check again"))), sw),
+    h("div", {class: "lhead"}, h("span", {class: "lk"}, list.length ? list.length + (list.length === 1 ? " licence" : " licences") : "No licence here yet"), h("span", {class: "la"}, imp, list.length ? [h("span", {class: "sep", "aria-hidden": "true"}, "·"), exp] : null)),
+    h("div", {class: "clist"}, nw, list.map(o => { const st = stateOf(o); return h("button", {type: "button", class: "lic", onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : ""))); })));
+  v.querySelector(".cover").classList.add("ctop");
 }
 function folderLine(v) {
   if (!store.safety) return h("p", {class: "card warncard small", style: "margin-top:2rem"}, "Nobody has confirmed yet that “" + store.dir.name + "” is kept safe. ", h("a", {href: "#", onclick: ev => { ev.preventDefault(); drawSafety(v); }}, "Check it now"), ".");
@@ -1626,7 +1681,7 @@ function drawFolderMenu(at) { const m = at || document.getElementById("fmenu"); 
     h("summary", {title: "The folder open now: " + store.dir.name}, h("span", {class: "fl"}, store.dir.name), warn && h("span", {class: "dot", title: "Not yet confirmed as kept safe"})),
     h("div", {class: "fpop"}, h("div", {class: "fm", role: "menu"},
       h("div", {class: "fh"}, h("p", {class: "fk"}, "The folder open now"), h("p", {class: "fn"}, store.dir.name),
-        h("p", {class: "fs " + (warn ? "no" : "ok")}, warn ? "Not yet checked. " : (store.safety.more_than_one_person_can_open_it === false ? "Reached by one person only" + (store.safety.backed_up_by_the_person ? ", with a backup kept" : ", with no backup recorded") : "Reached by others in the organization") + ", as " + (store.safety.by || "someone") + " said on " + nice(store.safety.confirmed_on) + ". ", h("button", {type: "button", class: "lk", onclick: () => { close(); HOME = true; drawRail(); drawSafety(v); }}, warn ? "Check it now" : "Check again"))),
+        h("p", {class: "fs " + (warn ? "no" : "ok")}, warn ? "Not yet checked. " : safeText(store.safety), h("button", {type: "button", class: "lk", onclick: () => { close(); HOME = true; drawRail(); drawSafety(v); }}, warn ? "Check it now" : "Check again"))),
       h("div", {class: "fg"}, h("label", {class: "mi in"}, h("span", {class: "mt"}, "Import licences"), h("span", {class: "ms"}, "From a copy saved earlier, or a hand-over package"), h("input", {type: "file", multiple: true, accept: ".json,application/json,.zip", hidden: true, onchange: async ev => { close(); const fs = [...ev.target.files]; ev.target.value = ""; for (const f of fs) await bringIn(f); }})),
         item("Export all licences", store.lastCopy ? "Last exported " + nice(store.lastCopy) : "Every licence here, in one file to keep elsewhere", () => copyEverything(), "out")),
       h("div", {class: "fg"}, item("Close this folder", "Back to the start; nothing in it changes", () => closeFolder(), "shut"))),
@@ -2239,16 +2294,9 @@ function draw0() { window._paintBal = null; const v = document.getElementById("v
 
 const HELP_ADDRESS = "wg@aic-dc.net";
 
-      const REPO_URL = "https://github.com/aic-dc/licence-manager"; const MADE_SAY = "Free and open source under the Apache License 2.0, published by the AI Commons DC Working Group. Developed by Claude models (Anthropic): Claude Opus 5.5."; const madeLine = cls => h("p", {class: cls}, MADE_SAY + " ", h("a", {href: REPO_URL, target: "_blank", rel: "noopener"}, "Source code and licence")); const STATUS_SAY = "An evaluation build for the draft Standard v0.9: the Clauses are not yet released, and a licence should not be issued on it."; const SELF_SAY = "The Licence Manager is one way of preparing and keeping an AIC-DC licence. What you sign is what binds you: the signed declaration governs over anything shown here. Using this tool is no approval of your licence by anyone.";
+      const REPO_URL = "https://github.com/aic-dc/licence-manager"; const MADE_SAY = "Free and open source under the Apache License 2.0, published by the AI Commons DC Working Group. Developed by Claude models (Anthropic): Claude Opus 5.5."; const madeLine = cls => h("p", {class: cls}, MADE_SAY + " ", h("a", {href: REPO_URL, target: "_blank", rel: "noopener"}, "Source code and licence")); const STATUS_SAY = "Pre-release: the tool follows the working draft of the Standard (v0.9). The Clauses are not yet released, so do not issue a licence with it yet.";   const SELF_SAY = "The Licence Manager is one way of preparing and keeping an AIC-DC licence. What you sign is what binds you: the signed declaration governs over anything shown here. Using this tool is no approval of your licence by anyone.";
 
 const TERMS = {"Open Envelope": "The product at the highest level offered to anyone, open to every Person free of charge, with its volume the only limit a Deployer may set (Access).", "Interaction Pack": "The record of a Recipient's interactions with the product, provided to that Recipient (Openness, O.8.1).", "Beneficiary Population": "Every natural person resident in the Selected Area; residence is the only criterion (Value).", "Selected Area": "The area the Value Profile serves: every Area selected under V.2.3.", "Burdened Environment": "The place a Burden reaches, as far as the evidence shows its effect - the whole Earth where that is the planet (Sustainability).", "Burdened Party": "A party whose life, health, livelihood or property depends on a Burdened Environment, and any natural entity there that its law makes a legal person (Sustainability)."};
-const HELP_WORDS = [["Profile", "One of six modules a Deployment may commit to: Reciprocity, Sustainability, Openness, Governance, Access, and Value."], ["Commitment", "A Profile you take on for your own Deployment: it binds you (UT.2.13)."], ["Requirement", "A Profile you require of your Upstream Suppliers or of the Downstream Operators building on your product: it is carried by a term in your agreement with them (UT.2.14)."], ["Parameter", "A value the Deployment Declaration states for a Profile, such as a rate; the Module sets its minimum."], ["The Deployment Declaration", "The document the Deployer signs. Signing it issues the licence; it is published within three days."], ...Object.entries(TERMS).map(([k, v]) => [k.charAt(0) + k.slice(1).toLowerCase(), v])];
-function openHelp() { const old = document.getElementById("helpbox"); if (old) old.remove(); const close = () => { const t = document.getElementById("helpbox"); if (t) t.remove(); };
-  document.body.append(h("div", {id: "helpbox", class: "todo", role: "dialog", "aria-label": "Help", onclick: ev => { if (ev.target.id === "helpbox") close(); }}, h("div", {class: "todo-in"}, h("div", {class: "row", style: "justify-content:space-between;align-items:baseline"}, h("h2", {}, "Help"), h("button", {type: "button", class: "btn quiet", onclick: close}, "Close")),
-    h("h3", {}, "What the tool is"), h("p", {class: "small"}, "The Licence Manager prepares an AIC-DC licence for a Deployment, keeps the licence and its records in a folder you choose, and builds the licence page you publish. It runs in your browser: nothing you enter is sent anywhere."), h("p", {class: "small"}, SELF_SAY), madeLine("small"), h("p", {class: "small"}, "How a licence is adopted: ", stdLink("5", "the Standard, Chapter 5")),
-    h("h3", {}, "The steps"), h("p", {class: "small"}, "Adopting the licence: identify the Deployment, list its agreements, choose your Commitments and Requirements, prepare each Commitment, place each Requirement in your agreements, note what the law limits, then take the Deployment Declaration for signing, bring it back signed, and publish. Managing the licence: what falls due, the records of each year, and the events that change it. Each step names the section of the Standard it follows; the list of what is still to do opens from the top of the steps."),
-    h("h3", {}, "The words"), h("dl", {class: "small helpwords"}, HELP_WORDS.flatMap(([w, d]) => [h("dt", {}, w), h("dd", {}, d)])),
-    h("p", {class: "small", style: "margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.8rem"}, "A question this page does not answer: write to the Working Group at ", h("a", {href: "mailto:" + HELP_ADDRESS + "?subject=" + encodeURIComponent("Help with the AIC-DC Licence Manager")}, HELP_ADDRESS), ", from your own mail program.")))); }
 
 const TERM_RE = new RegExp("\\b(" + Object.keys(TERMS).map(k => k.replace(" ", "\\s")).join("|") + ")(s|es)?\\b", "g");
 function glossTerms(root) { if (!root) return; const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => (TERM_RE.lastIndex = 0, true) && n.parentElement && !n.parentElement.closest("input, textarea, select, option, button, a, .term, .termdef, script, style, [contenteditable]") && TERM_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT}), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
@@ -2261,7 +2309,7 @@ const vocabSchema = (sc, ctx) => { if (!sc || typeof sc !== "object") return; fo
 { const D = SCHEMAS.deployment.properties, T = {supply_agreements: "The list of Carrying Documents", ai_capabilities: "The Component Map", evoked_parties: "The record of Evoked Parties", requirements_received: "The record of Requirements received", financial_year_closes: "The Year of Operation: the close of the financial year"}; for (const k in T) if (D[k]) D[k].title = T[k]; }
   { const yp = (((SCHEMAS.S.properties.years || {}).items || {}).properties) || {}; for (const k of ["burdens", "recoveries"]) { const ip = yp[k] && yp[k].items && yp[k].items.properties; if (ip && ip.environment) ip.environment.title = "Burdened Environment"; } const cw = SCHEMAS.O.properties.code_and_weights; if (cw && cw.items.properties.capability) cw.items.properties.capability.title = "AI Capability"; const as = SCHEMAS.V.properties.areas_selected; if (as && as.items.properties.the_test) as.items.properties.the_test.title = "Qualifying Area (V.1.3)";  const bl = SCHEMAS.S.properties.baselines; if (bl && bl.items.properties.environment) bl.items.properties.environment.title = "Burdened Environment"; const sp = (SCHEMAS.deployment.properties.ai_capabilities || {}).items; if (sp && sp.properties.supplier) sp.properties.supplier.title = "Upstream Supplier"; const capT = sc => { if (!sc || typeof sc !== "object") return; if (sc.properties) for (const k in sc.properties) { if (k === "capability" && !sc.properties[k].title) sc.properties[k].title = "AI Capability"; capT(sc.properties[k]); } if (sc.items) capT(sc.items); }; for (const k in SCHEMAS) capT(SCHEMAS[k]); }
 for (const k in SCHEMAS) vocabSchema(SCHEMAS[k], k);
-const MANAGER_VERSION = "2026-12-02", BUILT_ON = {UT: REL.universal_terms, ...REL.modules};   document.querySelector(".rail .foot").append(h("a", {class: "help", href: "#help", title: "What the tool is, its steps and its words", onclick: ev => { ev.preventDefault(); openHelp(); }}, "Help"), h("div", {class: "saved", title: "Built on the clauses as published on " + REL.built_on + ": Universal Terms " + BUILT_ON.UT + ", " + LETTERS.map(l => NAMES[l] + " " + BUILT_ON[l]).join(", ")}, "Universal Terms " + BUILT_ON.UT + " \u00B7 version of " + nice(MANAGER_VERSION)));
+const MANAGER_VERSION = "2026-12-02", BUILT_ON = {UT: REL.universal_terms, ...REL.modules};   document.querySelector(".rail .foot").append(helpLink("help"), h("div", {class: "saved", title: "Built on the clauses as published on " + REL.built_on + ": Universal Terms " + BUILT_ON.UT + ", " + LETTERS.map(l => NAMES[l] + " " + BUILT_ON[l]).join(", ")}, "Universal Terms " + BUILT_ON.UT + " \u00B7 version of " + nice(MANAGER_VERSION)));
 document.getElementById("home").onclick = () => goHome(); document.getElementById("brand").onclick = () => goHome();
 document.getElementById("host").append(h("img", {src: WORDMARK, alt: "AI Commons"})); document.getElementById("paint").style.backgroundImage = "url(" + STRIP_IMG + ")"; document.documentElement.style.setProperty("--mini", "url(" + MINI_IMG + ")"); document.getElementById("mark").replaceWith(h("img", {src: MARK, alt: ""}));
 R(document.getElementById("countries"), COUNTRIES.map(c => h("option", {value: c})));

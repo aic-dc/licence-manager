@@ -21,6 +21,6 @@ async def main():
     print("145 deliverable left:", await E("document.getElementById('view').textContent.match(/deliverable/gi)"))
     print("143 examples:", await E("document.querySelectorAll('#view details.more li').length"))
     print("143 not published:", "Meter readings" not in await E("JSON.stringify(record())"), "Meter readings" not in await E("pageHTML(record(), S.look||{}, null, {})"))
-    await E("openHelp()"); await pg.wait_for_timeout(100); print("144 help:", await E("[...document.querySelectorAll('#helpbox p')].some(p=>/no approval of your licence/.test(p.textContent))"))
+    print("144 help (10 December 2026: Help writes to the Working Group):", await E("document.querySelector('.rail .foot a.mailhelp').getAttribute('href').slice(0,21)"))
     print(errs); await b.close()
 asyncio.run(main())

@@ -13,7 +13,7 @@ async def main():
     print("126 q:", await E("document.querySelector('#view h1').textContent"), await pg.get_by_role("button", name="Use this folder").is_disabled())
     await pg.get_by_label("Only me").check(); await pg.wait_for_timeout(100)
     print("126 only me:", await E("document.querySelector('#view .warncard p').textContent"))
-    await pg.get_by_label("I keep a backup").check(); await pg.fill("#me-in","Amara"); await pg.get_by_role("button", name="Use this folder").click(); await pg.wait_for_timeout(400)
+    await pg.get_by_label("It is on a shared or cloud drive").check(); await pg.get_by_label("It is backed up").check(); await pg.fill("#me-in","Amara"); print("126 safe once ticked:", await E("document.querySelector('#view .warncard')===null")); await pg.get_by_role("button", name="Use this folder").click(); await pg.wait_for_timeout(400)
     print("126 rec:", await E("JSON.stringify(store.safety)"), await E("document.querySelector('#view h1').textContent"))
     await E("store.me=''; draw()"); await pg.wait_for_timeout(200); print("127 name asked:", await E("document.querySelector('#view h1').textContent"))
     await pg.fill("#me-in","Bo"); await pg.get_by_role("button", name="Go on").click(); await pg.wait_for_timeout(300)
@@ -48,8 +48,8 @@ async def main():
     html=await E("pageHTML(record(), S.look||{}, null, {draft:true})")
     i=html.find("declaration-signed.pdf"); print("133 ctx:", html[max(0,i-300):i+60].replace("\n"," ")) if i>=0 else None
     print("133 draft:", "Draft - not issued" in html, "Applied from" in html, "declaration-signed.pdf" in html, "once obtained" in html)
-    await E("openHelp()"); await pg.wait_for_timeout(100); print("136 help:", await E("document.querySelector('#helpbox h2').textContent + ' | ' + document.querySelectorAll('#helpbox dt').length"))
-    await E("document.getElementById('helpbox').remove(); ensureP('S').core=true; goId('prep-S')"); await pg.wait_for_timeout(400)
+    print("136 help (10 December 2026: Help writes to the Working Group):", await E("document.querySelector('.rail .foot a.mailhelp').textContent"))
+    await E("ensureP('S').core=true; goId('prep-S')"); await pg.wait_for_timeout(400)
     print("136 q:", await E("[...document.querySelectorAll('.f.yn label')].map(l=>l.textContent).filter(t=>/particular place/.test(t)).length"), "terms:", await E("document.querySelectorAll('.term').length"), await E("(()=>{const t=document.body.innerText.match(/Burdened Environment|Selected Area|Open Envelope/g); return t&&t.length})()"))
     for st in ["prep-A","prep-V","prep-O"]:
       await E(f"ensureP('O').core=true; goId('{st}')"); await pg.wait_for_timeout(400)
