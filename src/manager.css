@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE. */
+/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE. */
 
 .secline{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--faint);margin:.2rem 0 1.2rem}
 .rail li.mode{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--az);padding:.2rem .6rem .5rem}
@@ -413,10 +413,7 @@ a.clref,a.stdref{color:#185fa5;text-decoration:underline dotted;text-underline-o
 a.clref:hover,a.stdref:hover{color:#0c4480;text-decoration-style:solid}
 
 header.top{display:block;height:auto;max-width:var(--col);margin:0 auto;padding:28px var(--gut) 0;background:none;border:0;box-sizing:border-box}
-/* The top line is aic-dc.net's (legal-effect.css .top/.tl/.lockup/.aic): the DC mark 28px beside "AIC Deployment
-   Commitments" in the sans at 19px, the AI Commons wordmark 38px high, 22px down to the rule. The same structure too: the
-   button and the lockup grouped (.tl), the wordmark apart, spread by space-between; where the line is too narrow it wraps
-   and the wordmark takes its own line, at the left. */
+
 header.top .topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-bottom:22px;border-bottom:1px solid #E8E8E4}
 header.top .tl{display:flex;align-items:center;gap:14px;min-width:0}
 header.top .site{gap:10px;min-height:44px;font-family:var(--sans);font-size:19px;color:#181816}
@@ -466,6 +463,7 @@ body.atstart .wrap{max-width:none}
 .cover .csub{font-family:var(--sans);font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#181816}
 .cover h1.ctitle{font-family:var(--sans);font-weight:400;font-size:64px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--verm);margin:0}
 .cover .lead{font-size:19px;line-height:1.55;color:#3a3a38;margin:6px 0 0}
+.cover .cdeck{margin:12px 0 0;color:#5a5a58;max-width:34rem}
 .cover .firstgo{display:flex;align-items:center;gap:18px;margin-top:8px}.cover .firstgo .btn.big{height:52px;padding:0 28px;font-size:18px;white-space:nowrap;width:auto;flex:none}.cover .firstgo p{margin:0}
 
 .cover .tiles{margin-top:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px}

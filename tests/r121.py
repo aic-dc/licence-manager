@@ -6,7 +6,7 @@ PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
 ok = True
 for z in ["/tmp/pkg.zip", "/tmp/pkg2.zip"]:
     d = z[:-4] + "-x"; shutil.rmtree(d, ignore_errors=True); zipfile.ZipFile(z).extractall(d)
-    r = subprocess.run([sys.executable, "validate_published.py", d], capture_output=True, text=True); print(z, r.stdout.strip().replace("\n", " | ")); ok = ok and r.returncode == 0
+    r = subprocess.run([sys.executable, "validate_published.py", d], cwd=_os.path.join(_T, "..", "src"), capture_output=True, text=True); print(z, r.stdout.strip().replace("\n", " | ")); ok = ok and r.returncode == 0
 async def m():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))

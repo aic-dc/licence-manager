@@ -2,7 +2,7 @@
 <html lang="en">
 <!--
   AIC-DC Licence Manager
-  Copyright 2026 AI Commons DCWG
+  Copyright 2026 AI Commons DC Working Group
   Developed by Claude models (Anthropic): Claude Opus 5.5.
 
   Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
@@ -198,7 +198,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:1re
 @media (max-width:60rem){.site{font-size:1rem}.host img{height:1.15rem}main{padding-top:1.4rem}.rail .brand{margin-bottom:.7rem}}
 .dcm-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;background:rgba(255,255,255,.7);border:1px solid #C9C9C4;border-radius:8px;cursor:pointer}.dcm-btn:focus-visible,.dcm-panel a:focus-visible{outline:2px solid #185fa5;outline-offset:2px}.dcm-panel{position:absolute;left:0;top:calc(100% + 8px);z-index:50;width:340px;max-width:calc(100vw - 40px);background:#fff;border:1px solid #E8E8E4;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:10px 0 12px;display:flex;flex-direction:column;font-family:"AICDC Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0}.dcm-panel[hidden]{display:none}.dcm-panel a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;text-decoration:none;font-size:17px;color:#181816}.dcm-panel a:hover{color:#185fa5}.dcm-panel a[aria-current="page"]{color:#185fa5;font-weight:600}.dcm-panel .dcm-home{font-size:16px}.dcm-sep{margin:6px 0;border-top:1px solid #E8E8E4}.dcm-wrap{position:relative;display:inline-flex}
 .dcf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin:72px 0 0;padding:24px 0 0;border-top:1px solid #E8E8E4;font-family:"AICDC Sans",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none;color:#5A5A58}.dcf-cr{color:#181816}.dcf a{color:inherit;text-decoration:none}.dcf a:hover{color:#185FA5}.dcf a:focus-visible{outline:2px solid #185fa5;outline-offset:2px}
-/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE. */
+/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE. */
 
 .secline{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--faint);margin:.2rem 0 1.2rem}
 .rail li.mode{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;color:var(--az);padding:.2rem .6rem .5rem}
@@ -613,10 +613,7 @@ a.clref,a.stdref{color:#185fa5;text-decoration:underline dotted;text-underline-o
 a.clref:hover,a.stdref:hover{color:#0c4480;text-decoration-style:solid}
 
 header.top{display:block;height:auto;max-width:var(--col);margin:0 auto;padding:28px var(--gut) 0;background:none;border:0;box-sizing:border-box}
-/* The top line is aic-dc.net's (legal-effect.css .top/.tl/.lockup/.aic): the DC mark 28px beside "AIC Deployment
-   Commitments" in the sans at 19px, the AI Commons wordmark 38px high, 22px down to the rule. The same structure too: the
-   button and the lockup grouped (.tl), the wordmark apart, spread by space-between; where the line is too narrow it wraps
-   and the wordmark takes its own line, at the left. */
+
 header.top .topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-bottom:22px;border-bottom:1px solid #E8E8E4}
 header.top .tl{display:flex;align-items:center;gap:14px;min-width:0}
 header.top .site{gap:10px;min-height:44px;font-family:var(--sans);font-size:19px;color:#181816}
@@ -666,6 +663,7 @@ body.atstart .wrap{max-width:none}
 .cover .csub{font-family:var(--sans);font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#181816}
 .cover h1.ctitle{font-family:var(--sans);font-weight:400;font-size:64px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--verm);margin:0}
 .cover .lead{font-size:19px;line-height:1.55;color:#3a3a38;margin:6px 0 0}
+.cover .cdeck{margin:12px 0 0;color:#5a5a58;max-width:34rem}
 .cover .firstgo{display:flex;align-items:center;gap:18px;margin-top:8px}.cover .firstgo .btn.big{height:52px;padding:0 28px;font-size:18px;white-space:nowrap;width:auto;flex:none}.cover .firstgo p{margin:0}
 
 .cover .tiles{margin-top:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px}
@@ -1173,7 +1171,7 @@ function drawDecl(v) {
   refresh();
 }
 
-/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE. */
+/* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE. */
 const UNNAMED = "A licence not yet named";
 
 const RUNNING = {deployment: ["declarations", "notices", "judgments"], R: ["proposals_voted", "collective_recognitions", "quarters", "corrections", "yearly_reports", "certifications"], S: ["years", "certifications"], O: ["incidents", "incident_reports", "questions", "complaints", "certifications"], G: ["charter_amendments", "convenings", "selections", "requests_of_the_managing_organ", "decisions", "assessments", "inclusion_appeals", "certifications"], A: ["years", "certifications"], V: ["years", "distribution_reports", "certifications"]};
@@ -1580,7 +1578,7 @@ function drawStart(v) {
   document.body.classList.add("atstart");
   const fold = (name, ...kids) => h("details", {class: "cfold"}, h("summary", {}, name), ...kids);
   R(v, h("div", {class: "cover"}, h("div", {class: "disc", "aria-hidden": "true", style: "background-image:url(" + COVER_IMG + ")"}), h("span", {class: "apphere coverhere"}, "Works on this computer: nothing is sent anywhere")  , h("div", {class: "cin"},
-    h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), lead,
+    h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), lead, h("p", {class: "small cdeck"}, "Still deciding whether to adopt? The workshop ", h("a", {href: "https://decks.aic-dc.net/chapter-5-1/", target: "_blank", rel: "noopener"}, h("i", {}, "Should we adopt an AIC-DC licence?")), " takes a team through that decision.")  ,
     bad.length ? h("div", {class: "card warncard"}, bad.map(x => h("p", {style: "margin:.2rem 0"}, x))) : null,
     CAN.folder && grid,
     CAN.folder && store.legacy ? h("p", {class: "small muted"}, store.legacy + (store.legacy === 1 ? " licence kept in this browser by an earlier version moves" : " licences kept in this browser by an earlier version move") + " into the folder you choose.") : null,
@@ -1906,7 +1904,7 @@ function drawDeclare(v) { const e = S.decl.entries, WORDT = "application/vnd.ope
     h("div", {class: "card"}, h("h3", {}, "Show the drafts to an outside reader"), h("p", {class: "small muted"}, "Before the licence is issued, the records can be shown to the auditor who will assure them, or to another outside reader. This opens the licence page as it stands, marked as a draft, ready to print or save as a PDF."), h("button", {type: "button", class: "btn ghost", onclick: () => printPage(true)}, "Print the drafts for a reader")),
       h("div", {class: "card"}, h("label", {class: "tick"}, h("input", {type: "checkbox", checked: !!S.dissolutionProvided, onchange: ev => { S.dissolutionProvided = ev.target.checked || undefined; remember(); }}), "Your founding documents, or a contract, provide for who makes the closing record and publishes the last records if the Deployer is dissolved (UT.12.4).")),
     h("div", {class: "confirm"}, ch("Take it for signing", "UT.3.2, UT.0.2"), h("p", {class: "small", style: "margin-top:0"}, D220 + " So sign once everything above is in place."), signCount().n ? h("p", {class: "small", style: "color:var(--warn)"}, "Do not sign yet: " + signCount().n + (signCount().n === 1 ? " thing must" : " things must") + " stand first, and the three days start at signature. The form can be downloaded for reading meanwhile.") : null, signCount().m ? h("p", {class: "small muted"}, signCount().m + (signCount().m === 1 ? " thing falls" : " things fall") + " due after issue; they are no reason not to sign.") : null, h("div", {class: "row"}, h("button", {type: "button", class: "btn", onclick: () => { download(nm() + " - for signing.docx", declDocx(prune(e) || {}), WORDT); S.prepared = true; remember(); draw(); toast("The Deployment Declaration is in your downloads, as a Word file."); }}, "Download the Deployment Declaration for signing (Word)"), h("button", {type: "button", class: "btn quiet", onclick: () => { download("AIC-DC Licence - Deployment Declaration - blank.docx", declDocx(null), WORDT); toast("The blank form is in your downloads."); }}, "The blank form, to fill by hand")),
-      h("p", {class: "small muted"}, "Have it signed in the form your law requires for a binding declaration. If you are unsure which, ask a lawyer. Scan every signed page into one PDF and bring it to the next step."),
+      h("p", {class: "small muted"}, "Have it signed in the form your law requires for a binding declaration. For what your law asks of the signing, see the provisional guide ", h("a", {href: "https://aic-dc.net/legal-effect/", target: "_blank", rel: "noopener"}, h("i", {}, "The legal effect of the AIC-DC licence across jurisdictions")), ". If you are unsure, ask a lawyer. Scan every signed page into one PDF and bring it to the next step."),
 
       h("label", {class: "tick", style: "margin-top:.6rem"}, h("input", {type: "checkbox", checked: !!S.sentForSigning, onchange: ev => { if (ev.target.checked) S.sentForSigning = today(); else delete S.sentForSigning; remember(); draw(); }}), "I have sent it for signing")), navRow("Next: Sign")); }
 function drawScanStep(v) { R(v, h("div", {class: "kicker"}, "Adopting the licence · Issuing"), h("h1", {}, "Bring the Deployment Declaration back, signed"), h("p", {class: "lead"}, "Upload one PDF scan of every signed page. It is shown in full on your licence page."), secLine("issue"),

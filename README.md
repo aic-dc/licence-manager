@@ -62,4 +62,4 @@ Use the **Issues** of this repository for anything you could not do or could not
 
 ## Licence
 
-The code is under the Apache License 2.0 (`LICENSE`). The Published Forms are under UT.17.11 of the AIC-DC Clauses, the fonts under their own licences, and no right is granted in the AIC-DC marks or the AI Commons wordmark: see `NOTICE` and `THIRD-PARTY-NOTICES.md`.
+© AI Commons DC Working Group, 2026. The code is under the Apache License 2.0 (`LICENSE`). The Published Forms are under UT.17.11 of the AIC-DC Clauses, the fonts under their own licences, and no right is granted in the AIC-DC marks or the AI Commons wordmark: see `NOTICE` and `THIRD-PARTY-NOTICES.md`.

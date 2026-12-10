@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DCWG. See LICENSE and NOTICE.
+# SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE.
 """Assembles the setup page: one file, working without a connection. Schemas, parameter names, floors, versions and layers are read
 from the files the forms are built from; nothing is typed into the page. Usage: python3 build_tool.py <forms folder> <out.html>"""
 import json, sys, base64, os
