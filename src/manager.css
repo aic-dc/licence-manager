@@ -635,3 +635,18 @@ body.atstart .app>.paintc{display:none}
 .cover .clist .lic.lic-aside .lt{font-weight:400;color:#5a5a58}
 
 @media (min-width:60.01rem){.cover .disc{top:200px;bottom:auto}}
+
+.cover .tiles{row-gap:26px;margin-top:18px}
+.cover .tile:not(.new){position:relative;overflow:visible;border:1.2px solid #B9C9DA;background:#F6F9FC;border-radius:0 10px 10px 10px;box-shadow:0 1px 2px rgba(24,24,22,.05),0 6px 14px rgba(24,24,22,.05)}
+.cover .tile:not(.new)::before{content:"";position:absolute;left:-1.2px;top:-15px;width:46%;height:15px;background:#F6F9FC;border:1.2px solid #B9C9DA;border-bottom:0;border-radius:8px 14px 0 0}
+.cover .tile:not(.new) .fold{display:none}
+.cover .tile:not(.new):hover,.cover .tile:not(.new):hover::before{background:#EEF4FA}
+.cover .tile.new{border-radius:0 10px 10px 10px;position:relative;overflow:visible}
+.cover .tile.new::before{content:"";position:absolute;left:-1.5px;top:-15px;width:46%;height:15px;border:1.5px dashed rgba(24,95,165,.45);border-bottom:0;border-radius:8px 14px 0 0;background:#f4f8fd}
+.cover .tile.new:hover::before{background:#e6f0fa;border-style:solid}
+.cover .fhead{display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:center;column-gap:16px;background:none;border:0;padding:0}
+.cover .fopen{display:flex;flex-direction:column;align-items:center;gap:8px}
+.flyghost{position:fixed;z-index:60;pointer-events:none;border:1.2px solid #B9C9DA;background:#F6F9FC;border-radius:0 10px 10px 10px;box-shadow:0 8px 24px rgba(24,24,22,.12);transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .2s ease .35s}
+@media (max-width:60rem){.cover .fhead{grid-template-columns:minmax(0,1fr) auto}.cover .fopen .fosvg{display:none}}
+
+@media (min-width:60.01rem){.cover .fopen{position:relative;gap:0}.cover .fopen .fsw{position:absolute;z-index:5;left:50%;top:58px;transform:translateX(-50%)}.cover .fopen .fsw>summary{height:30px;padding:0 10px;font-size:13.5px;border-color:#B9C9DA;box-shadow:0 1px 2px rgba(24,24,22,.06)}}

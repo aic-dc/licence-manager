@@ -389,13 +389,11 @@ async function leaveGone() { const r = {name: store.dir.name, handle: store.dir}
 
 const SAFE_FILE = "folder-check.json";
 
-const safeText = sf => { const by = ", as " + (sf.by || "someone") + " said on " + nice(sf.confirmed_on) + ". ";
-  if (sf.on_shared_drive === undefined) return (sf.more_than_one_person_can_open_it === false ? "Reached by one person only" + (sf.backed_up_by_the_person ? ", with a backup kept" : ", with no backup recorded") : "Reached by others in the organization") + by;
-  return [sf.on_shared_drive ? "On a shared drive" : "Not on a shared drive", sf.backed_up ? "backed up" : "no backup recorded", sf.more_than_one_person_can_open_it ? "more than one person can open it" : sf.works_alone ? "one person, working alone" : "who can open it not answered"].join(", ") + by; };
+const safeText = sf => "Checked by " + (sf.by || "someone") + " on " + nice(sf.confirmed_on) + ": " + (safeOK(sf) ? "safe" : "not yet safe") + ". ";
 const safeOK = sf => !!sf && (sf.on_shared_drive === undefined || (sf.on_shared_drive && sf.backed_up && (sf.more_than_one_person_can_open_it || sf.works_alone)));
 async function readSafety() { try { return JSON.parse(await (await (await store.dir.getFileHandle(SAFE_FILE)).getFile()).text()); } catch (e) { return null; } }
 
-function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   const a = {shared: false, backup: false, who: null}; drawFolderMenu(); v.className = "wrap";
+function drawSafety(v, nameOnly) { FLY = null;   document.body.classList.remove("atstart");   const a = {shared: false, backup: false, who: null}; drawFolderMenu(); v.className = "wrap";
   const me = h("input", {type: "text", id: "me-in", value: store.me, autocomplete: "name", oninput: ev => { store.me = ev.target.value.trim(); idb.set("kv", "me", store.me).catch(() => {}); paint(); }});
   const out = h("div"), go = h("button", {type: "button", class: "btn", disabled: true}, nameOnly ? "Go on" : "Use this folder");
   const sharedT = h("span", {});
@@ -416,7 +414,7 @@ function drawSafety(v, nameOnly) { document.body.classList.remove("atstart");   
 
 const homeSvg = () => { const t = document.createElement("span"); t.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.2 9 3l6.5 5.2"/><path d="M4.5 7v7.5h3.5v-4h2v4h3.5V7"/></svg>'; return t.firstChild; };
 function coverShell(v, ...body) { document.body.classList.add("atstart");
-  R(v, h("div", {class: "cover"}, h("div", {class: "discwrap", "aria-hidden": "true"}, h("div", {class: "disc", style: "background-image:url(" + COVER_IMG + ")"}))  , h("button", {type: "button", class: "chome", title: "Back to the choice of folder", "aria-label": "Back to the choice of folder", onclick: () => store.kind ? closeFolder() : goHome()}, homeSvg()), h("span", {class: "apphere coverhere"}, "Works on this computer: nothing is sent anywhere")  ,
+  R(v, h("div", {class: "cover"}, h("div", {class: "discwrap", "aria-hidden": "true"}, h("div", {class: "disc", style: "background-image:url(" + COVER_IMG + ")"}))  , h("button", {type: "button", class: "chome", title: "Back to the choice of folder", "aria-label": "Back to the choice of folder", onclick: () => store.kind ? closeFolder() : goHome()}, homeSvg()), h("span", {class: "apphere coverhere"}, "Works on your drive: nothing is sent anywhere")  ,
     h("div", {class: "cin"}, h("span", {class: "csub"}, "AIC-DC"), h("h1", {class: "ctitle"}, "Licence Manager"), ...body),
     h("div", {class: "ccorner"}, h("span", {class: "pill cver", title: "The Universal Terms this Manager works to"}, REL.universal_terms), h("span", {class: "cbrowsers"}, "Works in Chrome or Edge, on a computer."), ...coverLinks())    ),
     h("p", {class: "credit cover-credit"}, "Image: Robert Delaunay, ", h("i", {}, "Rythme n° 1"), ", 1938.")); }
@@ -436,7 +434,7 @@ function drawStart(v) {
     null);
   if (!CAN.folder) return; R(grid, newTile(false));
   otherFolders().then(async list0 => { const list = []; for (const r of list0) { let g = false; try { g = (await r.handle.queryPermission({mode: "readwrite"})) === "granted" && await gone(r.handle); } catch (e) {} if (g) await dropGone(r); else list.push(r); } if (store.goneAtStart) { const n = store.goneAtStart; store.goneAtStart = null; try { toast("“" + n + "” is no longer where it was: it has been deleted or moved. It is taken off the list here; if it was moved, choose it in its new place."); } catch (e) {} } if (!list.length) return; lead.textContent = "Choose your licence folder.";
-    R(grid, ...list.map(r => h("div", {class: "tile-wrap"}, h("button", {type: "button", class: "tile", title: "Open “" + r.name + "”", onclick: () => switchTo(r)}, h("span", {class: "fold"}), h("span", {class: "tn"}, r.name), r.last && h("span", {class: "ts"}, "Last opened " + nice(r.last))), h("button", {type: "button", class: "forget", title: "Forget this folder here (nothing in it is touched)", "aria-label": "Forget “" + r.name + "” here", onclick: async () => { await forgetFolder(r); drawStart(v); }}, "×"))), newTile(true)); });
+    R(grid, ...list.map(r => h("div", {class: "tile-wrap"}, h("button", {type: "button", class: "tile", title: "Open “" + r.name + "”", onclick: ev => { FLY = ev.currentTarget.getBoundingClientRect(); switchTo(r); }}, h("span", {class: "fold"}), h("span", {class: "tn"}, r.name), r.last && h("span", {class: "ts"}, "Last opened " + nice(r.last))), h("button", {type: "button", class: "forget", title: "Forget this folder here (nothing in it is touched)", "aria-label": "Forget “" + r.name + "” here", onclick: async () => { await forgetFolder(r); drawStart(v); }}, "×"))), newTile(true)); });
 }
 async function drawHome(v) {
   v.className = "wrap";
@@ -459,10 +457,11 @@ async function drawHome(v) {
   const exp = h("button", {type: "button", class: "qa", title: store.lastCopy ? "Last exported " + nice(store.lastCopy) : "Every licence here, in one file to keep elsewhere", onclick: () => copyEverything()}, "Export all");
   const aside = list.filter(setAsideOf), live = list.filter(o => !setAsideOf(o));
   const nw = h("button", {type: "button", class: "lic newlic", onclick: () => newLicence()}, h("span", {class: "plus", "aria-hidden": "true"}, "+"), list.length ? h("span", {class: "lt"}, "Start a new licence") : h("span", {class: "nlt"}, h("span", {class: "lt"}, "Start a new licence"), h("span", {class: "ls"}, "Start the first one: the Manager will guide you through the steps.")));
-  coverShell(v, h("div", {class: "fhead"}, h("span", {class: "fico", "aria-hidden": "true"}), h("div", {class: "fht"}, h("span", {class: "fk2"}, "Your licences in"), h("span", {class: "fname", title: store.dir.name}, store.dir.name), h("span", {class: "fsafe" + (warn || !safeOK(store.safety) ? " no" : "")}, safe, h("a", {href: "#", onclick: ev => { ev.preventDefault(); HOME = true; drawSafety(v); }}, warn ? "Check it now" : "Check again"))), sw),
+  coverShell(v, h("div", {class: "fhead"}, h("div", {class: "fht"}, h("span", {class: "fk2"}, "Your licences in"), h("span", {class: "fname", title: store.dir.name}, store.dir.name), h("span", {class: "fsafe" + (warn || !safeOK(store.safety) ? " no" : "")}, safe, h("a", {href: "#", onclick: ev => { ev.preventDefault(); HOME = true; drawSafety(v); }}, warn || !safeOK(store.safety) ? "Check it now" : "Check again"))), h("div", {class: "fopen"}, svgEl(OPEN_FOLDER), sw)),
     h("div", {class: "lhead"}, h("span", {class: "lk"}, live.length ? live.length + (live.length === 1 ? " licence" : " licences") : list.length ? "No licence in use" : "No licence here yet"), h("span", {class: "la"}, imp, list.length ? [h("span", {class: "sep", "aria-hidden": "true"}, "·"), exp] : null)),
     h("div", {class: "clist"}, nw, live.map(o => licCard(o, v)), aside.length ? h("details", {class: "aside"}, h("summary", {}, "Set aside (" + aside.length + ")"), h("div", {class: "clist"}, aside.map(o => licCard(o, v, true)))) : null));
   v.querySelector(".cover").classList.add("ctop");
+  flyIn(v);
 }
 
 const isDraft = o => !(o.mode === "issued" || o.published || (o.decl && o.decl.confirmed) || o.ended || o.transferred);
@@ -475,6 +474,13 @@ function licCard(o, v, inAside) { const st = stateOf(o), draft = isDraft(o);
   const card = h("button", {type: "button", class: "lic" + (inAside ? " lic-aside" : ""), onclick: () => openLicence(o.id)}, h("span", {class: "lt"}, st.title), h("span", {class: "lw"}, [st.who, st.code].filter(Boolean).join(" · ")), h("span", {class: "ls"}, st.status + (o.changed ? " · last saved " + nice(o.changed.slice(0, 10)) + (o.savedBy ? " by " + o.savedBy : "") : "")));
   const eye = draft && !o.ended && !o.transferred ? h("button", {type: "button", class: "eye", title: inAside ? "Put this draft back in the list" : "Set this draft aside, at the foot of the list (nothing is deleted)", "aria-label": (inAside ? "Put back “" : "Set aside “") + st.title + "”", onclick: ev => { ev.stopPropagation(); markAside(o, !inAside); }}, svgEl(inAside ? EYE_ON : EYE_OFF)) : null;
   return h("div", {class: "licrow"}, card, eye); }
+
+const OPEN_FOLDER = '<svg class="fosvg" viewBox="0 0 160 124" width="150" height="116" aria-hidden="true"><path d="M6 18 a6 6 0 0 1 6-6 h44 l10 10 h82 a6 6 0 0 1 6 6 v84 a6 6 0 0 1-6 6 H12 a6 6 0 0 1-6-6z" fill="#E7EFF7" stroke="#8FB0D1" stroke-width="1.4"/><rect x="30" y="20" width="84" height="66" rx="3" fill="#fff" stroke="#C9D3DD" transform="rotate(-6 72 53)"/><rect x="40" y="16" width="84" height="66" rx="3" fill="#fff" stroke="#C9D3DD" transform="rotate(4 82 49)"/><path d="M2 50 a6 6 0 0 1 6-6 h144 a6 6 0 0 1 5.8 7.4 l-14 58 a6 6 0 0 1-5.8 4.6 H12 a6 6 0 0 1-6-6z" fill="#F6F9FC" stroke="#8FB0D1" stroke-width="1.4"/></svg>';
+let FLY = null;
+function flyIn(v) { const from = FLY; FLY = null; const to = v.querySelector(".fopen"), art = v.querySelector(".fopen .fosvg"); if (!from || !to || !art || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; const r = art.getBoundingClientRect(); if (!r.width) return;
+  const ghost = h("div", {class: "flyghost", "aria-hidden": "true"}); ghost.style.cssText = "left:" + from.left + "px;top:" + from.top + "px;width:" + from.width + "px;height:" + from.height + "px"; document.body.append(ghost); to.style.opacity = "0";
+  requestAnimationFrame(() => requestAnimationFrame(() => { ghost.style.cssText += ";left:" + r.left + "px;top:" + (r.top + 14) + "px;width:" + r.width + "px;height:" + (r.height - 14) + "px;opacity:.0"; to.style.transition = "opacity .25s ease .3s"; to.style.opacity = "1"; }));
+  setTimeout(() => { ghost.remove(); to.style.transition = ""; }, 700); }
 function folderLine(v) {
   if (!store.safety) return h("p", {class: "card warncard small", style: "margin-top:2rem"}, "Nobody has confirmed yet that “" + store.dir.name + "” is kept safe. ", h("a", {href: "#", onclick: ev => { ev.preventDefault(); drawSafety(v); }}, "Check it now"), ".");
   return null; }
