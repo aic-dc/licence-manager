@@ -26,6 +26,7 @@ async def main():
     same = await pg.evaluate("getComputedStyle(document.querySelector('#lichead .lt')).fontFamily"); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(300); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(900)
     card = await pg.evaluate("getComputedStyle(document.querySelector('.cover .clist .lic:not(.newlic) .lt')).fontFamily"); print("one face for the name:", card == same); assert card == same
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(1300)
+    ph = await pg.evaluate("Math.round(document.querySelector('.app>.paint').getBoundingClientRect().height)"); print("strip:", ph); assert ph == 3, ph
     fs = await pg.evaluate("(()=>{const a=getComputedStyle(document.querySelector('#lichead .lt')), b=getComputedStyle(document.querySelector('#view h1')), c=getComputedStyle(document.querySelector('.appbar .apphere')); return [parseFloat(a.fontSize) > parseFloat(b.fontSize) + 6, b.fontFamily === c.fontFamily, a.fontFamily !== b.fontFamily]})()"); print("step title quieter, in the sans:", fs); assert fs == [True, True, True], fs
     await pg.click("#brand"); await pg.wait_for_timeout(600); assert await pg.evaluate("document.getElementById('lichead').hidden")
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(1300)
