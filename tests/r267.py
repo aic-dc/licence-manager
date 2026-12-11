@@ -14,6 +14,10 @@ async def main():
       return [[...f.querySelectorAll('.seg>button:not(.segclr)')].map(x=>x.textContent), h.getBoundingClientRect().width < f.getBoundingClientRect().width * 0.75, getComputedStyle(p).fontSize, Math.round(p.getBoundingClientRect().top - f.querySelector('.seg').getBoundingClientRect().bottom) >= 30, Math.round(box.getBoundingClientRect().bottom - p.getBoundingClientRect().bottom) <= 32, a ? [a.textContent, a.getAttribute('href')] : null]})()""")
     print("answers, shorter help, stop line's size, set low, near the edge, its clause linked:", r)
     ok &= r[0] == ["yes", "no"] and r[1] and r[2] == "14px" and r[3] and r[4] and r[5] == ["UT.2.8", "https://aic-dc.net/standard/chapter-3/#clause-UT.2.8"]
+    await E("draw()"); await pg.wait_for_timeout(500)
+    o = await E("document.querySelector('#view details.sec[data-mk$=\"/ai\"]').open"); print("the box that stops the licence, open on arrival:", o); ok &= o is False
+    await pg.click("#view details.sec[data-mk$='/ai'] > summary"); await pg.wait_for_timeout(200); await pg.click("#view .f.wide.aiq .seg button:has-text('yes')"); await pg.wait_for_timeout(400)
+    o = await E("[S.aiAtWork, document.querySelector('#view details.sec[data-mk$=\"/ai\"]').open]"); print("opened, answered yes - the answer, still open:", o); ok &= o == [True, True]
     await E("S.aiAtWork=true; S.supplied=false; goId('recip')"); await pg.wait_for_timeout(600); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
     c = await E("[...document.querySelectorAll('#view p.conseq a.clref')].map(a=>a.textContent)"); print("the clause in the line under Supply:", c); ok &= c == ["A.2.1"]
     print("errors:", errs); print("r267", "PASS" if ok and not errs else "FAIL")
