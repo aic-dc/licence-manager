@@ -22,7 +22,8 @@ async def main():
     await pg.click("#view details.sec[data-mk$='/ai'] > summary"); await pg.wait_for_timeout(200); await pg.click("#view .f.wide.aiq .seg button:has-text('yes')"); await pg.wait_for_timeout(400)
     o = await E("[S.aiAtWork, document.querySelector('#view details.sec[data-mk$=\"/ai\"]').open]"); print("opened, answered yes - the answer, still open:", o); ok &= o == [True, True]
     await E("S.aiAtWork=true; S.supplied=false; goId('recip')"); await pg.wait_for_timeout(600); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
-    c = await E("[...document.querySelectorAll('#view p.conseq a.clref')].map(a=>a.textContent)"); print("the clause in the line under Supply:", c); ok &= c == ["A.2.1"]
+    await E("S.aiAtWork=false; goId('caps')"); await pg.wait_for_timeout(500); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
+    c = await E("[...document.querySelectorAll('#view p.conseq a.clref')].map(a=>a.textContent)"); print("the clause in the closing lines:", c); ok &= c == ["UT.2.8", "UT.2.8"]
     print("errors:", errs); print("r267", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

@@ -20,7 +20,7 @@ async def main():
     await pg.evaluate("goId('recip')"); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     h = await pg.evaluate("document.querySelector('#view .f.yn .help').textContent"); print("Supplied help:", h); ok &= h.startswith("Supplied means made available to anyone, paid or free.")
     await pg.click("#view .f.yn .seg button:has-text('no')"); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
-    q = await pg.evaluate("(()=>{const p=document.querySelector('#view p.conseq'); return p && [p.textContent.slice(0,40), getComputedStyle(p).fontStyle]})()"); print("the line it brings:", q); ok &= q == ["Access opens once the Deliverable is sup", "italic"]
+    q = await pg.evaluate("(()=>{const p=document.querySelector('#view p.conseq'); return p && [p.textContent.slice(0,40), getComputedStyle(p).fontStyle, !document.querySelector('#view details.sec[data-mk$=supply] p.conseq')]})()"); print("the line it brings, none under Supply:", q); ok &= q is not None and q[1] == "italic" and q[2]
     await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.click("#view .f.yn .segclr"); await pg.wait_for_timeout(200); c = await pg.evaluate("[S.supplied === undefined, !document.querySelector('#view details.sec[data-mk$=supply] p.conseq')]"); print("cleared, line gone:", c); ok &= c == [True, True]
     print("errors:", errs); print("r253", "PASS" if ok and not errs else "FAIL")
     await b.close()
