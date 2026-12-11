@@ -23,8 +23,8 @@ async def main():
       await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(1900)
       await pg.click("#view .nav .dk.n"); await pg.wait_for_timeout(150)
       f = await pg.evaluate("(()=>{const s=document.querySelector('.app>svg.footdots'), p=s&&s.querySelector('path'), A=document.querySelector('.app').getBoundingClientRect(), B=document.querySelector('#view .nav.dock').getBoundingClientRect(), y0=p?+p.getAttribute('d').split(' ')[1]:null; return [S.at, s?s.querySelectorAll('circle').length:0, !!document.querySelector('#view .nav .dk.n.going'), y0!==null && y0 < B.top-A.top]})()"); print(rm, "150 ms after a click on the foot's way forward: step, red dots, going, starting above the bar:", f)
-      ok &= (f[0] == "ident" and f[1] > 5 and f[2] and f[3]) if rm == "no-preference" else (f == ["agree", 0, False, False])
-      await pg.wait_for_timeout(1300); at = await pg.evaluate("S.at"); print(rm, "then at:", at); ok &= at == "agree"
+      ok &= (f[0] == "ident" and f[1] > 5 and f[2] and f[3]) if rm == "no-preference" else (f == ["deployer", 0, False, False])
+      await pg.wait_for_timeout(1300); at = await pg.evaluate("S.at"); print(rm, "then at:", at); ok &= at == "deployer"
       await pg.set_viewport_size({"width":700,"height":900}); await pg.wait_for_timeout(300); v = await pg.evaluate("getComputedStyle(document.querySelector('.app>svg.hereline')||document.body).display"); print(rm, "narrow screen, the line:", v); ok &= v == "none"
       await pg.close()
     print("errors:", errs); print("r230", "PASS" if ok and not errs else "FAIL")

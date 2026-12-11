@@ -9,7 +9,7 @@ async def main():
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(500)
     E=pg.evaluate
     print("144 first:", await E("(document.querySelector('.selfsay')||{}).textContent"))
-    await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R110'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='F'; S.decl.entries.deployer.legal_name='B'; S.supplied=true; S.moneyRevenue=true; ensureP('S').core=true; ensureP('R').core=true; goId('scope')}""")
+    await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R110'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='F'; S.decl.entries.deployer.legal_name='B'; S.supplied=true; S.moneyRevenue=true; ensureP('S').core=true; ensureP('R').core=true; goId('layer-material')}""")
     await pg.wait_for_timeout(400)
     print("143 rail:", await E("[...document.querySelectorAll('#steps li')].slice(0,6).map(l=>l.textContent+(l.className?'['+l.className+']':''))"))
     print("143 page:", await E("[document.querySelector('#view .kicker').textContent, document.querySelectorAll('#view .card h3').length, document.querySelector('.readcard').textContent]"))

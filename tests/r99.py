@@ -8,11 +8,11 @@ async def main():
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1440,"height":1100}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
     E=pg.evaluate
-    await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R99'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Study assistant'; S.decl.entries.deployer.legal_name='North Vistula University'; S.supplied=true; S.moneyRevenue=false; ensureP('A').core=true; goId('prep-A');}""")
+    await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R99'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Study assistant'; S.decl.entries.deployer.legal_name='North Vistula University'; S.supplied=true; S.moneyRevenue=false; ensureP('A').core=true; goId('params');}""")
     await pg.wait_for_timeout(300)
     print("68:", await E("document.body.innerText.includes('Inside the envelope a person gets the product')"))
     print("66 unlimited/none:", await E("prepKeys('A').includes('volume_rules')"))
-    await pg.locator(".allow label", has_text="An allowance").first.click(); await pg.wait_for_timeout(200)
+    await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator(".allow label", has_text="An allowance").first.click()
     a=pg.locator(".allowrow"); await a.locator("input[type=number]").fill("50"); await a.locator("input[type=text]").fill("queries"); await a.locator("select").select_option("day"); await pg.wait_for_timeout(100)
     print("64:", await E("S.decl.entries.profiles.A.parameter_values['the per-person Allowance']"), await E("document.body.innerText.includes('ordinary personal use')"))
     print("65 missing:", await E("allMissing().filter(x=>/basis/.test(x[1])).length"))

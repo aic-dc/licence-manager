@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
     r = await pg.evaluate("""(()=>{const v=document.getElementById('view'), k=v.querySelector('.kicker'); return [k && k.textContent.trim(), v.querySelectorAll('h1').length, (v.querySelector('p.lead')||{}).textContent, v.querySelectorAll('.secline').length, [...v.querySelectorAll('a')].filter(a=>/workshop/i.test(a.textContent)).length]})()""")
     print("line, titles, lead, Standard lines, workshop links:", r)
-    assert r == ["Identify the Deployment", 0, "Who issues the licence, and what the licence covers.", 0, 0], r
+    assert r == ["Deliverable", 0, "What the licence covers.", 0, 0], r
     print("errors:", errs); assert not errs, errs
     print("r205 PASS")
     await b.close()

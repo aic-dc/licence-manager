@@ -11,8 +11,11 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.decl.entries.deliverable='Flowers'; S.decl.entries.published_at={domain:'flowers.example', page:'https://flowers.example/aic-dc/8owers'}; draw();}""")
     await pg.wait_for_timeout(300); ok = True
     L = await pg.evaluate("[...document.querySelectorAll('#view p.publine')].map(p=>p.textContent)"); print("the publishing lines:", L)
-    ok &= L == ["Both will be published on the licence page.", "The licence name will be published on the licence page."]
+    ok &= L == ["The licence name will be published on the licence page."]
     t = await pg.evaluate("document.getElementById('view').textContent")
+    await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(300)
+    L2 = await pg.evaluate("[...document.querySelectorAll('#view p.publine')].map(p=>p.textContent)"); print("the Deployer's publishing line:", L2); ok &= L2 == ["Both will be published on the licence page."]
+    t = t + await pg.evaluate("document.getElementById('view').textContent"); await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(300)
     c = ["Legal form of the Deployer, and registration number where it has one" in t, "One offering, or one family of offerings. The name of the Deliverable becomes the name of the licence." in t, t.count("any automated computation") == 1 and "It may be a model you run, a service you buy, or a feature inside a product." in t, await pg.evaluate("!document.querySelector('#view .f.wide details.more')")]
     print("legal form label, Deliverable help, AI Capability once in three sentences, no More:", c); ok &= all(c)
     await pg.evaluate("S.aiAtWork=false; draw(); goId('agree'); goId('ident')"); await pg.wait_for_timeout(400)

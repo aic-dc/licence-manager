@@ -3,9 +3,10 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-WANT = {"ident": ["Identify the Deployment", "Identify"], "agree": ["Carrying Documents", "Carrying Documents"], "choose": ["Choose Profiles", "Choose Profiles"], "map": ["Component Map", "Component Map"], "scope": ["Scope Layers", "Scope Layers"],
-  "prep-R": ["Preparing the Reciprocity Profile", "Reciprocity"], "prep-S": ["Preparing the Sustainability Profile", "Sustainability"], "prep-O": ["Preparing the Openness Profile", "Openness"], "prep-G": ["Preparing the Governance Profile", "Governance"], "prep-A": ["Preparing the Access Profile", "Access"], "prep-V": ["Preparing the Value Profile", "Value"],
-  "notes": ["Notes to the licence", "Notes"], "law": ["Limits set by law and withholdings", "Limits of law"]}
+WANT = {"ident": ["Deliverable", "Deliverable"], "deployer": ["Deployer", "Deployer"], "status": ["Deployment Status", "Deployment Status"], "choose": ["Profiles", "Profiles"], "params": ["Parameters", "Parameters"], "map": ["Component Map", "Component Map"], "agree": ["Carrying Documents", "Carrying Documents"],
+  "layer-material": ["Material Scope Layer", "Material"], "layer-contribution": ["Contribution Scope Layer", "Contribution"], "layer-information": ["Information Scope Layer", "Information"], "layer-economic": ["Economic Scope Layer", "Economic"], "layer-delivery": ["Delivery Scope Layer", "Delivery"],
+  "prep-R": ["The reciprocity record", "Reciprocity record"], "prep-S": ["The sustainability record", "Sustainability record"], "prep-O": ["The Operations Pack", "Operations Pack"], "prep-G": ["The governance record", "Governance record"], "prep-A": ["The access record", "Access record"], "prep-V": ["The remittance record", "Remittance record"],
+  "notes": ["Licence Notes", "Licence Notes"], "law": ["Limits set by law and withholdings", "Limits of law"]}
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})
@@ -18,8 +19,8 @@ async def main():
       r = await pg.evaluate("""(()=>{const v=document.getElementById('view'), k=v.querySelector('.kicker'), c=document.querySelector('#steps button[aria-current=step] .t'); return [k && k.textContent.trim(), v.querySelectorAll('h1').length, v.querySelectorAll('.secline').length, !!v.querySelector('p.lead'), c && c.textContent, c && c.getBoundingClientRect().width > 2, k && getComputedStyle(k).color]})()""")
       ok = r[:6] == [title, 0, 0, True, name, True] and r[6] == "rgb(211, 25, 10)"
       print(k, r, "" if ok else "<- want " + repr([title, name])); ok or bad.append(k)
-    old = await pg.evaluate("[atOf('scope-by-scope-layer'), stepSlug('scope')]"); print("old address, new address:", old)
-    if old != ["scope", "scope-layers"]: bad.append("address")
+    old = await pg.evaluate("[atOf('scope-by-scope-layer'), atOf('identify'), atOf('choose-profiles'), atOf('reciprocity'), stepSlug('layer-material')]"); print("old address, new address:", old)
+    if old != ["layer-material", "ident", "choose", "prep-R", "material"]: bad.append("address")
     print("errors:", errs); print("r223", "PASS" if not bad and not errs else "FAIL " + str(bad))
     await b.close()
 asyncio.run(main())

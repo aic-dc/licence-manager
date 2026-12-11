@@ -13,7 +13,7 @@ async def main():
     r = await pg.evaluate("""(()=>{const n=document.querySelector('#view .nav.dock'), app=document.querySelector('.app').getBoundingClientRect(), nb=n.getBoundingClientRect(), b=n.querySelector('.dk.b'), x=n.querySelector('.dk.n');
       return [b.querySelector('.nm').textContent, x.querySelector('.nm').textContent, b.querySelector('.sg').className, !!b.querySelector('.sgw i') && !!x.querySelector('.sgw i'), /\\b(Back|Next)\\b/.test(n.textContent), n.querySelector('.dst').textContent.trim(), Math.abs(nb.left-app.left) < 3 && Math.abs(nb.right-app.right) < 3, Math.abs(nb.bottom-app.bottom) < 3]})()""")
     print("back name, next name, back's segment, arrowheads, words Back/Next, status, across the frame, at its foot:", r)
-    ok &= r == ["Identify", "Choose Profiles", "sg done", True, False, "This step looks complete.", True, True]
+    ok &= r == ["Component Map", "Material", "sg ", True, False, "This step looks complete.", True, True]
     await pg.evaluate("goId('prep-O')"); await pg.wait_for_timeout(500)
     await pg.evaluate("document.querySelectorAll('#view details').forEach(d=>d.open=true)"); await pg.wait_for_timeout(300); await pg.evaluate("window.scrollTo(0,600)"); await pg.wait_for_timeout(300)
     d = await pg.evaluate("(()=>{const n=document.querySelector('#view .nav.dock').getBoundingClientRect(); return [Math.round(n.bottom), innerHeight, document.documentElement.scrollHeight > innerHeight + 600, document.querySelector('#view .nav.dock .dst').textContent.includes('still needed'), document.querySelector('#view .nav.dock .dk.b .sg').className]})()")

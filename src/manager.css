@@ -953,3 +953,19 @@ p.conseq{font-family:var(--serif);font-style:italic;font-size:.84rem;color:var(-
 p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 
 .app:not(:has(>.rail #steps button[aria-current=step]))>svg.hereline,body.atstart .app>svg.hereline,.app:not(:has(>.rail #steps button[aria-current=step]))>svg.footdots{display:none}
+
+.rrcard .rrrow{border-top:1px solid var(--hair);padding:.7rem 0 .5rem}
+.rrcard .rrrow:first-of-type{border-top:0}
+.rrcard .rrn{margin:0 0 .4rem}
+.rrcard .rrl{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:.35rem 0}
+.rrcard .rrl>span:first-child{min-width:15.5rem}
+.rrchips{display:flex;flex-wrap:wrap;gap:.3rem}
+.rrchips button{font:inherit;font-size:.82rem;line-height:1.2;padding:.32rem .6rem;min-height:0!important;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.rrchips button:hover:not(:disabled){border-color:var(--az)}
+.rrchips button[aria-pressed=true]{background:var(--az);border-color:var(--az);color:#fff}
+.rrchips button:disabled{opacity:.45;cursor:default}
+.rrcard .rrop{max-width:13rem;min-height:0!important;padding:.3rem .5rem;font-size:.86rem}
+.rrcard .rrd{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.3rem 0 0 0}
+.rrcard .rrd input[type=date]{min-height:0!important;padding:.2rem .4rem;font-size:.84rem;width:auto}
+.rrcard .rrw{color:var(--warn);flex-basis:100%}
+.pbox.pvbare{margin:0;padding:0;border:0;background:none;box-shadow:none}

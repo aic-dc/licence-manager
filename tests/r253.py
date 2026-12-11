@@ -17,11 +17,11 @@ async def main():
     lv = await pg.evaluate("(()=>{const c=[...document.querySelectorAll('#view .segclr')].find(c=>getComputedStyle(c).display!=='none'); const s=c.parentElement.getBoundingClientRect(), r=c.getBoundingClientRect(); return [S.aiAtWork, Math.abs(s.bottom - r.bottom) <= 6, r.left > s.right]})()")
     print("answered Yes: the answer, Clear level with the foot, beside:", lv); ok &= lv == [True, True, True]
     await pg.click("#view .segclr >> visible=true"); await pg.wait_for_timeout(200); c = await pg.evaluate("S.aiAtWork === undefined"); print("cleared:", c); ok &= c
-    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(200)
-    h = await pg.evaluate("document.querySelector('#view .f.yn .help').textContent"); print("Supplied help:", h); ok &= h == "Supplied means made available to anyone, paid or free."
-    await pg.click("#view .f.yn .seg button:has-text('no')"); await pg.wait_for_timeout(200)
-    q = await pg.evaluate("(()=>{const p=document.querySelector('#view p.conseq'); return p && [p.textContent.slice(0,40), getComputedStyle(p).fontStyle]})()"); print("the line it brings:", q); ok &= q == ["In development you can commit to Governa", "italic"]
-    await pg.click("#view .f.yn .segclr"); await pg.wait_for_timeout(200); c = await pg.evaluate("[S.supplied === undefined, !document.querySelector('#view p.conseq')]"); print("cleared, line gone:", c); ok &= c == [True, True]
+    await pg.evaluate("goId('status')"); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
+    h = await pg.evaluate("document.querySelector('#view .f.yn .help').textContent"); print("Supplied help:", h); ok &= h.startswith("Supplied means made available to anyone, paid or free.")
+    await pg.click("#view .f.yn .seg button:has-text('no')"); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
+    q = await pg.evaluate("(()=>{const p=document.querySelector('#view p.conseq'); return p && [p.textContent.slice(0,40), getComputedStyle(p).fontStyle]})()"); print("the line it brings:", q); ok &= q == ["Access opens once the Deliverable is sup", "italic"]
+    await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.click("#view .f.yn .segclr"); await pg.wait_for_timeout(200); c = await pg.evaluate("[S.supplied === undefined, !document.querySelector('#view p.conseq')]"); print("cleared, line gone:", c); ok &= c == [True, True]
     print("errors:", errs); print("r253", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

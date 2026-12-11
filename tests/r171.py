@@ -18,8 +18,8 @@ async def main():
     need("declare", t, "it shows how long the first Year of Operation would be"); need("declare", t, "a Commitment")
     if "committed" in t: print("LEFT committed"); ok=False
     await E("goId('notes')"); await pg.wait_for_timeout(200); await E("document.querySelectorAll('details').forEach(d=>d.open=true)"); t=await E("document.getElementById('view').innerText")
-    need("notes", t, "An arrangement made mainly to put a Scope Layer, or part of one, out of a held Profile's reach is disregarded (UT.4.1)."); need("notes", t, "Close the entry when that Requirement ends.")
-    await E("goId('scope')"); await pg.wait_for_timeout(200); await E("document.querySelectorAll('details').forEach(d=>d.open=true)"); need("scope", await E("document.getElementById('view').innerText"), "for a supplied AI Capability")
+    need("notes", t, "An arrangement made mainly to put a Scope Layer, or part of one, out of a held Profile's reach is disregarded (UT.4.1).")
+    await E("goId('layer-information')"); await pg.wait_for_timeout(200); await E("document.querySelectorAll('details').forEach(d=>d.open=true)"); need("scope", await E("document.getElementById('view').innerText"), "for a supplied AI Capability")
     await E("goId('prep-G')"); await pg.wait_for_timeout(200); need("prep-G", await E("document.getElementById('view').innerText"), "The Affected Groups, each with the Scope Layers that make it one")
     await E("goId('prep-V')"); await pg.wait_for_timeout(200); need("prep-V", await E("document.getElementById('view').innerText"), "The Selected Area")
     need("V test", await E("SCHEMAS.V.properties.areas_selected.items.properties.the_test.description"), "The Area's share must be at least twice the world's")
