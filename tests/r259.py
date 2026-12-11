@@ -23,10 +23,10 @@ async def main():
     await pg.locator(".f.yn", has_text="supplied by a party external").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     r = await E("[stepDone('caps'), hasUp(), hasDown()]"); print("answered - done, upstream, downstream:", r); ok &= r == [True, False, None]
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E(OPEN)
-    bo = await E("[...document.querySelectorAll('#view .f.yn')].find(f=>/supplies onward/.test(f.textContent)).querySelectorAll('button:disabled').length"); print("building on it shut while not supplied:", bo); ok &= bo == 2
+    bo = await E("[...document.querySelectorAll('#view .f.yn')].find(f=>/into their product or service/.test(f.textContent)).querySelectorAll('button:disabled').length"); print("building on it shut while not supplied:", bo); ok &= bo == 2
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250); await E(OPEN)
-    r = await E("[stepDone('recip'), allMissing().filter(x=>x[0]==='recip').map(x=>x[1]), document.querySelectorAll('#view .f.yn').length]"); print("supplied - done, still needed, questions:", r); ok &= r[0] is False and r[1] == ["Whether a Recipient builds on the Deliverable in what it supplies onward"] and r[2] == 2
-    await pg.locator(".f.yn", has_text="supplies onward").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
+    r = await E("[stepDone('recip'), allMissing().filter(x=>x[0]==='recip').map(x=>x[1]), document.querySelectorAll('#view .f.yn').length]"); print("supplied - done, still needed, questions:", r); ok &= r[0] is False and r[1] == ["Whether any external party builds the Deliverable into their product or service"] and r[2] == 2
+    await pg.locator(".f.yn", has_text="into their product or service").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
     r = await E("[hasDown(), stepDone('recip')]"); print("downstream, done:", r); ok &= r == [True, True]
     await E("S.moneyRevenue=true; goId('choose')"); await pg.wait_for_timeout(300)
     t = await E("[...document.querySelectorAll('#view .pick')].map(p=>[...p.querySelectorAll('.also label')].map(l=>l.textContent).join('+'))[0]"); print("the ticks offered:", t); ok &= t == "Downstream Operators"
