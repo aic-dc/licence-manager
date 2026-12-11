@@ -24,8 +24,9 @@ async def main():
     assert await pg.locator("#steps li.mode").count() == 0
     assert await pg.locator(".todo-top .bar").count() == 0
     assert await pg.locator("#steps .rh", has_text="optional").count() == 0 and await pg.locator("#steps li.grp", has_text="Deployment scope").count() == 1
-    assert await pg.locator("#steps .rh", has_text="at release").count() == 4
-    br = await pg.evaluate("(()=>{const b=document.querySelector('#steps .n');const r=getComputedStyle(b);return [r.borderRadius,r.width,r.height]})()"); print("n box:", br); assert br == ["3px","13px","13px"], br
+    assert await pg.locator("#steps .rh", has_text="at release").count() == 0 and await pg.locator("#steps li.relwm").count() == 1
+    assert await pg.evaluate("['declare','scan','decl','publish'].every(id=>document.querySelector('#steps button[data-step='+id+']').disabled)")
+    br = await pg.evaluate("getComputedStyle(document.querySelector('#steps li:not(.blocked) .n')).display"); print("n box:", br); assert br == "none", br
     assert await pg.locator("#brand svg.bhome").count() == 1
     assert await pg.locator(".todo-top").count() == 0
     bg = await pg.evaluate("[getComputedStyle(document.querySelector('#paint')).backgroundImage.slice(0,80), getComputedStyle(document.querySelector('.app>.paintc')).backgroundImage.slice(0,80)]"); assert bg[0] == bg[1] and bg[0].startswith('url('), bg
