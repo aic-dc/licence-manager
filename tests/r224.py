@@ -14,7 +14,7 @@ async def main():
     if not await pg.evaluate("document.querySelector('#view details.sec').open"): await pg.keyboard.press("Enter"); await pg.wait_for_timeout(250)
     Q = """(()=>{const d=document.querySelector('#view details.sec'), s=d.querySelector('summary'); return [d.open, getComputedStyle(d).outlineStyle, getComputedStyle(s).outlineStyle, getComputedStyle(s.querySelector('.cl')).display, [...d.querySelectorAll('.body .f>label .cl')].map(c=>getComputedStyle(c).display !== 'none' ? c.textContent : '-')]})()"""
     r = await pg.evaluate(Q); print("open, box ring, head ring, head refs, field refs:", r)
-    ok = r == [True, "solid", "none", "none", ["UT.3.1(a), UT.2.12, UT.14.4", "UT.3.1(a), UT.16.1"]]
+    ok = r == [True, "solid", "none", "none", ["UT.3.1(a), UT.2.12", "UT.3.1(a)"]]
     await pg.keyboard.press("Enter"); await pg.wait_for_timeout(250)
     r2 = await pg.evaluate(Q); print("closed:", r2); ok = ok and r2[0] is False and r2[3] != "none"
     print("errors:", errs); print("r224", "PASS" if ok and not errs else "FAIL")

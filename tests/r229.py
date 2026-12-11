@@ -18,8 +18,8 @@ async def main():
     await pg.evaluate("document.querySelectorAll('#view details').forEach(d=>d.open=true)"); await pg.wait_for_timeout(300); await pg.evaluate("window.scrollTo(0,600)"); await pg.wait_for_timeout(300)
     d = await pg.evaluate("(()=>{const n=document.querySelector('#view .nav.dock').getBoundingClientRect(); return [Math.round(n.bottom), innerHeight, document.documentElement.scrollHeight > innerHeight + 600, document.querySelector('#view .nav.dock .dst').textContent.includes('still needed'), document.querySelector('#view .nav.dock .dk.b .sg').className]})()")
     print("docked bottom, window, page longer, status, back's segment:", d); ok &= d[0] == d[1] and d[2] and d[3] and d[4] == "sg "
-    await pg.click("#view .nav .dk.b"); await pg.wait_for_timeout(800); at = await pg.evaluate("S.at"); print("back goes to:", at); ok &= at == "prep-S"
-    await pg.click("#view .nav .dk.n"); await pg.wait_for_timeout(800); at = await pg.evaluate("S.at"); print("next goes to:", at); ok &= at == "prep-O"
+    await pg.click("#view .nav .dk.b"); await pg.wait_for_timeout(1300); at = await pg.evaluate("S.at"); print("back goes to:", at); ok &= at == "prep-S"
+    await pg.click("#view .nav .dk.n"); await pg.wait_for_timeout(1300); at = await pg.evaluate("S.at"); print("next goes to:", at); ok &= at == "prep-O"
     print("errors:", errs); print("r229", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

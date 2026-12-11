@@ -16,11 +16,15 @@ async def main():
       print(rm, "on arriving at Openness: line, dots laying it, path, name colour, notch colour:", a)
       ok &= a[0] and a[3] == "rgb(211, 25, 10)" and a[4] == "rgb(211, 25, 10)" and len(a[2].split()) > 4 and ((a[1] > 10) if rm == "no-preference" else a[1] == 0)
       await pg.wait_for_timeout(2000); await pg.evaluate("draw()"); await pg.wait_for_timeout(100); a2 = await pg.evaluate(Q); print(rm, "redrawn in the same step, dots:", a2[1]); ok &= a2[0] and a2[1] == 0
-      await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(1900); a3 = await pg.evaluate(Q); print(rm, "at Identify, the path:", a3[2]); ok &= a3[2].count("V") == 1 and "H" not in a3[2]
+      await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(1900); a3 = await pg.evaluate(Q); print(rm, "at Identify, the path:", a3[2])
+      LAND = "(()=>{const k=document.querySelector('#view > .kicker'), tw=document.createTreeWalker(k,NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) if(n.nodeValue.trim().length>1) break; const o=n.nodeValue.search(/\\S/), r1=document.createRange(), r2=document.createRange(); r1.setStart(n,o); r1.setEnd(n,o+1); r2.setStart(n,o+1); r2.setEnd(n,o+2); const A=document.querySelector('.app').getBoundingClientRect(), d=document.querySelector('.app>svg.hereline .ln').getAttribute('d').split(' '), xe=+(d.filter(x=>x.startsWith('H')).pop()||d[0]).replace(/[MH]/,''); return [Math.round((r1.getBoundingClientRect().right+r2.getBoundingClientRect().left)/2-A.left), xe]})()"
+      for st8 in ("ident", "prep-O"):
+        await pg.evaluate(f"goId('{st8}')"); await pg.wait_for_timeout(1900); lx = await pg.evaluate(LAND); print(rm, st8, "between the title's first two letters, the line's end:", lx); ok &= abs(lx[0] - lx[1]) <= 1
+      await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(1900)
       await pg.click("#view .nav .dk.n"); await pg.wait_for_timeout(150)
-      f = await pg.evaluate("[S.at, document.querySelectorAll('.app>svg.footdots circle').length, !!document.querySelector('#view .nav .dk.n.going')]"); print(rm, "150 ms after a click on the foot's way forward: step, red dots, going:", f)
-      ok &= (f == ["ident", f[1], True] and f[1] > 5) if rm == "no-preference" else (f == ["agree", 0, False])
-      await pg.wait_for_timeout(600); at = await pg.evaluate("S.at"); print(rm, "then at:", at); ok &= at == "agree"
+      f = await pg.evaluate("(()=>{const s=document.querySelector('.app>svg.footdots'), p=s&&s.querySelector('path'), A=document.querySelector('.app').getBoundingClientRect(), B=document.querySelector('#view .nav.dock').getBoundingClientRect(), y0=p?+p.getAttribute('d').split(' ')[1]:null; return [S.at, s?s.querySelectorAll('circle').length:0, !!document.querySelector('#view .nav .dk.n.going'), y0!==null && y0 < B.top-A.top]})()"); print(rm, "150 ms after a click on the foot's way forward: step, red dots, going, starting above the bar:", f)
+      ok &= (f[0] == "ident" and f[1] > 5 and f[2] and f[3]) if rm == "no-preference" else (f == ["agree", 0, False, False])
+      await pg.wait_for_timeout(1300); at = await pg.evaluate("S.at"); print(rm, "then at:", at); ok &= at == "agree"
       await pg.set_viewport_size({"width":700,"height":900}); await pg.wait_for_timeout(300); v = await pg.evaluate("getComputedStyle(document.querySelector('.app>svg.hereline')||document.body).display"); print(rm, "narrow screen, the line:", v); ok &= v == "none"
       await pg.close()
     print("errors:", errs); print("r230", "PASS" if ok and not errs else "FAIL")

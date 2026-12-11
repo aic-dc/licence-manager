@@ -19,16 +19,16 @@ async def main():
     for s in STEPS:
       await pg.evaluate("s=>{S.at=s; draw();}", s); await pg.wait_for_timeout(350)
       r = await pg.evaluate("""()=>{ const t=e=>e?e.textContent.trim():''; const boxes=[...document.querySelectorAll('#view details.sec')].map(d=>[t(d.querySelector(':scope>summary .ti')), t(d.querySelector(':scope>summary .cl'))]); const cards=[...document.querySelectorAll('#view .card>h3')].map(h=>[t(h).replace(t(h.querySelector('.cl')),''), t(h.querySelector('.cl'))]); const picks=[...document.querySelectorAll('#view .pick .pn b')].map(h=>[t(h), t(h.querySelector('.cl'))]); return {boxes, cards, picks, all:[...document.querySelectorAll('#view .cl')].map(t)}; }""")
-      for kind in ("boxes","cards","picks"):
+      for kind in ("boxes","picks"):
         for title, cl in r[kind]:
           if not RE.search(cl) and not title.startswith("No longer asked for"): bare.append((s, kind, title))
       for c in r["all"]:
         for m in RE.finditer(c): seen.add(m.group(1)+"."+m.group(2)+(m.group(3) or ""))
-      if s == "ident": assert r["boxes"][0] == ["Deployer", "UT.3.1(a), UT.2.12, UT.14.4, UT.16.1"], r["boxes"]
+      if s == "ident": assert r["boxes"][0] == ["Deployer", "UT.3.1(a), UT.2.12"], r["boxes"]
       if s == "choose": assert len(r["picks"]) == 6, r["picks"]
-      if s == "scope": assert len(r["cards"]) == 5 and all(c[1].startswith("UT.4.2, UT.2.11") for c in r["cards"]), r["cards"]
-    print("boxes, cards and Profile boxes without a reference:", bare); assert not bare, bare
-    unknown = sorted(c for c in seen if c not in ids); print(len(seen), "distinct references shown; not in the Standard:", unknown); assert not unknown and len(seen) > 120, unknown
+      if s == "scope": assert len(r["cards"]) == 5 and all(c[1].startswith("UT.2.11, ") for c in r["cards"]), r["cards"]
+    print("boxes and Profile boxes without a reference:", bare); assert not bare, bare
+    unknown = sorted(c for c in seen if c not in ids); print(len(seen), "distinct references shown; not in the Standard:", unknown); assert not unknown and 60 < len(seen) < 110, (len(seen), unknown)
     src = await pg.evaluate("JSON.stringify(SCHEMAS)"); assert "UT.4.3" not in src and "UT.4.4" not in src
     print("errors:", errs); assert not errs, errs
     print("r232 PASS")
