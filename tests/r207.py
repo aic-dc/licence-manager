@@ -10,13 +10,12 @@ async def main():
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; HOME=true; draw();}""")
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
-    await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=false)"); await pg.wait_for_timeout(300)
-    r = await pg.evaluate("""(()=>{const s=[...document.querySelectorAll('#view details.sec')].slice(0,2); return s.map(d=>{const c=d.querySelector('summary .cl'); return [d.querySelector('summary .ti').textContent, c && c.textContent, !!c && c.getBoundingClientRect().height > 0]}).concat([[document.querySelector('#view p.lead').textContent]])})()""")
-    print("boxes (name, references, references shown when closed), lead:", r)
-    assert r == [["Deliverable","UT.3.1(a), UT.2.9",True],["What the licence covers."]], r
-    await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(400); await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=false)"); await pg.wait_for_timeout(300)
-    r2 = await pg.evaluate("""(()=>{const s=[...document.querySelectorAll('#view details.sec')].slice(0,2); return s.map(d=>{const c=d.querySelector('summary .cl'); return [d.querySelector('summary .ti').textContent, c && c.textContent, !!c && c.getBoundingClientRect().height > 0]}).concat([[document.querySelector('#view p.lead').textContent]])})()""")
-    print("deployer:", r2); assert r2 == [["Deployer","UT.3.1(a), UT.2.12",True],["Who issues the licence."]], r2
+    Q = """(()=>{const d=document.querySelector('#view details.sec'); return [d.classList.contains('lone'), d.open, getComputedStyle(d.querySelector(':scope>summary')).display, [...d.querySelectorAll('.body .f>label .cl')].filter(c=>getComputedStyle(c).display!=='none').map(c=>c.textContent), document.querySelector('#view p.lead').textContent]})()"""
+    await pg.click("#view .lead"); await pg.wait_for_timeout(300)
+    r = await pg.evaluate(Q); print("Deliverable - lone, open, head, references shown, lead:", r)
+    assert r == [True, True, "none", ["UT.3.1(a), UT.2.9"], "The product or service."], r
+    await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(400)
+    r2 = await pg.evaluate(Q); print("Deployer:", r2); assert r2 == [True, True, "none", ["UT.3.1(a), UT.2.12", "UT.3.1(a)"], "Who issues the licence."], r2
     await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(400)
     await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     lab = await pg.evaluate("[...document.querySelectorAll('#view label')].map(l=>l.textContent.trim()).filter(t=>t.startsWith('The product or service'))"); print("label:", lab); assert lab and lab[0].startswith("The product or service the Deployment produces") and "its Deliverable" not in lab[0], lab

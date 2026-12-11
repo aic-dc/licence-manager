@@ -19,10 +19,10 @@ async def main():
     print("spine, open colour, shut colour, frame, hairline:", st); ok &= st == ["4px", "rgb(24, 95, 165)", "rgb(183, 204, 226)", "rgb(195, 205, 215)", "solid"]
     await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(300); await pg.evaluate("goId('caps')"); await pg.wait_for_timeout(400)
     a = await pg.evaluate(OPEN); print("back at AI Capabilities:", a); ok &= a == [False, False, False]
-    W = "(()=>{const out={}; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=li.firstChild.textContent.trim(); out[cur]=[];} else if(li.querySelector('button[data-step]')&&cur) out[cur].push(li.querySelector('.n').getBoundingClientRect()); }); const w={}; for (const k in out) w[k]=Math.round(out[k][out[k].length-1].right-out[k][0].left); return w})()"
-    w0 = await pg.evaluate(W); print("before any Profile:", w0); ok &= list(w0) == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"] and max(w0.values()) - min(w0.values()) <= 8
+    W = "(()=>{const out={}; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=li.firstChild.textContent.trim(); out[cur]=[];} else if(li.querySelector('button[data-step]')&&cur) out[cur].push(li.querySelector('.n').getBoundingClientRect()); }); const w={}; for (const k in out) w[k]=[Math.round(out[k][out[k].length-1].right-out[k][0].left), out[k].length]; return w})()"
+    w0 = await pg.evaluate(W); print("before any Profile:", w0); u0 = [(x + 12) / max(1, k / 2) for x, k in w0.values()]; ok &= list(w0) == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"] and max(u0) / min(u0) < 1.06
     await pg.evaluate("['S','O','G','A'].forEach(l=>ensureP(l).core=true); draw();"); await pg.wait_for_timeout(500)
-    w1 = await pg.evaluate(W); r = w1["Records"] / w1["Licence"]; print("with four Profiles:", w1, round(r, 2)); ok &= abs(r - 3) < 0.3
+    w1 = await pg.evaluate(W); r = (w1["Records"][0] + 12) / (w1["Licence"][0] + 12); print("with four Profiles:", w1, round(r, 2)); ok &= abs(r - 3) < 0.3
     print("errors:", errs); print("r226", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

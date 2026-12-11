@@ -971,3 +971,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .rrcard .rrd input[type=date]{min-height:0!important;padding:.2rem .4rem;font-size:.84rem;width:auto}
 .rrcard .rrw{color:var(--warn);flex-basis:100%}
 .pbox.pvbare{margin:0;padding:0;border:0;background:none;box-shadow:none}
+
+#view details.sec.lone>summary{display:none}
+#view details.sec.lone>.body{padding-top:1.3rem}
+#view details.sec.lone .body .f>label .cl,#view details.sec.lone .body .f>.lab .cl{display:inline}
