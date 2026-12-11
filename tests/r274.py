@@ -13,7 +13,7 @@ async def main():
     await E(OPEN); await pg.wait_for_timeout(200)
     r = await E("""[[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), (()=>{const f=[...document.querySelectorAll('#view .f.yn')].find(f=>/external to the/.test(f.textContent)); return [f.querySelector('label').textContent.replace(/UT\\.2\\.16$/,'').trim(), f.querySelector('.help').textContent]})()]""")
     print("AI Capabilities' boxes; the supplier question and help:", r)
-    ok &= r[0] == ["AI Capability", "External Supplier", "The Deliverable as an AI Capability"] and r[1][0] == "Is at least one of these AI Capabilities supplied by a party external to the Deployer?" and r[1][1] == "Answer yes where there is at least one external supplier, also where it is a Related Party. That party is an Upstream Supplier in the Standard's sense."
+    ok &= r[0] == ["AI Capability", "External Supplier", "The Deliverable as an AI Capability"] and r[1][0] == "Is at least one of these AI Capabilities supplied by a party external to the Deployer?" and r[1][1] == "Answer yes where at least one is supplied from outside the Deployer, even by a Related Party. Each such supplier is an Upstream Supplier in the Standard's sense."
     await E("goId('recip')"); await pg.wait_for_timeout(600)
     r = await E("(()=>{const d=document.querySelector('#view details.sec[data-mk$=\"/buildon\"]'); return [d.open, d.classList.contains('na'), d.querySelector('summary .st').textContent, getComputedStyle(d).backgroundColor]})()"); print("Building on it on arrival - open, greyed, its tag, its ground:", r)
     ok &= r[:3] == [False, True, "Does not apply"] and r[3] != "rgb(255, 255, 255)"
@@ -26,6 +26,8 @@ async def main():
     await E(OPEN); await pg.locator(".f.yn", has_text="itself an AI Capability").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)
     await E("goId('recip')"); await pg.wait_for_timeout(600); await E(OPEN)
     r = await E("(()=>{const d=document.querySelector('#view details.sec[data-mk$=\"/buildon\"]'); return [d.classList.contains('na'), d.querySelector('summary .st').textContent, d.querySelector('.seg>button[aria-pressed=true]').textContent, hasDown()]})()"); print("opened again by yes - greyed, tag, the kept answer, downstream:", r); ok &= r == [False, "Done", "yes", True]
+    await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(300)
+    z = await E("[+getComputedStyle(document.querySelector('.app>#lichead')).zIndex, +getComputedStyle(document.querySelector('.app>svg.hereline')).zIndex]"); print("menu open - the head above the red line:", z); ok &= z[0] > z[1]
     print("errors:", errs); print("r274", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

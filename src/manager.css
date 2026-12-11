@@ -1007,3 +1007,5 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 
 #view details.sec .body .f .help{max-width:64ch}
 #view details.sec .body p.conseq{font-size:14px;line-height:1.45;margin:2.2rem 0 0}
+
+.app>#lichead:has(details[open]){z-index:20}

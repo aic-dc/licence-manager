@@ -15,7 +15,7 @@ async def main():
     d = await E("[stepDone('ident'), document.querySelectorAll('#view .f.wide .seg').length]"); print("the Deliverable done with its name, no question in it:", d); ok &= d == [True, 0]
     await E("goId('caps')"); await pg.wait_for_timeout(300)
     t = await E("[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent)"); print("AI Capabilities:", t); ok &= t == ["AI Capability", "External Supplier", "The Deliverable as an AI Capability"]
-    await E(OPEN); dis = await E("[...document.querySelectorAll('#view .f.yn .seg')].map(g=>g.querySelectorAll('button:disabled').length)"); print("before the AI question, the two others shut:", dis); ok &= dis == [2, 2]
+    await E(OPEN); dis = await E("[...document.querySelectorAll('#view .f.yn .seg')].map(g=>g.querySelectorAll('button:disabled').length)"); print("before the AI question, the two others open to answer:", dis); ok &= dis == [0, 0]
     await pg.click("#view .f.wide .seg button:has-text('No')"); await pg.wait_for_timeout(300)
     r = await E("[stepOK('deployer'), stepOK('caps'), stepOK('recip'), stepOK('choose'), document.querySelectorAll('#steps .gwarn').length]"); print("no AI Capability - Deployer, AI Capabilities, Recipients, Profiles open; warning:", r); ok &= r == [True, True, False, False, 1]
     await E(OPEN); await pg.click("#view .f.wide .seg button:has-text('Yes')"); await pg.wait_for_timeout(300); await E(OPEN)

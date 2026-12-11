@@ -16,6 +16,9 @@ async def main():
     ok &= r[0] == ["yes", "no"] and r[1] and r[2] == "14px" and r[3] and r[4] and r[5] == ["UT.2.8", "https://aic-dc.net/standard/chapter-3/#clause-UT.2.8"]
     await E("draw()"); await pg.wait_for_timeout(500)
     o = await E("document.querySelector('#view details.sec[data-mk$=\"/ai\"]').open"); print("the box that stops the licence, open on arrival:", o); ok &= o is False
+    await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); d = await E("[[...document.querySelectorAll('#view .f.yn .seg button:disabled')].length, stepOK('recip'), document.querySelector('#view .nav .dk.n') ? document.querySelector('#view .nav .dk.n').getAttribute('aria-disabled') || String(document.querySelector('#view .nav .dk.n').disabled) : 'none']"); print("with no AI Capability - buttons shut, Recipients open, the way forward:", d); ok &= d[0] == 4 and d[1] is False
+    n = await E("[...document.querySelectorAll('#view details.sec.na')].map(d=>[d.querySelector('summary .ti').textContent, d.querySelector('summary .st').textContent, !!d.querySelector('p.conseq button.lk')])"); print("closed by the first answer:", n); ok &= n == [["External Supplier", "Does not apply", True], ["The Deliverable as an AI Capability", "Does not apply", True]]
+    await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=false)")
     await pg.click("#view details.sec[data-mk$='/ai'] > summary"); await pg.wait_for_timeout(200); await pg.click("#view .f.wide.aiq .seg button:has-text('yes')"); await pg.wait_for_timeout(400)
     o = await E("[S.aiAtWork, document.querySelector('#view details.sec[data-mk$=\"/ai\"]').open]"); print("opened, answered yes - the answer, still open:", o); ok &= o == [True, True]
     await E("S.aiAtWork=true; S.supplied=false; goId('recip')"); await pg.wait_for_timeout(600); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
