@@ -741,3 +741,5 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 #view:has(.cover.ctop) .cover-credit{top:253px}
 .cover.ctop .fswp{right:auto;left:-10px}
 }
+
+@media (min-width:60.01rem){.cover{min-height:880px}.cover .ccorner{bottom:34px;left:40px}}
