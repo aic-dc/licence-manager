@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-WANT = {"ident": ["Deliverable", "Deliverable"], "deployer": ["Deployer", "Deployer"], "status": ["Deployment Status", "Deployment Status"], "choose": ["Profiles", "Profiles"], "params": ["Parameters", "Parameters"], "map": ["Component Map", "Component Map"], "agree": ["Carrying Documents", "Carrying Documents"],
+WANT = {"ident": ["Deliverable", "Deliverable"], "deployer": ["Deployer", "Deployer"], "caps": ["AI Capabilities", "AI Capabilities"], "recip": ["Recipients", "Recipients"], "rev": ["Revenue", "Revenue"], "choose": ["Profiles", "Profiles"], "params": ["Parameters", "Parameters"], "map": ["Component Map", "Component Map"], "agree": ["Carrying Documents", "Carrying Documents"],
   "layer-material": ["Material Scope Layer", "Material"], "layer-contribution": ["Contribution Scope Layer", "Contribution"], "layer-information": ["Information Scope Layer", "Information"], "layer-economic": ["Economic Scope Layer", "Economic"], "layer-delivery": ["Delivery Scope Layer", "Delivery"],
   "prep-R": ["The reciprocity record", "Reciprocity record"], "prep-S": ["The sustainability record", "Sustainability record"], "prep-O": ["The Operations Pack", "Operations Pack"], "prep-G": ["The governance record", "Governance record"], "prep-A": ["The access record", "Access record"], "prep-V": ["The remittance record", "Remittance record"],
   "notes": ["Licence Notes", "Licence Notes"], "law": ["Limits set by law and withholdings", "Limits of law"]}

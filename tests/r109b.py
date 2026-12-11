@@ -30,7 +30,7 @@ async def main():
     print("128 rail:", await E("document.querySelectorAll('.todo-top').length"), "| sc:", await E("JSON.stringify(signCount())"))
     await E("goId('declare')"); await pg.wait_for_timeout(200)
     print("128 decl:", await E("[...document.querySelectorAll('.confirm p')].map(p=>p.textContent).filter(t=>/sign yet|after issue/.test(t))"))
-    await E("goId('status'); document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
+    await E("goId('rev'); document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
     await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="no").click(); await pg.wait_for_timeout(300)
     print("134 aside:", await E("[...document.querySelectorAll('.asidenow p')].map(p=>p.textContent)"))
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)

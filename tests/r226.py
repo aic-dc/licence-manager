@@ -8,17 +8,17 @@ async def main():
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
-    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); goId('status');}""")
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); goId('caps');}""")
     await pg.wait_for_timeout(800); ok = True
     OPEN = "[...document.querySelectorAll('#view details.sec')].map(d=>d.open)"
-    a = await pg.evaluate(OPEN); print("on arriving at Deployment Status:", a); ok &= a == [False, False, False, False]
+    a = await pg.evaluate(OPEN); print("on arriving at AI Capabilities:", a); ok &= a == [False, False, False]
     await pg.click("#view details.sec >> nth=0 >> summary"); await pg.wait_for_timeout(200)
     await pg.click("#view details.sec >> nth=0 >> .seg button:has-text('yes')"); await pg.wait_for_timeout(200); await pg.evaluate("draw()"); await pg.wait_for_timeout(300)
-    a = await pg.evaluate(OPEN); print("opened, answered, redrawn:", a); ok &= a == [True, False, False, False]
+    a = await pg.evaluate(OPEN); print("opened, answered, redrawn:", a); ok &= a == [True, False, False]
     st = await pg.evaluate("(()=>{const d=[...document.querySelectorAll('#view details.sec')], c=x=>getComputedStyle(x); return [c(d[0]).borderLeftWidth, c(d[0]).borderLeftColor, c(d[1]).borderLeftColor, c(d[1]).borderTopColor, c(d[0].querySelector('summary')).borderBottomStyle]})()")
     print("spine, open colour, shut colour, frame, hairline:", st); ok &= st == ["4px", "rgb(24, 95, 165)", "rgb(183, 204, 226)", "rgb(195, 205, 215)", "solid"]
-    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(300); await pg.evaluate("goId('status')"); await pg.wait_for_timeout(400)
-    a = await pg.evaluate(OPEN); print("back at Deployment Status:", a); ok &= a == [False, False, False, False]
+    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(300); await pg.evaluate("goId('caps')"); await pg.wait_for_timeout(400)
+    a = await pg.evaluate(OPEN); print("back at AI Capabilities:", a); ok &= a == [False, False, False]
     W = "(()=>{const out={}; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=li.firstChild.textContent.trim(); out[cur]=[];} else if(li.querySelector('button[data-step]')&&cur) out[cur].push(li.querySelector('.n').getBoundingClientRect()); }); const w={}; for (const k in out) w[k]=Math.round(out[k][out[k].length-1].right-out[k][0].left); return w})()"
     w0 = await pg.evaluate(W); print("before any Profile:", w0); ok &= list(w0) == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"] and max(w0.values()) - min(w0.values()) <= 8
     await pg.evaluate("['S','O','G','A'].forEach(l=>ensureP(l).core=true); draw();"); await pg.wait_for_timeout(500)

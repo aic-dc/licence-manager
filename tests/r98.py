@@ -23,7 +23,7 @@ async def main():
     await E("S.intended='2020-01-01'; goId('declare')"); await pg.wait_for_timeout(200); print("51 past:", await E("document.body.innerText.includes('That date has passed.')"))
     await E("openTodo()"); await pg.keyboard.press("Escape"); print("52:", await E("!document.getElementById('todo')"))
     print("54:", await E("workDiffs({deployment:{address_for_notices:'a@b'}},{deployment:{address_for_notices:'c@d'}})"))
-    await E("S.supplied=true; S.deployment.supply_agreements=[{title:'x'}]; goId('status')"); await pg.wait_for_timeout(200)
+    await E("S.supplied=true; S.deployment.supply_agreements=[{title:'x'}]; goId('recip')"); await pg.wait_for_timeout(200)
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); btns=pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no"); await btns.click(); await pg.wait_for_timeout(100); print("55:", await E("[S.supplied, document.getElementById('toast').textContent]")); await E("S.deployment.supply_agreements=[]")
     await E("['R','V'].forEach(l=>{ensureP(l).core=true; tidyP(l)})")
     print("56:", await E("(()=>{S.mode='issued'; S.decl.signed.date='2027-03-01'; S.published='2027-03-02'; const r=dueItems().filter(x=>/^r-q-/.test(x.id)).map(x=>x.what.slice(0,90)); S.mode='preparing'; return [r[0], r[r.length-1]]})()"))

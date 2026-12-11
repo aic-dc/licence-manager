@@ -820,7 +820,7 @@ body.atstart .app>main{padding-bottom:0}
 .app>.rail #steps{grid-template-columns:var(--cols,repeat(var(--n,11),minmax(0,1fr)));column-gap:3px}
 .app>.rail #steps li.grp{color:#9a9a95;border-bottom:0;margin:0 2px 8px;padding:0 4px;white-space:nowrap}
 .app>.rail #steps li.grp.gcur{color:#3a3a38}.app>.rail #steps li.grp.gdone{color:var(--az)}
-.app>.rail #steps li{min-width:28px}
+.app>.rail #steps li{min-width:14px}
 .app>.rail #steps li:has(> button[data-step])::before{display:none}
 .app>.rail #steps li button{padding:6px 0 4px;gap:8px;border-radius:6px}
 .app>.rail #steps li .n,.app>.rail #steps li:not(.blocked) .n{display:block!important;width:100%;min-width:0;height:7px;margin:0;border:0;border-radius:999px;background:#E3E3DE;box-shadow:none;font-size:0;color:transparent}

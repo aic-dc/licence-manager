@@ -12,27 +12,25 @@ async def main():
     await pg.wait_for_timeout(700); ok = True
     E = pg.evaluate
     g = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", g); ok &= g == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"]
-    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer status choose params map agree scope notes law declare scan decl publish"
-    await E("goId('status')"); await pg.wait_for_timeout(300)
-    n = await E("[document.querySelector('#view .kicker').textContent, [...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent)]"); print("Deployment Status:", n); ok &= n == ["Deployment Status", ["Supply", "Revenue", "Upstream Suppliers", "Downstream Operators"]]
-    await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
-    await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
+    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose params map agree scope notes law declare scan decl publish"
+    await E("goId('recip')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
+    await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
+    await E("goId('rev')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
     r = await E("[barred('R'), barred('V'), barred('A'), hasDown()]"); print("in development with revenue - R, V, A barred; downstream:", r); ok &= r[0] is None and r[1] is None and bool(r[2]) and r[3] is False
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
-    dn = await E("[...document.querySelectorAll('#view .f.yn')].find(f=>/supplies onward/.test(f.textContent)).querySelectorAll('button:disabled').length"); print("downstream shut while not supplied, buttons disabled:", dn); ok &= dn == 2
     await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     r = await E("[!!barred('R'), !!barred('V')]"); print("no revenue - R, V barred:", r); ok &= r == [True, True]
-    await E("S.moneyRevenue=true; S.supplied=true; gateMoved(); draw()"); await pg.wait_for_timeout(200)
+    await E("S.moneyRevenue=true; S.supplied=true; S.supplyTo='external'; gateMoved(); draw()"); await pg.wait_for_timeout(200)
     await E("goId('choose')"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelectorAll('#view .pick .also').length, document.querySelector('#view .kicker').textContent]"); print("no party named - tick rows, title:", t); ok &= t == [0, "Profiles"]
     await E("S.hasUp=true; draw()"); await pg.wait_for_timeout(250)
     t = await E("[...document.querySelectorAll('#view .pick')].map(p=>p.querySelectorAll('.also input').length)"); print("Upstream Suppliers named - ticks per row:", t); ok &= t == [1, 1, 1, 1, 1, 1]
-    await E("S.hasDown=true; draw()"); await pg.wait_for_timeout(250)
+    await E("S.delivIsAI=true; S.buildOn=true; draw()"); await pg.wait_for_timeout(250)
     t = await E("[...document.querySelectorAll('#view .pick')].map(p=>p.querySelectorAll('.also input').length)"); print("both named:", t); ok &= t == [2, 2, 2, 2, 2, 2]
     await E("['R','S','G'].forEach(l=>ensureP(l).core=true); ensureP('S').upstream=true; ensureP('G').downstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E("steps().map(x=>x.id).join(' ')"); print("steps with R, S and G held:", s)
-    ok &= s == "ident deployer status choose params map agree layer-material layer-contribution layer-information layer-economic layer-delivery prep-R prep-S prep-G notes law declare scan decl publish"
+    ok &= s == "ident deployer caps recip rev choose params map agree layer-material layer-contribution layer-information layer-economic layer-delivery prep-R prep-S prep-G notes law declare scan decl publish"
     await E("goId('params')"); await pg.wait_for_timeout(300)
     t = await E("[[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), stepDone('params')]"); print("Parameters:", t); ok &= t == [["Reciprocity", "Sustainability", "Governance"], False]
     await E("const P=S.decl.entries.profiles; P.R.parameter_values={'the remittance rate':'5 per cent'}; PARAMS.modules.forEach(m=>{ if(['R','S'].includes(m.letter)) { P[m.letter].parameter_values={}; m.parameter_info.forEach(pi=>{ if(!pi.not_the_deployers_to_set) P[m.letter].parameter_values[pi.name]=pi.floor_text||'x'; }); } }); draw()")
@@ -61,8 +59,8 @@ async def main():
     ok &= r[0] == '[{"profile":"S","set_by":"Gardenly","position":"downstream operator"}]' and r[1] == ["Sustainability received from Gardenly: the date it runs from"]
     await E("goId('prep-G')"); await pg.wait_for_timeout(300)
     k = await E("document.querySelector('#view .kicker').textContent"); print("record title:", k); ok &= k == "The governance record"
-    a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('status'), stepSlug('prep-O')]"); print("addresses:", a)
-    ok &= a == ["ident", "choose", "agree", "prep-G", "layer-material", "deployment-status", "operations-pack"]
+    a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps'), stepSlug('prep-O')]"); print("addresses:", a)
+    ok &= a == ["ident", "choose", "agree", "prep-G", "layer-material", "ai-capabilities", "operations-pack"]
     print("errors:", errs); print("r257", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())
