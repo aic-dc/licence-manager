@@ -19,7 +19,7 @@ async def main():
     t=json.load(open(_os.path.join(_T, "..", "src", "forms", "aic-dc-licence-record.schema.json")))["title"]; print("174:", t); ok = ok and t=="AIC-DC - the machine-readable version of one licence page"
     x=await E("""(async()=>{ const u=declDocx(null); const a=new Uint8Array(await new Blob([u]).arrayBuffer()); let s=''; for(let i=0;i<a.length;i+=8192) s+=String.fromCharCode(...a.subarray(i,i+8192)); return btoa(s)})()""")
     d=zipfile.ZipFile(io.BytesIO(base64.b64decode(x))).read('word/document.xml').decode()
-    print("175:", "Legal form, and registration number where it has one" in d, "old gone:", "Legal form and registration number" not in d)
-    ok = ok and "Legal form, and registration number where it has one" in d and "Legal form and registration number" not in d
+    print("175, 247:", "Legal form of the Deployer, and registration number where it has one" in d, "old gone:", "Legal form and registration number" not in d and "Legal form, and registration" not in d)
+    ok = ok and "Legal form of the Deployer, and registration number where it has one" in d and "Legal form and registration number" not in d and "Legal form, and registration" not in d
     print("errors:",errs); print("R173","PASS" if ok and not errs else "FAIL")
 asyncio.run(main())
