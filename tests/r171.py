@@ -8,12 +8,13 @@ async def main():
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1440,"height":1100}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
     E=pg.evaluate; ok=True
+    await E("PRE_RELEASE=false")
     def need(where, text, w):
       nonlocal ok
       if w not in text: print("MISSING", where, "|", w); ok=False
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R171'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Transit'; S.decl.entries.deployer.legal_name='City'; S.supplied=true; S.moneyRevenue=true; for (const l of LETTERS) { const q=ensureP(l); q.core=true; } S.deployment.financial_year_closes={day:31,month:12}; draw();}""")
     await E("goId('choose')"); await pg.wait_for_timeout(200); need("choose", await E("document.getElementById('view').innerText"), "By its first supply - on the day, where the Deliverable is already supplied: the Code and Weights of each AI Capability published under an Open Licence, each AI Capability evaluated.")
-    await E("goId('declare')"); await pg.wait_for_timeout(200); t=await E("document.getElementById('view').innerText")
+    await E("goId('declare')"); await pg.wait_for_timeout(200); await E("document.querySelectorAll('#view details').forEach(d=>d.open=true)"); await pg.wait_for_timeout(150); t=await E("document.getElementById('view').innerText")
     need("declare", t, "it shows how long the first Year of Operation would be"); need("declare", t, "a Commitment")
     if "committed" in t: print("LEFT committed"); ok=False
     await E("goId('notes')"); await pg.wait_for_timeout(200); await E("document.querySelectorAll('details').forEach(d=>d.open=true)"); t=await E("document.getElementById('view').innerText")
@@ -46,4 +47,5 @@ async def main():
     ok = ok and all(not x.startswith("AIC-DC") and x.endswith("the marks are suspended") for x in res["suspended"]) and all(x.endswith("licence page · ended") and not x.startswith("AIC-DC") for x in res["ended"])
     rec=await E("record()"); ok = ok and "independent_assurance_current" in (rec.get("marks") or {})
     print("errors:",errs); print("R171","PASS" if ok and not errs else "FAIL")
+    assert ok and not errs
 asyncio.run(main())
