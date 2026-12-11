@@ -1114,6 +1114,19 @@ body.atstart .app>main{padding-bottom:0}
  #view>.nav.dock{position:sticky;bottom:0;z-index:5;box-sizing:border-box;width:calc(100cqw + 80px);margin:2.4rem 0 0 -40px;padding:.85rem 40px .95rem;border-top:1px solid #DCE3EA;background:linear-gradient(#fff,#F4F8FC);border-radius:0 0 14px 14px}
 }
 
+.app>.rail #steps li button[aria-current=step]{position:relative}
+.app>.rail #steps li.incur button[aria-current=step]::after{content:"";position:absolute;left:50%;top:13px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid var(--verm)}
+.app>.rail #steps li button[aria-current=step] .n{box-shadow:inset 0 0 0 2px var(--verm)}
+.app>.rail #steps li.incur button[aria-current=step] .t{color:var(--verm);font-weight:700;margin-top:6px}
+.app>svg.hereline{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:6}
+.app>svg.hereline .ln{fill:none;stroke:#D3190A;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:.88}
+.app>svg.hereline .hd{fill:#D3190A}
+@media (max-width:60rem){.app>svg.hereline{display:none}}
+
+.app>svg.footdots{position:absolute;pointer-events:none;overflow:visible;z-index:8}
+.nav.dock .dk.going .sg{opacity:.12}.nav.dock .dk.going .nm{color:#D3190A;text-decoration:none!important}
+.nav.dock .dk.b.going .sgw i{border-right-color:#D3190A!important}.nav.dock .dk.n.going .sgw i{border-left-color:#D3190A!important}
+
 </style>
 </head>
 <body>
@@ -2229,8 +2242,24 @@ function placeStations() { const ol = document.getElementById("steps"); if (!ol)
   requestAnimationFrame(lineNames); }
 function lineNames() { if (!(window.matchMedia && matchMedia("(min-width:60.01rem)").matches)) return; const t = document.querySelector("#steps li.incur button[aria-current=step] .t"); if (!t) return;
 
-  t.style.transform = ""; const r = t.getBoundingClientRect(), rail = document.querySelector(".app>.rail").getBoundingClientRect(), x = Math.max(rail.left + 12, Math.min(r.left, rail.right - 12 - r.width)); if (x !== r.left) t.style.transform = "translateX(" + Math.round(x - r.left) + "px)"; }
+  t.style.transform = ""; const r = t.getBoundingClientRect(), rail = document.querySelector(".app>.rail").getBoundingClientRect(), x = Math.max(rail.left + 12, Math.min(r.left, rail.right - 12 - r.width)); if (x !== r.left) t.style.transform = "translateX(" + Math.round(x - r.left) + "px)"; hereLine(); }
 window.addEventListener("resize", () => requestAnimationFrame(lineNames));
+
+let hereAt = null;
+function hereLine() { document.querySelectorAll(".app>svg.hereline").forEach(e => e.remove()); const app = document.querySelector(".app"), t = document.querySelector("#steps li.incur button[aria-current=step] .t"), k = document.querySelector("#view > .kicker");
+  if (!app || !t || !k || HOME || !(window.matchMedia && matchMedia("(min-width:60.01rem)").matches) || !t.getBoundingClientRect().width) { hereAt = null; return; }
+  const A = app.getBoundingClientRect(), T = t.getBoundingClientRect(), K = (() => { const rg = document.createRange(); rg.selectNodeContents(k); return rg.getBoundingClientRect(); })()  , x0 = Math.round(T.left + T.width / 2 - A.left), y0 = Math.round(T.bottom - A.top + 4), y1 = Math.round(K.top - A.top - 6), ym = Math.round(y0 + (y1 - y0) * 0.55), over = x0 >= K.left - A.left + 6 && x0 <= K.right - A.left - 6, x1 = over ? x0 : Math.round(K.left - A.left + 6);
+  if (y1 - y0 < 12) return; const d = over ? "M" + x0 + " " + y0 + " V" + y1 : "M" + x0 + " " + y0 + " V" + ym + " H" + x1 + " V" + y1, NS = "http://www.w3.org/2000/svg", RED = "#D3190A";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "hereline"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("width", Math.round(A.width)); svg.setAttribute("height", Math.round(y1 + 4));
+  const ln = document.createElementNS(NS, "path"); ln.setAttribute("d", d); ln.setAttribute("class", "ln"); const hd = document.createElementNS(NS, "path"); hd.setAttribute("d", "M" + (x1 - 4.5) + " " + (y1 - 6) + " L" + x1 + " " + (y1 + 1) + " L" + (x1 + 4.5) + " " + (y1 - 6) + " z"); hd.setAttribute("class", "hd"); svg.append(ln, hd); app.append(svg);
+  const key = S.id + "/" + S.at, arrive = key !== hereAt; hereAt = key; if (!arrive || reduceMotion() || !ln.animate) return;
+  const L = ln.getTotalLength(), n = Math.max(4, Math.floor(L / 8)), g = document.createElementNS(NS, "g"), COL = [RED, "#E8836F", "#C9A58A", RED]; svg.insertBefore(g, hd);
+  for (let i = 0; i <= n; i++) { const p = ln.getPointAtLength(i * L / n), c = document.createElementNS(NS, "circle"); c.setAttribute("cx", p.x.toFixed(1)); c.setAttribute("cy", p.y.toFixed(1)); c.setAttribute("r", "2.1"); c.setAttribute("fill", COL[i % 4]); c.style.transformBox = "fill-box"; c.style.transformOrigin = "center"; g.append(c);
+    c.animate([{opacity: 0, transform: "scale(.2)"}, {opacity: 1, transform: "scale(1.5)", offset: .6}, {opacity: 1, transform: "scale(1)"}], {delay: i * 900 / n, duration: 260, fill: "both", easing: "ease-out"});
+    c.animate([{opacity: 1}, {opacity: 0}], {delay: 1300 + i * 4, duration: 350, fill: "forwards"}); }
+  ln.animate([{opacity: 0}, {opacity: .88}], {delay: 1250, duration: 350, fill: "both"});
+  hd.style.transformBox = "fill-box"; hd.style.transformOrigin = "50% 100%"; hd.animate([{opacity: 0, transform: "translateY(-10px) scale(.3)"}, {opacity: 1, transform: "translateY(1px) scale(1.25)", offset: .7}, {opacity: 1, transform: "none"}], {delay: 1000, duration: 300, fill: "both", easing: "ease-out"});
+  setTimeout(() => g.remove(), 1800); }
 
 function whoPill() { const bar = document.querySelector(".app>.appbar"), here = bar && bar.querySelector(".apphere"); if (!here) return; let p = bar.querySelector(".whopill");
   if (!p) { p = h("button", {type: "button", class: "whopill", onclick: () => { HOME = false; drawSafety(document.getElementById("view"), true); }}, svgEl('<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.6-3 2.8-4.5 5.2-4.5s4.6 1.5 5.2 4.5" stroke-linecap="round"/></svg>'), h("span", {class: "wn"})); here.before(p); }
@@ -2258,7 +2287,14 @@ function goId(id) { if (!canGo(id)) { return toast(HOME ? "Open a licence first.
 function go(i) { const st = steps(); goId(st[Math.max(0, Math.min(i, st.length - 1))].id); }
 const toastOff = () => { const t = document.getElementById("toast"); t.classList.remove("on"); clearTimeout(toastT); };
 
-const navEnd = (x, dir, label, ok, go) => { const stc = S.mode === "issued" ? "" : stepDone(x.id) ? "done" : stepStarted(x.id) ? "part" : ""; return h("button", {type: "button", class: (dir === "b" ? "linkback" : "btn") + " dk " + dir, disabled: ok === false, title: (dir === "b" ? "Back to " : "Next: ") + shortT(x), onclick: go}, h("span", {class: "sgw", "aria-hidden": "true"}, h("i"), h("span", {class: "sg " + stc})), h("span", {class: "nm"}, label || shortT(x))); };
+let footGoing = false;
+function footDots(btn, go) { if (footGoing) return; if (reduceMotion() || !document.body.animate) { go(); return; } const w = btn.querySelector(".sgw"), app = document.querySelector(".app"); if (!w || !app) { go(); return; }
+  footGoing = true; btn.classList.add("going"); const W = w.getBoundingClientRect(), A = app.getBoundingClientRect(), fwd = btn.classList.contains("n"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), COL = ["#D3190A", "#E8836F", "#C9A58A", "#D3190A"];
+  svg.setAttribute("class", "footdots"); svg.setAttribute("aria-hidden", "true"); svg.style.left = (W.left - A.left) + "px"; svg.style.top = (W.top - A.top) + "px"; svg.setAttribute("width", Math.round(W.width)); svg.setAttribute("height", Math.round(W.height)); app.append(svg);
+  const n = Math.max(3, Math.floor((W.width - 14) / 7)); for (let i = 0; i <= n; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", fwd ? 3 + i * 7 : W.width - 3 - i * 7); c.setAttribute("cy", W.height / 2); c.setAttribute("r", "2.3"); c.setAttribute("fill", COL[i % 4]); c.style.transformBox = "fill-box"; c.style.transformOrigin = "center"; svg.append(c);
+    c.animate([{opacity: 0, transform: "scale(.2)"}, {opacity: 1, transform: "scale(1.5)", offset: .6}, {opacity: 1, transform: "scale(1)"}], {delay: i * 300 / n, duration: 160, fill: "both", easing: "ease-out"}); }
+  setTimeout(() => { svg.remove(); footGoing = false; btn.classList.remove("going"); go(); }, 440); }
+const navEnd = (x, dir, label, ok, go) => { const stc = S.mode === "issued" ? "" : stepDone(x.id) ? "done" : stepStarted(x.id) ? "part" : ""; return h("button", {type: "button", class: (dir === "b" ? "linkback" : "btn") + " dk " + dir, disabled: ok === false, title: (dir === "b" ? "Back to " : "Next: ") + shortT(x), onclick: ev => footDots(ev.currentTarget, go)}, h("span", {class: "sgw", "aria-hidden": "true"}, h("i"), h("span", {class: "sg " + stc})), h("span", {class: "nm"}, label || shortT(x))); };
 const navRow = (nextLabel, nextOK, status) => { const st = steps(), i = st.findIndex(x => x.id === S.at), fwd = i < st.length - 1 && !(S.mode !== "issued" && S.aiAtWork === false); return h("div", {class: "nav dock"}, i > 0 ? navEnd(st[i - 1], "b", null, true, () => goId(st[i - 1].id)) : h("span"), h("div", {class: "dst", role: "status"}, status || null), fwd ? navEnd(st[i + 1], "n", nextLabel ? nextLabel.replace(/^Next: /, "") : null, !(nextOK === false || !stepOK(st[i + 1].id)), () => goId(st[i + 1].id)) : h("span")); };
 
 let saveT, savePending = false; const saveNow = async () => { clearTimeout(saveT); const n = document.getElementById("saved"); try { await store.save(S); savePending = false; if (n) n.textContent = S._conflict ? "Not saved: see above." : "Saved " + new Date().toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"}) + "."; } catch (e) { if (n) n.textContent = "Your work could not be kept just now: save a copy to a file."; } };
