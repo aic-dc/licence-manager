@@ -18,7 +18,7 @@ async def main():
     await ta("Legal name","Example Flowers B.V.")
     await ta("Legal form, and registration number where it has one","besloten vennootschap, KvK 00000000")
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await ta("The product or service the Deployment produces - its Deliverable","Fresh cut flowers, grown and dispatched by an automated operation")
+    await ta("The product or service the Deployment produces","Fresh cut flowers, grown and dispatched by an automated operation")
     await pg.locator(".seg button", has_text="Yes").first.click(); await pg.wait_for_timeout(150)
     await pg.screenshot(path=O+"02-ident.png",full_page=True)
     await pg.locator(".nav .btn").click(); await pg.wait_for_timeout(250); print("now at", await pg.evaluate("S.at"))

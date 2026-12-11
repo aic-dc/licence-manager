@@ -20,6 +20,6 @@ async def main():
     await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(300)
     print("20 menu:", await pg.evaluate("[...document.querySelectorAll('details.lmenu summary')].map(x=>x.textContent)"), await pg.evaluate("document.querySelectorAll('.sheet-l').length"))
     await pg.set_viewport_size({"width":390,"height":844}); await pg.wait_for_timeout(200)
-    print("23 fold:", await pg.evaluate("[document.querySelector('.rail>.fold').textContent, Math.round(document.querySelector('main h1').getBoundingClientRect().top)]"))
+    print("23 fold:", await pg.evaluate("[document.querySelector('.rail>.fold').textContent, Math.round(document.querySelector('main h1, main .kicker').getBoundingClientRect().top)]"))
     print(errs); await b.close()
 asyncio.run(main())

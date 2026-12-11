@@ -37,7 +37,7 @@ async def main():
     print("134 back:", await E("[held().join(''), (S.setAside||[]).join('')]"))
     await pg.locator(".alaw").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(200)
     print("137:", await E("[JSON.stringify(S.deployment.law_limits), document.querySelector('.alaw p').textContent.slice(0,60)]"))
-    print("142 deck:", await E("goId('ident'); document.querySelector('.secline').textContent"))
+    print("142 deck:", await E("goId('map'); document.querySelector('.secline').textContent"))
     await E("goId('prep-R')"); await pg.wait_for_timeout(300)
     print("141:", await E("[...document.querySelectorAll('.prepfour li')].length"), "139 cur:", await E("!!document.getElementById('currency-in')"), await E("todoItems().filter(x=>/Currency/.test(x[1])).map(x=>x[0])"))
     print("135 reviewer kinds:", await E("Object.keys(SCHEMAS.R.properties.reviewer.properties).slice(0,2)"))
