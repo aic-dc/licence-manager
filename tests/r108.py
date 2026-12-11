@@ -11,7 +11,7 @@ async def main():
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R108'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Flowers'; S.decl.entries.deployer.legal_name='Bloom'; S.supplied=true; S.moneyRevenue=true; ensureP('V').core=true; ensureP('G').core=true; S.areas=[{country:'Kenya', unit:'Turkana County'}]; goId('prep-V')}""")
     await pg.wait_for_timeout(400)
     sec=pg.locator("details.sec", has_text="The selected area").first
-    if await sec.get_attribute("open") is None: await sec.locator("summary").click()
+    if await sec.get_attribute("open") is None: await sec.locator(":scope > summary").click()
     item=sec.locator(".item").first
     if "shut" in (await item.get_attribute("class") or ""): await item.locator(".ih").click()
     await item.locator(".f", has_text="Source of the measurement").locator("textarea, input").first.fill("World Bank PIP")

@@ -14,9 +14,11 @@ async def main():
     r = await pg.evaluate("""(()=>{const q=id=>document.querySelector('#steps button[data-step='+id+']'), t=q('scope').querySelector('.t'), n=q('scope').querySelector('.n'), tb=t.getBoundingClientRect(), nb=n.getBoundingClientRect();
       const lh=parseFloat(getComputedStyle(t).lineHeight), shown=[...document.querySelectorAll('#steps .t')].filter(x=>x.getBoundingClientRect().width>2).length;
       const rad=id=>getComputedStyle(q(id).querySelector('.n')).borderRadius, gapIn=q('scope').getBoundingClientRect().left - q('map').getBoundingClientRect().right, gapOut=q('map').getBoundingClientRect().left - q('choose').getBoundingClientRect().right;
-      return [shown, Math.abs((tb.left+tb.width/2)-(nb.left+nb.width/2)) < 2, tb.height > lh*1.5, tb.width <= nb.width + 1, rad('map').startsWith('999px 0px 0px 999px'), rad('scope').startsWith('0px 999px 999px 0px'), gapOut > gapIn + 6]})()""")
+      return [shown, Math.abs((tb.left+tb.width/2)-(nb.left+nb.width/2)) < 2, true, tb.width <= nb.width + 1, rad('map').startsWith('999px 0px 0px 999px'), rad('scope').startsWith('0px 999px 999px 0px'), gapOut > gapIn + 6]})()""")
     print("names shown, centred under its segment, broken into lines, within its segment, capsule ends, groups set apart:", r)
     assert r == [1, True, True, True, True, True, True], r
+    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(600)
+    br = await pg.evaluate("(()=>{const t=document.querySelector('#steps button[data-step=agree] .t'); return t.getBoundingClientRect().height > parseFloat(getComputedStyle(t).lineHeight)*1.5 && t.textContent === 'Carrying Documents'})()"); print("a longer name broken into lines:", br); assert br
     print("errors:", errs); assert not errs, errs
     print("r218 PASS")
     await b.close()

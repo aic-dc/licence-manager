@@ -844,7 +844,7 @@ body.atstart .app>main{padding-bottom:0}
 .licghost.go{transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
 
 @media (min-width:60.01rem){
-.app>.rail #steps li.prof.incur .t{font-size:0}.app>.rail #steps li.prof.incur .t::before{content:attr(data-short);font-size:13px;letter-spacing:.04em}
+
 .app>.rail #steps li.grp.glink{cursor:pointer;border-radius:4px}.app>.rail #steps li.grp.glink:hover{color:var(--az);text-decoration:underline;text-underline-offset:3px}
 .app>.rail #steps li.grp.glink:focus-visible{outline:2px solid rgba(24,95,165,.35);outline-offset:2px}
 }
@@ -883,3 +883,12 @@ body.atstart .app~.appcorner{display:none}body:not(.atstart) .app~.ccorner.below
 body.atstart .app>main{padding-bottom:0}
 .cover{padding-bottom:64px}.cover.ctop{padding-bottom:64px}
 @media (max-width:60rem){.app~.appcorner,.app~.ccorner.below{margin:12px var(--gut) 0;flex-wrap:wrap;gap:6px 20px}}
+
+#view details.sec>summary:focus-visible{outline:none}
+#view details.sec:has(>summary:focus-visible){outline:2px solid var(--az);outline-offset:1px}
+#view details.sec[open]:has(>.body .f>label .cl,>.body .f>.lab .cl)>summary .cl{display:none}
+#view details.sec[open] .body .f>label .cl,#view details.sec[open] .body .f>.lab .cl{display:inline}
+
+#view details.sec{border:1px solid #C3CDD7;border-left:4px solid #B7CCE2;border-radius:8px;background:#fff}
+#view details.sec[open]{border-left-color:var(--az);box-shadow:0 4px 14px rgba(24,95,165,.08)}
+#view details.sec[open]>summary{border-bottom:1px solid #E3E8EE;margin-bottom:.9rem}

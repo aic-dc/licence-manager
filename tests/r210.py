@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
     names = await pg.evaluate("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", names)
     assert names == ["Deployment", "Commitments", "Scope", "Records", "Issue"], names
-    assert await pg.evaluate("groupOf('prep-S')") == "Preparation"
+    assert await pg.evaluate("groupOf('prep-S')") == "Records"
     print("errors:", errs); assert not errs, errs
     print("r210 PASS")
     await b.close()

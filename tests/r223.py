@@ -1,0 +1,25 @@
+import asyncio, os
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+WANT = {"ident": ["Identify the Deployment", "Identify"], "agree": ["Carrying Documents", "Carrying Documents"], "choose": ["Choose Profiles", "Choose Profiles"], "map": ["Component Map", "Component Map"], "scope": ["Scope Layers", "Scope Layers"],
+  "prep-R": ["Preparing the Reciprocity Profile", "Reciprocity"], "prep-S": ["Preparing the Sustainability Profile", "Sustainability"], "prep-O": ["Preparing the Openness Profile", "Openness"], "prep-G": ["Preparing the Governance Profile", "Governance"], "prep-A": ["Preparing the Access Profile", "Access"], "prep-V": ["Preparing the Value Profile", "Value"],
+  "notes": ["Notes to the licence", "Notes"], "law": ["Limits set by law and withholdings", "Limits of law"]}
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})
+    errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.aiAtWork=true; S.moneyRevenue=true; S.decl.entries.deliverable='Transit'; S.decl.entries.deployer.legal_name='City'; ['R','S','O','G','A','V'].forEach(l=>ensureP(l).core=true); draw();}""")
+    await pg.wait_for_timeout(800); bad = []
+    for k, (title, name) in WANT.items():
+      await pg.evaluate(f"goId('{k}')"); await pg.wait_for_timeout(250)
+      r = await pg.evaluate("""(()=>{const v=document.getElementById('view'), k=v.querySelector('.kicker'), c=document.querySelector('#steps button[aria-current=step] .t'); return [k && k.textContent.trim(), v.querySelectorAll('h1').length, v.querySelectorAll('.secline').length, !!v.querySelector('p.lead'), c && c.textContent, c && c.getBoundingClientRect().width > 2, k && getComputedStyle(k).color]})()""")
+      ok = r[:6] == [title, 0, 0, True, name, True] and r[6] == "rgb(211, 25, 10)"
+      print(k, r, "" if ok else "<- want " + repr([title, name])); ok or bad.append(k)
+    old = await pg.evaluate("[atOf('scope-by-scope-layer'), stepSlug('scope')]"); print("old address, new address:", old)
+    if old != ["scope", "scope-layers"]: bad.append("address")
+    print("errors:", errs); print("r223", "PASS" if not bad and not errs else "FAIL " + str(bad))
+    await b.close()
+asyncio.run(main())

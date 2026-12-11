@@ -10,6 +10,7 @@ async def main():
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('F',{create:true}); await store.useDir(a); store.me='Tester'; store.safety={confirmed_on:'2026-12-10',by:'T'}; HOME=true; draw();}""")
     await pg.wait_for_timeout(400); await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
+    await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Example Flowers B.V.")
     await pg.wait_for_timeout(1200); await pg.evaluate("(async()=>{await store.save(S); HOME=true; draw();})()"); await pg.wait_for_timeout(800)
     assert await pg.evaluate("document.body.classList.contains('atstart')")

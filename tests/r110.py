@@ -12,7 +12,7 @@ async def main():
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R110'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='F'; S.decl.entries.deployer.legal_name='B'; S.supplied=true; S.moneyRevenue=true; ensureP('S').core=true; ensureP('R').core=true; goId('scope')}""")
     await pg.wait_for_timeout(400)
     print("143 rail:", await E("[...document.querySelectorAll('#steps li')].slice(0,6).map(l=>l.textContent+(l.className?'['+l.className+']':''))"))
-    print("143 page:", await E("[document.querySelector('#view h1').textContent, document.querySelectorAll('#view .card h3').length, document.querySelector('.readcard').textContent]"))
+    print("143 page:", await E("[document.querySelector('#view .kicker').textContent, document.querySelectorAll('#view .card h3').length, document.querySelector('.readcard').textContent]"))
     sc0=await E("JSON.stringify(signCount())")
     await pg.get_by_role("button", name="Add a document").first.click(); await pg.wait_for_timeout(100)
     await pg.get_by_label("Material Scope Layer: a document").first.fill("Meter readings 2026"); await pg.wait_for_timeout(500)
