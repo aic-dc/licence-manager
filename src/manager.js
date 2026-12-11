@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE. */
+const BOOT_HASH = location.hash;
 const UNNAMED = "A licence not yet named";
 
 const RUNNING = {deployment: ["declarations", "notices", "judgments"], R: ["proposals_voted", "collective_recognitions", "quarters", "corrections", "yearly_reports", "certifications"], S: ["years", "certifications"], O: ["incidents", "incident_reports", "questions", "complaints", "certifications"], G: ["charter_amendments", "convenings", "selections", "requests_of_the_managing_organ", "decisions", "assessments", "inclusion_appeals", "certifications"], A: ["years", "certifications"], V: ["years", "distribution_reports", "certifications"]};
@@ -1188,4 +1189,4 @@ const MANAGER_VERSION = "2026-12-02", BUILT_ON = {UT: REL.universal_terms, ...RE
 { const hb = document.getElementById("home"); if (hb) hb.onclick = () => goHome(); }   document.getElementById("brand").onclick = () => goHome();
 document.getElementById("host").append(h("img", {src: WORDMARK, alt: "AI Commons"})); document.getElementById("paint").style.backgroundImage = "url(" + STRIP_IMG + ")"; { const pc = document.createElement("div"); pc.className = "paintc"; pc.setAttribute("aria-hidden", "true"); pc.style.backgroundImage = "url(" + STRIP_IMG + ")"; document.querySelector(".app").prepend(pc); }   document.documentElement.style.setProperty("--mini", "url(" + MINI_IMG + ")"); document.getElementById("mark").replaceWith(h("img", {src: MARK, alt: ""}));
 R(document.getElementById("countries"), COUNTRIES.map(c => h("option", {value: c})));
-store.restore().then(async () => { await followHash(); draw(); });
+store.restore().then(async () => { if (/^#\/./.test(BOOT_HASH) && location.hash !== BOOT_HASH) try { history.replaceState(null, "", location.pathname + location.search + BOOT_HASH); } catch (e) {} if (!/^#\/./.test(BOOT_HASH)) { store.dir = null; store.kind = null; store.pending = null; store.safety = null; }   await followHash(); draw(); });

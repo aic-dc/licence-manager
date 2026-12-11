@@ -924,6 +924,24 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 
 @media (min-width:60.01rem){#view{position:relative}.cover-credit{position:absolute;right:-26px;top:213px;margin:0;max-width:none;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;z-index:2}}
 
+@media (min-width:60.01rem){
+.cover.ctop{min-height:880px;padding:96px 72px 140px}
+.cover.ctop .cin{gap:0}
+.cover.ctop .cin>:not(.tiles){max-width:520px}
+.cover.ctop .cin>h1.ctitle,.cover.ctop .cin>.csub{max-width:none}
+.cover.ctop .csub{margin-bottom:18px}
+.cover.ctop .fhead{margin-top:56px;grid-template-columns:118px minmax(0,1fr);column-gap:22px}
+.cover.ctop .fhead .fopen{order:-1}
+.cover.ctop .fopen .fosvg{width:118px;height:auto}
+.cover.ctop .fopen .fsw{top:45px}
+.cover.ctop .lhead{margin:52px 0 14px}
+.cover.ctop .clist{gap:14px}
+.cover.ctop details.aside{margin-top:6px}
+.cover.ctop .disc{right:-400px;top:250px}
+.cover.ctop .ccorner{bottom:34px;left:40px}
+#view:has(.cover.ctop) .cover-credit{top:253px}
+.cover.ctop .fswp{right:auto;left:-10px}
+}
 
 </style>
 </head>
@@ -1400,6 +1418,7 @@ function drawDecl(v) {
 }
 
 /* SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE. */
+const BOOT_HASH = location.hash;
 const UNNAMED = "A licence not yet named";
 
 const RUNNING = {deployment: ["declarations", "notices", "judgments"], R: ["proposals_voted", "collective_recognitions", "quarters", "corrections", "yearly_reports", "certifications"], S: ["years", "certifications"], O: ["incidents", "incident_reports", "questions", "complaints", "certifications"], G: ["charter_amendments", "convenings", "selections", "requests_of_the_managing_organ", "decisions", "assessments", "inclusion_appeals", "certifications"], A: ["years", "certifications"], V: ["years", "distribution_reports", "certifications"]};
@@ -2589,7 +2608,7 @@ const MANAGER_VERSION = "2026-12-02", BUILT_ON = {UT: REL.universal_terms, ...RE
 { const hb = document.getElementById("home"); if (hb) hb.onclick = () => goHome(); }   document.getElementById("brand").onclick = () => goHome();
 document.getElementById("host").append(h("img", {src: WORDMARK, alt: "AI Commons"})); document.getElementById("paint").style.backgroundImage = "url(" + STRIP_IMG + ")"; { const pc = document.createElement("div"); pc.className = "paintc"; pc.setAttribute("aria-hidden", "true"); pc.style.backgroundImage = "url(" + STRIP_IMG + ")"; document.querySelector(".app").prepend(pc); }   document.documentElement.style.setProperty("--mini", "url(" + MINI_IMG + ")"); document.getElementById("mark").replaceWith(h("img", {src: MARK, alt: ""}));
 R(document.getElementById("countries"), COUNTRIES.map(c => h("option", {value: c})));
-store.restore().then(async () => { await followHash(); draw(); });
+store.restore().then(async () => { if (/^#\/./.test(BOOT_HASH) && location.hash !== BOOT_HASH) try { history.replaceState(null, "", location.pathname + location.search + BOOT_HASH); } catch (e) {} if (!/^#\/./.test(BOOT_HASH)) { store.dir = null; store.kind = null; store.pending = null; store.safety = null; }   await followHash(); draw(); });
 
 
 </script>

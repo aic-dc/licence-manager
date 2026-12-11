@@ -723,3 +723,21 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 
 @media (min-width:60.01rem){#view{position:relative}.cover-credit{position:absolute;right:-26px;top:213px;margin:0;max-width:none;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;z-index:2}}
 
+@media (min-width:60.01rem){
+.cover.ctop{min-height:880px;padding:96px 72px 140px}
+.cover.ctop .cin{gap:0}
+.cover.ctop .cin>:not(.tiles){max-width:520px}
+.cover.ctop .cin>h1.ctitle,.cover.ctop .cin>.csub{max-width:none}
+.cover.ctop .csub{margin-bottom:18px}
+.cover.ctop .fhead{margin-top:56px;grid-template-columns:118px minmax(0,1fr);column-gap:22px}
+.cover.ctop .fhead .fopen{order:-1}
+.cover.ctop .fopen .fosvg{width:118px;height:auto}
+.cover.ctop .fopen .fsw{top:45px}
+.cover.ctop .lhead{margin:52px 0 14px}
+.cover.ctop .clist{gap:14px}
+.cover.ctop details.aside{margin-top:6px}
+.cover.ctop .disc{right:-400px;top:250px}
+.cover.ctop .ccorner{bottom:34px;left:40px}
+#view:has(.cover.ctop) .cover-credit{top:253px}
+.cover.ctop .fswp{right:auto;left:-10px}
+}
