@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
-    await pg.wait_for_timeout(1300); await pg.click("#brand"); await pg.wait_for_timeout(900)
+    await pg.wait_for_timeout(1300); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(900)
     r = await pg.evaluate("""(()=>{const c=getComputedStyle(document.querySelector('.cover .clist .lic:not(.newlic)')), n=getComputedStyle(document.querySelector('.cover .lic.newlic'));
       return [c.borderLeftWidth, c.borderLeftColor, n.backgroundColor, n.borderTopStyle, n.borderTopColor]})()""")
     print("card spine width and colour, new licence ground, edge style and colour:", r)

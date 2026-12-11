@@ -16,7 +16,7 @@ async def main():
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
     await pg.wait_for_timeout(1200); assert (await pg.inner_text("#lichead .lt")).strip() == "Fresh cut flowers"
-    await pg.wait_for_timeout(900); await pg.click("#brand"); await pg.wait_for_timeout(600)
+    await pg.wait_for_timeout(900); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(600)
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(80)
     g = await pg.evaluate("(()=>{const gh=document.querySelector('.licghost'), a=document.querySelector('#lichead .lsvg'); return [document.querySelectorAll('.licghost').length, document.querySelectorAll('.flytitle').length, a && getComputedStyle(a).visibility]})()"); print("opening (gliding box, flying title, the head's box while it glides):", g); assert g == [1, 0, "hidden"], g
     await pg.wait_for_timeout(1000)
@@ -28,7 +28,7 @@ async def main():
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(1300)
     ph = await pg.evaluate("Math.round(document.querySelector('.app>.paint').getBoundingClientRect().height)"); print("strip:", ph); assert ph == 3, ph
     fs = await pg.evaluate("(()=>{const a=getComputedStyle(document.querySelector('#lichead .lt')), b=getComputedStyle(document.querySelector('#view .kicker')), c=getComputedStyle(document.querySelector('.appbar .apphere')); return [parseFloat(a.fontSize) > parseFloat(b.fontSize) + 6, b.fontFamily === c.fontFamily, a.fontFamily !== b.fontFamily]})()"); print("step title quieter, in the sans:", fs); assert fs == [True, True, True], fs
-    await pg.click("#brand"); await pg.wait_for_timeout(600); assert await pg.evaluate("document.getElementById('lichead').hidden")
+    await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(600); assert await pg.evaluate("document.getElementById('lichead').hidden")
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(1300)
     sec = await pg.evaluate("(()=>{ensureP('S').core=true; draw(); const L=[...document.querySelectorAll('#steps li')].map(li=>li.classList.contains('grp')?'#'+li.firstChild.textContent.trim():li.querySelector('.t')?.textContent); return [L.indexOf('#Scope') > L.indexOf('Choose Profiles'), L[L.indexOf('#Scope')+1], L[L.indexOf('#Scope')+2], scopeMissing().length > 0, stepDone('scope')]})()"); print("deployment scope:", sec); assert sec == [True, "Component Map", "Scope by Scope Layer", True, False], sec
     done = await pg.evaluate("(()=>{S.scopeDocs={}; scopeLayers().forEach(ly=>S.scopeDocs[ly]=[{title:'Doc'}]); return [scopeMissing().length, stepDone('scope')]})()"); assert done == [0, True], done

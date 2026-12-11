@@ -11,10 +11,10 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; HOME=true; draw();}""")
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
     await pg.evaluate("['S','O','G'].forEach(l=>ensureP(l).core=true); draw(); goId('prep-O')"); await pg.wait_for_timeout(900)
-    w = await pg.evaluate("[...document.querySelectorAll('#steps li.grp')].map(g=>Math.round(g.getBoundingClientRect().width))"); print("group widths:", w); assert max(w) - min(w) <= 12, w
-    r = await pg.evaluate("""(()=>{const ts=[...document.querySelectorAll('#steps li.incur .t')], bs=ts.map(t=>t.getBoundingClientRect()), letters=ts.map(t=>getComputedStyle(t,'::before').content); const tops=bs.map(b=>b.top), oneLine=Math.max(...tops)-Math.min(...tops)<=3, apart=bs.every((b,i)=>i===0||b.left>=bs[i-1].right+8);
-      return [letters.join(''), oneLine, apart]})()""")
-    print("letters, one line, apart:", r); assert r == ['"S""O""G"', True, True], r
+    w = await pg.evaluate("(()=>{const out=[]; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=[]; out.push(cur);} else if(li.querySelector('button[data-step]')&&cur) cur.push(li.querySelector('.n').getBoundingClientRect()); }); return out.map(rs=>Math.round(rs[rs.length-1].right-rs[0].left))})()"); print("group capsule widths:", w); assert max(w) - min(w) <= 8, w
+    r = await pg.evaluate("""(()=>{const ts=[...document.querySelectorAll('#steps li.incur .t')], letters=ts.map(t=>getComputedStyle(t,'::before').content), shown=ts.filter(t=>t.getBoundingClientRect().width>2);
+      return [letters.join(''), shown.length, shown[0] && shown[0].closest('button').getAttribute('aria-current')]})()""")
+    print("letters, names shown, the one shown is current:", r); assert r == ['"S""O""G"', 1, 'step'], r
     await pg.click("#steps li.grp:has-text('Records')"); await pg.wait_for_timeout(700); at = await pg.evaluate("S.at"); print("a group's name goes to:", at); assert at == "notes", at
     pill = await pg.evaluate("[(document.querySelector('.app>.appbar .whopill .wn')||{}).textContent, !document.querySelector('.whopill').hidden]"); print("pill:", pill); assert pill == ["Amara", True], pill
     await pg.click(".whopill"); await pg.wait_for_timeout(700); await pg.fill("#me-in", "Ann"); await pg.click("text=Go on"); await pg.wait_for_timeout(700)

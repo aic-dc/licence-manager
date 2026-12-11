@@ -17,7 +17,7 @@ async def main():
     await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(700)
     seg = await pg.evaluate("(()=>{const li=document.querySelector('#steps button[data-step=ident]').closest('li'); return [li.classList.contains('part'), getComputedStyle(li.querySelector('.n')).backgroundColor]})()"); print("Identify seen from the next step:", seg)
     assert seg == [True, "rgb(201, 219, 238)"], seg
-    await pg.click("#brand"); await pg.wait_for_timeout(900)
+    await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(900)
     await pg.click(".cover .licrow:has-text('Fresh cut flowers') .eye"); await pg.wait_for_timeout(800)
     await pg.click(".cover details.aside summary"); await pg.wait_for_timeout(300)
     await pg.click(".cover details.aside .licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(1200)

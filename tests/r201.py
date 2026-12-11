@@ -18,7 +18,7 @@ async def main():
     shown = await pg.evaluate("(()=>{const c=document.querySelector('#steps .glock .lockcard'), b=c.getBoundingClientRect(), a=document.querySelector('.app').getBoundingClientRect(); return [getComputedStyle(c).display, b.right <= a.right + 1, b.left >= a.left - 1]})()"); print("card under the pointer, inside the frame:", shown); assert shown == ["block", True, True], shown
     await pg.hover("#steps .glock .lockcard a"); await pg.wait_for_timeout(250)
     assert await pg.evaluate("getComputedStyle(document.querySelector('#steps .glock .lockcard')).display") == "block"
-    cor = await pg.evaluate("(()=>{const c=document.querySelector('.app>.appcorner'), a=document.querySelector('.app').getBoundingClientRect(), b=c.getBoundingClientRect(); return [!!c.querySelector('.cver'), !!c.querySelector('.mailhelp'), b.left - a.left < 70, a.bottom - b.bottom < 70, !document.querySelector('.rail .foot .rcorner')]})()"); print("version and Help in the frame's corner:", cor); assert cor == [True, True, True, True, True], cor
+    cor = await pg.evaluate("(()=>{const c=document.querySelector('.app ~ .appcorner'), a=document.querySelector('.app').getBoundingClientRect(), b=c.getBoundingClientRect(); return [!!c.querySelector('.cver'), !!c.querySelector('.mailhelp'), Math.abs(b.left - a.left) < 12, b.top >= a.bottom, !document.querySelector('.rail .foot .rcorner')]})()"); print("version and Help below the frame, at its left edge:", cor); assert cor == [True, True, True, True, True], cor
     print("errors:", errs); assert not errs, errs
     print("r201 PASS")
     await b.close()

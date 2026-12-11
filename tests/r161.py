@@ -16,7 +16,7 @@ async def main():
       await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill(who)
       await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
       await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill(name)
-      await pg.wait_for_timeout(900); await pg.click("#brand"); await pg.wait_for_timeout(500)
+      await pg.wait_for_timeout(900); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(500)
     sh = await pg.evaluate("getComputedStyle(document.querySelector('.cover .clist .lic:not(.newlic)')).boxShadow"); print("card shadow:", sh[:60]); assert sh != "none"
     await pg.click(".cover .clist .lic:has-text('Fresh cut flowers')"); await pg.wait_for_timeout(500)
     assert await pg.evaluate("document.getElementById('fmenu').childElementCount") == 0

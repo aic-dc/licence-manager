@@ -12,7 +12,7 @@ async def main():
     print("38 brings:", await pg.evaluate("[...document.querySelectorAll('.pick .brings')].map(x=>x.textContent)"))
     print("38 gate ref:", await pg.evaluate("document.querySelector('.card .f.yn .cl').textContent"))
     print("40 grey:", await pg.evaluate("getComputedStyle(document.querySelector('.pick .brings')).color"))
-    print("39 versions:", await pg.evaluate("[document.querySelector('.app>.appcorner .cver').title, S.decl.universal_terms]"))
+    print("39 versions:", await pg.evaluate("[document.querySelector('.appcorner .cver').title, S.decl.universal_terms]"))
     print("39 upgrade:", await pg.evaluate("(()=>{const o=upgrade({...blank(), decl:{form:'aic-dc-declaration',universal_terms:'v1',entries:{profiles:{O:{module_version:'v1',core:true}}},signed:{}}}); return [o.decl.universal_terms, o.decl.entries.profiles.O.module_version]})()"))
     print("38 marks:", await pg.evaluate("EVENTS.filter(e=>/suspension/.test(e.k)).map(e=>e.cl||'')") if await pg.evaluate("typeof EVENTS!=='undefined'") else "")
     print("9 fy:", await pg.evaluate("recordHTML(SCHEMAS.deployment,{financial_year_closes:{day:31,month:12}}).includes('31 December')"))

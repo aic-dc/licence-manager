@@ -21,7 +21,7 @@ async def main():
     await pg.click("#steps button[data-step=choose]"); await pg.wait_for_timeout(300)
     a2 = await h(); print("next step:", a2); assert a2.endswith("/choose-profiles"), a2
     await pg.go_back(); await pg.wait_for_timeout(600); print("after Back:", await h(), await pg.evaluate("S.at")); assert await pg.evaluate("S.at") == "agree"
-    await pg.click("#brand"); await pg.wait_for_timeout(400); assert await h() == "#/licences"
+    await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(400); assert await h() == "#/licences"
     await pg.evaluate(f"location.hash = {a2!r}"); await pg.wait_for_timeout(800)
     print("link followed:", await pg.evaluate("[HOME, S.at, stateOf(S).title]")); assert await pg.evaluate("HOME") is False and await pg.evaluate("S.at") == "choose"
     await pg.evaluate("closeFolder()"); await pg.wait_for_timeout(500); print("closed:", await h()); assert await h() == ""
