@@ -831,7 +831,7 @@ body.atstart .app>main{padding-bottom:0}
 .app>.rail #steps li button:disabled .n{border:0;background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
 .app>.rail #steps li.shut button:disabled .n{height:13px;margin-top:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2.6 5.2V3.6a2.4 2.4 0 0 1 4.8 0v1.6' fill='none' stroke='%23b0b0aa' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='.8' y='5' width='8.4' height='6.2' rx='1.4' fill='%23b0b0aa'/%3E%3C/svg%3E") center/9px 11px no-repeat,repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
 .app>.rail #steps li:not(.incur) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.app>.rail #steps li.incur .t{font-size:13px;color:#3a3a38}
+.app>.rail #steps li.incur .t{font-size:13px;color:#3a3a38;white-space:nowrap}
 .app>.rail #steps li.incur button[aria-current=step] .t{color:var(--az);font-weight:600}
 .app>.rail #steps li.incur button:disabled .t{color:#b0b0aa}
 .app>.rail #steps li button:hover .n{filter:brightness(.93)}
@@ -842,3 +842,14 @@ body.atstart .app>main{padding-bottom:0}
 .licghost{position:fixed;z-index:60;pointer-events:none;line-height:0}
 .licghost svg{width:100%;height:100%;display:block}
 .licghost.go{transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
+
+@media (min-width:60.01rem){
+.app>.rail #steps li.prof.incur .t{font-size:0}.app>.rail #steps li.prof.incur .t::before{content:attr(data-short);font-size:13px;letter-spacing:.04em}
+.app>.rail #steps li.grp.glink{cursor:pointer;border-radius:4px}.app>.rail #steps li.grp.glink:hover{color:var(--az);text-decoration:underline;text-underline-offset:3px}
+.app>.rail #steps li.grp.glink:focus-visible{outline:2px solid rgba(24,95,165,.35);outline-offset:2px}
+}
+
+.app>.appbar .whopill{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:14px;padding:4px 12px;border:1px solid #DCDCD6;border-radius:999px;background:rgba(255,255,255,.9);font-family:var(--sans);font-size:13.5px;color:#3a3a38;cursor:pointer}
+.app>.appbar .whopill:hover{border-color:var(--az);color:var(--az)}
+.app>.appbar .whopill[hidden]{display:none}
+.app>.appbar .whopill+.apphere{margin-left:0}
