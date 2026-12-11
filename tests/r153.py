@@ -23,10 +23,10 @@ async def main():
     assert all(m in ("", "✓", "!") for m in marks), marks
     assert await pg.locator("#steps li.mode").count() == 0
     assert await pg.locator(".todo-top .bar").count() == 0
-    assert await pg.locator("#steps .rh", has_text="optional").count() == 0 and await pg.locator("#steps li.grp", has_text="Deployment scope").count() == 1
-    assert await pg.locator("#steps .rh", has_text="at release").count() == 0 and await pg.locator("#steps li.relwm").count() == 1
+    assert await pg.locator("#steps .rh", has_text="optional").count() == 0 and await pg.locator("#steps li.grp", has_text="Scope").count() == 1
+    assert await pg.locator("#steps .rh", has_text="at release").count() == 0 and await pg.locator("#steps li.grp .glock").count() == 1
     assert await pg.evaluate("['declare','scan','decl','publish'].every(id=>document.querySelector('#steps button[data-step='+id+']').disabled)")
-    br = await pg.evaluate("(()=>{const r=getComputedStyle(document.querySelector('#steps li:not(.blocked) .n')); return [r.display, r.borderRadius]})()"); print("n mark:", br); assert br == ["block", "50%"], br
+    br = await pg.evaluate("(()=>{const r=getComputedStyle(document.querySelector('#steps li:not(.blocked) .n')); return [r.display, r.borderRadius]})()"); print("n mark:", br); assert br == ["block", "999px"], br
     assert await pg.locator("#brand svg.bhome").count() == 1
     assert await pg.locator(".todo-top").count() == 0
     bg = await pg.evaluate("[getComputedStyle(document.querySelector('#paint')).backgroundImage.slice(0,80), getComputedStyle(document.querySelector('.app>.paintc')).backgroundImage.slice(0,80)]"); assert bg[0] == bg[1] and bg[0].startswith('url('), bg

@@ -49,7 +49,7 @@ async def main():
     html=await E("pageHTML(record(), S.look||{}, null, {draft:true})")
     i=html.find("declaration-signed.pdf"); print("133 ctx:", html[max(0,i-300):i+60].replace("\n"," ")) if i>=0 else None
     print("133 draft:", "Draft - not issued" in html, "Applied from" in html, "declaration-signed.pdf" in html, "once obtained" in html)
-    print("136 help (10 December 2026: Help writes to the Working Group):", await E("document.querySelector('.rail .foot a.mailhelp').textContent"))
+    print("136 help (10 December 2026: Help writes to the Working Group):", await E("document.querySelector('.app>.appcorner a.mailhelp').textContent"))
     await E("ensureP('S').core=true; goId('prep-S')"); await pg.wait_for_timeout(400)
     print("136 q:", await E("[...document.querySelectorAll('.f.yn label')].map(l=>l.textContent).filter(t=>/particular place/.test(t)).length"), "terms:", await E("document.querySelectorAll('.term').length"), await E("(()=>{const t=document.body.innerText.match(/Burdened Environment|Selected Area|Open Envelope/g); return t&&t.length})()"))
     for st in ["prep-A","prep-V","prep-O"]:

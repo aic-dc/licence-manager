@@ -9,18 +9,16 @@ async def main():
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; HOME=true; draw();}""")
-    await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
-    r = await pg.evaluate("""(()=>{const w=document.querySelectorAll('#steps li.relwm'); if (w.length!==1) return ['stamps', w.length]; const s=w[0], b=s.getBoundingClientRect(), a=s.querySelector('a');
-      const tags=[...document.querySelectorAll('#steps small.rh')].map(x=>x.textContent).filter(t=>t==='at release').length;
-      const clear=Math.min(...[...document.querySelectorAll('#steps button[data-step] .t')].filter(t=>{const r=t.getBoundingClientRect(); return r.bottom>b.top && r.top<b.bottom}).map(t=>Math.round(b.left-t.getBoundingClientRect().right)));
-      return [s.textContent.trim(), a && a.href, !!s.querySelector('svg.rlock'), getComputedStyle(s).transform !== 'none', tags, clear >= 4]})()""")
-    print("stamp text, link, lock, tilted, at-release tags, clear of the names:", r)
-    assert r == ["Opens with the first edition of the Standard (roadmap).", "https://aic-dc.net/#s08", True, True, 0, True], r
-    boxes = await pg.evaluate("[...document.querySelectorAll('#steps li:not(.blocked) .n')].filter(n=>getComputedStyle(n).borderRadius!=='50%').length"); print("square boxes shown:", boxes); assert boxes == 0
-    await pg.evaluate("document.querySelector('#steps button[data-step=agree]').closest('li').classList.add('done')")
-    tick = await pg.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#steps button[data-step=agree] .n')); return ['\"\"', s.backgroundColor, s.borderTopWidth]})()")
-    az = await pg.evaluate("(()=>{const d=document.createElement('i'); d.style.color='var(--az)'; document.body.append(d); const c=getComputedStyle(d).color; d.remove(); return c})()")
-    print("done station:", tick, "azure:", az); assert tick[0] == '""' and tick[1] == az and tick[2] != "0px", (tick, az)
+    await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500); await pg.evaluate("window.scrollTo(0,0)")
+    r = await pg.evaluate("""(()=>{const g=[...document.querySelectorAll('#steps li.grp')].find(x=>x.textContent.trim().toLowerCase().startsWith('issue')), l=g&&g.querySelector('.glock'), c=l&&l.querySelector('.lockcard');
+      return [!!l, c && c.textContent.trim(), c && c.querySelector('a') && c.querySelector('a').href, c && getComputedStyle(c).display, document.querySelectorAll('#steps li.relwm').length, [...document.querySelectorAll('#steps small.rh')].filter(x=>x.textContent==='at release').length]})()""")
+    print("lock at Issue, card text, link, card hidden, stamps, tags:", r)
+    assert r == [True, "Opens with the first edition of the Standard (roadmap).", "https://aic-dc.net/#s08", "none", 0, 0], r
+    await pg.hover("#steps .glock"); await pg.wait_for_timeout(250)
+    shown = await pg.evaluate("(()=>{const c=document.querySelector('#steps .glock .lockcard'), b=c.getBoundingClientRect(), a=document.querySelector('.app').getBoundingClientRect(); return [getComputedStyle(c).display, b.right <= a.right + 1, b.left >= a.left - 1]})()"); print("card under the pointer, inside the frame:", shown); assert shown == ["block", True, True], shown
+    await pg.hover("#steps .glock .lockcard a"); await pg.wait_for_timeout(250)
+    assert await pg.evaluate("getComputedStyle(document.querySelector('#steps .glock .lockcard')).display") == "block"
+    cor = await pg.evaluate("(()=>{const c=document.querySelector('.app>.appcorner'), a=document.querySelector('.app').getBoundingClientRect(), b=c.getBoundingClientRect(); return [!!c.querySelector('.cver'), !!c.querySelector('.mailhelp'), b.left - a.left < 70, a.bottom - b.bottom < 70, !document.querySelector('.rail .foot .rcorner')]})()"); print("version and Help in the frame's corner:", cor); assert cor == [True, True, True, True, True], cor
     print("errors:", errs); assert not errs, errs
     print("r201 PASS")
     await b.close()

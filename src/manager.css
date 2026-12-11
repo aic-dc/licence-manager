@@ -774,7 +774,7 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 .app>.rail{grid-column:1/-1;position:relative;top:auto;max-height:none;overflow:visible;display:block;z-index:2;border-right:0;border-top:1px solid #E8E8E4;border-bottom:1px solid #E8E8E4;padding:14px 34px 22px}
 .app>main{grid-column:1/-1}
 .rail #steps{display:grid;grid-template-columns:repeat(var(--n,11),minmax(0,1fr));position:relative;margin:0;padding:0}
-.rail #steps li.grp{margin:0 4px 10px;padding-bottom:4px;border-bottom:1px solid #DCDCD6;text-align:center;font-size:9.5px;letter-spacing:.07em;white-space:nowrap;overflow:visible}
+.rail #steps li.grp{margin:0 4px 10px;padding-bottom:4px;border-bottom:1px solid #DCDCD6;text-align:center;font-size:9.5px;letter-spacing:.07em;line-height:1.3;white-space:normal;overflow:visible;align-self:end}
 .rail #steps li{position:relative;min-width:0}
 .rail #steps li button{flex-direction:column;align-items:center;gap:7px;width:100%;padding:0 4px 4px;border-left:0;border-radius:8px;text-align:center;background:none;box-shadow:none}
 .rail #steps li button[aria-current=step]{background:none;border-left:0}
@@ -801,3 +801,44 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 .cover .lic.newlic{background:#FFFBEF;border-color:rgba(212,167,44,.6)}
 .cover .lic.newlic:hover,.cover .lic.newlic:focus-visible{background:#FFF5D6}
 .cover .lic.newlic .plus,.cover .lic.newlic .lt{color:#8a6a10}.cover .lic.newlic .nlt .ls{color:#8a7a4a}
+
+.app>.appcorner{position:absolute;left:40px;bottom:30px;z-index:3;display:flex;align-items:center;gap:20px;margin:0;font-family:var(--sans);font-size:14.5px}
+.app>.appcorner .cver{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3a3a38;padding:4px 12px;border:1px solid #181816;border-radius:999px;background:#fff}
+body.atstart .app>.appcorner{display:none}
+.app>main{padding-bottom:84px}
+body.atstart .app>main{padding-bottom:0}
+.glock{position:relative;display:inline-flex;align-items:center;margin-left:5px;vertical-align:-1px;color:rgba(200,16,46,.75);cursor:help;outline:none}
+.glock:focus-visible{box-shadow:0 0 0 2px rgba(200,16,46,.3);border-radius:3px}
+.glock .lockcard{display:none;position:absolute;z-index:60;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:230px;box-sizing:border-box;padding:10px 12px;background:#fff;border:1px solid #E2E2DC;border-radius:10px;box-shadow:0 2px 6px rgba(24,24,22,.06),0 14px 32px rgba(24,24,22,.12);font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.4;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;color:#3a3a38;cursor:auto}
+.glock .lockcard::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.glock .lockcard a{color:var(--az)}
+.glock:hover .lockcard,.glock:focus-within .lockcard{display:block}
+.rail .foot .rcorner{display:none}
+
+@media (min-width:60.01rem){
+.app>.rail{background:linear-gradient(#F4F8FC,#fff);border-top:0;border-bottom:0;padding:16px 34px 18px}
+.app>.rail #steps{grid-template-columns:var(--cols,repeat(var(--n,11),minmax(0,1fr)));column-gap:3px}
+.app>.rail #steps li.grp{color:#9a9a95;border-bottom:0;margin:0 2px 8px;padding:0 4px;white-space:nowrap}
+.app>.rail #steps li.grp.gcur{color:#3a3a38}.app>.rail #steps li.grp.gdone{color:var(--az)}
+.app>.rail #steps li{min-width:28px}
+.app>.rail #steps li:has(> button[data-step])::before{display:none}
+.app>.rail #steps li button{padding:6px 0 4px;gap:8px;border-radius:6px}
+.app>.rail #steps li .n,.app>.rail #steps li:not(.blocked) .n{display:block!important;width:100%;min-width:0;height:7px;margin:0;border:0;border-radius:999px;background:#E3E3DE;box-shadow:none;font-size:0;color:transparent}
+.app>.rail #steps li.done .n{background:var(--az)}
+.app>.rail #steps li.part .n{background:#C9DBEE}
+.app>.rail #steps li button[aria-current=step] .n{width:100%;height:9px;margin:-1px 0 0;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--az)}
+.app>.rail #steps li.blocked .n{background:var(--warn)}
+.app>.rail #steps li button:disabled .n{border:0;background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
+.app>.rail #steps li.shut button:disabled .n{height:13px;margin-top:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2.6 5.2V3.6a2.4 2.4 0 0 1 4.8 0v1.6' fill='none' stroke='%23b0b0aa' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='.8' y='5' width='8.4' height='6.2' rx='1.4' fill='%23b0b0aa'/%3E%3C/svg%3E") center/9px 11px no-repeat,repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
+.app>.rail #steps li:not(.incur) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app>.rail #steps li.incur .t{font-size:13px;color:#3a3a38}
+.app>.rail #steps li.incur button[aria-current=step] .t{color:var(--az);font-weight:600}
+.app>.rail #steps li.incur button:disabled .t{color:#b0b0aa}
+.app>.rail #steps li button:hover .n{filter:brightness(.93)}
+.app>.rail #steps li .n::after,.app>.rail #steps li .n::before{content:none!important;display:none!important}
+.app>.rail .glock .lockcard{left:auto;right:-12px;transform:none}
+}
+
+.licghost{position:fixed;z-index:60;pointer-events:none;line-height:0}
+.licghost svg{width:100%;height:100%;display:block}
+.licghost.go{transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
