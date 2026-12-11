@@ -1,0 +1,21 @@
+import asyncio, os
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":1300}, reduced_motion="reduce")
+    errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.decl.entries.deliverable='Flowers in the Box'; S.aiAtWork=false; goId('caps');}""")
+    await pg.wait_for_timeout(800); ok = True; E = pg.evaluate
+    r = await E("""(()=>{const f=document.querySelector('#view .f.wide.aiq'), h=f.querySelector('.help'), p=f.querySelector('.stopbox p'), box=f.closest('details.sec'), a=p.querySelector('a.clref');
+      return [[...f.querySelectorAll('.seg>button:not(.segclr)')].map(x=>x.textContent), h.getBoundingClientRect().width < f.getBoundingClientRect().width * 0.75, getComputedStyle(p).fontSize, Math.round(p.getBoundingClientRect().top - f.querySelector('.seg').getBoundingClientRect().bottom) >= 30, Math.round(box.getBoundingClientRect().bottom - p.getBoundingClientRect().bottom) <= 32, a ? [a.textContent, a.getAttribute('href')] : null]})()""")
+    print("answers, shorter help, stop line's size, set low, near the edge, its clause linked:", r)
+    ok &= r[0] == ["yes", "no"] and r[1] and r[2] == "14px" and r[3] and r[4] and r[5] == ["UT.2.8", "https://aic-dc.net/standard/chapter-3/#clause-UT.2.8"]
+    await E("S.aiAtWork=true; S.supplied=false; goId('recip')"); await pg.wait_for_timeout(600); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
+    c = await E("[...document.querySelectorAll('#view p.conseq a.clref')].map(a=>a.textContent)"); print("the clause in the line under Supply:", c); ok &= c == ["A.2.1"]
+    print("errors:", errs); print("r267", "PASS" if ok and not errs else "FAIL")
+    await b.close()
+asyncio.run(main())

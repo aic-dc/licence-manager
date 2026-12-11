@@ -1191,6 +1191,14 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 #view .term .termcard .tn{color:var(--warn)}
 #view .term .termcard .ts{margin-top:6px;color:#5a5a58;font-size:12px}
 
+#view .f.wide.aiq>.help{max-width:64ch}
+#view .f.wide.aiq>.stopbox p{font-size:14px;line-height:1.45;margin:2.2rem 0 0}
+#view details.sec.stop:has(.aiq .stopbox)>.body{padding-bottom:1rem}
+#view .f.wide.aiq:has(.stopbox){margin-bottom:0}
+
+#view .cl.inl{display:inline!important;font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;float:none}
+#view .cl.inl a.clref{font:inherit;color:#185fa5}
+
 </style>
 </head>
 <body>
@@ -2414,10 +2422,10 @@ function formStep(v, kicker, title, lead, schema, data, keys, extra, after) { co
   onEdit = () => { secs.forEach(d => d._upd()); upd(); drawRail(); remember(); }; upd(); let rest = secs; if (typeof extra === "function") { const fd = secs.find(d => /\/founding_documents$/.test(d.dataset.mk)); rest = secs.filter(d => d !== fd); extra = extra(fd); }
   R(v, h("div", {class: "kicker"}, kicker), title ? h("h1", {}, title) : null  , lead, extra, ...rest, after, navRow(undefined, undefined, probs)); arrive([...v.querySelectorAll("details.sec")]); }
 
-function aiQuestion() { const box = h("div", {class: "f wide"}), paint = () => R(box, h("div", {class: "lab"}, "Does the Deployment produce this Deliverable by developing, putting to work, or supplying one or more AI Capabilities?", h("span", {class: "cl"}, "UT.2.7"  )),
+function aiQuestion() { const box = h("div", {class: "f wide aiq"}), paint = () => R(box, h("div", {class: "lab"}, "Does the Deployment produce this Deliverable by developing, putting to work, or supplying one or more AI Capabilities?", h("span", {class: "cl"}, "UT.2.7"  )),
     h("div", {class: "help"}, "An AI Capability is any automated computation that generates the outputs an AI system would, or automates work or decisions at machine scale, whether or not anyone calls it artificial intelligence. It may be a model you run, a service you buy, or a feature inside a product. It may be made in-house or supplied by another party.")  ,
-    h("div", {class: "seg", role: "group"}, [["Yes", true], ["No", false]].map(([lab, val]) => h("button", {type: "button", "aria-pressed": String(S.aiAtWork === val), disabled: lock(), onclick: () => { S.aiAtWork = val; remember(); draw(); }}, lab)), segClr(() => { delete S.aiAtWork; remember(); draw(); })  ),
-    S.aiAtWork === false && h("div", {class: "stopbox"}, h("p", {style: "margin:.4rem 0 .6rem;color:var(--warn)"}, "Without an AI Capability this is not a Deployment under the Standard, and no licence can be issued for it (UT.2.8)."))  ); paint(); return box; }
+    h("div", {class: "seg", role: "group"}, [["yes", true], ["no", false]].map(([lab, val]) => h("button", {type: "button", "aria-pressed": String(S.aiAtWork === val), disabled: lock(), onclick: () => { S.aiAtWork = val; remember(); draw(); }}, lab)), segClr(() => { delete S.aiAtWork; remember(); draw(); })  ),
+    S.aiAtWork === false && h("div", {class: "stopbox"}, h("p", {style: "color:var(--warn)"}, "Without an AI Capability this is not a Deployment under the Standard, and no licence can be issued for it (", h("span", {class: "cl inl"}, "UT.2.8"), ").")  )  ); paint(); return box; }
 
 const ch = (title, cl, attrs) => h("h3", attrs || {}, title, cl && h("span", {class: "cl"}, cl));
 
@@ -2585,7 +2593,7 @@ function oCondCard() { const caps = suppliedCaps(); if (!caps.length) return nul
   return h("div", {class: "card"}, ch("AI Capabilities supplied", "O.4.2"  ), h("p", {class: "small muted", style: "margin-top:0"}, "Openness can be held only where nothing in the supply of an AI Capability keeps you from publishing what the Profile asks."), ...caps.map(([c, i]) => q(c, i))); }
 const REV_ONLY = ["R", "V"], barred = l => (l === "O" && oStop()) ? "Openness cannot be claimed for this Deployment (" + (oWhy() || "O.4.2") + ")" : (inDev() && DEV_ONLY.includes(l)) ? DEV_WHY[l] : (S.moneyRevenue === false && REV_ONLY.includes(l)) ? NAMES[l] + " needs Deployment Revenue" : null;
 const FIRST_SUPPLY_O = ["code_and_weights", "specifications", "evaluations", "how_incidents_are_found"];
-function supplyGate() { return h("div", {}, h("div", {class: "f yn"}, h("label", {}, "Is the Deliverable supplied to anyone yet, outside the Deployer or within it?"  , h("span", {class: "cl"}, "UT.2.9, UT.2.26")), h("div", {class: "help"}, "Supplied means made available to anyone, paid or free. An internal service within your own organization counts."  ), h("div", {class: "seg", role: "group"}, [["yes", true], ["no", false]].map(([lab, val]) => h("button", {type: "button", "aria-pressed": String(S.supplied === val), onclick: () => { if (val === false && ((S.deployment || {}).supply_agreements || []).length) { S._gateMsg = "Remove the agreement first, or keep the answer yes."; return draw(); }   delete S._gateMsg; S.supplied = val; if (!val) delete S.supplyTo; gateMoved(); remember(); draw(); }}, lab)), segClr(() => { if (((S.deployment || {}).supply_agreements || []).length) { S._gateMsg = "Remove the agreement first, or keep the answer yes."; return draw(); } delete S._gateMsg; delete S.supplied; delete S.supplyTo; gateMoved(); remember(); draw(); })  )), S.supplied === false && h("p", {class: "conseq"}, "Access opens once the Deliverable is supplied to at least one Recipient (A.2.1).")    , S._gateMsg && h("p", {class: "small", role: "alert", style: "margin:.4rem 0 0;color:var(--warn)"}, S._gateMsg)); }
+function supplyGate() { return h("div", {}, h("div", {class: "f yn"}, h("label", {}, "Is the Deliverable supplied to anyone yet, outside the Deployer or within it?"  , h("span", {class: "cl"}, "UT.2.9, UT.2.26")), h("div", {class: "help"}, "Supplied means made available to anyone, paid or free. An internal service within your own organization counts."  ), h("div", {class: "seg", role: "group"}, [["yes", true], ["no", false]].map(([lab, val]) => h("button", {type: "button", "aria-pressed": String(S.supplied === val), onclick: () => { if (val === false && ((S.deployment || {}).supply_agreements || []).length) { S._gateMsg = "Remove the agreement first, or keep the answer yes."; return draw(); }   delete S._gateMsg; S.supplied = val; if (!val) delete S.supplyTo; gateMoved(); remember(); draw(); }}, lab)), segClr(() => { if (((S.deployment || {}).supply_agreements || []).length) { S._gateMsg = "Remove the agreement first, or keep the answer yes."; return draw(); } delete S._gateMsg; delete S.supplied; delete S.supplyTo; gateMoved(); remember(); draw(); })  )), S.supplied === false && h("p", {class: "conseq"}, "Access opens once the Deliverable is supplied to at least one Recipient (", h("span", {class: "cl inl"}, "A.2.1"), ")."  )    , S._gateMsg && h("p", {class: "small", role: "alert", style: "margin:.4rem 0 0;color:var(--warn)"}, S._gateMsg)); }
 
 const RR_UP = "upstream supplier", RR_DN = "downstream operator";
 const reqOf = side => LETTERS.filter(l => (S.decl.entries.profiles[l] || {})[side]);

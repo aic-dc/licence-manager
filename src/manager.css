@@ -989,3 +989,11 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 #view .term .termcard .tv{font-weight:600;color:#181816}
 #view .term .termcard .tn{color:var(--warn)}
 #view .term .termcard .ts{margin-top:6px;color:#5a5a58;font-size:12px}
+
+#view .f.wide.aiq>.help{max-width:64ch}
+#view .f.wide.aiq>.stopbox p{font-size:14px;line-height:1.45;margin:2.2rem 0 0}
+#view details.sec.stop:has(.aiq .stopbox)>.body{padding-bottom:1rem}
+#view .f.wide.aiq:has(.stopbox){margin-bottom:0}
+
+#view .cl.inl{display:inline!important;font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;float:none}
+#view .cl.inl a.clref{font:inherit;color:#185fa5}
