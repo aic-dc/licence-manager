@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs every walk against build/aic-dc-licence-manager.html. Each prints what it saw; a walk that fails stops with an error.
 cd "$(dirname "$0")"; mkdir -p shots; fail=0
-for t in walk c17a marks c3 c7 d232 once panel gates2 items open1 ord r95 r41 r98 r99 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r109b r110 r111 r113 r114 r115 r116 r117 c2b hist life r121 r160 r163 r164 r166 r167 r168 r170 r171 r173 r146 r147 r148 r149 r150 r153 r159 r161 url r165 fold enter start credit r198 r200 r201; do
+for t in walk c17a marks c3 c7 d232 once panel gates2 items open1 ord r95 r41 r98 r99 r100 r101 r102 r103 r104 r105 r106 r107 r108 r109 r109b r110 r111 r113 r114 r115 r116 r117 c2b hist life r121 r160 r163 r164 r166 r167 r168 r170 r171 r173 r146 r147 r148 r149 r150 r153 r159 r161 url r165 fold enter start credit r198 r200 r201 r203 r204; do
   if python3 $t.py > shots/$t.txt 2>&1; then echo "pass $t"; else echo "FAIL $t (see tests/shots/$t.txt)"; fail=1; fi
 done
 exit $fail

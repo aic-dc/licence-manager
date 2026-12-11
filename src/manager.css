@@ -766,3 +766,38 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 .rail li:not(.blocked) .n{display:none!important}
 .rail li button{padding-left:.9rem}
 .rail li.done button::after{content:"";flex:none;margin-left:auto;margin-right:.6rem;width:4px;height:8px;border:solid var(--az);border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-2px,-2px)}
+
+@media (min-width:60.01rem){
+.app{grid-template-columns:minmax(0,1fr)}
+.app>#lichead{grid-column:1/-1;position:relative;z-index:3;margin:0;max-width:none;padding:30px 40px 22px;border-bottom:0}
+.app>#lichead .lt{max-width:calc(100% - 150px)}
+.app>.rail{grid-column:1/-1;position:relative;top:auto;max-height:none;overflow:visible;display:block;z-index:2;border-right:0;border-top:1px solid #E8E8E4;border-bottom:1px solid #E8E8E4;padding:14px 34px 22px}
+.app>main{grid-column:1/-1}
+.rail #steps{display:grid;grid-template-columns:repeat(var(--n,11),minmax(0,1fr));position:relative;margin:0;padding:0}
+.rail #steps li.grp{margin:0 4px 10px;padding-bottom:4px;border-bottom:1px solid #DCDCD6;text-align:center;font-size:9.5px;letter-spacing:.07em;white-space:nowrap;overflow:visible}
+.rail #steps li{position:relative;min-width:0}
+.rail #steps li button{flex-direction:column;align-items:center;gap:7px;width:100%;padding:0 4px 4px;border-left:0;border-radius:8px;text-align:center;background:none;box-shadow:none}
+.rail #steps li button[aria-current=step]{background:none;border-left:0}
+.rail #steps li button .t{font-size:12.5px;line-height:1.25}
+.rail #steps li button[aria-current=step] .t{font-weight:600}
+.rail #steps li:not(.blocked) .n,.rail #steps li .n{display:block!important;position:relative;z-index:1;width:11px;min-width:11px;height:11px;margin:0;border:1.5px solid #c4c4bf;border-radius:50%;background:#fff;box-sizing:border-box;font-size:0}
+.rail #steps li.done .n{background:var(--az);border-color:var(--az)}
+.rail #steps li button[aria-current=step] .n{width:15px;min-width:15px;height:15px;margin-top:-2px;border:2.5px solid var(--az);background:#fff}
+.rail #steps li button:disabled .n{border-style:dashed;border-color:#ccccc6}
+.rail #steps li.blocked .n{background:var(--warn);border-color:var(--warn)}
+.rail #steps li.done button::after{content:none}
+.rail #steps li .rh{display:none}
+.rail #steps li:has(> button[data-step])::before{content:"";position:absolute;top:5px;left:-50%;right:50%;height:1.5px;background:#d6d6d0}
+.rail #steps li.done::before,.rail #steps li:has(> button[aria-current=step])::before{background:var(--az)}
+.rail #steps li.first::before{display:none}
+.rail #steps li.relwm{position:static;grid-row:3;justify-self:center;width:auto;max-width:none;margin:12px 0 0;white-space:nowrap;transform:rotate(-3deg)}
+.rail .foot{position:absolute;left:34px;bottom:12px;margin:0;padding:0;border:0}
+.rail .foot .saved{display:none}
+.rail .foot .rcorner{display:flex;align-items:center;gap:14px;margin:0}
+}
+
+.cover .clist .lic:not(.newlic){border-left:6px solid #D4A72C;border-color:#EADFB8;border-left-color:#D4A72C}
+.cover .clist .lic:not(.newlic):hover,.cover .clist .lic:not(.newlic):focus-visible{border-color:#D4A72C;box-shadow:0 2px 4px rgba(24,24,22,.06),0 10px 24px rgba(212,167,44,.16)}
+.cover .lic.newlic{background:#FFFBEF;border-color:rgba(212,167,44,.6)}
+.cover .lic.newlic:hover,.cover .lic.newlic:focus-visible{background:#FFF5D6}
+.cover .lic.newlic .plus,.cover .lic.newlic .lt{color:#8a6a10}.cover .lic.newlic .nlt .ls{color:#8a7a4a}

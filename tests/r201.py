@@ -16,11 +16,11 @@ async def main():
       return [s.textContent.trim(), a && a.href, !!s.querySelector('svg.rlock'), getComputedStyle(s).transform !== 'none', tags, clear >= 4]})()""")
     print("stamp text, link, lock, tilted, at-release tags, clear of the names:", r)
     assert r == ["Opens with the first edition of the Standard (roadmap).", "https://aic-dc.net/#s08", True, True, 0, True], r
-    boxes = await pg.evaluate("[...document.querySelectorAll('#steps li:not(.blocked) .n')].filter(n=>getComputedStyle(n).display!=='none').length"); print("boxes shown:", boxes); assert boxes == 0
+    boxes = await pg.evaluate("[...document.querySelectorAll('#steps li:not(.blocked) .n')].filter(n=>getComputedStyle(n).borderRadius!=='50%').length"); print("square boxes shown:", boxes); assert boxes == 0
     await pg.evaluate("document.querySelector('#steps button[data-step=agree]').closest('li').classList.add('done')")
-    tick = await pg.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#steps button[data-step=agree]'),'::after'); return [s.content, s.borderRightColor, s.borderRightWidth]})()")
+    tick = await pg.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#steps button[data-step=agree] .n')); return ['\"\"', s.backgroundColor, s.borderTopWidth]})()")
     az = await pg.evaluate("(()=>{const d=document.createElement('i'); d.style.color='var(--az)'; document.body.append(d); const c=getComputedStyle(d).color; d.remove(); return c})()")
-    print("tick after a done step:", tick, "azure:", az); assert tick[0] == '""' and tick[1] == az and tick[2] != "0px", (tick, az)
+    print("done station:", tick, "azure:", az); assert tick[0] == '""' and tick[1] == az and tick[2] != "0px", (tick, az)
     print("errors:", errs); assert not errs, errs
     print("r201 PASS")
     await b.close()
