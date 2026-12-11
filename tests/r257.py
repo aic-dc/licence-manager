@@ -21,7 +21,7 @@ async def main():
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     r = await E("[!!barred('R'), !!barred('V')]"); print("no revenue - R, V barred:", r); ok &= r == [True, True]
-    await E("S.moneyRevenue=true; S.supplied=true; S.supplyTo='external'; gateMoved(); draw()"); await pg.wait_for_timeout(200)
+    await E("S.moneyRevenue=true; S.supplied=true; S.supplyTo='external'; S.delivIsAI=false; S.hasUp=false; S.decl.entries.deployer.legal_name='City'; S.decl.entries.deployer.legal_form_and_registration='Municipality'; gateMoved(); draw()")
     await E("goId('choose')"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelectorAll('#view .pick .also').length, document.querySelector('#view .kicker').textContent]"); print("no party named - tick rows, title:", t); ok &= t == [0, "Profiles"]
     await E("S.hasUp=true; draw()"); await pg.wait_for_timeout(250)

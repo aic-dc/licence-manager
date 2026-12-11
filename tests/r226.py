@@ -17,7 +17,7 @@ async def main():
     a = await pg.evaluate(OPEN); print("opened, answered, redrawn:", a); ok &= a == [True, False, False]
     st = await pg.evaluate("(()=>{const d=[...document.querySelectorAll('#view details.sec')], c=x=>getComputedStyle(x); return [c(d[0]).borderLeftWidth, c(d[0]).borderLeftColor, c(d[1]).borderLeftColor, c(d[1]).borderTopColor, c(d[0].querySelector('summary')).borderBottomStyle]})()")
     print("spine, open colour, shut colour, frame, hairline:", st); ok &= st == ["4px", "rgb(24, 95, 165)", "rgb(183, 204, 226)", "rgb(195, 205, 215)", "solid"]
-    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(300); await pg.evaluate("goId('caps')"); await pg.wait_for_timeout(400)
+    await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(300); await pg.evaluate("goId('caps')")
     a = await pg.evaluate(OPEN); print("back at AI Capabilities:", a); ok &= a == [False, False, False]
     W = "(()=>{const out={}; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=li.firstChild.textContent.trim(); out[cur]=[];} else if(li.querySelector('button[data-step]')&&cur) out[cur].push(li.querySelector('.n').getBoundingClientRect()); }); const w={}; for (const k in out) w[k]=[Math.round(out[k][out[k].length-1].right-out[k][0].left), out[k].length]; return w})()"
     w0 = await pg.evaluate(W); print("before any Profile:", w0); u0 = [(x + 12) / max(1, k / 2) for x, k in w0.values()]; ok &= list(w0) == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"] and max(u0) / min(u0) < 1.06

@@ -11,7 +11,7 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.decl.entries.deliverable='Flowers'; S.decl.entries.published_at={domain:'flowers.example', page:'https://flowers.example/aic-dc/8owers'}; draw();}""")
     await pg.wait_for_timeout(300); ok = True
     L = await pg.evaluate("[...document.querySelectorAll('#view p.publine')].map(p=>p.textContent)"); print("the publishing lines:", L)
-    ok &= L == ["The licence name will be published on the licence page."]
+    ok &= L == ["This licence name will be published on the licence page."]
     t = await pg.evaluate("document.getElementById('view').textContent")
     await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(300)
     L2 = await pg.evaluate("[...document.querySelectorAll('#view p.publine')].map(p=>p.textContent)"); print("the Deployer's publishing line:", L2); ok &= L2 == ["Both will be published on the licence page."]

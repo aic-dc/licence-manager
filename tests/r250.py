@@ -19,7 +19,7 @@ async def main():
     await pg.click("#steps li.grp >> nth=1"); await pg.wait_for_timeout(300); await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(200)
     n = await pg.evaluate("(()=>{const b=document.querySelector('#steps li.incur button[aria-current=step]'), s=b.querySelector('.n').getBoundingClientRect(), a=getComputedStyle(b,'::after'); return [parseFloat(a.top) + b.getBoundingClientRect().top - s.bottom]})()")
     print("the notch's tip below the segment by:", n); ok &= n[0] >= 1
-    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(200); l = await pg.evaluate("document.querySelector('#view .lead').textContent"); print("Carrying Documents:", l); ok &= l == "Agreements, terms of service, internal rules and any other document under which the Deliverable is supplied."
+    await pg.evaluate("const _e=S.decl.entries; _e.deliverable=_e.deliverable||'Transit'; _e.deployer.legal_name=_e.deployer.legal_name||'City'; _e.deployer.legal_form_and_registration=_e.deployer.legal_form_and_registration||'Municipality'; if(S.aiAtWork===undefined)S.aiAtWork=true; if(S.delivIsAI===undefined)S.delivIsAI=false; if(S.hasUp===undefined)S.hasUp=false; if(S.supplied===undefined)S.supplied=true; if(S.supplied&&!S.supplyTo)S.supplyTo='external'; if(S.moneyRevenue===undefined)S.moneyRevenue=true; goId('agree')"); await pg.wait_for_timeout(200); l = await pg.evaluate("document.querySelector('#view .lead').textContent"); print("Carrying Documents:", l); ok &= l == "Agreements, terms of service, internal rules and any other document under which the Deliverable is supplied."
     print("errors:", errs); print("r250", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

@@ -16,7 +16,7 @@ async def main():
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Example Flowers B.V.")
     await pg.wait_for_timeout(1300)
     part = await pg.evaluate("(()=>{const li=document.querySelector('#steps button[data-step=deployer]').closest('li'); return [li.classList.contains('part'), li.classList.contains('done')]})()"); print("Identify partly done, done:", part)
-    await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(700)
+    await pg.evaluate("goId('caps')"); await pg.wait_for_timeout(700)
     seg = await pg.evaluate("(()=>{const li=document.querySelector('#steps button[data-step=deployer]').closest('li'); return [li.classList.contains('part'), getComputedStyle(li.querySelector('.n')).backgroundColor]})()"); print("Identify seen from the next step:", seg)
     assert seg == [True, "rgb(201, 219, 238)"], seg
     await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(900)

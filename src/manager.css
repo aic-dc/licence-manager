@@ -979,3 +979,13 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 @media (min-width:60.01rem){.app>.rail #steps li.incur button[aria-current=step] .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.app>.rail #steps li.incur button[aria-current=step]{min-height:30px}}
 
 #view .f>label.refonly{float:right;margin:0 0 0 1rem;line-height:1.5}
+
+#view .term{position:relative;text-decoration:underline dotted rgba(24,95,165,.55);text-underline-offset:3px;text-decoration-thickness:1px;cursor:help}
+#view .term .termcard{display:none;position:absolute;z-index:70;top:calc(100% + 6px);left:0;width:260px;box-sizing:border-box;padding:10px 12px;background:#fff;border:1px solid #E2E2DC;border-radius:10px;box-shadow:0 2px 6px rgba(24,24,22,.06),0 14px 32px rgba(24,24,22,.1);font:400 13px/1.4 var(--sans,inherit);color:#2a2a28;text-align:left;white-space:normal;letter-spacing:0;text-transform:none;font-style:normal}
+#view .term:hover .termcard,#view .term:focus-visible .termcard{display:block}
+#view .term .termcard{pointer-events:none}
+#view .term .termcard>span{display:block}
+#view .term .termcard .tk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B7280;margin-bottom:2px}
+#view .term .termcard .tv{font-weight:600;color:#181816}
+#view .term .termcard .tn{color:var(--warn)}
+#view .term .termcard .ts{margin-top:6px;color:#5a5a58;font-size:12px}

@@ -8,7 +8,7 @@ async def main():
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900}, reduced_motion="reduce")
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
-    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.decl.entries.deliverable='Transit'; draw();}""")
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.decl.entries.deliverable='Transit'; S.decl.entries.deployer.legal_name='City'; S.decl.entries.deployer.legal_form_and_registration='Municipality'; draw();}""")
     await pg.wait_for_timeout(700); ok = True; E = pg.evaluate
     OPEN = "document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"
     s = await E("steps().filter(x=>groupOf(x.id)==='Deployment').map(x=>x.id+':'+shortT(x)).join(' ')"); print("the Deployment band:", s); ok &= s == "ident:Deliverable deployer:Deployer caps:AI Capabilities recip:Recipients rev:Revenue"
@@ -29,11 +29,11 @@ async def main():
     await pg.locator(".f.yn", has_text="To whom").get_by_role("button", name="within your organization").click(); await pg.wait_for_timeout(250); await E(OPEN)
     await pg.locator(".f.yn", has_text="supplies onward").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
     r = await E("[S.supplyTo, hasDown(), stepDone('recip')]"); print("to whom, downstream, done:", r); ok &= r == ["internal", True, True]
-    await E("goId('choose')"); await pg.wait_for_timeout(300)
+    await E("S.moneyRevenue=true; goId('choose')"); await pg.wait_for_timeout(300)
     t = await E("[...document.querySelectorAll('#view .pick')].map(p=>[...p.querySelectorAll('.also label')].map(l=>l.textContent).join('+'))[0]"); print("the ticks offered:", t); ok &= t == "Downstream Operators"
     await E("S.delivIsAI=false; draw()"); await pg.wait_for_timeout(250)
     r = await E("[hasDown(), document.querySelectorAll('#view .pick .also').length]"); print("the Deliverable not an AI Capability - downstream, tick rows:", r); ok &= r == [False, 0]
-    await E("goId('rev')"); await pg.wait_for_timeout(300)
+    await E("delete S.moneyRevenue; goId('rev')"); await pg.wait_for_timeout(300)
     r = await E("[document.querySelector('#view .kicker').textContent, [...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), stepDone('rev')]"); print("Revenue:", r); ok &= r == ["Revenue", ["Revenue"], False]
     await E(OPEN); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
     r = await E("[stepDone('rev'), atOf('deployment-status'), stepSlug('recip')]"); print("done, the old address, the new one:", r); ok &= r == [True, "recip", "recipients"]
