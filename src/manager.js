@@ -657,12 +657,13 @@ function lineNames() { if (!(window.matchMedia && matchMedia("(min-width:60.01re
 window.addEventListener("resize", () => requestAnimationFrame(lineNames));
 
 let hereAt = null;
-function hereLine() { document.querySelectorAll(".app>svg.hereline").forEach(e => e.remove()); const app = document.querySelector(".app"), t = document.querySelector("#steps li.incur button[aria-current=step] .t"), k = document.querySelector("#view > .kicker");
-  if (!app || !t || !k || HOME || !(window.matchMedia && matchMedia("(min-width:60.01rem)").matches) || !t.getBoundingClientRect().width) { hereAt = null; return; }
+function hereLine() { document.querySelectorAll(".app>svg.hereline").forEach(e => e.remove()); const app = document.querySelector(".app"), cb = document.querySelector("#steps li.incur button[aria-current=step]"), t = cb && cb.querySelector(".t"), k = document.querySelector("#view > .kicker");
+  if (!app || !t || !k || HOME || !(window.matchMedia && matchMedia("(min-width:60.01rem)").matches) || !cb.getBoundingClientRect().width) { hereAt = null; return; }
 
   const A = app.getBoundingClientRect(), T = t.getBoundingClientRect(), K = (() => { const rg = document.createRange(); rg.selectNodeContents(k); return rg.getBoundingClientRect(); })(), tn = (() => { const tw = document.createTreeWalker(k, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) if (n.nodeValue.trim().length > 1) return n; return null; })();
   let xs = K.left + 6; if (tn) { const off = tn.nodeValue.search(/\S/), r1 = document.createRange(), r2 = document.createRange(); r1.setStart(tn, off); r1.setEnd(tn, off + 1); r2.setStart(tn, off + 1); r2.setEnd(tn, off + 2); const a1 = r1.getBoundingClientRect(), a2 = r2.getBoundingClientRect(); if (a1.width && a2.width) xs = (a1.right + a2.left) / 2; }
-  const x0 = Math.round(T.left + T.width / 2 - A.left), y0 = Math.round(T.bottom - A.top + 4), y1 = Math.round(K.top - A.top - 6), ym = Math.round(y0 + (y1 - y0) * 0.55), x1 = Math.round(xs - A.left), over = Math.abs(x0 - x1) < 3;
+    const B = cb.getBoundingClientRect(), nt = parseFloat(getComputedStyle(cb, "::after").top) || 16;
+  const x0 = Math.round(B.left + B.width / 2 - A.left), y0 = Math.round(B.top + nt + 7 + 3 - A.top), y1 = Math.round(K.top - A.top - 6), ym = Math.round(y0 + (y1 - y0) * 0.55), x1 = Math.round(xs - A.left), over = Math.abs(x0 - x1) < 3;
   if (y1 - y0 < 12) return; const d = over ? "M" + x1 + " " + y0 + " V" + y1 : "M" + x0 + " " + y0 + " V" + ym + " H" + x1 + " V" + y1, NS = "http://www.w3.org/2000/svg", RED = "#D3190A";
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "hereline"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("width", Math.round(A.width)); svg.setAttribute("height", Math.round(y1 + 4));
   const ln = document.createElementNS(NS, "path"); ln.setAttribute("d", d); ln.setAttribute("class", "ln"); const hd = document.createElementNS(NS, "path"); hd.setAttribute("d", "M" + (x1 - 4.5) + " " + (y1 - 6) + " L" + x1 + " " + (y1 + 1) + " L" + (x1 + 4.5) + " " + (y1 - 6) + " z"); hd.setAttribute("class", "hd"); svg.append(ln, hd); app.append(svg);

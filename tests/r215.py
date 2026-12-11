@@ -14,7 +14,7 @@ async def main():
     w = await pg.evaluate("(()=>{const out=[]; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=[]; out.push(cur);} else if(li.querySelector('button[data-step]')&&cur) cur.push(li.querySelector('.n').getBoundingClientRect()); }); return out.map(rs=>[Math.round(rs[rs.length-1].right-rs[0].left), rs.length])})()"); print("group capsule widths and steps:", w); u = [(x + 12) / max(1, k / 2) for x, k in w]; assert max(u) / min(u) < 1.06, w
     r = await pg.evaluate("""(()=>{const ts=[...document.querySelectorAll('#steps li.incur .t')], letters=ts.map(t=>getComputedStyle(t,'::before').content), shown=ts.filter(t=>t.getBoundingClientRect().width>2);
       return [shown.map(t=>t.textContent).join(''), shown.length, shown[0] && shown[0].closest('button').getAttribute('aria-current')]})()""")
-    print("name shown, names shown, the one shown is current:", r); assert r == ['Operations Pack', 1, 'step'], r
+    print("name shown, names shown, the one shown is current:", r); assert r == ['', 0, None], r
     await pg.click("#steps li.grp:has-text('Records')"); await pg.wait_for_timeout(700); at = await pg.evaluate("S.at"); print("a group's name goes to:", at); assert at == "prep-S", at
     pill = await pg.evaluate("[(document.querySelector('.app>.appbar .whopill .wn')||{}).textContent, !document.querySelector('.whopill').hidden]"); print("pill:", pill); assert pill == ["Amara", True], pill
     await pg.click(".whopill"); await pg.wait_for_timeout(700); await pg.fill("#me-in", "Ann"); await pg.click("text=Go on"); await pg.wait_for_timeout(700)

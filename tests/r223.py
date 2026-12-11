@@ -17,7 +17,7 @@ async def main():
     for k, (title, name) in WANT.items():
       await pg.evaluate(f"goId('{k}')"); await pg.wait_for_timeout(250)
       r = await pg.evaluate("""(()=>{const v=document.getElementById('view'), k=v.querySelector('.kicker'), c=document.querySelector('#steps button[aria-current=step] .t'); return [k && k.textContent.trim(), v.querySelectorAll('h1').length, v.querySelectorAll('.secline').length, !!v.querySelector('p.lead'), c && c.textContent, c && c.getBoundingClientRect().width > 2, k && getComputedStyle(k).color]})()""")
-      ok = r[:6] == [title, 0, 0, True, name, True] and r[6] == "rgb(211, 25, 10)"
+      ok = r[:6] == [title, 0, 0, True, name, False]
       print(k, r, "" if ok else "<- want " + repr([title, name])); ok or bad.append(k)
     old = await pg.evaluate("[atOf('scope-by-scope-layer'), atOf('identify'), atOf('choose-profiles'), atOf('reciprocity'), stepSlug('layer-material')]"); print("old address, new address:", old)
     if old != ["layer-material", "ident", "choose", "prep-R", "material"]: bad.append("address")

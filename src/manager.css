@@ -975,3 +975,5 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 #view details.sec.lone>summary{display:none}
 #view details.sec.lone>.body{padding-top:1.3rem}
 #view details.sec.lone .body .f>label .cl,#view details.sec.lone .body .f>.lab .cl{display:inline}
+
+@media (min-width:60.01rem){.app>.rail #steps li.incur button[aria-current=step] .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}.app>.rail #steps li.incur button[aria-current=step]{min-height:30px}}

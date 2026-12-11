@@ -16,9 +16,9 @@ async def main():
       const rad=id=>getComputedStyle(q(id).querySelector('.n')).borderRadius, gapIn=q('agree').getBoundingClientRect().left - q('map').getBoundingClientRect().right, gapOut=q('map').getBoundingClientRect().left - q('params').getBoundingClientRect().right;
       return [shown, Math.abs((tb.left+tb.width/2)-(nb.left+nb.width/2)) < 2, true, tb.width <= nb.width + 1, rad('map').startsWith('999px 0px 0px 999px'), rad('agree').startsWith('0px 999px 999px 0px'), gapOut > gapIn + 6]})()""")
     print("names shown, centred under its segment, broken into lines, within its segment, capsule ends, groups set apart:", r)
-    assert r == [1, True, True, True, True, True, True], r
+    assert r == [0, True, True, True, True, True, True], r
     await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(600)
-    br = await pg.evaluate("(()=>{const t=document.querySelector('#steps button[data-step=agree] .t'); return t.getBoundingClientRect().height > parseFloat(getComputedStyle(t).lineHeight)*1.5 && t.textContent === 'Carrying Documents'})()"); print("a longer name broken into lines:", br); assert br
+    br = await pg.evaluate("(()=>{const t=document.querySelector('#steps button[data-step=agree] .t'); return t.getBoundingClientRect().width <= 1 && t.textContent === 'Carrying Documents'})()"); print("the name kept for screen readers, not shown:", br); assert br
     print("errors:", errs); assert not errs, errs
     print("r218 PASS")
     await b.close()

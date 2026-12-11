@@ -14,9 +14,9 @@ async def main():
       const cur=lis.find(l=>l.querySelector('button[aria-current=step]')), n=getComputedStyle(cur.querySelector('.n')), ag=lis.find(l=>l.querySelector('[data-step=agree]')), sh=lis.find(l=>l.querySelector('[data-step=publish]'));
       return [lis.filter(vis).map(l=>l.querySelector('[data-step]').dataset.step).join(','), n.borderRadius, parseFloat(n.height) <= 10, n.boxShadow.includes('inset'), getComputedStyle(sh.querySelector('.n')).backgroundImage.includes('repeating-linear-gradient'), sh.classList.contains('shut'), sh.querySelector('button').title.startsWith('Publish'), document.querySelector('#steps li.grp.gcur').textContent.trim().toLowerCase().startsWith('deployment')]})()""")
     print("names shown, segment radius, thin, current outlined, shut hatched, shut marked, folded name on tooltip, current group:", r)
-    assert r[0] == "ident" and r[2:] == [True, True, True, True, True, True], r
+    assert r[0] == "" and r[2:] == [True, True, True, True, True, True], r
     await pg.evaluate("goId('law')"); await pg.wait_for_timeout(700)
-    shown = await pg.evaluate("[...document.querySelectorAll('#steps li')].filter(l=>l.querySelector('button[data-step]') && l.querySelector('.t').getBoundingClientRect().width>2).map(l=>l.querySelector('[data-step]').dataset.step).join(',')"); print("on Limits of law, names shown:", shown); assert shown == "law", shown
+    shown = await pg.evaluate("[...document.querySelectorAll('#steps li')].filter(l=>l.querySelector('button[data-step]') && l.querySelector('.t').getBoundingClientRect().width>2).map(l=>l.querySelector('[data-step]').dataset.step).join(',')"); print("on Limits of law, names shown:", shown); assert shown == "", shown
     print("errors:", errs); assert not errs, errs
     print("r209 PASS")
     await b.close()
