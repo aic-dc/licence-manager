@@ -28,7 +28,7 @@ async def main():
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="itself an AI Capability").get_by_role("button", name="no").click(); await pg.wait_for_timeout(300)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await pg.locator(".f.yn", has_text="another party supply").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)
+    await pg.locator(".f.yn", has_text="supplied by a party external").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)
     await pg.locator(".nav .btn").click(); await pg.wait_for_timeout(1200); print("now at", await pg.evaluate("S.at"))
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)

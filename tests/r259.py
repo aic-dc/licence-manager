@@ -14,13 +14,13 @@ async def main():
     s = await E("steps().filter(x=>groupOf(x.id)==='Deployment').map(x=>x.id+':'+shortT(x)).join(' ')"); print("the Deployment band:", s); ok &= s == "ident:Deliverable deployer:Deployer caps:AI Capabilities recip:Recipients rev:Revenue"
     d = await E("[stepDone('ident'), document.querySelectorAll('#view .f.wide .seg').length]"); print("the Deliverable done with its name, no question in it:", d); ok &= d == [True, 0]
     await E("goId('caps')"); await pg.wait_for_timeout(300)
-    t = await E("[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent)"); print("AI Capabilities:", t); ok &= t == ["AI Capability", "The Deliverable as an AI Capability", "Upstream Suppliers"]
+    t = await E("[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent)"); print("AI Capabilities:", t); ok &= t == ["AI Capability", "External Supplier", "The Deliverable as an AI Capability"]
     await E(OPEN); dis = await E("[...document.querySelectorAll('#view .f.yn .seg')].map(g=>g.querySelectorAll('button:disabled').length)"); print("before the AI question, the two others shut:", dis); ok &= dis == [2, 2]
     await pg.click("#view .f.wide .seg button:has-text('No')"); await pg.wait_for_timeout(300)
     r = await E("[stepOK('deployer'), stepOK('caps'), stepOK('recip'), stepOK('choose'), document.querySelectorAll('#steps .gwarn').length]"); print("no AI Capability - Deployer, AI Capabilities, Recipients, Profiles open; warning:", r); ok &= r == [True, True, False, False, 1]
     await E(OPEN); await pg.click("#view .f.wide .seg button:has-text('Yes')"); await pg.wait_for_timeout(300); await E(OPEN)
     await pg.locator(".f.yn", has_text="itself an AI Capability").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250); await E(OPEN)
-    await pg.locator(".f.yn", has_text="another party supply").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
+    await pg.locator(".f.yn", has_text="supplied by a party external").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     r = await E("[stepDone('caps'), hasUp(), hasDown()]"); print("answered - done, upstream, downstream:", r); ok &= r == [True, False, None]
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E(OPEN)
     bo = await E("[...document.querySelectorAll('#view .f.yn')].find(f=>/supplies onward/.test(f.textContent)).querySelectorAll('button:disabled').length"); print("building on it shut while not supplied:", bo); ok &= bo == 2

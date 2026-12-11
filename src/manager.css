@@ -997,3 +997,13 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 
 #view .cl.inl{display:inline!important;font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;float:none}
 #view .cl.inl a.clref{font:inherit;color:#185fa5}
+
+#view details.sec.na{border-color:#E4E4DF;border-left-color:#D7D7D1;background:#FAFAF7}
+#view details.sec.na>summary .ti{color:#8a8a86}
+#view details.sec.na>summary .st.na{background:#EFEFEA;color:#6B6B66}
+#view details.sec.na>summary .st.na::before{content:none}
+#view details.sec.na .body{color:#8a8a86}
+#view details.sec.na .body .f>label{color:#6B6B66}
+
+#view details.sec .body .f .help{max-width:64ch}
+#view details.sec .body p.conseq{font-size:14px;line-height:1.45;margin:2.2rem 0 0}
