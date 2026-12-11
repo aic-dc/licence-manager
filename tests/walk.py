@@ -33,7 +33,6 @@ async def main():
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await pg.locator(".f.yn", has_text="To whom").get_by_role("button", name="outside it").click(); await pg.wait_for_timeout(300)
     await pg.locator(".nav .btn").click(); await pg.wait_for_timeout(1200); print("now at", await pg.evaluate("S.at"))
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)

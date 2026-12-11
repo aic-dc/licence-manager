@@ -25,10 +25,9 @@ async def main():
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E(OPEN)
     bo = await E("[...document.querySelectorAll('#view .f.yn')].find(f=>/supplies onward/.test(f.textContent)).querySelectorAll('button:disabled').length"); print("building on it shut while not supplied:", bo); ok &= bo == 2
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250); await E(OPEN)
-    r = await E("[stepDone('recip'), allMissing().filter(x=>x[0]==='recip').map(x=>x[1])]"); print("supplied, to whom not yet said:", r); ok &= r[0] is False and "To whom the Deliverable is supplied" in r[1]
-    await pg.locator(".f.yn", has_text="To whom").get_by_role("button", name="within your organization").click(); await pg.wait_for_timeout(250); await E(OPEN)
+    r = await E("[stepDone('recip'), allMissing().filter(x=>x[0]==='recip').map(x=>x[1]), document.querySelectorAll('#view .f.yn').length]"); print("supplied - done, still needed, questions:", r); ok &= r[0] is False and r[1] == ["Whether a Recipient builds on the Deliverable in what it supplies onward"] and r[2] == 2
     await pg.locator(".f.yn", has_text="supplies onward").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
-    r = await E("[S.supplyTo, hasDown(), stepDone('recip')]"); print("to whom, downstream, done:", r); ok &= r == ["internal", True, True]
+    r = await E("[hasDown(), stepDone('recip')]"); print("downstream, done:", r); ok &= r == [True, True]
     await E("S.moneyRevenue=true; goId('choose')"); await pg.wait_for_timeout(300)
     t = await E("[...document.querySelectorAll('#view .pick')].map(p=>[...p.querySelectorAll('.also label')].map(l=>l.textContent).join('+'))[0]"); print("the ticks offered:", t); ok &= t == "Downstream Operators"
     await E("S.delivIsAI=false; draw()"); await pg.wait_for_timeout(250)
