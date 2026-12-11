@@ -16,7 +16,7 @@ async def main():
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Example Flowers B.V."); await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(300)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
+    await pg.locator("#view [data-k=deliverable] textarea").first.fill("Fresh cut flowers")
     await pg.wait_for_timeout(900); await pg.click("#steps button[data-step=agree]"); await pg.wait_for_timeout(300)
     a1 = await h(); print("a step:", a1); assert a1.startswith("#/fresh-cut-flowers-") and a1.endswith("/carrying-documents"), a1
     await pg.click("#steps button[data-step=choose]"); await pg.wait_for_timeout(300)

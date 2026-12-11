@@ -13,7 +13,7 @@ async def main():
     for name in ("Fresh cut flowers","Test - Skyrockets"):
       await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
       await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-      await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill(name)
+      await pg.locator("#view [data-k=deliverable] textarea").first.fill(name)
       await pg.wait_for_timeout(900); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(500)
     assert (await pg.locator(".cover .lhead .lk").inner_text()).lower() == "licences in this folder"; assert await pg.locator(".cover .clist .licrow").count() - await pg.locator(".cover details.aside .licrow").count() == 2
     await pg.click(".licrow:has-text('Test - Skyrockets') .eye"); await pg.wait_for_timeout(800)

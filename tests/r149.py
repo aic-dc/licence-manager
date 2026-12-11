@@ -16,7 +16,7 @@ async def main():
     assert await pg.locator(".cover .lic:not(.newlic)").count() == 0
     await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
+    await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator("#view [data-k=deliverable] textarea").first.fill("Fresh cut flowers")
     await pg.wait_for_timeout(1500); await pg.evaluate("(async()=>{await store.save(S); HOME=true; draw();})()"); await pg.wait_for_timeout(800)
     n = await pg.evaluate("(async()=>(await store.list()).length)()"); print("listed after a first entry:", n); assert n == 1, n
     print("errors:", errs); assert not errs, errs

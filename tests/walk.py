@@ -16,7 +16,7 @@ async def main():
     await pg.click("text=Start a new licence"); await pg.wait_for_timeout(1000)
     async def ta(label,val): await pg.locator(f"xpath=//label[starts-with(normalize-space(.), '{label}')]/following-sibling::*[self::textarea or self::input][1]").first.fill(val)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await ta("The product or service the Deployment produces","Fresh cut flowers, grown and dispatched by an automated operation")
+    await pg.locator("#view [data-k=deliverable] textarea").first.fill("Fresh cut flowers, grown and dispatched by an automated operation")
     await pg.screenshot(path=O+"02-ident.png",full_page=True)
     await pg.locator(".nav .btn").click(); await pg.wait_for_timeout(1200); print("now at", await pg.evaluate("S.at"))
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")

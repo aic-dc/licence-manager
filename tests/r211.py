@@ -11,7 +11,7 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; HOME=true; draw();}""")
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
+    await pg.locator("#view [data-k=deliverable] textarea").first.fill("Fresh cut flowers")
     await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(400); await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
     await pg.locator("xpath=//label[starts-with(normalize-space(.), 'Legal name')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Example Flowers B.V.")
     await pg.wait_for_timeout(1300)

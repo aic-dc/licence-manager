@@ -13,12 +13,12 @@ async def main():
     Q = """(()=>{const d=document.querySelector('#view details.sec'); return [d.classList.contains('lone'), d.open, getComputedStyle(d.querySelector(':scope>summary')).display, [...d.querySelectorAll('.body .f>label .cl')].filter(c=>getComputedStyle(c).display!=='none').map(c=>c.textContent), document.querySelector('#view p.lead').textContent]})()"""
     await pg.click("#view .lead"); await pg.wait_for_timeout(300)
     r = await pg.evaluate(Q); print("Deliverable - lone, open, head, references shown, lead:", r)
-    assert r == [True, True, "none", ["UT.3.1(a), UT.2.9"], "The product or service."], r
+    assert r == [True, True, "none", ["UT.3.1(a), UT.2.9"], "The product or service the Deployment produces."], r
     await pg.evaluate("goId('deployer')"); await pg.wait_for_timeout(400)
     r2 = await pg.evaluate(Q); print("Deployer:", r2); assert r2 == [True, True, "none", ["UT.3.1(a), UT.2.12", "UT.3.1(a)"], "Who issues the licence."], r2
     await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(400)
     await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
-    lab = await pg.evaluate("[...document.querySelectorAll('#view label')].map(l=>l.textContent.trim()).filter(t=>t.startsWith('The product or service'))"); print("label:", lab); assert lab and lab[0].startswith("The product or service the Deployment produces") and "its Deliverable" not in lab[0], lab
+    lab = await pg.evaluate("[document.querySelector('#view [data-k=deliverable] textarea').getAttribute('aria-label'), document.querySelector('#view [data-k=deliverable]>label').className]"); print("the field's name, for screen readers, and its references alone:", lab); assert lab == ["The product or service the Deployment produces", "refonly"], lab
     print("errors:", errs); assert not errs, errs
     print("r207 PASS")
     await b.close()

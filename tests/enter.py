@@ -14,7 +14,7 @@ async def main():
     g = await pg.evaluate("[document.querySelectorAll('.licghost').length, document.querySelectorAll('.openghost,.flytitle').length]"); print("new licence opening (gliding box, old ghosts):", g); assert g == [1, 0], g
     await pg.wait_for_timeout(1000)
     await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
-    await pg.locator("xpath=//label[starts-with(normalize-space(.), 'The product or service the Deployment produces')]/following-sibling::*[self::textarea or self::input][1]").first.fill("Fresh cut flowers")
+    await pg.locator("#view [data-k=deliverable] textarea").first.fill("Fresh cut flowers")
     await pg.wait_for_timeout(1200); assert (await pg.inner_text("#lichead .lt")).strip() == "Fresh cut flowers"
     await pg.wait_for_timeout(900); await pg.click("#lichead .lsw2>summary"); await pg.wait_for_timeout(250); await pg.click("#lichead .lmcard .fclose"); await pg.wait_for_timeout(600)
     await pg.click(".licrow:has-text('Fresh cut flowers') .lic"); await pg.wait_for_timeout(80)
