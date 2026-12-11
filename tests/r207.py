@@ -13,7 +13,7 @@ async def main():
     await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=false)"); await pg.wait_for_timeout(300)
     r = await pg.evaluate("""(()=>{const s=[...document.querySelectorAll('#view details.sec')].slice(0,2); return s.map(d=>{const c=d.querySelector('summary .cl'); return [d.querySelector('summary .ti').textContent, c && c.textContent, !!c && c.getBoundingClientRect().height > 0]}).concat([[document.querySelector('#view p.lead').textContent]])})()""")
     print("boxes (name, references, references shown when closed), lead:", r)
-    assert r == [["Deployer","UT.3.1(a), UT.2.12",True],["Deliverable","UT.3.1(a), UT.2.9",True],["Who issues the licence, and what the licence covers."]], r
+    assert r == [["Deployer","UT.3.1(a), UT.2.12, UT.14.4, UT.16.1",True],["Deliverable","UT.3.1(a), UT.2.9, UT.2.7, UT.2.8",True],["Who issues the licence, and what the licence covers."]], r
     await pg.evaluate("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     lab = await pg.evaluate("[...document.querySelectorAll('#view label')].map(l=>l.textContent.trim()).filter(t=>t.startsWith('The product or service'))"); print("label:", lab); assert lab and lab[0].startswith("The product or service the Deployment produces") and "its Deliverable" not in lab[0], lab
     print("errors:", errs); assert not errs, errs

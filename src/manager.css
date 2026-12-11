@@ -925,3 +925,7 @@ body.atstart .app>main{padding-bottom:0}
 .app>svg.footdots{position:absolute;pointer-events:none;overflow:visible;z-index:8}
 .nav.dock .dk.going .sg{opacity:.12}.nav.dock .dk.going .nm{color:#D3190A;text-decoration:none!important}
 .nav.dock .dk.b.going .sgw i{border-right-color:#D3190A!important}.nav.dock .dk.n.going .sgw i{border-left-color:#D3190A!important}
+
+.pick .pn b{display:flex;align-items:baseline;gap:.8rem}.pick .pn b .cl{margin-left:auto;font-weight:400;font-size:.7rem;white-space:nowrap}
+.docsl{display:flex;align-items:baseline;gap:.8rem}.docsl .cl{margin-left:auto;font-size:.7rem;white-space:nowrap}
+label.tick .cl{font-size:.7rem;white-space:nowrap}
