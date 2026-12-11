@@ -74,7 +74,8 @@ async def main():
     await (await d.value).save_as("/tmp/decl.docx"); print("docx", os.path.getsize("/tmp/decl.docx"))
     async with pg.expect_popup() as pp: await pg.click("text=Print the drafts for a reader")
     pop=await pp.value; await pop.wait_for_timeout(800); await pop.screenshot(path=O+"09b-draft.png"); await pop.close()
-    await pg.click("text=Next: Sign"); await pg.wait_for_timeout(200)
+    await pg.click("#view .nav .dk.n")
+    await pg.wait_for_timeout(200); assert await pg.evaluate("S.at") == "scan"
     await pg.set_input_files(".drop input[type=file]", SCAN); await pg.wait_for_selector(".scan"); await pg.wait_for_timeout(500)
     await pg.screenshot(path=O+"10-check.png")
     n=await pg.locator("text=Use everything the file reads").count(); print("use-all button:",n)
@@ -84,7 +85,7 @@ async def main():
     await pg.fill("#whoname","C. Example"); await pg.fill("#whooffice","Company secretary")
     await pg.click("text=I confirm: the entries agree with the signed scan"); await pg.wait_for_timeout(300)
     print("confirmed:", await pg.evaluate("!!S.decl.confirmed"), await pg.locator(".confirm [role=alert] li").all_inner_texts())
-    await pg.click("text=Next: Publish"); await pg.wait_for_timeout(300)
+    await pg.click("#view .nav .dk.n"); await pg.wait_for_timeout(300)
     await pg.fill("#pub","2027-11-15"); await pg.wait_for_timeout(600)
     await pg.screenshot(path=O+"11-publish.png",full_page=True)
     async with pg.expect_download() as d: await pg.click("text=Download the package")

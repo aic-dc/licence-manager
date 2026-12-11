@@ -628,7 +628,7 @@ function drawDecl(v) {
       h("div", {class: "side"}, h("div", {class: "paper"},
         nodes,
         h("div", {class: "sch"}, "Signed by the Deployer", h("span", {class: "cl"}, "UT.3.2")), h("div", {style: "margin-top:.6rem"}, sigs, h("div", {class: "grid", style: "margin-top:1rem"}, txt(sg, "place", "Place"), txt(sg, "date", "Date of signing", {date: true})))),
-        confBox)), h("div", {class: "nav"}, h("button", {type: "button", class: "btn ghost", onclick: () => goId("scan")}, "Back"), h("button", {type: "button", class: "btn", onclick: () => { if (S.decl.confirmed) goId("publish"); else { toast("One step is left here: the confirmation, in the box just above."); confBox.scrollIntoView({block: "center", behavior: "smooth"}); } }}, "Next: Publish")));
+        confBox)),   h("div", {class: "nav dock"}, navEnd(steps().find(x => x.id === "scan"), "b", null, true, () => goId("scan")), h("div", {class: "dst", role: "status"}), navEnd(steps().find(x => x.id === "publish"), "n", null, true, () => { if (S.decl.confirmed) goId("publish"); else { toast("One step is left here: the confirmation, in the box just above."); confBox.scrollIntoView({block: "center", behavior: "smooth"}); } })));
   if (S.split) setSplit(S.split);
   refresh();
 }
