@@ -939,11 +939,17 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 .cover.ctop details.aside{margin-top:6px}
 .cover.ctop .disc{right:-400px;top:250px}
 .cover.ctop .ccorner{bottom:34px;left:40px}
-#view:has(.cover.ctop) .cover-credit{top:253px}
+
 .cover.ctop .fswp{right:auto;left:-10px}
 }
 
 @media (min-width:60.01rem){.cover{min-height:880px}.cover .ccorner{bottom:34px;left:40px}}
+
+@media (min-width:60.01rem){.cover-credit{top:auto;bottom:1px}}
+
+@media (min-width:60.01rem){.cover.ctop.safe .disc{top:auto;bottom:-360px;right:-340px}}
+.cover .safetyq h1{font-size:24px;margin:44px 0 10px}
+.cover.ctop .cin>.safetyq{max-width:520px}
 
 </style>
 </head>
@@ -1815,7 +1821,7 @@ const safeText = sf => "Checked by " + (sf.by || "someone") + " on " + nice(sf.c
 const safeOK = sf => !!sf && (sf.on_shared_drive === undefined || (sf.on_shared_drive && sf.backed_up && (sf.more_than_one_person_can_open_it || sf.works_alone)));
 async function readSafety() { try { return JSON.parse(await (await (await store.dir.getFileHandle(SAFE_FILE)).getFile()).text()); } catch (e) { return null; } }
 
-function drawSafety(v, nameOnly) { FLY = null;   document.body.classList.remove("atstart");   const a = {shared: false, backup: false, who: null}; drawFolderMenu(); v.className = "wrap";
+function drawSafety(v, nameOnly) { FLY = null;       const a = {shared: false, backup: false, who: null}; drawFolderMenu(); v.className = "wrap";
   const me = h("input", {type: "text", id: "me-in", value: store.me, autocomplete: "name", oninput: ev => { store.me = ev.target.value.trim(); idb.set("kv", "me", store.me).catch(() => {}); paint(); }});
   const out = h("div"), go = h("button", {type: "button", class: "btn", disabled: true}, nameOnly ? "Go on" : "Use this folder");
   const sharedT = h("span", {});
@@ -1826,12 +1832,13 @@ function drawSafety(v, nameOnly) { FLY = null;   document.body.classList.remove(
   go.onclick = async () => { if (!store.me) return; if (!nameOnly) { const rec = {confirmed_on: today(), by: store.me, folder: store.dir.name, on_shared_drive: a.shared, backed_up: a.backup, more_than_one_person_can_open_it: a.who === "others", works_alone: a.who === "me", who_else_can_reach_it: a.who === "others" ? "others in the organization" : a.who === "me" ? "only me" : "not answered", backed_up_by_the_person: a.who === "me" ? a.backup : undefined}; try { const f = await store.dir.getFileHandle(SAFE_FILE, {create: true}), w = await f.createWritable(); await w.write(JSON.stringify(rec, null, 1)); await w.close(); } catch (e) {} store.safety = rec; } draw(); };
   const tick = (key, label) => h("label", {class: "choice slim"}, h("input", {type: "checkbox", onchange: ev => { a[key] = ev.target.checked; paint(); }}), label);
   const third = val => h("input", {type: "checkbox", name: "whoopen", onchange: ev => { a.who = ev.target.checked ? val : null; document.querySelectorAll("input[name=whoopen]").forEach(x => { if (x !== ev.target) x.checked = false; }); paint(); }});
-  R(v, h("div", {class: "kicker"}, "The folder “" + store.dir.name + "”"), h("h1", {}, nameOnly ? "Who is working here?" : "Is this folder safe?"),
+  coverShell(v, h("div", {class: "fhead"}, h("div", {class: "fht"}, h("span", {class: "fk2"}, "Folder"), h("span", {class: "fname", title: store.dir.name}, store.dir.name)), h("div", {class: "fopen"}, svgEl(OPEN_FOLDER))), h("div", {class: "safetyq"}, h("h1", {}, nameOnly ? "Who is working here?" : "Is this folder safe?"),
     nameOnly ? h("p", {class: "lead"}, "Your name is asked once in this browser, and every save in this folder carries it, so that the record shows who changed what.") : [h("p", {class: "lead"}, "Tick only what is true of this folder today. If any of the three is not, move the folder to a place where it is. Your answers are kept in the folder, with your name."),
       tick("shared", sharedT), tick("backup", h("span", {}, "It is backed up")),
       h("div", {class: "thirdq"}, h("label", {class: "choice slim"}, third("others"), h("span", {}, "More than one person can open it")), h("label", {class: "choice slim alt"}, third("me"), h("span", {}, "Only me: I work alone, so only I can open it"))), out],
     h("div", {class: "f", style: "max-width:22rem;margin-top:1rem"}, h("label", {for: "me-in"}, "Your name"), me),
-    h("div", {class: "row", style: "margin-top:1rem"}, go, !nameOnly && h("button", {type: "button", class: "btn ghost", onclick: () => choose(v)}, "Choose another folder")));
+    h("div", {class: "row", style: "margin-top:1rem"}, go, !nameOnly && h("button", {type: "button", class: "btn ghost", onclick: () => choose(v)}, "Choose another folder"))));
+  v.className = "wrap"; v.querySelector(".cover").classList.add("ctop", "safe");
   paint(); }
 
 const homeSvg = () => { const t = document.createElement("span"); t.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.2 9 3l6.5 5.2"/><path d="M4.5 7v7.5h3.5v-4h2v4h3.5V7"/></svg>'; return t.firstChild; };

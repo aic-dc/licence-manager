@@ -738,8 +738,14 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 .cover.ctop details.aside{margin-top:6px}
 .cover.ctop .disc{right:-400px;top:250px}
 .cover.ctop .ccorner{bottom:34px;left:40px}
-#view:has(.cover.ctop) .cover-credit{top:253px}
+
 .cover.ctop .fswp{right:auto;left:-10px}
 }
 
 @media (min-width:60.01rem){.cover{min-height:880px}.cover .ccorner{bottom:34px;left:40px}}
+
+@media (min-width:60.01rem){.cover-credit{top:auto;bottom:1px}}
+
+@media (min-width:60.01rem){.cover.ctop.safe .disc{top:auto;bottom:-360px;right:-340px}}
+.cover .safetyq h1{font-size:24px;margin:44px 0 10px}
+.cover.ctop .cin>.safetyq{max-width:520px}
