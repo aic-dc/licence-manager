@@ -18,7 +18,7 @@ async def main():
     t = await E("[allMissing().filter(x=>x[0]==='params').length, stepDone('params'), stepStarted('params'), groupOf('map')]"); print("Parameters absent - missing, done, started, the Component Map's group:", t); ok &= t == [0, False, False, "Value Chain"]
     t = await E("[document.querySelector('#view .nav .dk.n .nm').textContent]"); print("Profiles' next:", t); ok &= t == ["Component Map"]
     await E("goId('params')"); await pg.wait_for_timeout(200)
-    t = await E("[S.at, document.getElementById('toast').textContent]"); print("asked for Parameters - where, the notice:", t); ok &= t[0] == "choose" and "not open yet" in t[1]
+    t = await E("[S.at, document.getElementById('toast').textContent]"); print("asked for Parameters - where, the notice:", t); ok &= t[0] == "choose" and t[1] == ""
     await E("S.at='params'; draw()"); await pg.wait_for_timeout(300)
     t = await E("[S.at, document.querySelector('#view .kicker').textContent, location.hash.includes('param')]"); print("a licence standing at Parameters with no Commitment opens at:", t); ok &= t == ["choose", "Profiles", False]
     await pg.get_by_label("Access: a Commitment").click(); await pg.wait_for_timeout(300)

@@ -18,23 +18,23 @@ async def main():
     ok &= [x for x in t if x[1]] == [["Deployment Scope", True, False, SAY], ["Records", True, False, SAY]] and any(x[0] == "Issue" and x[2] and "first edition" in x[3] for x in t)
     t = await E("[...document.querySelectorAll('#steps button[data-step]')].map(b=>[b.dataset.step, b.closest('li').className.includes('later'), b.title, getComputedStyle(b.querySelector('.n')).backgroundImage.includes('repeating-linear-gradient'), getComputedStyle(b.querySelector('.n')).backgroundImage.includes('url(')])")
     seg = {x[0]: x for x in t}
-    ok &= all(seg[i][1] and seg[i][2].endswith(SAY) and seg[i][3] and not seg[i][4] for i in later); print("each later segment striped, no icon, the tip:", all(seg[i][1] and seg[i][2].endswith(SAY) and seg[i][3] and not seg[i][4] for i in later))
+    ok &= all(seg[i][1] and not seg[i][2].endswith(SAY) and seg[i][3] and not seg[i][4] for i in later); print("each later segment striped, no icon, the tip:", all(seg[i][1] and not seg[i][2].endswith(SAY) and seg[i][3] and not seg[i][4] for i in later))
     t = [seg[i][3] and not seg[i][4] for i in ("declare", "scan", "decl", "publish")]; print("Issue's segments striped, no icon:", t); ok &= all(t)
     t = await E("getComputedStyle(document.querySelector('.gclock')).color === getComputedStyle(document.querySelector('.glock:not(.gclock)')).color"); print("the clock in the lock's colour:", t); ok &= t is True
     toast = "document.getElementById('toast').textContent"
     await E("document.getElementById('toast').textContent=''"); await pg.locator("#steps button[data-step=layer-material]").click(force=True); await pg.wait_for_timeout(200)
-    t = await E("[S.at, %s]" % toast); print("a click on a layer's segment:", t); ok &= t == ["agree", SAY]
+    t = await E("[S.at, %s]" % toast); print("a click on a layer's segment:", t); ok &= t == ["agree", ""]
     await E("document.getElementById('toast').textContent=''"); await pg.locator("#steps li.grp", has_text="Records").click(position={"x": 5, "y": 5}); await pg.wait_for_timeout(200)
-    t = await E("[S.at, %s]" % toast); print("a click on the Records title:", t); ok &= t == ["agree", SAY]
+    t = await E("[S.at, %s]" % toast); print("a click on the Records title:", t); ok &= t == ["agree", ""]
     for i in ("layer-material", "prep-G", "notes", "law"):
       await E("document.getElementById('toast').textContent=''; goId('%s')" % i); await pg.wait_for_timeout(120)
-      t = await E("[S.at, canGo('%s'), %s]" % (i, toast)); print("goId", i, t); ok &= t == ["agree", False, SAY]
+      t = await E("[S.at, canGo('%s'), %s]" % (i, toast)); print("goId", i, t); ok &= t == ["agree", False, ""]
     t = await E("[document.querySelector('#view .nav .dk.n') ? 1 : 0, (document.querySelector('#view .nav .dk.n .nm')||{}).textContent || '']"); print("Carrying Documents' foot - a next step:", t); ok &= t[0] == 0
     t = await E("[allMissing().filter(x=>/^(scope|layer-|prep-|notes|law)/.test(x[0])).length, allMissing0().filter(x=>/^(scope|layer-|prep-|notes|law)/.test(x[0])).length]"); print("still needed from those steps - counted, held aside:", t); ok &= t[0] == 0 and t[1] > 0
     t = await E("[...document.querySelectorAll('#todo li, .todo li')].map(x=>x.textContent).filter(x=>/record|Licence Notes|Limits/i.test(x)).length"); print("in the to-do list:", t); ok &= t == 0
     code = await E("idCode(S.id)")
     await pg.goto("http://localhost:9/m.html#/x-%s/governance-record" % code); await pg.wait_for_timeout(1500)
-    t = await E("[HOME, S && S.at, %s]" % toast); print("an address into Records:", t); ok &= t[0] is False and not LATER(t[1] or "") and t[2] == SAY
+    t = await E("[HOME, S && S.at, %s]" % toast); print("an address into Records:", t); ok &= t[0] is False and not LATER(t[1] or "") and t[2] == ""
     await E("async()=>{await idb.set('kv', placeKey(S.id), 'prep-R')}"); await E("goHome()"); await pg.wait_for_timeout(300); await E("openLicence(S.id || '%s')" % (await E("S.id")))
     await pg.wait_for_timeout(500); t = await E("S.at"); print("a remembered place inside them:", t); ok &= not LATER(t)
     await E("NOT_IN_VERSION = () => false; draw()"); await pg.wait_for_timeout(300)

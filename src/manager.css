@@ -1134,3 +1134,5 @@ textarea.grow{resize:vertical;overflow:auto;display:block;line-height:1.4;height
 textarea.grow.one{white-space:pre-wrap}
 .pv .opts textarea.grow,.pv .allowline textarea.grow{height:2.1rem;min-height:2.1rem;padding:.3rem .5rem;line-height:1.4}
 .pv .allowline textarea.pvin.al{width:17rem}.pv .allowline textarea.pvin.pd{width:11rem}
+.app>.rail #steps .grp .glock .lockcard{top:auto;bottom:calc(100% + 8px)}.app>.rail #steps .grp .glock .lockcard::before{top:auto;bottom:-10px}
+.app>.rail:has(.glock:hover),.app>.rail:has(.glock:focus-within){z-index:21}
