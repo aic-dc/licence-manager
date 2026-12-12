@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-SAY = "Not included in this version of the Licence Manager."
+SAY = "Not yet included in this version of the Licence Manager."
 LATER = lambda i: i == "scope" or i.startswith("layer-") or i.startswith("prep-") or i in ("notes", "law")
 async def main():
   async with async_playwright() as p:

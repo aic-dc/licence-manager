@@ -595,7 +595,7 @@ const prepSteps = () => [{id: "ident", t: "Deliverable"}, {id: "deployer", t: "D
 const runSteps = () => [{id: "due", t: "What falls due"}, {id: "events", t: "Something happened"}, {id: "records", t: "The records of the Deployment"}, ...held().map(l => ({id: "rec-" + l, t: l === "O" ? "The Operations Pack" : l === "V" ? "The remittance record" : NAMES[l] + " record"})), {id: "assure", t: "Assurance of the year"}, {id: "change", t: "Changing the licence"}, {id: "transfer", t: "Passing the Deployment to another party"}, {id: "end", t: "Ending the licence"}, {id: "page", t: "The licence page"}];
 const steps = () => S.mode === "issued" ? runSteps() : prepSteps();
 
-let PRE_RELEASE = true; let NOT_IN_VERSION = id => !!S && S.mode !== "issued" && (id === "scope" || id.startsWith("layer-") || id.startsWith("prep-") || id === "notes" || id === "law"); const LATER_SAY = "Not included in this version of the Licence Manager."; const TODO_LINE = false, ISSUE_IDS = ["declare", "scan", "decl", "publish"], issueShut = id => PRE_RELEASE && S.mode !== "issued" && ISSUE_IDS.includes(id);
+let PRE_RELEASE = true; let NOT_IN_VERSION = id => !!S && S.mode !== "issued" && (id === "scope" || id.startsWith("layer-") || id.startsWith("prep-") || id === "notes" || id === "law"); const LATER_SAY = "Not yet included in this version of the Licence Manager."; const TODO_LINE = false, ISSUE_IDS = ["declare", "scan", "decl", "publish"], issueShut = id => PRE_RELEASE && S.mode !== "issued" && ISSUE_IDS.includes(id);
 
 const DEPLOY_IDS = ["ident", "deployer", "caps", "recip", "rev"], deployDone = () => DEPLOY_IDS.every(stepDone), deployOpen = () => DEPLOY_IDS.filter(x => !stepDone(x));
 
