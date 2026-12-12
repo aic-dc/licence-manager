@@ -1227,5 +1227,9 @@ textarea.grow.one{white-space:pre-wrap}
 .cmed .cmchg .cmchgm{display:flex;gap:2.2rem;margin-bottom:.9rem}
 .cmed .cmchg .cmchgm>div{display:flex;flex-direction:column;gap:.35rem}
 .cmed .cmchg .row{display:flex;gap:1rem;align-items:center}
-.cmed .cmwatch{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer}
-.cmed .cmwatch .qt{display:flex;flex-direction:column;gap:.2rem}
+.cmed .cmurl{display:flex;align-items:flex-end;gap:1rem}
+.cmed .cmurl>.cmsupf{display:block;flex:1 1 auto;min-width:0;margin-bottom:0;padding-bottom:0}
+.cmed .cmurl .f{margin-bottom:0}
+.cmed .cmsync{display:flex;align-items:center;gap:.6rem;flex:0 0 auto;cursor:pointer;min-height:2.75rem;font-size:.9rem}
+.cmed .cmsite{margin:.35rem 0 0}
+@container (max-width:520px){.cmed .cmurl{flex-wrap:wrap}.cmed .cmsync{padding-bottom:0}}

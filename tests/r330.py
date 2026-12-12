@@ -46,7 +46,7 @@ async def main():
     await answer(LIC, "yes")
     await pg.locator("#view .cmed select.cmwho").select_option("__new"); await pg.wait_for_timeout(200)
     await pg.get_by_label("The Upstream Supplier's name").fill("Nimbus Cloud"); await pg.get_by_label("The Upstream Supplier's name").press("Tab"); await pg.wait_for_timeout(300)
-    await pg.get_by_label("URL of the Licence Page published by").fill("https://nimbus.example/licence"); await pg.get_by_label("URL of the Licence Page published by").press("Tab"); await pg.wait_for_timeout(900)
+    await pg.get_by_role("switch", name="Import and sync the Deployment Matrix").check(); await pg.wait_for_timeout(200); await pg.get_by_label("URL of the Licence Page published by").fill("https://nimbus.example/licence"); await pg.get_by_label("URL of the Licence Page published by").press("Tab"); await pg.wait_for_timeout(900)
     await rec("one supplied under a licence")
     await add("Speech-to-text"); await pg.get_by_role("radio", name=UP).check(); await pg.wait_for_timeout(300); await answer(LIC, "no")
     t = await E("[...document.querySelectorAll('#view .cmed select.cmwho option')].map(o=>o.textContent)"); chk("Who supplies it? - the Suppliers drawn and a new one", t, t == ["Choose…", "Nimbus Cloud", "A new Upstream Supplier…"])
@@ -102,7 +102,7 @@ async def main():
       await pg.close()
     # brief 340: what 330 still owed
     HITS = []
-    caps = [{"name": "Fault predictor", "part": "Flags pumps likely to fail", "supplied": False}, {"name": "Vision model", "part": "Reads site photos", "supplied": True, "supplier": {"name": "Nimbus Cloud", "has_own_licence": True, "its_licence_page": "https://nimbus.example/licence"}}]
+    caps = [{"name": "Fault predictor", "part": "Flags pumps likely to fail", "supplied": False}, {"name": "Vision model", "part": "Reads site photos", "supplied": True, "supplier": {"name": "Nimbus Cloud", "has_own_licence": True, "watch_page": True, "its_licence_page": "https://nimbus.example/licence"}}]
     pg = await page(1440, caps); E = pg.evaluate
     async def counted(r):
       HITS.append(r.request.url); await r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body=json.dumps(IDX))
@@ -113,13 +113,13 @@ async def main():
     t = await E("""(()=>{const n=document.querySelector('#view .cmcap .nmx'), m=n.querySelector('.matrix'), r=n.getBoundingClientRect(), nat=mxNat(), tr=getComputedStyle(m).transform; return [!!document.querySelector('.cmmini'), !!m.querySelector('table'), m.querySelectorAll('.m').length, m.querySelectorAll('.m.o').length > 0, Math.abs(r.width/r.height - nat.w/nat.h) < .01, Math.abs(r.width - nat.w*MX_SCALE) < .6, /matrix\\(0\\.42/.test(tr), getComputedStyle(n.closest('.cmspine')).borderRightWidth]})()""")
     chk("340.5 - the spine is the notation page's Matrix, scaled whole, its box the scaled size; no .cmmini", t, t == [False, True, 18, True, True, True, True, "0px"])
     await E("capPick(1)"); await pg.wait_for_timeout(300)
-    t = await E("""(()=>{const o=[...document.querySelectorAll('#view .cmopen .cmed > *')], at=f=>o.findIndex(f); return [at(e=>e.classList.contains('cmmx')), at(e=>!!e.querySelector('input[data-input]')), at(e=>e.classList.contains('cmwatch'))]})()""")
-    chk("342 - on yes: the Licence Page, then the Matrix, then the check", t, t[1] >= 0 and t[1] < t[0] < t[2])
-    t = await E("""(()=>{const w=document.querySelector('#view .cmwatch'), i=w.querySelector('input.sw'); return [w.innerText.replace(/\\s+/g,' ').trim(), i.checked, i.getAttribute('role')]})()""")
-    chk("the check - a switch, off until switched on, with its line", t, t == ["Check this page for changes each time the Manager is opened Its site sees your internet address at each check, as on any visit.", False, "switch"])
+    t = await E("""(()=>{const o=[...document.querySelectorAll('#view .cmopen .cmed > *')], at=f=>o.findIndex(f); return [at(e=>e.classList.contains('cmmx')), at(e=>!!e.querySelector('input[data-input]')), at(e=>!!e.querySelector('input.sw'))]})()""")
+    chk("342/344 - on yes: the Licence Page with its switch on its line, then the Matrix", t, t[1] >= 0 and t[1] < t[0] and t[2] == t[1])
+    t = await E("""(()=>{const w=document.querySelector('#view .cmsync'), i=w.querySelector('input.sw'); return [w.innerText.replace(/\\s+/g,' ').trim(), i.checked, i.getAttribute('role'), document.querySelector('#view .cmsite').textContent]})()""")
+    chk("the check - a switch, off until switched on, with its line", t, t == ["Import and sync the Deployment Matrix", True, "switch", "Its site sees your internet address at each reading, as on any visit."])
     t = await E("/commits to|which you require upstream|It runs from|Its licence requires/.test(document.querySelector('#view .cmed').innerText) || !!document.querySelector('#view .cmed input[type=date]')"); chk("340.3 - no Requirement lines on this step", t, t is False)
     t = await E("[...document.querySelectorAll('#view .cmopen .cmed label')].map(x=>x.textContent).slice(0,2)"); chk("340.7 - Name and Its role in the Deployment", t, t == ["Name", "Its role in the Deployment"])
-    await pg.locator("#view .cmwatch input.sw").check(); await pg.wait_for_timeout(200)
+    await pg.locator("#view .cmsync input.sw").uncheck(); await pg.wait_for_timeout(200); await pg.locator("#view .cmsync input.sw").check(); await pg.wait_for_timeout(600)
     t = await E("[S.deployment.ai_capabilities[1].supplier.watch_page, JSON.stringify(record().deployment.ai_capabilities).includes('watch')]"); chk("switched on - kept in the working state, not in the record", t, t == [True, False])
     n0 = len(HITS); lid = await E("S.id"); await E("goHome()"); await pg.wait_for_timeout(300); await E("openLicence('%s')" % lid); await pg.wait_for_timeout(1000)
     chk("when on, the page read once at each opening", len(HITS) - n0, len(HITS) - n0 == 1)
