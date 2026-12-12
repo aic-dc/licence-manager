@@ -36,10 +36,10 @@ async def main():
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await clr(row(ALLOW)).click(); await pg.wait_for_timeout(300)
     t = await E("[%s, %s.some(x=>/Allowance/.test(x)), document.querySelectorAll('#view .allow input[type=radio]:checked').length]" % (pv("A", ALLOW), miss)); print("cleared - the Allowance, still needed, radios checked:", t); ok &= t == [None, True, 0]
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await row(ALLOW).get_by_role("radio", name="An Allowance").click(); await pg.wait_for_timeout(300)
-    await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.fill("#view .allow input[aria-label=Quantity]", "100"); await pg.fill("#view .allow input[aria-label=Unit]", "queries"); await pg.select_option("#view .allow select[aria-label=Period]", "day"); await pg.wait_for_timeout(300)
+    await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.fill("#view .allow input[aria-label=Allowance]", "100 queries"); await pg.fill("#view .allow input[aria-label=Period]", "day"); await pg.keyboard.press("Tab"); await pg.wait_for_timeout(300)
     t = await E(pv("A", ALLOW)); print("an Allowance entered:", t); ok &= t == "100 queries per day"
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await clr(row(ALLOW)).click(); await pg.wait_for_timeout(300)
-    t = await E("[%s, document.querySelectorAll('#view .allow input[aria-label=Quantity]').length, JSON.stringify([S._allow.q, S._allow.unit, S._allow.per])]" % pv("A", ALLOW)); print("cleared - the Allowance, its fields shown, kept aside:", t); ok &= t == [None, 0, '["100","queries","day"]']
+    t = await E("[%s, document.querySelectorAll('#view .allow input[aria-label=Allowance]').length, JSON.stringify([S._allow.al, S._allow.pd])]" % pv("A", ALLOW)); print("cleared - the Allowance, its fields shown, kept aside:", t); ok &= t == [None, 0, '["100 queries","day"]']
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await row(ALLOW).get_by_role("radio", name="An Allowance").click(); await pg.wait_for_timeout(300)
     t = await E(pv("A", ALLOW)); print("An Allowance chosen again - what was kept aside returns:", t); ok &= t == "100 queries per day"
     await E("S.mode='issued'; S.at='transfer'; draw()"); await pg.wait_for_timeout(300)

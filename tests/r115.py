@@ -13,7 +13,7 @@ async def main():
     vr = "[...document.querySelectorAll('details.sec .ti')].some(t=>/Volume rules/i.test(t.textContent))"
     print("155b before:", await E(vr))
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.get_by_label("An allowance").check()
-    await pg.get_by_role("spinbutton", name="Quantity").fill("50"); await pg.get_by_label("Unit", exact=True).fill("queries"); await pg.get_by_label("Period").select_option("day"); await pg.wait_for_timeout(400)
+    await pg.get_by_label("Allowance", exact=True).fill("50 queries"); await pg.get_by_label("Period", exact=True).fill("day"); await pg.keyboard.press("Tab"); await pg.wait_for_timeout(400)
     print("155b after:", await E(vr), await E("todoItems().some(x=>/Volume rules/i.test(x[1]))"))
     await E("S.mode='issued'; S.decl.signed.date='2026-12-01'; S.published='2026-12-01'; S.issued={on:'2026-12-01'}; goId('events')"); await pg.wait_for_timeout(300)
     await E("S._newEv={kind:'a-envelope', date:'2026-12-03'}; draw()"); await pg.wait_for_timeout(300)

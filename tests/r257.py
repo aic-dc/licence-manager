@@ -11,7 +11,7 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Transit'; draw();}""")
     await pg.wait_for_timeout(700); ok = True
     E = pg.evaluate
-    g = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", g); ok &= g == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"]
+    g = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", g); ok &= g == ["Deployment", "Licence", "Value Chain", "Deployment Scope", "Records", "Issue"]
     s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose map agree scope notes law declare scan decl publish"
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)

@@ -13,7 +13,7 @@ async def main():
     print("68:", await E("document.body.innerText.includes('Inside the envelope a person gets the product')"))
     print("66 unlimited/none:", await E("prepKeys('A').includes('volume_rules')"))
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator(".allow label", has_text="An allowance").first.click()
-    a=pg.locator(".allowrow"); await a.locator("input[type=number]").fill("50"); await a.locator("input[type=text]").fill("queries"); await a.locator("select").select_option("day"); await pg.wait_for_timeout(100)
+    a=pg.locator(".allowrow"); await a.locator("input[aria-label=Allowance]").fill("50 queries"); await a.locator("input[aria-label=Period]").fill("day"); await pg.keyboard.press("Tab"); await pg.wait_for_timeout(100)
     print("64:", await E("S.decl.entries.profiles.A.parameter_values['the per-person Allowance']"), await E("document.body.innerText.includes('ordinary personal use')"))
     print("65 missing:", await E("allMissing().filter(x=>/basis/.test(x[1])).length"))
     print("66 with allowance:", await E("prepKeys('A').includes('volume_rules')"), await E("prepMissing('A')"))

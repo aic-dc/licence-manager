@@ -15,7 +15,7 @@ async def main():
     print("143 page:", await E("[document.querySelector('#view .kicker').textContent, document.querySelectorAll('#view .card h3').length, document.querySelector('.readcard').textContent]"))
     sc0=await E("JSON.stringify(signCount())")
     await pg.get_by_role("button", name="Add a document").first.click(); await pg.wait_for_timeout(100)
-    await pg.get_by_label("Material Scope Layer: a document").first.fill("Meter readings 2026"); await pg.wait_for_timeout(500)
+    await pg.get_by_label("Material Layer: a document").first.fill("Meter readings 2026"); await pg.wait_for_timeout(500)
     print("143 kept:", await E("JSON.stringify(S.scopeDocs.material)"), "count same:", sc0 == await E("JSON.stringify(signCount())"), sc0)
     await E("ensureP('V').core=true; ensureP('O').core=true; draw()"); await pg.wait_for_timeout(300)
     print("145 deliverable left:", await E("document.getElementById('view').textContent.match(/deliverable/gi)"))

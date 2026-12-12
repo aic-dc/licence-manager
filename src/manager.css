@@ -1046,7 +1046,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .mxt{border-collapse:separate;border-spacing:0}.mxt td{padding:0 .9rem;text-align:center;border:0;height:4.4rem}
 .mxt td.mxl{padding:0 2.4rem 0 0;text-align:left;white-space:nowrap;font-family:var(--serif,Lora),serif;font-size:1.45rem;color:#26262A}
 .mxt td.mxl b{display:inline-block;width:2rem;font-family:"DM Mono",ui-monospace,monospace;font-weight:500;font-size:.95rem;color:#9A9A94;vertical-align:.15em}
-.mxt .mh td{height:auto;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280;padding:1.1rem 1.2rem .9rem;line-height:1.2;vertical-align:bottom;white-space:nowrap}.mxt .mh .ar{color:#B5B5AE;letter-spacing:0}
+.mxt .mh td{height:auto;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280;padding:1.1rem 1.2rem .9rem;line-height:1.35;vertical-align:bottom;white-space:normal;max-width:13rem;text-wrap:balance}
 .mxd{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;perspective:220px}.mxd:focus-visible{outline:2px solid var(--ac,#1F3FBF);outline-offset:1px}
 .mxd .coin{position:relative;display:block;width:1.9rem;height:1.9rem;transform-style:preserve-3d;transition:transform .2s}.mxd:hover:not(.shut) .coin{transform:scale(1.1)}.mxd.on .coin,.mxd.on:hover:not(.shut) .coin{transform:rotateY(180deg)}
 .mxd .face{position:absolute;inset:0;display:grid;place-items:center;font-family:"AICDC Marks","DejaVu Sans",sans-serif;line-height:1;color:#26262A;backface-visibility:hidden;-webkit-backface-visibility:hidden}.mxd .face.open{font-size:1.935rem}.mxd .face.full{font-size:2rem;transform:rotateY(180deg) translateY(-.12em)}
@@ -1056,7 +1056,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 @media (prefers-reduced-motion:reduce){.mxd .coin{transition:none}.mxd.turnon .coin,.mxd.turnoff .coin{animation:none}}
 .mxcode{margin-top:1.8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem}.mxck{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}.mxcv{font-family:"DM Mono",ui-monospace,monospace;font-size:2.1rem;letter-spacing:.08em;color:#26262A}
 .mxcard .clb p{margin:.3rem 0}.mxcard .lk{display:inline!important;min-height:0!important;padding:0!important;margin:0;vertical-align:baseline;line-height:inherit;text-align:left}
-@media (max-width:40rem){.mxt td{padding:0 .05rem;height:3.4rem}.mxt td.mxl{padding-right:.3rem;font-size:.9rem}.mxt td.mxl b{width:1.1rem;font-size:.8rem}.mxt .mh td{white-space:normal;padding:.7rem .1rem .6rem;font-size:.5rem;letter-spacing:.02em}.mxt .mh .ar{display:none}.mxd{width:2.1rem;height:2.6rem}.mxd .coin{width:1.6rem;height:1.6rem}.mxd .face.open{font-size:1.677rem}.mxd .face.full{font-size:1.7rem}.mxcv{font-size:1.6rem}#view .mxsec>.body{padding-left:.2rem;padding-right:.2rem}}
+@media (max-width:40rem){.mxt td{padding:0 .05rem;height:3.4rem}.mxt td.mxl{padding-right:.3rem;font-size:.9rem}.mxt td.mxl b{width:1.1rem;font-size:.8rem}.mxt .mh td{white-space:normal;padding:.7rem .1rem .6rem;font-size:.5rem;letter-spacing:.02em}.mxd{width:2.1rem;height:2.6rem}.mxd .coin{width:1.6rem;height:1.6rem}.mxd .face.open{font-size:1.677rem}.mxd .face.full{font-size:1.7rem}.mxcv{font-size:1.6rem}#view .mxsec>.body{padding-left:.2rem;padding-right:.2rem}}
 
 .mxsec>.body{position:relative}.mxref{position:absolute;top:.9rem;right:1.2rem;margin:0}
 .mxd.amber .face.full{color:var(--warn)}
