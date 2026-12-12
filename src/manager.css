@@ -1180,3 +1180,4 @@ textarea.grow.one{white-space:pre-wrap}
 .cmcap.hasmx::before{display:none}
 .cmcap.deliv{z-index:2}
 .cmed .cmopts>button.segclr{align-self:flex-start;margin:0 0 0 1.6rem}
+.pvclr{width:auto;min-width:0;min-height:0!important;height:auto;padding:0;margin:0 0 0 .6rem;border:0!important;border-radius:0;background:none!important;box-shadow:none;color:#6B7280;font:inherit;font-family:var(--sans);font-size:13px;line-height:1.2;text-decoration:underline;cursor:pointer;align-self:center}.pvclr:hover{color:#2a2a28}.pvclr.off{visibility:hidden}.arow>.pvclr{margin:0;justify-self:start;min-width:3.6rem;text-align:left}
