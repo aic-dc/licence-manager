@@ -35,7 +35,7 @@ async def main():
     print("134 aside:", await E("[...document.querySelectorAll('.asidenow p')].map(p=>p.textContent)"))
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)
     print("134 back:", await E("[held().join(''), (S.setAside||[]).join('')]"))
-    await E("goId('choose')"); await pg.wait_for_timeout(200)
+    await E("S.at='law'; draw()"); await pg.wait_for_timeout(200)
     await pg.locator(".alaw").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(200)
     print("137:", await E("[JSON.stringify(S.deployment.law_limits), document.querySelector('.alaw p').textContent.slice(0,60)]"))
     print("142 deck:", await E("goId('map'); document.querySelectorAll('.secline').length"))

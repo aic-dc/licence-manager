@@ -25,7 +25,7 @@ async def main():
       for c in r["all"]:
         for m in RE.finditer(c): seen.add(m.group(1)+"."+m.group(2)+(m.group(3) or ""))
       if s == "deployer": assert r["boxes"][0] == ["Deployer", "UT.3.1(a), UT.2.12"], r["boxes"]
-      if s == "choose": assert len(r["picks"]) == 6, r["picks"]
+      if s == "choose": assert len(r["picks"]) == 0 and "UT.2.21, UT.6.1" in r["all"], r
       if s.startswith("layer-"): assert len(r["cards"]) == 1 and all(c[1].startswith("UT.2.11, ") for c in r["cards"]), r["cards"]
     print("boxes and Profile boxes without a reference:", bare); assert not bare, bare
     unknown = sorted(c for c in seen if c not in ids); print(len(seen), "distinct references shown; not in the Standard:", unknown); assert not unknown and 60 < len(seen) < 110, (len(seen), unknown)

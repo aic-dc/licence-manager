@@ -23,11 +23,11 @@ async def main():
     r = await E("[!!barred('R'), !!barred('V')]"); print("no revenue - R, V barred:", r); ok &= r == [True, True]
     await E("S.moneyRevenue=true; S.supplied=true; S.supplyTo='external'; S.delivIsAI=false; S.hasUp=false; S.decl.entries.deployer.legal_name='City'; S.decl.entries.deployer.legal_form_and_registration='Municipality'; gateMoved(); draw()")
     await E("goId('choose')"); await pg.wait_for_timeout(300)
-    t = await E("[document.querySelectorAll('#view .pick .also').length, document.querySelector('#view .kicker').textContent]"); print("no party named - tick rows, title:", t); ok &= t == [0, "Profiles"]
+    t = await E("[document.querySelectorAll('#view .mxd:not(.shut):not([data-k=core])').length, document.querySelector('#view .kicker').textContent]"); print("no party named - open party positions, title:", t); ok &= t == [0, "Profiles"]
     await E("S.hasUp=true; draw()"); await pg.wait_for_timeout(250)
-    t = await E("[...document.querySelectorAll('#view .pick')].map(p=>p.querySelectorAll('.also input').length)"); print("Upstream Suppliers named - ticks per row:", t); ok &= t == [1, 1, 1, 1, 1, 1]
+    t = await E("[...document.querySelectorAll('#view .mxt tr[data-l]')].map(r=>r.querySelectorAll('.mxd:not(.shut):not([data-k=core])').length)"); print("Upstream Suppliers named - open party positions per row:", t); ok &= t == [1, 1, 1, 1, 1, 1]
     await E("S.delivIsAI=true; S.buildOn=true; draw()"); await pg.wait_for_timeout(250)
-    t = await E("[...document.querySelectorAll('#view .pick')].map(p=>p.querySelectorAll('.also input').length)"); print("both named:", t); ok &= t == [2, 2, 2, 2, 2, 2]
+    t = await E("[...document.querySelectorAll('#view .mxt tr[data-l]')].map(r=>r.querySelectorAll('.mxd:not(.shut):not([data-k=core])').length)"); print("both named:", t); ok &= t == [2, 2, 2, 2, 2, 2]
     await E("['R','S','G'].forEach(l=>ensureP(l).core=true); ensureP('S').upstream=true; ensureP('G').downstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E("steps().map(x=>x.id).join(' ')"); print("steps with R, S and G held:", s)
     ok &= s == "ident deployer caps recip rev choose params map agree layer-material layer-contribution layer-information layer-economic layer-delivery prep-R prep-S prep-G notes law declare scan decl publish"
@@ -45,7 +45,7 @@ async def main():
     await pg.locator("#view .rrcard input[type=date]").fill("2027-01-01"); await pg.wait_for_timeout(200)
     r = await E("[rrOpen('upstream supplier').length, stepDone('map'), JSON.stringify(formProblemsOf('deployment', mapKeys()))]"); print("with its date - open, map done, the map's own entries:", r); ok &= r == [0, True, "[]"]
     await E("goId('choose')"); await pg.wait_for_timeout(250)
-    lk = await E("document.querySelector('#view input[aria-label=\"Openness: a Commitment\"]').disabled"); print("Openness's switch locked (UT.8.4):", lk); ok &= lk is True
+    lk = await E("document.querySelector('#view [aria-label=\"Openness: a Commitment\"]').classList.contains('shut')"); print("Openness's Commitment locked (UT.8.4):", lk); ok &= lk is True
     await E("goId('map')"); await pg.wait_for_timeout(250)
     await pg.locator("#view .rrcard .rrl", has_text="requires of you").get_by_role("button", name="Openness").click(); await pg.wait_for_timeout(300)
     r = await E("[S.deployment.requirements_received === undefined, !!S.decl.entries.profiles.O.core]"); print("taken out - record empty, Openness still held:", r); ok &= r == [True, True]

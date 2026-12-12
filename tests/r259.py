@@ -29,9 +29,9 @@ async def main():
     await pg.locator(".f.yn", has_text="into their product or service").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)
     r = await E("[hasDown(), stepDone('recip')]"); print("downstream, done:", r); ok &= r == [True, True]
     await E("S.moneyRevenue=true; goId('choose')"); await pg.wait_for_timeout(300)
-    t = await E("[...document.querySelectorAll('#view .pick')].map(p=>[...p.querySelectorAll('.also label')].map(l=>l.textContent).join('+'))[0]"); print("the ticks offered:", t); ok &= t == "Downstream Operators"
+    t = await E("[...document.querySelectorAll('#view .mxt tr[data-l]')].map(r=>[...r.querySelectorAll('.mxd:not(.shut):not([data-k=core])')].map(b=>b.dataset.k).join('+'))[0]"); print("the party positions open:", t); ok &= t == "downstream"
     await E("S.delivIsAI=false; draw()"); await pg.wait_for_timeout(250)
-    r = await E("[hasDown(), document.querySelectorAll('#view .pick .also').length]"); print("the Deliverable not an AI Capability - downstream, tick rows:", r); ok &= r == [False, 0]
+    r = await E("[hasDown(), document.querySelectorAll('#view .mxd:not(.shut):not([data-k=core])').length]"); print("the Deliverable not an AI Capability - downstream, open party positions:", r); ok &= r == [False, 0]
     await E("delete S.moneyRevenue; goId('rev')"); await pg.wait_for_timeout(300)
     r = await E("[document.querySelector('#view .kicker').textContent, [...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), stepDone('rev')]"); print("Revenue:", r); ok &= r == ["Revenue", ["Revenue"], False]
     await E(OPEN); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(250)

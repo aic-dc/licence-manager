@@ -1041,3 +1041,13 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 }
 #view .card>h3 .cl,#view .confirm>h3 .cl,#view .paper>h3 .cl,#view h2 .cl{flex:0 1 auto;flex-basis:auto;max-width:42%;white-space:normal;text-align:right;margin:0 0 0 auto;padding-left:.6rem;align-self:flex-start;padding-top:.15rem}
 #view .card>h3,#view .confirm>h3,#view .paper>h3{flex-wrap:nowrap}
+
+.mxw{margin:1.2rem 0 .6rem}.mxbox{display:inline-block;color:#181816}
+.mxt{border-collapse:collapse}.mxt td{padding:.12rem .55rem;text-align:center;border:0}.mxt tr:not(.mh) td{border-top:1px solid #EDEDE8}
+.mxt td.mxl{padding:0 1rem 0 0;text-align:left;white-space:nowrap;font-size:.95rem}.mxt td.mxl b{display:inline-block;width:1.2rem;font-weight:600}
+.mxt .mh td{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:#6B7280;padding-bottom:.35rem;line-height:1.15;max-width:5.4rem;vertical-align:bottom}
+.mxd{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;font-size:1.35rem;line-height:1;color:#181816}.mxd .m{font-family:"AICDC Marks","DejaVu Sans",sans-serif}.mxd .m.o{font-size:.78em}
+.mxd:hover:not(.shut){background:#F1F1EC}.mxd:focus-visible{outline:2px solid var(--ac,#1F3FBF);outline-offset:1px}
+.mxd.shut{cursor:help;color:#CFCFC9}.mxd.shut.on{color:#8A8A86}.mxd.here{background:#F4F4EF}
+.mxcode{border-top:1px solid #C8CDD8;margin-top:.6rem;padding-top:.5rem;letter-spacing:.04em;font-weight:600}
+.mxwhy{min-height:1.4em;margin:.8rem 0 0;max-width:40rem;line-height:1.55}.mxwhy .lk{padding:0;margin:0;vertical-align:baseline;line-height:inherit}
