@@ -1225,6 +1225,24 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .clcard .clf a{color:#185fa5;text-decoration:none}
 .clcard .clf a:hover{text-decoration:underline}
 
+#view .f.yn>label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+
+#view details.sec>summary .ti{flex:1 1 auto}
+#view details.sec>summary .cl{order:2;flex-basis:auto;margin:0 .9rem 0 0;align-self:center;white-space:nowrap}
+#view details.sec>summary .st{order:4}
+#view details.sec>summary .pubtag{order:1;margin:0 .9rem 0 0}
+#view p.cl.small{text-align:right}
+@media (max-width:40rem){
+#view details.sec>summary .ti{flex:1 1 0;min-width:0}
+#view details.sec>summary .cl{flex:0 0 auto;max-width:40%;white-space:normal;text-align:right;margin:0 0 0 .6rem;align-self:flex-start;padding-top:.1rem}
+#view details.sec>summary::after{content:"";order:3;flex-basis:100%;height:0}
+#view details.sec>summary .pubtag{order:4;margin:.3rem .5rem 0 auto}
+#view details.sec>summary .st{order:5;margin:.3rem 0 0 auto}
+#view details.sec>summary .pubtag+.st{margin-left:0}
+}
+#view .card>h3 .cl,#view .confirm>h3 .cl,#view .paper>h3 .cl,#view h2 .cl{flex:0 1 auto;flex-basis:auto;max-width:42%;white-space:normal;text-align:right;margin:0 0 0 auto;padding-left:.6rem;align-self:flex-start;padding-top:.15rem}
+#view .card>h3,#view .confirm>h3,#view .paper>h3{flex-wrap:nowrap}
+
 </style>
 </head>
 <body>
@@ -2647,7 +2665,7 @@ const RR_UP = "upstream supplier", RR_DN = "downstream operator";
 const reqOf = side => LETTERS.filter(l => (S.decl.entries.profiles[l] || {})[side]);
 const chips = (ls, isOn, set, dis, lab) => h("div", {class: "rrchips", role: "group", "aria-label": lab}, ls.map(l => h("button", {type: "button", "aria-pressed": String(isOn(l)), disabled: lock() || !!dis, onclick: () => set(l, !isOn(l))}, NAMES[l])));
 function rrToggle(pos, setBy, l, on, page) { const D = S.deployment, list = D.requirements_received = D.requirements_received || [];
-  if (on) { const x = {profile: l, set_by: setBy, position: pos}; if (page) x.its_licence_page = page; list.push(x); const p = S.decl.entries.profiles[l]; if (!(p && p.core) && !barred(l)) { ensureP(l).core = true; tidyP(l); toast(NAMES[l] + " is now held: a party you deal with requires it of you."); } }
+  if (on) { const x = {profile: l, set_by: setBy, position: pos}; if (page) x.its_licence_page = page; list.push(x); const p = S.decl.entries.profiles[l]; if (!(p && p.core) && !barred(l)) { ensureP(l).core = true; tidyP(l);   } }
   else { const i = list.findIndex(x => x.position === pos && x.set_by === setBy && x.profile === l); if (i >= 0) list.splice(i, 1); if (!list.length) delete D.requirements_received; }
   if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); }
 const rrDate = x => h("div", {class: "rrd small"}, h("span", {}, NAMES[x.profile] + " required of you from"), h("input", {type: "date", "aria-label": NAMES[x.profile] + ": the date from which it runs", value: x.runs_from || "", disabled: lock(), oninput: ev => { if (ev.target.value) x.runs_from = ev.target.value; else delete x.runs_from; remember(); drawRail(); }}),
@@ -2674,7 +2692,7 @@ const rrHolds = l => ((S.deployment || {}).requirements_received || []).some(x =
 
 const goBox = (label, step, key) => h("button", {type: "button", class: "lk", onclick: ev => { ev.stopPropagation(); goId(step); setTimeout(() => { const b = document.querySelector('#view details.sec[data-mk$="/' + key + '"]'); if (b) { b.open = true; b.scrollIntoView({block: "center", behavior: "smooth"}); b.classList.add("landed"); setTimeout(() => b.classList.remove("landed"), 1600); } }, 60); }}, label);
 const ynSeg = (val, set, dis, labs) => h("div", {class: "seg", role: "group"}, (labs || [["yes", true], ["no", false]]).map(([lab, x]) => h("button", {type: "button", "aria-pressed": String(val === x), disabled: lock() || !!dis, onclick: () => set(x)}, lab)), dis ? null : segClr(() => set(undefined)));
-const askF = (lab, cl, help, ...rest) => h("div", {class: "f yn"}, h("label", {}, lab, cl && h("span", {class: "cl"}, cl)), help && h("div", {class: "help"}, help), ...rest);
+const askF = (lab, cl, help, ...rest) => h("div", {class: "f yn"}, h("label", lab && lab.ariaOnly ? {class: "sr"} : {}, lab && lab.ariaOnly ? lab.ariaOnly : lab, cl && h("span", {class: "cl"}, cl)), help && h("div", {class: "help"}, help), ...rest);
 const setAns = (k, x) => { if (x === undefined) delete S[k]; else S[k] = x; gateMoved(); remember(); draw(); };
 
 function drawCaps(v) { const upFixed = !!suppliedCaps().length, shut = S.aiAtWork === false, why = () => shut ? h("p", {class: "conseq"}, "Closed by your answer under ", goBox("AI Capability", "caps", "ai"), ": without an AI Capability there is no Deployment, and no licence (", h("span", {class: "cl inl"}, "UT.2.8"), ").") : null;
@@ -2686,7 +2704,7 @@ function drawRecip(v) { const sup = S.supplied === true, ai = S.delivIsAI === tr
   const secs = () => [paperSec("supply", "Supply of the Deliverable", "UT.2.9, UT.2.18, UT.2.26", () => S.supplied !== undefined, supplyGate())  ,
         paperSec("buildon", "Building on the Deliverable", "UT.2.17, UT.7.3", () => !(ai && sup) ? "na" : hasDown() !== undefined, askF("Does any external party build the Deliverable into their product or service?", "UT.2.17", "Answer yes where at least one operator outside the Deployer (also a Related Party) builds on top of the Deliverable. Each such operator is a Downstream Operator in the Standard's sense.", ynSeg(ai && sup ? S.buildOn : undefined, x => setAns("buildOn", x), !(ai && sup))), !(ai && sup) ? h("p", {class: "conseq"}, S.delivIsAI === false ? ["Closed by your answer under ", goBox("AI Capabilities", "caps", "asai"), ": the Deliverable is not an AI Capability, so it cannot have a Downstream Operator in the Standard's sense."] : S.delivIsAI === undefined ? ["This step depends on ", goBox("whether the Deliverable is itself an AI Capability", "caps", "asai"), "."  ] : ["Closed by your answer under ", goBox("Supply of the Deliverable", "recip", "supply"), ": the Deliverable is not supplied yet."]) : null)  ];
   formStep(v, "Recipients", null, h("p", {class: "lead"}, "Who takes up the Deliverable, and how."), SCHEMAS.deployment, S.deployment, [], () => secs()); }
-function drawRev(v) { formStep(v, "Revenue", null, h("p", {class: "lead"}, "Whether the Deployment realizes revenue in money, which Reciprocity and Value turn on."), SCHEMAS.deployment, S.deployment, [], () => [  paperSec("revenue", "Revenue", null, () => S.moneyRevenue !== undefined, askF("Does the Deployment generate revenue?", null, "Revenue means the gross revenue the Deployment realizes in money, from any source, before its costs, as your own accounts recognize it. A fee paid for developing the Deliverable counts, even before it is supplied.", ynSeg(S.moneyRevenue, x => setAns("moneyRevenue", x)))  )]  ); }
+function drawRev(v) { formStep(v, "Revenue", null, h("p", {class: "lead"}, "Does the Deployment generate revenue?"  ), SCHEMAS.deployment, S.deployment, [], () => [  paperSec("revenue", "Revenue", null, () => S.moneyRevenue !== undefined, askF({ariaOnly: "Does the Deployment generate revenue?"}, null, "Revenue is the gross revenue the Deployment realizes in money, from any source, as the Deployer's own accounts recognize it. Fees charged for developing the Deliverable count, even before the Deliverable starts to be supplied."  , ynSeg(S.moneyRevenue, x => setAns("moneyRevenue", x)))  )]  ); }
 function drawAgree(v) { formStep(v, "Carrying Documents"  , null, [h("p", {class: "lead"}, "Agreements, terms of service, internal rules and any other document under which the Deliverable is supplied."  )], SCHEMAS.deployment, S.deployment, S.supplied ? AGREE : [], S.supplied === true ? null : h("p", {class: "card readcard small"}, S.supplied === false ? "The Deliverable is not supplied yet, so nothing carries it. Its Carrying Documents come with the first supply." : "Recipients says first whether the Deliverable is supplied."), h("div", {}, S.supplied ? refCard() : null, freeTermsCard(), S.supplied ? dnMarks() : null)); }
 
 function refCard() { const e = S.decl.entries, st = stateOf(S), pg = (e.published_at || {}).page, txt = "This agreement incorporates by reference the AIC-DC licence of " + (e.deliverable || "[the Deliverable]") + ", Deployment Code " + (st.code || "[code]") + ", with its Deployment Matrix, as published at " + (pg || "[the address of the licence page]") + ".";

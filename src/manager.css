@@ -1023,3 +1023,21 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .clcard .clf{padding:8px 16px 12px;border-top:1px solid #EFEFEA;font-size:13px;text-align:right}
 .clcard .clf a{color:#185fa5;text-decoration:none}
 .clcard .clf a:hover{text-decoration:underline}
+
+#view .f.yn>label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+
+#view details.sec>summary .ti{flex:1 1 auto}
+#view details.sec>summary .cl{order:2;flex-basis:auto;margin:0 .9rem 0 0;align-self:center;white-space:nowrap}
+#view details.sec>summary .st{order:4}
+#view details.sec>summary .pubtag{order:1;margin:0 .9rem 0 0}
+#view p.cl.small{text-align:right}
+@media (max-width:40rem){
+#view details.sec>summary .ti{flex:1 1 0;min-width:0}
+#view details.sec>summary .cl{flex:0 0 auto;max-width:40%;white-space:normal;text-align:right;margin:0 0 0 .6rem;align-self:flex-start;padding-top:.1rem}
+#view details.sec>summary::after{content:"";order:3;flex-basis:100%;height:0}
+#view details.sec>summary .pubtag{order:4;margin:.3rem .5rem 0 auto}
+#view details.sec>summary .st{order:5;margin:.3rem 0 0 auto}
+#view details.sec>summary .pubtag+.st{margin-left:0}
+}
+#view .card>h3 .cl,#view .confirm>h3 .cl,#view .paper>h3 .cl,#view h2 .cl{flex:0 1 auto;flex-basis:auto;max-width:42%;white-space:normal;text-align:right;margin:0 0 0 auto;padding-left:.6rem;align-self:flex-start;padding-top:.15rem}
+#view .card>h3,#view .confirm>h3,#view .paper>h3{flex-wrap:nowrap}
