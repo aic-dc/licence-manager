@@ -36,16 +36,20 @@ async def main():
     await E("const P=S.decl.entries.profiles; P.R.parameter_values={'the remittance rate':'5 per cent'}; PARAMS.modules.forEach(m=>{ if(['R','S'].includes(m.letter)) { P[m.letter].parameter_values={}; m.parameter_info.forEach(pi=>{ if(!pi.not_the_deployers_to_set) P[m.letter].parameter_values[pi.name]=pi.floor_text||'x'; }); } }); draw()")
     t = await E("[stepDone('params'), allMissing().filter(x=>x[0]==='params').length, allMissing().filter(x=>x[0]==='prep-R'&&/rate/.test(x[1])).length]"); print("Parameters set - done, left, rate asked in the record:", t); ok &= t == [True, 0, 0]
     names = await E("steps().filter(x=>x.id.startsWith('prep-')||x.id.startsWith('layer-')).map(shortT)"); print("names in the bar:", names); ok &= names == ["Material", "Contribution", "Information", "Economic", "Delivery", "Reciprocity record", "Sustainability record", "Governance record"]
-    await E("S.deployment.ai_capabilities=[{name:'Bloom LM',version:'2',part:'answers',supplied:true,supplier:{name:'Bloom AI',has_own_licence:true}}]; goId('map')"); await pg.wait_for_timeout(300)
+    await E("S.deployment.ai_capabilities=[{name:'Bloom LM',version:'2',part:'answers',supplied:true,supplier:{name:'Bloom AI',has_own_licence:true,its_licence_page:'https://bloom.example/licence'}}]; goId('map')"); await pg.wait_for_timeout(300)
+    await pg.route("https://bloom.example/**", lambda r: r.abort())
+    await E("readParties([S.deployment.ai_capabilities[0].supplier])"); await pg.wait_for_timeout(800)
     await E("capPick(0)"); await pg.wait_for_timeout(300)
-    c = await E("[document.querySelectorAll('#view .rrcard').length, document.querySelectorAll('#view .cmed .mxt.hand button.mk').length, /Could not be read|Read from/.test(document.querySelector('#view .cmed').innerText)]"); print("map - old box, hand marks, a read line:", c)
-    ok &= c == [0, 18, False]
+    c = await E("[document.querySelectorAll('#view .rrcard').length, document.querySelectorAll('#view .cmed .mxt.hand button.mk').length, /Could not be read|Read from/.test(document.querySelector('#view .cmed').innerText)]"); print("map - old box, hand marks, the could-not-be-read line:", c)
+    ok &= c == [0, 18, True]
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[!!(S.decl.entries.profiles.O||{}).core, JSON.stringify(S.deployment.requirements_received), rrOpen('upstream supplier').length, stepDone('map')]"); print("Openness received - held, record, open, map done:", r)
-    ok &= r[0] is False and r[1] == '[{"profile":"O","set_by":"Bloom AI","position":"upstream supplier"}]' and r[2] == 1 and r[3] is False
-    await pg.locator("#view .cmed input[type=date]").fill("2027-01-01"); await pg.wait_for_timeout(200)
+    ok &= r[0] is False and r[1] == '[{"profile":"O","set_by":"Bloom AI","position":"upstream supplier","its_licence_page":"https://bloom.example/licence"}]' and r[2] == 1 and r[3] is True
+    t = await E("[document.querySelectorAll('#view .cmed input[type=date]').length, /commits to|It runs from|Its licence requires/.test(document.querySelector('#view .cmed').innerText), allMissing().some(x=>x[0]==='map'&&/Openness received from Bloom AI/.test(x[1]))]"); print("no Requirement lines on the map, the date still asked before issuing:", t); ok &= t == [0, False, True]
+    await E("S.deployment.requirements_received[0].runs_from='2027-01-01'; draw()"); await pg.wait_for_timeout(200)
     r = await E("[rrOpen('upstream supplier').length, stepDone('map'), JSON.stringify(formProblemsOf('deployment', mapKeys()))]"); print("with its date - open, map done, the map's own entries:", r); ok &= r == [0, True, "[]"]
     w = await E("document.querySelectorAll('#view .rrw').length"); print("warning lines under the record:", w); ok &= w == 0
+    await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(300)
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[S.deployment.requirements_received === undefined, !!(S.decl.entries.profiles.O||{}).core]"); print("taken out - record empty, Openness held:", r); ok &= r == [True, False]
     await E("S.deployment.supply_agreements=[{form:'Integration agreement',dealing:'the API',refers_to_licence:true}]; goId('agree')"); await pg.wait_for_timeout(300)

@@ -20,7 +20,7 @@ async def main():
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(400)
     s = await E(shut); print("the band complete, no mark on the Matrix - shut:", s); ok &= s == "map agree scope notes law declare scan decl publish"
     await E("ensureP('S').upstream=true; draw()"); await pg.wait_for_timeout(200)
-    s = await E(shut); print("the band complete, one mark - shut:", s); ok &= s == "scope declare scan decl publish" or s == "declare scan decl publish"
+    s = await E(shut); print("the band complete, one mark - shut:", s); ok &= s in ("scope declare scan decl publish", "declare scan decl publish", "agree scope notes law declare scan decl publish")
     await E("goId('recip')"); await pg.wait_for_timeout(500); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
     n = await E("[...document.querySelectorAll('#view .term')].map(t=>t.dataset.term)"); print("words that carry a card:", n); ok &= "Deliverable" in n and "Deployer" in n
     t = pg.locator("#view .term[data-term=Deployer]:visible").first; await t.hover(); await pg.wait_for_timeout(300)

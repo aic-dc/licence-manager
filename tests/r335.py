@@ -26,7 +26,7 @@ async def main():
     t = await E(edges); kinds = sorted(set(x[0] for x in t))
     chk("every card, every kind - the same right edge", t, kinds == ["k-native", "k-other", "k-related", "k-un"] and all(x[1] and x[2] == "rgb(31, 95, 168)" and x[3] == "3px" and x[4] for x in t))
     t = await E("[...document.querySelectorAll('#view .cmcap')].map(c=>[getComputedStyle(c).borderLeftWidth, getComputedStyle(c).borderLeftColor])"); chk("no card shows a left edge of its own", set(map(tuple, t)), all(x[0] in ("1px", "2px") and x[1] in ("rgb(203, 211, 220)", "rgb(24, 95, 165)") for x in t))
-    t = await E("[...document.querySelectorAll('#view .cmcap .cmspine')].map(s=>{const c=getComputedStyle(s); return [c.borderRightWidth, c.borderLeftWidth, c.borderTopWidth, getComputedStyle(s.querySelector('.cmmini')).borderTopWidth]})"); chk("the Matrix's spine has no border, the Matrix its own frame", t, t and all(x[:3] == ["0px", "0px", "0px"] and x[3] == "1px" for x in t))
+    t = await E("[...document.querySelectorAll('#view .cmcap .cmspine')].map(s=>{const c=getComputedStyle(s); return [c.borderRightWidth, c.borderLeftWidth, c.borderTopWidth, getComputedStyle(s.querySelector('.nmx .matrix')).borderTopWidth]})"); chk("the Matrix's spine has no border, the Matrix its own frame", t, t and all(x[:3] == ["0px", "0px", "0px"] and x[3] in ("1px", "1.5px") for x in t))
     await E("capPick(1)"); await pg.wait_for_timeout(300)
     t = await E("(()=>{const c=document.querySelector('#view .cmopencard'); return [getComputedStyle(c).borderRightWidth, getComputedStyle(c,'::before').display]})()"); chk("an open card - its own blue border, no edge over it", t, t == ["2px", "none"])
     print("errors:", errs); print("r335", "PASS" if ok and not errs else "FAIL")

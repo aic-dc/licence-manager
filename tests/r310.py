@@ -35,10 +35,10 @@ async def main():
     t = await E("[S.partyMx['https://nimbus.example/licence'].matrix.O, !!S.partyMx['https://nimbus.example/licence'].read_at, S.partyMx['https://nimbus.example/licence'].from, S.partyMx['https://silent.example/licence'].failed]")
     chk("the read from the answering host, the silent one failed", t, t[0] == {"upstream": False, "core": True, "downstream": True} and t[1] and t[2] == "https://nimbus.example/.well-known/aic-dc" and t[3] is True)
     t = await E("(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).map(x=>[x.profile,x.set_by])"); chk("a Requirement received from its downstream column", t, t == [["O", "Nimbus Cloud"]])
-    t = await E("[...document.querySelectorAll('#view .cmmini')].map(m=>[...m.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent).join('')))"); chk("the miniature, in the Published Forms' order and marks", t, t == [["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"]])
+    t = await E("[...document.querySelectorAll('#view .nmx')].map(m=>[...m.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent).join('')))"); chk("the miniature, in the Published Forms' order and marks", t, t == [["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"]])
     await E("capPick(1)"); await pg.wait_for_timeout(300)
     ed = "document.querySelector('#view .cmed').innerText"
-    t = await E(ed); chk("the read line, the met note, the required note", [x for x in t.split("\n") if x.startswith(("Read from", "✓", "Its licence requires"))], "Read from its licence page today at " in t and "✓ Nimbus Cloud commits to Reciprocity, which you require upstream (UT.7.2)." in t and "Its licence requires Openness of those who build on it, so you hold Openness while you deal with Nimbus Cloud (UT.8.4)." in t)
+    t = await E(ed); chk("the read line; no Requirement lines on this step", [x for x in t.split("\n") if x.startswith(("Read from", "✓", "Its licence requires"))], "Read from its licence page today at " in t and "commits to" not in t and "Its licence requires" not in t and "It runs from" not in t)
     t = await E("[[...document.querySelectorAll('#view .cmed .mxt tr.mh td')].map(x=>x.textContent).slice(1), [...document.querySelectorAll('#view .cmed .mxt tr[data-l]')].map(r=>r.dataset.l+[...r.querySelectorAll('.mk')].map(x=>x.textContent).join('')), document.querySelectorAll('#view .cmed .mxt button.mk').length]")
     chk("the editor's Matrix, read-only, with the Profiles step's heads", t, t[0] == ["Require from Upstream Suppliers", "Commit this Deployment", "Require from Downstream Operators"] and t[1] == ["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"] and t[2] == 0)
     t = await E("[...document.querySelectorAll('#view .cmed label, #view .cmed .qt')].map(x=>x.textContent).join('|')"); chk("no version field", t, "ersion" not in t)
@@ -70,7 +70,12 @@ async def main():
     t = await E("[...document.querySelectorAll('#view .cmcap')].filter(c=>c.classList.contains('sel')).length"); chk("pressing the selected card closes it", t, t == 0)
     MX["O"] = [False, True, False]
     await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(800)
-    t = await E("(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length"); chk("the Requirement removed when the read Matrix drops it", t, t == 0)
+    t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, document.querySelector('#view .cmcap[data-cap=\"1\"] .k').textContent]"); chk("a changed Matrix read - nothing changes by itself, the card flagged", t, t == [1, True, "Matrix changedUpstream Supplier's"])
+    await E("capPick(1)"); await pg.wait_for_timeout(300)
+    t = await E("(()=>{const b=document.querySelector('#view .cmed .cmchg'); return b ? [b.querySelector('.cmchgh').textContent.startsWith('Its licence page has changed. Checked today at '), b.querySelectorAll('.nmx').length, [...b.querySelectorAll('button')].map(x=>x.textContent)] : null})()"); chk("the change note: when, both Matrices, accept or read again", t, t and t[0] and t[1] == 2 and t[2] == ["Accept the new Matrix", "Read the page again"])
+    await pg.get_by_role("button", name="Accept the new Matrix").click(); await pg.wait_for_timeout(300)
+    t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, !!document.querySelector('#view .cmflag')]"); chk("accepted - the Requirement removed with the Matrix that dropped it, the flag gone", t, t == [0, False, False])
+    await E("capSel===null||capClose()"); await pg.wait_for_timeout(200)
     MX["O"] = [False, True, True]
     before = len(HITS); lid = await E("S.id")
     await E("goHome()"); await pg.wait_for_timeout(300); await E("openLicence('%s')" % lid); await pg.wait_for_timeout(800); await E("goId('map')"); await pg.wait_for_timeout(500)

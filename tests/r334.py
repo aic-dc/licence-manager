@@ -74,7 +74,7 @@ async def main():
     rm = pg.locator("#view .cmed .cmrm button")
     await rm.click(); await pg.wait_for_timeout(200)
     t = [await E("S.deployment.ai_capabilities.length"), await rm.text_content(), await rm.evaluate("e=>getComputedStyle(e).color")]
-    chk("a named one - the first click asks, in red", t, t[0] == 1 and t[1] == "Remove this AI Capability for good?" and t[2] == "rgb(161, 42, 42)")
+    chk("a named one - the first click asks, in red", t, t[0] == 1 and t[1] == "Remove this AI Capability?" and t[2] == "rgb(161, 42, 42)")
     await rm.click(); await pg.wait_for_timeout(300)
     t = await E("S.deployment.ai_capabilities.length"); chk("the second removes it", t, t == 0)
     print("errors:", errs); print("r334", "PASS" if ok and not errs else "FAIL")
