@@ -40,15 +40,13 @@ async def main():
     c = await E("[...document.querySelectorAll('#view .rrcard .rrl')].map(l=>[l.firstChild.textContent, [...l.querySelectorAll('.rrchips button')].map(b=>b.textContent)])"); print("map marks:", c)
     ok &= c == [["Its contract carries your Requirement", ["Sustainability"]], ["Its licence requires of you", ["Reciprocity", "Sustainability", "Openness", "Governance", "Access", "Value"]]]
     await pg.locator("#view .rrcard .rrl", has_text="requires of you").get_by_role("button", name="Openness").click(); await pg.wait_for_timeout(300)
-    r = await E("[!!S.decl.entries.profiles.O.core, JSON.stringify(S.deployment.requirements_received), rrOpen('upstream supplier').length, stepDone('map')]"); print("Openness received - held, record, open, map done:", r)
-    ok &= r[0] and r[1] == '[{"profile":"O","set_by":"Bloom AI","position":"upstream supplier"}]' and r[2] == 1 and r[3] is False
+    r = await E("[!!(S.decl.entries.profiles.O||{}).core, JSON.stringify(S.deployment.requirements_received), rrOpen('upstream supplier').length, stepDone('map')]"); print("Openness received - held, record, open, map done:", r)
+    ok &= r[0] is False and r[1] == '[{"profile":"O","set_by":"Bloom AI","position":"upstream supplier"}]' and r[2] == 1 and r[3] is False
     await pg.locator("#view .rrcard input[type=date]").fill("2027-01-01"); await pg.wait_for_timeout(200)
     r = await E("[rrOpen('upstream supplier').length, stepDone('map'), JSON.stringify(formProblemsOf('deployment', mapKeys()))]"); print("with its date - open, map done, the map's own entries:", r); ok &= r == [0, True, "[]"]
-    await E("goId('choose')"); await pg.wait_for_timeout(250)
-    lk = await E("document.querySelector('#view [aria-label=\"Openness: a Commitment\"]').classList.contains('shut')"); print("Openness's Commitment locked (UT.8.4):", lk); ok &= lk is True
-    await E("goId('map')"); await pg.wait_for_timeout(250)
+    w = await E("document.querySelectorAll('#view .rrw').length"); print("warning lines under the record:", w); ok &= w == 0
     await pg.locator("#view .rrcard .rrl", has_text="requires of you").get_by_role("button", name="Openness").click(); await pg.wait_for_timeout(300)
-    r = await E("[S.deployment.requirements_received === undefined, !!S.decl.entries.profiles.O.core]"); print("taken out - record empty, Openness still held:", r); ok &= r == [True, True]
+    r = await E("[S.deployment.requirements_received === undefined, !!(S.decl.entries.profiles.O||{}).core]"); print("taken out - record empty, Openness held:", r); ok &= r == [True, False]
     await E("S.deployment.supply_agreements=[{form:'Integration agreement',dealing:'the API',refers_to_licence:true}]; goId('agree')"); await pg.wait_for_timeout(300)
     c = await E("[...document.querySelectorAll('#view .rrcard .rrl')].map(l=>l.firstChild.textContent)"); print("agreement marks:", c); ok &= c == ["It carries your Requirement", "An operator under it requires of you"]
     await pg.locator("#view .rrcard .rrl", has_text="It carries").get_by_role("button", name="Governance").click(); await pg.wait_for_timeout(250)
@@ -59,7 +57,7 @@ async def main():
     ok &= r[0] == '[{"profile":"S","set_by":"Gardenly","position":"downstream operator"}]' and r[1] == ["Sustainability received from Gardenly: the date it runs from"]
     await E("goId('prep-G')"); await pg.wait_for_timeout(300)
     k = await E("document.querySelector('#view .kicker').textContent"); print("record title:", k); ok &= k == "The governance record"
-    a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps'), stepSlug('prep-O')]"); print("addresses:", a)
+    await E("ensureP('O').core=true; tidyP('O')"); a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps'), stepSlug('prep-O')]"); print("addresses:", a)
     ok &= a == ["ident", "choose", "agree", "prep-G", "layer-material", "ai-capabilities", "operations-pack"]
     print("errors:", errs); print("r257", "PASS" if ok and not errs else "FAIL")
     await b.close()

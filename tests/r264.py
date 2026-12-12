@@ -15,7 +15,7 @@ async def main():
     f0 = await E("document.querySelector('#view .nav .dst').textContent.trim()"); print("foot before typing:", f0)
     await pg.locator("#view [data-k=deliverable] textarea").fill("Flowers in the Box"); await pg.wait_for_timeout(300)
     f1 = await E("document.querySelector('#view .nav .dst').textContent.trim()"); print("foot after typing:", f1); ok &= f1 == "This step looks complete."
-    await E("S.decl.entries.deployer.legal_name='Ceres'; S.decl.entries.deployer.legal_form_and_registration='sp. z o.o.'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=false; S.supplied=true; S.supplyTo='external'; goId('rev')"); await pg.wait_for_timeout(500)
+    await E("S.decl.entries.deployer.legal_name='Ceres'; S.decl.entries.deployer.legal_form_and_registration='sp. z o.o.'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; goId('rev')"); await pg.wait_for_timeout(500)
     r = await E("[" + shut + ", document.querySelector('#view .nav .dst').textContent.trim()]"); print("all but revenue answered - shut, foot:", r); ok &= r[0].startswith("choose ") and r[1] == "All previous entries are needed before you can go on."
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(400)
     s = await E(shut); print("the band complete, no mark on the Matrix - shut:", s); ok &= s == "params map agree scope notes law declare scan decl publish"

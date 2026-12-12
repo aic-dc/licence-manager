@@ -34,7 +34,7 @@ async def main():
       const d=y({burdens:[{boundary:'climate change',quantity:120,unit:'t',uncertainty:'unestablished'}]});
       return [a,b2,c,d]})()""")
     for x in r: print("151:", x)
-    print("152a:", await E("(()=>{S.deployment.ai_capabilities=[{name:'Vibration model',supplied:true,supplier:{name:'X',related_party:true}}]; S.oCond={'Vibration model':{open:false}}; return [barred('O'), asideWords('O')]})()"))
+    print("152a:", await E("(()=>{S.deployment.ai_capabilities=[{name:'Vibration model',supplied:true,supplier:{name:'X',related_party:true}}]; S.oCond={'Vibration model':{open:false}}; return [barred('O')]})()"))
     r153=await E("""(()=>{S.profiles.S={...(S.profiles.S||{}), years:[{year_ending:'2026-12-31', burdens:[{boundary:'climate change',quantity:120,unit:'t'}], recoveries:[{identifier:'R1',boundary:'climate change',quantity:150,unit:'t'}]}]}; const rec=record(); const bal=JSON.stringify(((rec.profiles.S||{}).years||[])[0].balances); const html=pageHTML(rec, S.look||{}, null, {}); return [bal, html.includes('in overshoot by 120 t (burdens 120 t, recoveries 150 t)'), SCHEMAS.S.properties.years.items.properties.burdens.items.properties.uncertainty.description]})()""")
     print("153:", r153)
     print(errs); await b.close()

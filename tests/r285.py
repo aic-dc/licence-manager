@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(400); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1200); ok = True
     E = pg.evaluate
     await E("const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=false; S.supplied=true; S.supplyTo='external'; S.moneyRevenue=true; ensureP('R').core=true; tidyP('R'); remember()")
-    await E("S.moneyRevenue=false; gateMoved()"); await E("saveNow()"); await pg.wait_for_timeout(400)
+    await E("S.setAside=['R']; remember()"); await E("saveNow()"); await pg.wait_for_timeout(400)
     id = await E("S.id"); sa = await E("S.setAside"); print("Profiles set aside:", sa); ok &= sa == ["R"]
     lst = await E("(async()=>{const l=await store.list(); const o=l.find(o=>o.id===S.id); return [!!o, setAsideOf(o)]})()"); print("listed, hidden:", lst); ok &= lst == [True, False]
     await E("(async()=>{HOME=true; await markAside({id:S.id}, true)})()"); await pg.wait_for_timeout(600)

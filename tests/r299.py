@@ -19,9 +19,9 @@ async def main():
     t = await E("[!!S.decl.entries.profiles.S.core, document.querySelector('#view [aria-label=\"Sustainability: a Commitment\"]').getAttribute('aria-checked'), document.querySelector('#view .mxcv').textContent]"); print("Sustainability filled:", t); ok &= t == [True, "true", "AIC-DC-S"]
     await pg.get_by_label("Reciprocity: a Commitment").click(force=True); await pg.wait_for_timeout(200)
     t = await E("[!!(S.decl.entries.profiles.R||{}).core, document.querySelector('.clcard.mxcard .clt').textContent, document.querySelector('.clcard.mxcard .clb').textContent]"); print("Reciprocity pressed:", t)
-    ok &= t[0] is False and t[1] == "Reciprocity \u00B7 Commitment" and t[2].startswith("Closed by your answer under Revenue:")
+    ok &= t[0] is False and t[1] == "Reciprocity \u00B7 Commitment" and t[2] == "Closed by your answer under Revenue: the Deployment does not realize Deployment Revenue. The Deployment can commit to this Profile once it realizes Deployment Revenue (R.2.1)."
     await pg.keyboard.press("Escape"); await pg.wait_for_timeout(100); await pg.get_by_label("Sustainability: a Requirement of Downstream Operators").click(force=True); await pg.wait_for_timeout(200)
-    t = await E("[document.querySelectorAll('.clcard').length, document.querySelector('.clcard.mxcard .clt').textContent, document.querySelector('.clcard.mxcard .clb').textContent]"); print("downstream pressed:", t); ok &= t[0] == 1 and t[1] == "Sustainability \u00B7 Downstream Operators" and t[2].startswith("Closed by your answer under The Deliverable as an AI Capability:")
+    t = await E("[document.querySelectorAll('.clcard').length, document.querySelector('.clcard.mxcard .clt').textContent, document.querySelector('.clcard.mxcard .clb').textContent]"); print("downstream pressed:", t); ok &= t[0] == 1 and t[1] == "Sustainability \u00B7 Downstream Operators" and t[2] == "Closed by your answer under The Deliverable as an AI Capability: the Deliverable is not an AI Capability, so there can be no Downstream Operators in the Standard's sense (UT.2.17)."
     await pg.locator(".clcard.mxcard .lk").click(); await pg.wait_for_timeout(300)
     t = await E("[S.at, (document.querySelector('#view details.sec[open]')||{dataset:{}}).dataset.mk]"); print("the link goes to:", t); ok &= t == ["caps", "caps/asai"]
     await E("S.hasUp=true; S.at='choose'; draw()"); await pg.wait_for_timeout(200)
@@ -34,6 +34,10 @@ async def main():
     t = await E("[document.querySelectorAll('.clcard').length, document.querySelectorAll('#view .mxd.here').length]"); print("a click elsewhere closes the card:", t); ok &= t == [0, 0]
     await pg.get_by_label("Governance: a Commitment").click(); await pg.wait_for_timeout(100)
     t = await E("[document.querySelector('#view [aria-label=\"Governance: a Commitment\"]').className, getComputedStyle(document.querySelector('#view [aria-label=\"Governance: a Commitment\"] .face.open')).fontFamily]"); print("Governance turned over, the open face's type:", t); ok &= "turnon" in t[0] and "on" in t[0].split() and "AICDC Marks" in t[1]
+    await E("S.deployment.requirements_received=[{profile:'G',set_by:'Acme',position:'upstream supplier'}]; S.at='choose'; draw()"); await pg.wait_for_timeout(200)
+    t = await E("[document.querySelector('#view [aria-label=\"Governance: a Commitment\"]').classList.contains('shut'), document.querySelector('#view [aria-label=\"Governance: a Commitment\"]').getAttribute('aria-disabled')]"); print("a Commitment a party requires - pale, disabled:", t); ok &= t == [False, None]
+    await pg.get_by_label("Governance: a Commitment").click(); await pg.wait_for_timeout(200)
+    t = await E("[!!(S.decl.entries.profiles.G||{}).core, document.querySelectorAll('.clcard').length]"); print("and it can be emptied - held, cards:", t); ok &= t == [False, 0]
     print("errors:", errs); print("r299", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
 asyncio.run(main())
