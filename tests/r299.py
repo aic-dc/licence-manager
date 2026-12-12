@@ -10,25 +10,30 @@ async def main():
     await pg.evaluate("PRE_RELEASE=false"); E = pg.evaluate; ok = True
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R299'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=false; S.supplied=true; S.supplyTo='external'; S.moneyRevenue=false; remember(); gateMoved(); S.at='choose'; draw();}""")
     await pg.wait_for_timeout(300)
-    t = await E("[document.querySelectorAll('#view .mxt tr[data-l]').length, document.querySelectorAll('#view .mxd').length, document.querySelectorAll('#view .mxd.shut').length, document.querySelector('#view .mxcode').textContent]")
+    t = await E("[document.querySelectorAll('#view .mxt tr[data-l]').length, document.querySelectorAll('#view .mxd').length, document.querySelectorAll('#view .mxd.shut').length, document.querySelector('#view .mxcv').textContent]")
     print("rows, marks, pale, code:", t); ok &= t == [6, 18, 14, 'AIC-DC']
     t = await E("[document.querySelector('#view .dst').textContent, canGo('params'), canGo('law'), stepDone('choose')]"); print("no mark filled - status, Parameters open, a later step open, done:", t)
     ok &= t == ["At least one Commitment or Requirement is needed before you can go on.", False, False, False]
     await pg.get_by_label("Sustainability: a Commitment").click(); await pg.wait_for_timeout(200)
     t = await E("[document.querySelector('#view .dst').textContent, canGo('params'), stepDone('choose')]"); print("one mark filled:", t); ok &= t == ["", True, True]
-    t = await E("[!!S.decl.entries.profiles.S.core, document.querySelector('#view [aria-label=\"Sustainability: a Commitment\"]').getAttribute('aria-checked'), document.querySelector('#view .mxcode').textContent]"); print("Sustainability filled:", t); ok &= t == [True, "true", "AIC-DC-S"]
+    t = await E("[!!S.decl.entries.profiles.S.core, document.querySelector('#view [aria-label=\"Sustainability: a Commitment\"]').getAttribute('aria-checked'), document.querySelector('#view .mxcv').textContent]"); print("Sustainability filled:", t); ok &= t == [True, "true", "AIC-DC-S"]
     await pg.get_by_label("Reciprocity: a Commitment").click(force=True); await pg.wait_for_timeout(200)
-    t = await E("[!!(S.decl.entries.profiles.R||{}).core, document.querySelector('#view .mxwhy').textContent]"); print("Reciprocity pressed:", t)
-    ok &= t[0] is False and t[1].startswith("Reciprocity, Commitment. Closed by your answer under Revenue:")
-    await pg.get_by_label("Sustainability: a Requirement of Downstream Operators").click(force=True); await pg.wait_for_timeout(200)
-    t = await E("document.querySelector('#view .mxwhy').textContent"); print("downstream pressed:", t); ok &= t.startswith("Sustainability, Downstream Operators. Closed by your answer under The Deliverable as an AI Capability:")
-    await pg.locator("#view .mxwhy .lk").click(); await pg.wait_for_timeout(300)
+    t = await E("[!!(S.decl.entries.profiles.R||{}).core, document.querySelector('.clcard.mxcard .clt').textContent, document.querySelector('.clcard.mxcard .clb').textContent]"); print("Reciprocity pressed:", t)
+    ok &= t[0] is False and t[1] == "Reciprocity \u00B7 Commitment" and t[2].startswith("Closed by your answer under Revenue:")
+    await pg.keyboard.press("Escape"); await pg.wait_for_timeout(100); await pg.get_by_label("Sustainability: a Requirement of Downstream Operators").click(force=True); await pg.wait_for_timeout(200)
+    t = await E("[document.querySelectorAll('.clcard').length, document.querySelector('.clcard.mxcard .clt').textContent, document.querySelector('.clcard.mxcard .clb').textContent]"); print("downstream pressed:", t); ok &= t[0] == 1 and t[1] == "Sustainability \u00B7 Downstream Operators" and t[2].startswith("Closed by your answer under The Deliverable as an AI Capability:")
+    await pg.locator(".clcard.mxcard .lk").click(); await pg.wait_for_timeout(300)
     t = await E("[S.at, (document.querySelector('#view details.sec[open]')||{dataset:{}}).dataset.mk]"); print("the link goes to:", t); ok &= t == ["caps", "caps/asai"]
     await E("S.hasUp=true; S.at='choose'; draw()"); await pg.wait_for_timeout(200)
     await pg.get_by_label("Openness: a Requirement of Upstream Suppliers").check(); await pg.wait_for_timeout(200)
-    t = await E("[!!S.decl.entries.profiles.O.upstream, !!S.decl.entries.profiles.O.core, document.querySelector('#view .mxcode').textContent]"); print("Openness required upstream:", t); ok &= t == [True, False, "AIC-DC-S"]
+    t = await E("[!!S.decl.entries.profiles.O.upstream, !!S.decl.entries.profiles.O.core, document.querySelector('#view .mxcv').textContent]"); print("Openness required upstream:", t); ok &= t == [True, False, "AIC-DC-S"]
     await pg.get_by_label("Openness: a Requirement of Upstream Suppliers").uncheck(); await pg.wait_for_timeout(200)
     t = await E("!!(S.decl.entries.profiles.O||{}).upstream"); print("and emptied:", t); ok &= t is False
+    await E("S.at='choose'; draw()"); await pg.wait_for_timeout(200)
+    await pg.get_by_label("Value: a Commitment").click(force=True); await pg.wait_for_timeout(200); await pg.mouse.click(5, 5); await pg.wait_for_timeout(200)
+    t = await E("[document.querySelectorAll('.clcard').length, document.querySelectorAll('#view .mxd.here').length]"); print("a click elsewhere closes the card:", t); ok &= t == [0, 0]
+    await pg.get_by_label("Governance: a Commitment").click(); await pg.wait_for_timeout(100)
+    t = await E("[document.querySelector('#view [aria-label=\"Governance: a Commitment\"]').className, getComputedStyle(document.querySelector('#view [aria-label=\"Governance: a Commitment\"] .face.open')).fontFamily]"); print("Governance turned over, the open face's type:", t); ok &= "turnon" in t[0] and "on" in t[0].split() and "AICDC Marks" in t[1]
     print("errors:", errs); print("r299", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
 asyncio.run(main())
