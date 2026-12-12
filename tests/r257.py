@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(700); ok = True
     E = pg.evaluate
     g = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", g); ok &= g == ["Deployment", "Licence", "Value Chain", "Scope Layers", "Records", "Issue"]
-    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose params map agree scope notes law declare scan decl publish"
+    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose map agree scope notes law declare scan decl publish"
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     await E("goId('rev')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")

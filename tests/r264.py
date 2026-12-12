@@ -11,14 +11,14 @@ async def main():
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); draw();}""")
     await pg.wait_for_timeout(700); ok = True; E = pg.evaluate
     shut = "[...document.querySelectorAll('#steps button[data-step]')].filter(b=>b.disabled).map(b=>b.dataset.step).join(' ')"
-    s = await E(shut); print("shut at the start:", s); ok &= s == "choose params map agree scope notes law declare scan decl publish"
+    s = await E(shut); print("shut at the start:", s); ok &= s == "choose map agree scope notes law declare scan decl publish"
     f0 = await E("document.querySelector('#view .nav .dst').textContent.trim()"); print("foot before typing:", f0)
     await pg.locator("#view [data-k=deliverable] textarea").fill("Flowers in the Box"); await pg.wait_for_timeout(300)
     f1 = await E("document.querySelector('#view .nav .dst').textContent.trim()"); print("foot after typing:", f1); ok &= f1 == "This step looks complete."
     await E("S.decl.entries.deployer.legal_name='Ceres'; S.decl.entries.deployer.legal_form_and_registration='sp. z o.o.'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; goId('rev')"); await pg.wait_for_timeout(500)
     r = await E("[" + shut + ", document.querySelector('#view .nav .dst').textContent.trim()]"); print("all but revenue answered - shut, foot:", r); ok &= r[0].startswith("choose ") and r[1] == "All previous entries are needed before you can go on."
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(400)
-    s = await E(shut); print("the band complete, no mark on the Matrix - shut:", s); ok &= s == "params map agree scope notes law declare scan decl publish"
+    s = await E(shut); print("the band complete, no mark on the Matrix - shut:", s); ok &= s == "map agree scope notes law declare scan decl publish"
     await E("ensureP('S').upstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E(shut); print("the band complete, one mark - shut:", s); ok &= s == "scope declare scan decl publish" or s == "declare scan decl publish"
     await E("goId('recip')"); await pg.wait_for_timeout(500); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
