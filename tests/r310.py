@@ -45,7 +45,7 @@ async def main():
     t = await E("[Object.keys(SCHEMAS.deployment.properties.ai_capabilities.items.properties).includes('version'), (SCHEMAS.deployment.properties.ai_capabilities.items.required||[]).includes('version'), S.deployment.ai_capabilities[0].version, allMissing0().some(x=>/version/i.test(x[1]||''))]")
     chk("version out of the schema and the count, an old file's kept", t, t == [False, False, "2.1", False])
     await E("capPick(2)"); await pg.wait_for_timeout(300)
-    t = await E(ed); chk("the hand-set fallback", "Could not be read from the Licence Page; set it by hand." in t, "Could not be read from the Licence Page; set it by hand." in t)
+    t = await E(ed); chk("the hand-set fallback", "The Licence Page could not be read; set by hand until it can be." in t, "The Licence Page could not be read; set by hand until it can be." in t)
     await pg.locator("#view .cmed button.mk[aria-label^='Sustainability: ']").nth(1).click(); await pg.wait_for_timeout(300)
     t = await E("[S.partyMx['https://silent.example/licence'].matrix.S.core, S.partyMx['https://silent.example/licence'].hand]"); chk("a mark set by hand", t, t == [True, True])
     await pg.locator("#view .cmed input[data-input]").first.fill("https://nimbus.example/licence"); await pg.locator("#view .cmed input[data-input]").first.press("Tab"); await pg.wait_for_timeout(800)

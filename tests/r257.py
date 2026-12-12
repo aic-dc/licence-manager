@@ -40,7 +40,7 @@ async def main():
     await pg.route("https://bloom.example/**", lambda r: r.abort())
     await E("readParties([S.deployment.ai_capabilities[0].supplier])"); await pg.wait_for_timeout(800)
     await E("capPick(0)"); await pg.wait_for_timeout(300)
-    c = await E("[document.querySelectorAll('#view .rrcard').length, document.querySelectorAll('#view .cmed .mxt.hand button.mk').length, /Could not be read|Read from/.test(document.querySelector('#view .cmed').innerText)]"); print("map - old box, hand marks, the could-not-be-read line:", c)
+    c = await E("[document.querySelectorAll('#view .rrcard').length, document.querySelectorAll('#view .cmed .mxt.hand button.mk').length, /could not be read|Could not be read|Read from/.test(document.querySelector('#view .cmed').innerText)]"); print("map - old box, hand marks, the could-not-be-read line:", c)
     ok &= c == [0, 18, True]
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[!!(S.decl.entries.profiles.O||{}).core, JSON.stringify(S.deployment.requirements_received), rrOpen('upstream supplier').length, stepDone('map')]"); print("Openness received - held, record, open, map done:", r)
