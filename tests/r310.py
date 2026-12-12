@@ -1,0 +1,87 @@
+import asyncio, json
+from playwright.async_api import async_playwright
+import os as _os
+_T = _os.path.dirname(_os.path.abspath(__file__))
+PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
+MX = {"R": [False, True, False], "O": [False, True, True]}
+def index():
+  return {"format": "aic-dc-index", "deployments": [{"page": "https://nimbus.example/licence", "record": {"matrix": [{"profile": l, "upstream": v[0], "core": v[1], "downstream": v[2]} for l, v in MX.items()]}}]}
+HITS = []
+async def main():
+  async with async_playwright() as p:
+    b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1440, "height": 1300}, reduced_motion="reduce"); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+    await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
+    async def nimbus(r):
+      HITS.append(r.request.url); await r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body=json.dumps(index()))
+    await pg.route("https://nimbus.example/**", nimbus)
+    async def silent(r):
+      HITS.append(r.request.url); await r.abort()
+    await pg.route("https://silent.example/**", silent)
+    await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
+    E = pg.evaluate; ok = True
+    def chk(name, got, cond):
+      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+    await E("PRE_RELEASE=false")
+    await E("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('R310',{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Pump maintenance service'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.buildOn=true; S.moneyRevenue=true; ensureP('R').upstream=true; ensureP('O').core=true; S.deployment.ai_capabilities=[{name:'Fault predictor', part:'Flags pumps likely to fail', supplied:false, version:'2.1'},{name:'Vision model', part:'Reads site photos', supplied:true, supplier:{name:'Nimbus Cloud', its_licence_page:'https://nimbus.example/licence'}},{name:'Speech-to-text', part:"Logs engineers' notes", supplied:true, supplier:{name:'Morgenfeld Digital', related_party:true, its_licence_page:'https://silent.example/licence'}}]; remember(); gateMoved(); goId('map');}""")
+    await pg.wait_for_timeout(500)
+    t = await E("[document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent]"); chk("the head", t, t == ["Component Map", "The AI Capabilities of this Deployment, and where each comes from."])
+    t = await E("[...document.querySelectorAll('#view .cmcap')].map(c=>[c.className.match(/k-\\w+/)[0], c.querySelector('.k').textContent])")
+    chk("the cards and their labels", t, t == [["k-native", "Native Capability"], ["k-other", "Supplied"], ["k-related", "Related Capability"]])
+    t = await E("[...document.querySelectorAll('#view .cmsup')].map(c=>{const x=c.cloneNode(true); x.querySelectorAll('.cmspine').forEach(e=>e.remove()); return x.textContent.trim()})"); chk("the Supplier cards", t, t == ["Upstream SupplierNimbus Cloud", "Upstream Supplier · Related PartyMorgenfeld Digital"])
+    t = await E("[document.querySelector('.cmout .nm').textContent, document.querySelector('.cmout .pt').textContent]"); chk("the Deliverable as an arrow out", t, t == ["Pump maintenance service", "the Deliverable"])
+    t = await E("document.body.innerText.includes('Who brings it into being')"); chk("no Who brings it into being", t, t is False)
+    chk("no read before the user's act", len(HITS), len(HITS) == 0)
+    await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(800)
+    t = await E("[S.partyMx['https://nimbus.example/licence'].matrix.O, !!S.partyMx['https://nimbus.example/licence'].read_at, S.partyMx['https://nimbus.example/licence'].from, S.partyMx['https://silent.example/licence'].failed]")
+    chk("the read from the answering host, the silent one failed", t, t[0] == {"upstream": False, "core": True, "downstream": True} and t[1] and t[2] == "https://nimbus.example/.well-known/aic-dc" and t[3] is True)
+    t = await E("(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).map(x=>[x.profile,x.set_by])"); chk("a Requirement received from its downstream column", t, t == [["O", "Nimbus Cloud"]])
+    t = await E("[...document.querySelectorAll('#view .cmmini')].map(m=>[...m.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent).join('')))"); chk("the miniature, in the Published Forms' order and marks", t, t == [["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"]])
+    await E("capPick(1)"); await pg.wait_for_timeout(300)
+    ed = "document.querySelector('#view .cmed').innerText"
+    t = await E(ed); chk("the read line, the met note, the required note", [x for x in t.split("\n") if x.startswith(("Read from", "✓", "Its licence requires"))], "Read from its licence page today at " in t and "✓ Nimbus Cloud commits to Reciprocity, which you require upstream (UT.7.2)." in t and "Its licence requires Openness of those who build on it, so you hold Openness while you deal with Nimbus Cloud (UT.8.4)." in t)
+    t = await E("[[...document.querySelectorAll('#view .cmed .mxt tr.mh td')].map(x=>x.textContent).slice(1), [...document.querySelectorAll('#view .cmed .mxt tr[data-l]')].map(r=>r.dataset.l+[...r.querySelectorAll('.mk')].map(x=>x.textContent).join('')), document.querySelectorAll('#view .cmed .mxt button.mk').length]")
+    chk("the editor's Matrix, read-only, with the Profiles step's heads", t, t[0] == ["Require from Upstream Suppliers", "Commit this Deployment", "Require from Downstream Operators"] and t[1] == ["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"] and t[2] == 0)
+    t = await E("[...document.querySelectorAll('#view .cmed label, #view .cmed .qt')].map(x=>x.textContent).join('|')"); chk("no version field", t, "ersion" not in t)
+    t = await E("[Object.keys(SCHEMAS.deployment.properties.ai_capabilities.items.properties).includes('version'), (SCHEMAS.deployment.properties.ai_capabilities.items.required||[]).includes('version'), S.deployment.ai_capabilities[0].version, allMissing0().some(x=>/version/i.test(x[1]||''))]")
+    chk("version out of the schema and the count, an old file's kept", t, t == [False, False, "2.1", False])
+    await E("capPick(2)"); await pg.wait_for_timeout(300)
+    t = await E(ed); chk("the hand-set fallback", "Could not be read from its licence page; set it by hand." in t, "Could not be read from its licence page; set it by hand." in t)
+    await pg.locator("#view .cmed button.mk[aria-label^='Sustainability: ']").nth(1).click(); await pg.wait_for_timeout(300)
+    t = await E("[S.partyMx['https://silent.example/licence'].matrix.S.core, S.partyMx['https://silent.example/licence'].hand]"); chk("a mark set by hand", t, t == [True, True])
+    await pg.locator("#view .cmed input").nth(3).fill("https://nimbus.example/licence"); await pg.locator("#view .cmed input").nth(3).press("Tab"); await pg.wait_for_timeout(800)
+    n = len([h for h in HITS if "nimbus" in h]); chk("a read when the address is changed", n, n >= 2)
+    await pg.locator("#view .cmed input").nth(3).fill("https://silent.example/licence"); await pg.locator("#view .cmed input").nth(3).press("Tab"); await pg.wait_for_timeout(800)
+    await E("capPick(0)"); await pg.wait_for_timeout(300)
+    t = await E("[!!document.querySelector('#view .cmsock'), document.querySelector('#view .cmed').innerText.includes('Made by the Deployer, anywhere in its organization. Where another party supplies it, add its Upstream Supplier in the drawing.')]"); chk("the socket and the Native line", t, t == [True, True])
+    await pg.locator("#view .cmsock").click(); await pg.wait_for_timeout(300)
+    t = await E("[S.deployment.ai_capabilities[0].supplied, !!document.querySelector('#view .cmsup[data-cap=\"0\"]'), document.querySelector('#view .cmcap[data-cap=\"0\"] .k').textContent]"); chk("the socket adds a Supplier", t, t == [True, True, "Supplied"])
+    await pg.locator("#view .cmed input").nth(2).fill("Acme Models"); await pg.locator("#view .cmed input").nth(2).press("Tab"); await pg.wait_for_timeout(300)
+    await pg.get_by_role("button", name="Remove the Supplier").click(); await pg.wait_for_timeout(300)
+    t = await E("[S.deployment.ai_capabilities[0].supplied, S.deployment.ai_capabilities[0].supplier, document.querySelector('#view .cmcap[data-cap=\"0\"] .k').textContent]"); chk("Remove the Supplier", t, t[0] is False and not t[1] and t[2] == "Native Capability")
+    await pg.locator("#view .cmsock").click(); await pg.wait_for_timeout(300)
+    t = await E("(S.deployment.ai_capabilities[0].supplier||{}).name"); chk("the Supplier restored from what was kept aside", t, t == "Acme Models")
+    await E("capPick(0)"); await pg.wait_for_timeout(200)
+    t = await E("[...document.querySelectorAll('#view .cmcap')].filter(c=>c.classList.contains('sel')).length"); chk("pressing the selected card closes it", t, t == 0)
+    MX["O"] = [False, True, False]
+    await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(800)
+    t = await E("(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length"); chk("the Requirement removed when the read Matrix drops it", t, t == 0)
+    MX["O"] = [False, True, True]
+    before = len(HITS); lid = await E("S.id")
+    await E("goHome()"); await pg.wait_for_timeout(300); await E("openLicence('%s')" % lid); await pg.wait_for_timeout(800); await E("goId('map')"); await pg.wait_for_timeout(500)
+    chk("no read when the licence is opened", len(HITS) - before, len(HITS) == before)
+    await E("S.delivIsAI=true; draw()"); await pg.wait_for_timeout(400)
+    t = await E("[S.deployment.ai_capabilities[0].name, S.deployment.ai_capabilities[0].part, document.querySelector('#view .cmcap[data-cap=\"0\"] .k').textContent, !!document.querySelector('#view .cmout'), document.querySelectorAll('#view .cmcap').length]")
+    chk("the Deliverable entered as the first Capability", t, t == ["Pump maintenance service", "Supplied as the Deliverable", "The Deliverable · Native Capability", False, 4])
+    await E("capPick(0)"); await pg.wait_for_timeout(300)
+    t = await E("[!!document.querySelector('#view .cmed .cmrm'), document.querySelector('#view .cmed input').disabled]"); chk("it cannot be removed, its name tied", t, t == [False, True])
+    await E("S.deployment.ai_capabilities[0].part='Sold as the service'; S.decl.entries.deliverable='Pump care'; draw()"); await pg.wait_for_timeout(300)
+    t = await E("S.deployment.ai_capabilities[0].name"); chk("its name follows the Deliverable", t, t == "Pump care")
+    await E("S.delivIsAI=false; draw()"); await pg.wait_for_timeout(300)
+    t = await E("[S.deployment.ai_capabilities.length, S.deployment.ai_capabilities[0].name, (S.stash||{}).delivCap && S.stash.delivCap.part]"); chk("it leaves when the answer turns, kept aside", t, t == [3, "Fault predictor", "Sold as the service"])
+    await E("S.delivIsAI=true; draw()"); await pg.wait_for_timeout(300)
+    t = await E("S.deployment.ai_capabilities[0].part"); chk("and comes back as it was", t, t == "Sold as the service")
+    t = await E("document.body.innerText.includes('Requirements with your Upstream Suppliers')"); chk("the old box is gone", t, t is False)
+    t = await E("document.body.innerText.includes('nothing of yours is sent anywhere') || document.documentElement.innerHTML.includes('nothing of yours is sent anywhere')"); chk("the banner", t, t is True)
+    print("errors:", errs); print("r310", "PASS" if ok and not errs else "FAIL")
+    if not (ok and not errs): raise SystemExit(1)
+asyncio.run(main())
