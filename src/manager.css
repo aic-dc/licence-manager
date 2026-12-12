@@ -1125,3 +1125,9 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 @media (max-width:40rem){.cmq{flex-wrap:wrap}.cmq.cmmx{flex-direction:column}.cmed{padding:1rem .9rem}.mxt.mxsm td{padding:0 .2rem}}
 
 .cmq .seg{margin-right:2.8rem}
+
+.pv .allowline{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;padding:0 0 .55rem;font-family:var(--sans);font-size:.9rem}
+.pv .allowline input.pvin{min-height:2.1rem;padding:.3rem .5rem;text-align:left}.pv .allowline input.pvin.al{width:17rem}.pv .allowline input.pvin.pd{width:11rem}
+.pv .allowline .per{color:#6B7280}
+.pv>.prow:first-child,.pv>.allow:first-child>.prow:first-child{border-top:0}
+.pbox>.prow{font-size:.95rem}

@@ -11,7 +11,7 @@ async def main():
     await pg.evaluate("PRE_RELEASE=false"); E = pg.evaluate; ok = True
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R308'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.moneyRevenue=true; ensureP('R').core=true; ensureP('A').core=true; remember(); gateMoved(); goId('params');}""")
     await pg.wait_for_timeout(400); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
-    row = lambda name: pg.locator("#view .prow", has_text=name[0].upper() + name[1:])
+    row = lambda name: pg.locator("#view .allow") if name == ALLOW else pg.locator("#view .prow", has_text=name[0].upper() + name[1:])
     pv = lambda l, n: "((S.decl.entries.profiles.%s||{}).parameter_values||{})['%s']" % (l, n)
     miss = "allMissing().filter(x=>x[0]==='params').map(x=>x[1])"
     clr = lambda r: r.locator("button.segclr")

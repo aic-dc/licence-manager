@@ -12,10 +12,10 @@ async def main():
     await pg.evaluate("PRE_RELEASE=false"); E = pg.evaluate; ok = True
     opn = "document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"
     val = "((S.decl.entries.profiles.A||{}).parameter_values||{})['%s']" % AL
-    st = "[%s, [...document.querySelectorAll('#view .allow input[type=text]')].map(i=>[i.getAttribute('aria-label'), i.value, i.placeholder, i.closest('.f').querySelector('label').textContent]), document.querySelectorAll('#view .allow select, #view .allow input[type=number]').length, /Enough, over the period|On what basis/.test(document.querySelector('#view').textContent)]" % val
+    st = "[%s, [...document.querySelectorAll('#view .allow input[type=text]')].map(i=>[i.getAttribute('aria-label'), i.value, i.placeholder, i.placeholder]), document.querySelectorAll('#view .allow select, #view .allow input[type=number]').length, /Enough, over the period|On what basis/.test(document.querySelector('#view').textContent)]" % val
     await E(SETUP, "500 queries per month"); await pg.wait_for_timeout(400); await E(opn)
     t = await E(st); print("an old value opened - stored, fields, old controls, old lines:", t)
-    ok &= t == ["500 queries per month", [["Allowance", "500 queries", "", "Allowance"], ["Period", "month", "", "Period"]], 0, False]
+    ok &= t == ["500 queries per month", [["Allowance", "500 queries", "Allowance", "Allowance"], ["Period", "month", "Period", "Period"]], 0, False]
     await pg.fill("#view .allow input[aria-label=Period]", "calendar month"); await pg.wait_for_timeout(200)
     t = await E(val); print("the Period changed:", t); ok &= t == "500 queries per calendar month"
     await pg.fill("#view .allow input[aria-label=Period]", "month"); await pg.wait_for_timeout(200)
@@ -25,7 +25,7 @@ async def main():
     await pg.fill("#view .allow input[aria-label=Period]", "week"); await pg.fill("#view .allow input[aria-label=Allowance]", "Ten hours of tutoring, per person and subject"); await pg.wait_for_timeout(200)
     t = await E("[%s, allMissing().some(x=>/Allowance|basis/i.test(x[1]))]" % val); print("free text with its own per - stored, anything still needed:", t); ok &= t == ["Ten hours of tutoring, per person and subject per week", False]
     await E("delete S._allow; draw()"); await pg.wait_for_timeout(300); await E(opn)
-    t = await E(st); print("opened again - split at the last per:", t); ok &= t[1] == [["Allowance", "Ten hours of tutoring, per person and subject", "", "Allowance"], ["Period", "week", "", "Period"]]
+    t = await E(st); print("opened again - split at the last per:", t); ok &= t[1] == [["Allowance", "Ten hours of tutoring, per person and subject", "Allowance", "Allowance"], ["Period", "week", "Period", "Period"]]
     pg2 = await b.new_page(viewport={"width": 1440, "height": 1000}); pg2.on("pageerror", lambda e: errs.append(str(e)[:300]))
     await pg2.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg2.goto("http://localhost:9/m.html"); await pg2.wait_for_timeout(300); await pg2.evaluate("PRE_RELEASE=false")
     await pg2.evaluate(SETUP, "as much as anyone needs"); await pg2.wait_for_timeout(400); await pg2.evaluate(opn)
