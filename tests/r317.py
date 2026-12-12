@@ -13,12 +13,12 @@ async def main():
     area = "document.querySelector('#view .prow.areas')"
     st = "[%s.querySelector('span').textContent, %s.querySelectorAll('.term').length, [...%s.querySelectorAll('select[aria-label=Country]')].map(s=>s.value), /On the paper|Choose the country/.test(document.querySelector('#view').textContent)]" % (area, area, area)
     t = await E(st); print("a new licence - the label, term cards on it, countries, the old line:", t); ok &= t == ["The Selected Area", 0, [""], False]
-    await pg.select_option("#view .prow.areas select[aria-label=Country]", "Kenya"); await pg.fill("#view .prow.areas input[type=text]", "Siaya County"); await pg.wait_for_timeout(200)
+    await pg.select_option("#view .prow.areas select[aria-label=Country]", "Kenya"); await pg.fill("#view .prow.areas textarea", "Siaya County"); await pg.wait_for_timeout(200)
     await pg.get_by_role("button", name="Add another Area").click(); await pg.wait_for_timeout(300); await E(opn)
     t = await E(st); print("a row added after Kenya - countries, the old line:", t); ok &= t[2] == ["Kenya", ""] and t[3] is False and t[1] == 0
     t = await E("((S.decl.entries.profiles.V||{}).parameter_values||{})['the Selected Area']"); print("stored:", t); ok &= t == "Siaya County, Kenya"
     await E("S.areas=null; S.decl.entries.profiles.V.parameter_values={'the Selected Area':'Toledo District, Belize'}; draw()"); await pg.wait_for_timeout(300); await E(opn)
-    t = await E("[%s.querySelector('span').textContent, %s.querySelectorAll('.term').length, %s.querySelector('input').value]" % (area, area, area)); print("an old free-text value - the label, term cards, the field:", t); ok &= t == ["The Selected Area", 0, "Toledo District, Belize"]
+    t = await E("[%s.querySelector('span').textContent, %s.querySelectorAll('.term').length, %s.querySelector('textarea').value]" % (area, area, area)); print("an old free-text value - the label, term cards, the field:", t); ok &= t == ["The Selected Area", 0, "Toledo District, Belize"]
     await pg.get_by_role("button", name="Enter it area by area").click(); await pg.wait_for_timeout(300); await E(opn)
     t = await E(st); print("entered area by area - one empty row:", t); ok &= t[2] == [""] and t[3] is False
     t = await E("[...document.querySelectorAll('#view p')].map(p=>p.textContent).filter(x=>/no Parameter/.test(x))"); print("the Openness line:", t); ok &= t == ["The Openness Profile has no Parameters."]

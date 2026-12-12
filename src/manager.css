@@ -1131,3 +1131,8 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .pv .allowline .per{color:#6B7280}
 .pv>.prow:first-child,.pv>.allow:first-child>.prow:first-child{border-top:0}
 .pbox>.prow{font-size:.95rem}
+
+textarea.grow{resize:vertical;overflow:auto;display:block;line-height:1.4;height:2.75rem;min-height:2.75rem}
+textarea.grow.one{white-space:pre-wrap}
+.pv .opts textarea.grow,.pv .allowline textarea.grow{height:2.1rem;min-height:2.1rem;padding:.3rem .5rem;line-height:1.4}
+.pv .allowline textarea.pvin.al{width:17rem}.pv .allowline textarea.pvin.pd{width:11rem}
