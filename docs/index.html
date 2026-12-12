@@ -2672,7 +2672,7 @@ function drawMap(v) { (S.deployment.ai_capabilities || []).forEach(c => { if (c 
   if (capSel != null && !capsOf()[capSel]) capSel = null;
   if (S.aiAtWork !== true) return R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The first step's question about an AI Capability at work comes first."), navRow());
   const pages = suppliedCaps().map(([c]) => c.supplier).filter(s => pageNorm(s.its_licence_page));
-  R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The AI Capabilities of this Deployment, and where each comes from."),
+  R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The AI Capabilities developed, put to work, or supplied by this Deployment."),
     h("details", {class: "sec lone mxsec cmsec", open: true}, h("summary", {}, h("span", {class: "ti"}, "Component Map"), h("span", {class: "cl"}, "UT.2.23, UT.3.3")), h("div", {class: "body"}, h("p", {class: "cl small mxref"}, "UT.2.23, UT.3.3"),
       h("div", {class: "cmw"}, cmDrawing(), pages.length ? h("div", {class: "cmread"}, h("button", {type: "button", class: "lk", disabled: !!S._reading || lock(), onclick: () => readParties(pages)}, S._reading ? "Reading the Suppliers' pages…" : "Read the Suppliers' pages again"), h("span", {class: "small muted"}, "The sites you read see your internet address, as on any visit.")) : null),
       cmEditor())), navRow()); }
