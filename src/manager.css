@@ -1080,7 +1080,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .cmcap.sel{border:2px solid #185fa5;padding:10px 19px}
 .cmcap.k-native::before,.cmcap.k-related::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;background:#26262A}.cmcap.k-related::before{opacity:.45}.cmcap.sel::before{left:-2px}
 .cmcap.deliv{width:calc(100% + 120px);z-index:1}
-.cmd .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+.cmd .k{font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
 .cmd .nm{font-family:var(--serif);font-size:18px;line-height:1.25;color:#181816;margin-top:3px;overflow-wrap:anywhere}.cmd .nm.un{color:#9A9A94}
 .cmd .pt{font-family:var(--sans);font-size:12.5px;line-height:1.35;color:#5a5a58;margin-top:2px;overflow-wrap:anywhere}
 .cmsup{display:flex;align-items:stretch;width:100%;min-height:60px;padding:0;border:1px solid #cfcfc9;border-radius:10px;background:#fff;color:#181816;overflow:visible;box-shadow:none}
@@ -1098,10 +1098,10 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .cmread{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin:.6rem 0 0;font-family:var(--sans);font-size:.88rem}.cmread .lk{font-size:.88rem}.cmread .small{font-size:.78rem}
 .cmed{margin:1.6rem auto 0;max-width:46rem;border:1px solid var(--hair);border-radius:10px;background:#fff;padding:1.2rem 1.4rem 1.3rem}
 .cmed>.k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
-.cmed h4{margin:.1rem 0 .2rem;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--navy)}
+.cmed .cmsuph{margin:.1rem 0 .2rem;font-family:var(--sans);font-weight:600;font-size:16px;color:var(--navy)}
 .cmed .grid{margin-top:.8rem}
 .cmq{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--hair);margin-top:1rem;padding-top:.9rem}
-.cmq .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+.cmq .k{font-family:var(--sans);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
 .cmq .qt{max-width:22rem;font-family:var(--sans);font-size:.95rem;color:var(--ink)}.cmq .qh{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem}
 .cmq.cmmx{align-items:flex-start}
 .cmnative{margin:1rem 0 0}
@@ -1193,7 +1193,7 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.opened .cmlinks{z-index:1}
 .cmopencard{display:block;width:100%;box-sizing:border-box;background:#fff;border:2px solid #185fa5!important;border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.08)!important;padding:0;cursor:default}
 .cmopencard::before{display:none!important}
-.cmd .cmohead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;width:100%;box-sizing:border-box;padding:18px 24px 14px;border-bottom:1px solid #E5E7EB}
+.cmd .cmohead{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-between;gap:1rem;width:100%;box-sizing:border-box;padding:10px 19px 12px 24px;border-bottom:1px solid #E5E7EB}
 .cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:0;font:400 16px/1.5 var(--sans);color:#2a2a28;text-align:left}
 .cmopencard .cmed.cmin .grid{margin-top:.6rem}
 @media (max-width:60rem){.cmd>.cmmid.cmopen{order:0}}
@@ -1205,7 +1205,7 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.cm2>.cmsup{grid-column:1;align-self:center}
 .cmd.cm2>.cmmid.isdeliv:not(.cmopen){margin-right:-34px}
 .cmd.cm2>.cmmid.isdeliv:not(.cmopen) .cmdlv{left:calc(100% + 12px);width:84px}
-.cmd.cm2>.cmmid.cmopen{grid-column:1 / 8}
+.cmd.cm2>.cmmid.cmopen{grid-column:4 / 7;position:relative}
 .cmd.cm2>.cmaddrow{padding-bottom:22px}
 .cmd.cm2 .cmcap{width:100%;box-sizing:border-box}
 @container (max-width: 951px){.cmd.cm2{display:flex;width:auto;align-items:stretch}.cmd.cm2:has(.isdeliv){margin-bottom:0}.cmd.cm2>.cmmid.isdeliv,.cmd.cm2>.cmmid.isdeliv:not(.cmopen){order:0;margin:0 0 70px}.cmd.cm2>.cmaddrow{order:0;padding-bottom:0}.cmd.cm2>.cmmid.isdeliv:not(.cmopen) .cmdlv{left:50%;width:auto}}
@@ -1234,17 +1234,16 @@ textarea.grow.one{white-space:pre-wrap}
 @container (max-width:520px){.cmed .cmurl{flex-wrap:wrap}.cmed .cmsync{padding-bottom:0}}
 
 /* the open card */
-.cmd .cmhd{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0}
-.cmd .cmhd .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+.cmd .cmhd{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0;text-align:right}
 .cmd .cmhf{display:block;min-height:0!important;width:100%;box-sizing:border-box;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 0 1px!important;margin:0;resize:none;outline:none;color:var(--ink)}
 .cmd .cmhf:hover:not(:disabled),.cmd .cmhf:focus{border-bottom-color:#C8CDD8!important}
 .cmd .cmhf:focus{border-bottom-color:#185fa5!important}
-.cmd .cmhf.nm{font-family:var(--serif);font-size:27px;line-height:1.25;font-weight:400;margin-top:4px}
-.cmd .cmhf.pt{font-family:var(--sans);font-size:15px;line-height:1.4;color:#6B7280;margin-top:4px}
+.cmd .cmhf.nm{font-family:var(--sans);font-size:16px;line-height:1.35;font-weight:600;margin-top:1px;text-align:right}
+.cmd .cmhf.pt{font-family:var(--sans);font-size:13px;line-height:1.4;color:#4B5563;margin-top:1px;text-align:right}
 .cmd .cmhf:disabled{opacity:1;-webkit-text-fill-color:currentColor}
-.cmd .cmclose{flex:none;margin-top:2px}
+.cmd .cmclose{flex:none;margin-top:0;font-family:var(--sans);font-size:13px}
 .cmd .cmpanes{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:6px 24px 0}
-.cmd .cmpanes.two{grid-template-columns:minmax(20rem,1fr) minmax(20rem,1fr)}
+.cmd .cmpanes.two{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
 @container (max-width: 760px){.cmd .cmpanes.two{grid-template-columns:minmax(0,1fr)}}
 .cmd .cmqs>*{padding:12px 0;margin:0;border-top:0}
 .cmd .cmqs>*+*{border-top:1px solid var(--hair)}
@@ -1265,3 +1264,14 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd .cmlic .cmurl>.cmsupf{width:100%}
 .cmd .cmlic .cmurl .f input,.cmd .cmlic .cmurl .f textarea{width:100%;box-sizing:border-box}
 .cmd .cmlic .cmsync{justify-content:space-between}
+
+/* the open card beside its Supplier */
+.cmd.cm2>.cmsup.cmbeside{align-self:start;position:relative;z-index:7;box-shadow:0 10px 30px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06)}
+.cmd .cmnewbox{flex-direction:column;align-items:stretch;padding:12px 16px 14px;gap:.5rem;border:2px solid #185fa5}
+.cmd .cmnewbox .cmnewname{width:100%;box-sizing:border-box;font-family:var(--sans)}
+.cmd .cmnewbox .cmnq{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;font-family:var(--sans)}
+.cmd .cmnewbox .cmnq .qt{font-size:.95rem;color:var(--ink)}
+.cmd .cmnewbox .seg{margin-right:2.8rem}
+.cmd>svg.cmtop{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:8}
+.cmd .cmghost{transition:none}
+@container (max-width: 951px){.cmd.cm2>.cmsup.cmbeside{margin-bottom:22px}}

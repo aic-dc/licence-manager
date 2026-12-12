@@ -62,8 +62,8 @@ async def main():
         await E("capsOf()[7].supplied=true; capsOf()[7].supplier={name:'Lexa Routing', has_own_licence:false}; draw()"); await pg.wait_for_timeout(400); g = await E(GEO); u = [c for c in g["cards"] if c["i"] == 7][0]
         chk("answered supplied - the left column, under its Supplier", [u["left"], g["colL"]], abs(u["left"] - g["colL"]) <= 1)
         await E("capPick(1)"); await pg.wait_for_timeout(400)
-        t = await E("(()=>{const o=document.querySelector('#view .cmopencard').getBoundingClientRect(), s=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(), f=document.querySelector('#view .cmd>.cmframe').getBoundingClientRect(); return [Math.abs(o.left-s.left)<1, Math.abs(o.right-f.right)<1, !!document.querySelector('#view .cmveil')]})()")
-        chk("opening in place spans the wider drawing, with the veil", t, t == [True, True, True])
+        t = await E("(()=>{const o=document.querySelector('#view .cmopencard').getBoundingClientRect(), s=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(), f=document.querySelector('#view .cmd>.cmframe').getBoundingClientRect(); return [Math.abs(o.left-s.right-78)<1, Math.abs(o.right-f.right+22)<1, !!document.querySelector('#view .cmveil')]})()")
+        chk("348 - opening in place spans the two Capability columns, with the veil", t, t == [True, True, True])
       await pg.close()
       pg = await page(420, case); E = pg.evaluate
       await pg.locator("#view .cmsec .body").screenshot(path=_os.path.join(SHOTS, "r338-%s-420.png" % case))

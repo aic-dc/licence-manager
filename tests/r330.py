@@ -53,7 +53,7 @@ async def main():
     await pg.locator("#view .cmed select.cmwho").select_option("__new"); await pg.wait_for_timeout(200)
     await pg.get_by_label("The Upstream Supplier's name").fill("Morgenfeld Digital"); await pg.get_by_label("The Upstream Supplier's name").press("Tab"); await pg.wait_for_timeout(300)
     t = await E("[!!document.querySelector('#view .cmed input[data-input]'), document.querySelector('#view .cmed').innerText.includes('AIC-DC Licence for ')]"); chk("no to the licence - no page field, no Matrix", t, t == [False, False])
-    await answer(RP, "yes")
+    await pg.locator("#view .cmnewbox").get_by_role("button", name="yes", exact=True).click(); await pg.wait_for_timeout(300)
     t = await E(heads); chk("a Related Party's Capability", t[2], t[2] == "Upstream Supplier's · Related Capability")
     await rec("a Related Party's, under no licence")
     await add("Route planner"); await pg.get_by_role("radio", name=UP).check(); await pg.wait_for_timeout(300); await answer(LIC, "yes")
