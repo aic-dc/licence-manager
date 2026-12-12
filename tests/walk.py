@@ -109,7 +109,7 @@ async def main():
     await pg.evaluate("goId('events')"); await pg.wait_for_timeout(200)
     await pg.locator("select").first.select_option("question"); await pg.wait_for_timeout(200); await pg.screenshot(path=O+"13-events.png",full_page=True)
     await pg.click("text=Enter it"); await pg.wait_for_timeout(200)
-    await pg.locator("select").first.select_option("breach"); await pg.wait_for_timeout(200); await pg.click("text=Enter it"); await pg.wait_for_timeout(200)
+    await pg.locator("select").first.select_option("breach"); await pg.wait_for_timeout(200); await pg.locator("#view select", has=pg.locator("option[value='1']", has_text="A lapse")).select_option("1"); await pg.wait_for_timeout(200); await pg.click("text=Enter it"); await pg.wait_for_timeout(200)
     for s in ["records","rec-R","rec-V","assure","change","transfer","end","page","due"]:
       await pg.evaluate(f"goId('{s}')"); await pg.wait_for_timeout(500); await pg.screenshot(path=O+"14-"+s+".png",full_page=True)
     await pg.evaluate("goId('change')"); await pg.locator("select").first.select_option("V"); await pg.wait_for_timeout(100); await pg.locator("input[type=date]").first.fill("2028-01-10"); await pg.wait_for_timeout(300); await pg.screenshot(path=O+"15-weaken.png",full_page=True)
