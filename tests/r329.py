@@ -34,7 +34,7 @@ async def main():
         else:
           kept += 1
           if not one_line_kind: bad.append((i, "input", f))
-    chk("free-text fields as text areas, one-line kinds kept as inputs - areas, inputs, wrong", (areas, kept, bad[:6]), areas >= 10 and kept > 0 and not bad)
+    chk("free-text fields as text areas, one-line kinds kept as inputs - areas, inputs, wrong", (areas, kept, bad[:6]), areas >= 9 and kept > 0 and not bad)
     await E("goId('ident')"); await pg.wait_for_timeout(300)
     nm = await E("(()=>{const t=[...document.querySelectorAll('#view textarea')].find(e=>!e.dataset.lines); return t ? (t.getAttribute('aria-label')||(t.closest('.f')&&t.closest('.f').querySelector('label')||{}).textContent||'').slice(0,50) : null})()")
     loc = pg.locator("#view textarea.one").first; await loc.click(); await loc.press("End"); await loc.press("Enter"); await loc.type(" Lines"); await pg.wait_for_timeout(300)

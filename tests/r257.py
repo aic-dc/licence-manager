@@ -36,7 +36,7 @@ async def main():
     await E("const P=S.decl.entries.profiles; P.R.parameter_values={'the remittance rate':'5 per cent'}; PARAMS.modules.forEach(m=>{ if(['R','S'].includes(m.letter)) { P[m.letter].parameter_values={}; m.parameter_info.forEach(pi=>{ if(!pi.not_the_deployers_to_set) P[m.letter].parameter_values[pi.name]=pi.floor_text||'x'; }); } }); draw()")
     t = await E("[stepDone('params'), allMissing().filter(x=>x[0]==='params').length, allMissing().filter(x=>x[0]==='prep-R'&&/rate/.test(x[1])).length]"); print("Parameters set - done, left, rate asked in the record:", t); ok &= t == [True, 0, 0]
     names = await E("steps().filter(x=>x.id.startsWith('prep-')||x.id.startsWith('layer-')).map(shortT)"); print("names in the bar:", names); ok &= names == ["Material", "Contribution", "Information", "Economic", "Delivery", "Reciprocity record", "Sustainability record", "Governance record"]
-    await E("S.deployment.ai_capabilities=[{name:'Bloom LM',version:'2',part:'answers',supplied:true,supplier:{name:'Bloom AI',has_own_licence:false}}]; goId('map')"); await pg.wait_for_timeout(300)
+    await E("S.deployment.ai_capabilities=[{name:'Bloom LM',version:'2',part:'answers',supplied:true,supplier:{name:'Bloom AI',has_own_licence:true}}]; goId('map')"); await pg.wait_for_timeout(300)
     await E("capPick(0)"); await pg.wait_for_timeout(300)
     c = await E("[document.querySelectorAll('#view .rrcard').length, document.querySelectorAll('#view .cmed .mxt.hand button.mk').length, /Could not be read|Read from/.test(document.querySelector('#view .cmed').innerText)]"); print("map - old box, hand marks, a read line:", c)
     ok &= c == [0, 18, False]
