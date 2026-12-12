@@ -20,7 +20,7 @@ async def main():
     await pg.locator(".f.yn", has_text="addressed to consumers").locator("button", has_text="yes").click(); await pg.wait_for_timeout(150)
     await E("navigator.clipboard.writeText=async()=>{}"); await pg.click("text=Copy the chip"); await pg.wait_for_timeout(150)
     q=await E("document.getElementById('view').innerText"); ok = ok and "Copied: the chip for a page addressed to consumers." in q
-    for w in ["Showing the Deployment Code or claiming","The Deployment Matrix keeps its fixed form.","within the Deployment's Scope, and its use and disposal"]:
+    for w in ["Showing the Deployment Code or claiming","The Licence Matrix keeps its fixed form.","within the Deployment's Scope, and its use and disposal"]:
       if w not in q: print("MISSING page |", w); ok=False
     due=json.loads(await E("JSON.stringify(dueItems().map(x=>x.what))"))
     for w in ["The year's records are published and assured: the records of the Deployment and each held Profile's","by basis","The quarter's entries in the reciprocity record: the Deployment Revenue, the Pool accrued, the persons informed, and the claims","The year's Deployment Revenue, the amounts contributed, and the complaints enter the remittance record"]:
