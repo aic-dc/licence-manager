@@ -843,15 +843,17 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   const narrow = getComputedStyle(d).display !== "grid", f = n => (Math.round(n * 2) / 2).toString(), X = r => r.left - box.left, Y = r => r.top - box.top;
   const rt = (x, y) => "M" + f(x - 7) + " " + f(y - 4.5) + " L" + f(x) + " " + f(y) + " L" + f(x - 7) + " " + f(y + 4.5) + " z", dn = (x, y) => "M" + f(x - 4.5) + " " + f(y - 7) + " L" + f(x) + " " + f(y) + " L" + f(x + 4.5) + " " + f(y - 7) + " z";
   let p = "";
-  const line = (dd, to, sup, heads) => { p += '<path class="ln" data-sup="' + (sup || "") + '" data-to="' + to.join(" ") + '" d="' + dd + '"/>' + heads.map(([t, hd]) => '<path class="hd" data-to="' + t + '" d="' + hd + '"/>').join(""); };
+  const dm = (x, y) => "M" + f(x - 5) + " " + f(y) + " L" + f(x) + " " + f(y - 5) + " L" + f(x + 5) + " " + f(y) + " L" + f(x) + " " + f(y + 5) + " z";
+  const line = (dd, to, sup, heads, ends) => { p += '<path class="ln" data-sup="' + (sup || "") + '" data-to="' + to.join(" ") + '" d="' + dd + '"/>' + (ends ? ends.map(([t, d2]) => '<path class="dm" data-to="' + t + '" d="' + d2 + '"/>').join("") : heads.map(([t, hd]) => '<path class="hd" data-to="' + t + '" d="' + hd + '"/>').join("")); };
   d.querySelectorAll(".cmsup[data-sup]").forEach(s => { const r = s.getBoundingClientRect(), cs = [...d.querySelectorAll(".cmcap[data-sup]")].filter(c => c.dataset.sup === s.dataset.sup); if (!cs.length) return;
-    if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0) + " V" + f(y1 - 6), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]]); return; }
-    const x0 = X(r) + r.width, y0 = Y(r) + r.height / 2, ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), x1 = Math.min(...ends.map(e => e[1])), xm = Math.round(x0 + (x1 - x0) * .45);
+    const rp = s.dataset.rp === "1", a = rp ? 5 : 0, b2 = rp ? 5 : 6;
+    if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]], rp ? [["from", dm(x, y0)], [cs[0].dataset.cap, dm(x, y1)]] : null); return; }
+    const x0 = X(r) + r.width + a, y0 = Y(r) + r.height / 2, ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), x1 = Math.min(...ends.map(e => e[1])), xm = Math.round(x0 + (x1 - x0) * .45);
     let dd;
-    if (ends.length === 1 && Math.abs(ends[0][2] - y0) < 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(ends[0][1] - 6);
-    else if (ends.length === 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " V" + f(ends[0][2]) + " H" + f(ends[0][1] - 6);
-    else { const ys = ends.map(e => e[2]).concat(y0), top = Math.min(...ys), bot = Math.max(...ys); dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " M" + f(xm) + " " + f(top) + " V" + f(bot) + ends.map(e => " M" + f(xm) + " " + f(e[2]) + " H" + f(e[1] - 6)).join(""); }
-    line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])])); });
+    if (ends.length === 1 && Math.abs(ends[0][2] - y0) < 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(ends[0][1] - b2);
+    else if (ends.length === 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " V" + f(ends[0][2]) + " H" + f(ends[0][1] - b2);
+    else { const ys = ends.map(e => e[2]).concat(y0), top = Math.min(...ys), bot = Math.max(...ys); dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " M" + f(xm) + " " + f(top) + " V" + f(bot) + ends.map(e => " M" + f(xm) + " " + f(e[2]) + " H" + f(e[1] - b2)).join(""); }
+    line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", dm(x0 - a, y0)], ...ends.map(e => [e[0], dm(e[1], e[2])])] : null); });
   const dv = d.querySelector(".cmmid.isdeliv:not(.cmopen)"), ar = dv && dv.querySelector(".cmdlv .cmarr"), cd = dv && dv.querySelector(".cmcap");
   if (ar && cd) { const a = ar.getBoundingClientRect(), c = cd.getBoundingClientRect();
     if (narrow) { const x = X(a), y0 = Y(c) + c.height, y1 = Y(a) + a.height; line("M" + f(x) + " " + f(y0) + " V" + f(y1 - 6), ["out"], "", [["out", dn(x, y1)]]); }
@@ -866,7 +868,7 @@ function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap
   const box = (k, is, r0, r1) => { const s0 = caps[is[0]].supplier, nm = (s0.name || "").trim(), at = is.indexOf(capSel);
     if (at >= 0 && is.length === 1) return null;
     const span = at === 0 ? (r0 + 1) + " / " + r1 : at === is.length - 1 ? r0 + " / " + (r1 - 1) : r0 + " / " + r1;
-    return h("button", {type: "button", class: "cmsup" + (supSel === k ? " sel" : ""), "data-sup": k, "aria-pressed": String(supSel === k), style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + (s0.related_party === true ? ", a Related Party" : "") + ", supplying " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")), onclick: () => supPick(k)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (s0.related_party === true ? " · Related Party" : "")), h("span", {class: "nm"}, nm))); };
+    return h("button", {type: "button", class: "cmsup" + (supSel === k ? " sel" : ""), "data-sup": k, "data-rp": s0.related_party === true ? "1" : null, "aria-pressed": String(supSel === k), style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + (s0.related_party === true ? ", a Related Party" : "") + ", supplying " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")), onclick: () => supPick(k)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (s0.related_party === true ? " · Related Party" : "")), h("span", {class: "nm"}, nm))); };
   const groups = [...supGroups().entries()], keyOf = i => caps[i].supplied === true ? supKey(caps[i].supplier) : "";
   let rowL = 2, rowR = 2;
   if (dv) { const c0 = caps[0], k0 = keyOf(0);

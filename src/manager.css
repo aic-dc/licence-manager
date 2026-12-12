@@ -1210,3 +1210,5 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.cm2>.cmaddrow{padding-bottom:22px}
 .cmd.cm2 .cmcap{width:100%;box-sizing:border-box}
 @container (max-width: 951px){.cmd.cm2{display:flex;width:auto;align-items:stretch}.cmd.cm2:has(.isdeliv){margin-bottom:0}.cmd.cm2>.cmmid.isdeliv,.cmd.cm2>.cmmid.isdeliv:not(.cmopen){order:0;margin:0 0 70px}.cmd.cm2>.cmaddrow{order:0;padding-bottom:0}.cmd.cm2>.cmmid.isdeliv:not(.cmopen) .cmdlv{left:50%;width:auto}}
+.cmlinks path.dm{fill:#fff;stroke:#6B7280;stroke-width:1.4;stroke-linejoin:round}
+.cmd>svg.cmlinks{z-index:2}
