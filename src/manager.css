@@ -829,7 +829,7 @@ body.atstart .app>main{padding-bottom:0}
 .app>.rail #steps li button[aria-current=step] .n{width:100%;height:9px;margin:-1px 0 0;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--az)}
 .app>.rail #steps li.blocked .n{background:var(--warn)}
 .app>.rail #steps li button:disabled .n{border:0;background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
-.app>.rail #steps li.shut button:disabled .n{height:13px;margin-top:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E%3Cpath d='M2.6 5.2V3.6a2.4 2.4 0 0 1 4.8 0v1.6' fill='none' stroke='%23b0b0aa' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='.8' y='5' width='8.4' height='6.2' rx='1.4' fill='%23b0b0aa'/%3E%3C/svg%3E") center/9px 11px no-repeat,repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
+.app>.rail #steps li.shut button:disabled .n{background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
 .app>.rail #steps li:not(.incur) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .app>.rail #steps li.incur .t{font-size:13px;color:#3a3a38;white-space:nowrap}
 .app>.rail #steps li.incur button[aria-current=step] .t{color:var(--az);font-weight:600}
@@ -1065,3 +1065,8 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .opts:not(:has(input[type=radio]:checked))>button.segclr,.ticks:not(:has(input[type=radio]:checked))>button.segclr{display:none}
 
 .pv .opts input.pvin{width:4.2rem;text-align:right}.pvmin{font:inherit;font-size:.8rem;margin-left:.6rem;padding:.2rem .6rem;border:1px solid #C8CDD8;border-radius:999px;background:#fff;color:#55555a;cursor:pointer;white-space:nowrap}.pvmin.on{background:#EEF2FB;border-color:#9DB2E3;color:#1F3FBF}.pvmin:disabled{cursor:default;opacity:.6}
+
+.rail #steps li.later button .n,.app>.rail #steps li.later button .n{border:0;background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
+.app>.rail #steps li.later button{cursor:default}.app>.rail #steps li.incur.later button .t{color:#b0b0aa}
+.app>.rail #steps li.grp.later{cursor:default}
+.glock.gclock svg{display:block}

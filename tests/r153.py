@@ -7,7 +7,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
-    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.evaluate("NOT_IN_VERSION=()=>false"); await pg.wait_for_timeout(400)
     assert await pg.evaluate("[...document.querySelector('.ccorner').children].map(x=>x.textContent.trim())[1]") == "Works in Chrome or Edge, on a computer."
     assert await pg.evaluate("getComputedStyle(document.querySelector('.cover')).justifyContent") in ("flex-start", "flow-start", "start")
     t1 = await pg.evaluate("document.querySelector('.ctitle').getBoundingClientRect().top-document.querySelector('.cover').getBoundingClientRect().top"); assert await pg.evaluate("getComputedStyle(document.querySelector('.cover .chome')).color") == "rgb(211, 25, 10)"

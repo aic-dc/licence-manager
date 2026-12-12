@@ -9,7 +9,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); ctx=await b.new_context(viewport={"width":1360,"height":900},accept_downloads=True); pg=await ctx.new_page()
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300])); pg.on("console",lambda m: errs.append("CONSOLE "+m.text[:300]) if m.type=="error" else None)
-    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(500)
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.evaluate("NOT_IN_VERSION=()=>false"); await pg.wait_for_timeout(500)
     await pg.evaluate("PRE_RELEASE=false")
     await pg.screenshot(path=O+"01-start.png",full_page=True)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={confirmed_on:'2026-11-29',by:'Test'}; HOME=true; draw();}"""); await pg.wait_for_timeout(300)
