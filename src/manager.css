@@ -1057,3 +1057,5 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .mxcode{margin-top:1.8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem}.mxck{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}.mxcv{font-family:"DM Mono",ui-monospace,monospace;font-size:2.1rem;letter-spacing:.08em;color:#26262A}
 .mxcard .clb p{margin:.3rem 0}.mxcard .lk{display:inline!important;min-height:0!important;padding:0!important;margin:0;vertical-align:baseline;line-height:inherit;text-align:left}
 @media (max-width:40rem){.mxt td{padding:0 .05rem;height:3.4rem}.mxt td.mxl{padding-right:.3rem;font-size:.9rem}.mxt td.mxl b{width:1.1rem;font-size:.8rem}.mxt .mh td{white-space:normal;padding:.7rem .1rem .6rem;font-size:.5rem;letter-spacing:.02em}.mxt .mh .ar{display:none}.mxd{width:2.1rem;height:2.6rem}.mxd .coin{width:1.6rem;height:1.6rem}.mxd .face.open{font-size:1.3rem}.mxd .face.full{font-size:1.7rem}.mxcv{font-size:1.6rem}#view .mxsec>.body{padding-left:.2rem;padding-right:.2rem}}
+
+.mxsec>.body{position:relative}.mxref{position:absolute;top:.9rem;right:1.2rem;margin:0}
