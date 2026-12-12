@@ -35,7 +35,7 @@ async def main():
     t = [await pg.get_by_label("Name", exact=True).is_disabled(), await pg.locator("#view .cmed .cmrm").count(), await pg.locator("#view .cmed input[name=cmsrc]").count()]
     chk("its name disabled, no Remove, the source asked", t, t == [True, 0, 2])
     await pg.get_by_label("Upstream Supplier's: supplied by a party external to the Deployer").check(); await pg.wait_for_timeout(300)
-    await answer("Does it come under an AIC-DC licence?", "yes")
+    await answer("issued an AIC-DC licence for", "yes")
     await pg.locator("#view .cmed select.cmwho").select_option("__new"); await pg.wait_for_timeout(300)
     await pg.get_by_label("The Upstream Supplier's name", exact=True).fill("Nimbus Cloud"); await pg.get_by_label("The Upstream Supplier's name", exact=True).press("Tab"); await pg.wait_for_timeout(400)
     if await pg.locator("#view .cmed .cmq").filter(has_text="Is the Supplier a Related Party?").count(): await answer("Is the Supplier a Related Party?", "no")

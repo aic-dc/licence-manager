@@ -28,7 +28,7 @@ async def main():
       chk("the record validates - " + name, [good, why, caps], good)
     heads = "[...document.querySelectorAll('#view .cmcap')].sort((a,b)=>a.dataset.cap-b.dataset.cap).map(c=>c.querySelector('.k').textContent)"
     async def answer(q, a): await pg.locator("#view .cmed .cmq").filter(has_text=q).get_by_role("button", name=a, exact=True).click(); await pg.wait_for_timeout(300)
-    NAT = "Native Capability: developed by the Deployer"; UP = "Upstream Supplier's: supplied by a party external to the Deployer"; LIC = "Does it come under an AIC-DC licence?"; RP = "Is the Supplier a Related Party?"
+    NAT = "Native Capability: developed by the Deployer"; UP = "Upstream Supplier's: supplied by a party external to the Deployer"; LIC = "issued an AIC-DC licence for"; RP = "Is the Supplier a Related Party?"
     async def add(name):
       await E("capClose()"); await pg.wait_for_timeout(200)
       await pg.get_by_role("button", name="+ Add an AI Capability").click(); await pg.wait_for_timeout(300)
@@ -42,7 +42,7 @@ async def main():
     await rec("one Native")
     # two from one Supplier, names differing in case
     await add("Vision model"); await pg.get_by_role("radio", name=UP).check(); await pg.wait_for_timeout(300)
-    t = await E("[%s[1], document.querySelector('#view .cmed').innerText.includes('Who supplies it?'), !!document.querySelector('#view .cmsup')]" % heads); chk("supplied - heading, the licence asked first, no box yet", t, t == ["Upstream Supplier's", False, False])
+    t = await E("[%s[1], document.querySelector('#view .cmed').innerText.includes('Who supplies it?'), !!document.querySelector('#view .cmsup')]" % heads); chk("supplied - heading, who supplies it asked first, no box yet", t, t == ["Upstream Supplier's", True, False])
     await answer(LIC, "yes")
     await pg.locator("#view .cmed select.cmwho").select_option("__new"); await pg.wait_for_timeout(200)
     await pg.get_by_label("The Upstream Supplier's name").fill("Nimbus Cloud"); await pg.get_by_label("The Upstream Supplier's name").press("Tab"); await pg.wait_for_timeout(300)
