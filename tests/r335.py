@@ -28,7 +28,7 @@ async def main():
     t = await E("[...document.querySelectorAll('#view .cmcap')].map(c=>[getComputedStyle(c).borderLeftWidth, getComputedStyle(c).borderLeftColor])"); chk("no card shows a left edge of its own", set(map(tuple, t)), all(x[0] in ("1px", "2px") and x[1] in ("rgb(203, 211, 220)", "rgb(24, 95, 165)") for x in t))
     t = await E("[...document.querySelectorAll('#view .cmcap .cmspine')].map(s=>{const c=getComputedStyle(s); return [c.borderRightWidth, c.borderLeftWidth, c.borderTopWidth, getComputedStyle(s.querySelector('.cmmini')).borderTopWidth]})"); chk("the Matrix's spine has no border, the Matrix its own frame", t, t and all(x[:3] == ["0px", "0px", "0px"] and x[3] == "1px" for x in t))
     await E("capPick(1)"); await pg.wait_for_timeout(300)
-    t = await E("(()=>{const c=document.querySelector('#view .cmcap.sel'), a=getComputedStyle(c,'::before'); return [getComputedStyle(c).borderRightWidth, a.right, a.backgroundColor]})()"); chk("a selected card - its edge follows the border", t, t == ["2px", "-2px", "rgb(31, 95, 168)"])
+    t = await E("(()=>{const c=document.querySelector('#view .cmopencard'); return [getComputedStyle(c).borderRightWidth, getComputedStyle(c,'::before').display]})()"); chk("an open card - its own blue border, no edge over it", t, t == ["2px", "none"])
     print("errors:", errs); print("r335", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
 asyncio.run(main())

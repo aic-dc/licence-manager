@@ -1183,3 +1183,18 @@ textarea.grow.one{white-space:pre-wrap}
 .pvclr{width:auto;min-width:0;min-height:0!important;height:auto;padding:0;margin:0 0 0 .6rem;border:0!important;border-radius:0;background:none!important;box-shadow:none;color:#6B7280;font:inherit;font-family:var(--sans);font-size:13px;line-height:1.2;text-decoration:underline;cursor:pointer;align-self:center}.pvclr:hover{color:#2a2a28}.pvclr.off{visibility:hidden}.arow>.pvclr{margin:0;justify-self:start;min-width:3.6rem;text-align:left}
 .cmcap::before,.cmcap.k-native::before,.cmcap.k-related::before,.cmcap.hasmx::before{content:"";display:block;position:absolute;left:auto;right:-1px;top:-1px;bottom:-1px;width:3px;background:#1F5FA8;border-radius:0 8px 8px 0;opacity:1}.cmcap.sel::before{right:-2px;top:-2px;bottom:-2px}
 .cmcap .cmspine{flex:0 0 auto;width:auto;border:0;background:none;padding:10px 0 10px 12px;display:flex;align-items:center}.cmcap .cmmini{border:1px solid #9AA7B4;border-collapse:separate;background:#fff;margin:0;padding:3px 6px}
+.cmlinks{display:block}
+.cmlinks path.ln{fill:none;stroke:#6B7280;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:.88}
+.cmlinks path.hd{fill:#6B7280;stroke:none}
+.cmd .cmarr{border:0!important;background:none}.cmd .cmarr::after,.cmd>.cmsup::after,.cmd>.cmsup::before{display:none!important}
+.cmw{position:relative}
+.cmveil{position:absolute;inset:-8px;background:rgba(229,231,235,.62);z-index:5;cursor:pointer;border-radius:12px}
+.cmd>.cmmid.cmopen{grid-column:1 / 4;z-index:6;padding:0}
+.cmd.opened .cmlinks{z-index:1}
+.cmopencard{display:block;width:100%;box-sizing:border-box;background:#fff;border:2px solid #185fa5!important;border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.08)!important;padding:0;cursor:default}
+.cmopencard::before{display:none!important}
+.cmd .cmohead{display:flex;flex-direction:column;align-items:flex-end;text-align:right;width:100%;background:none;border:0;border-bottom:1px solid #E5E7EB;padding:14px 20px 12px;cursor:pointer;box-shadow:none}
+.cmd .cmohead .pt:empty{display:none}
+.cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:6px 20px 18px;font:initial;font-family:var(--sans);text-align:left}
+.cmopencard .cmed.cmin .grid{margin-top:.6rem}
+@media (max-width:60rem){.cmd>.cmmid.cmopen{order:0}}
