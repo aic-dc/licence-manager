@@ -17,20 +17,20 @@ async def main():
     clr = lambda r: r.locator("button.segclr")
     t = await E("[%s, %s.length, stepDone('params')]" % (pv("R", RATE), miss)); print("at the start - the rate, still needed, done:", t); ok &= t[0] is None and t[2] is False
     left0 = t[1]
-    r = row(RATE); t = await clr(r).is_visible(); print("nothing chosen - Clear shown:", t); ok &= t is False
-    await r.get_by_role("radio").first.check(); await pg.wait_for_timeout(200)
+    r = row(RATE); mn = r.locator("button.pvmin"); t = await r.locator("input[type=radio], button.segclr").count(); print("the rate - radios or Clear left (the leaner field clears by its button or by deleting the text):", t); ok &= t == 0
+    await mn.click(); await pg.wait_for_timeout(200)
     t = await E("[%s, %s.length]" % (pv("R", RATE), miss)); print("the minimum chosen - the rate, still needed:", t); ok &= t[0] == "5 per cent" and t[1] == left0 - 1
-    await clr(r).click(); await pg.wait_for_timeout(200)
-    t = await E("[%s, %s, document.querySelectorAll('#view .prow input[type=radio]:checked').length]" % (pv("R", RATE), miss)); print("cleared - the rate, still needed, radios checked:", t)
-    ok &= t[0] is None and "The remuneration rate: needed" in [x.split(": ", 1)[1] for x in t[1]] and t[2] == 0 and await clr(r).is_visible() is False
-    more = r.locator("input[type=text]"); await more.fill("7"); await pg.wait_for_timeout(200)
+    await row(RATE).locator("button.pvmin").click(); await pg.wait_for_timeout(200)
+    t = await E("[%s, %s, document.querySelector('#view .prow input.pvin').value]" % (pv("R", RATE), miss)); print("pressed again - the rate, still needed, the field:", t)
+    ok &= t[0] is None and "The remuneration rate: needed" in [x.split(": ", 1)[1] for x in t[1]] and t[2] == ""
+    more = row(RATE).locator("input.pvin"); await more.fill("7"); await pg.wait_for_timeout(200)
     t = await E("[%s, %s.length]" % (pv("R", RATE), miss)); print("a higher rate typed - the rate, still needed:", t); ok &= t[0] == "7 per cent" and t[1] == left0 - 1
-    await clr(r).click(); await pg.wait_for_timeout(200)
-    t = await E("[%s, document.querySelector('#view .prow input[type=text]').value, (document.querySelector('#view .floormsg')||{}).textContent, %s.length]" % (pv("R", RATE), miss)); print("cleared - the rate, the field, its message, still needed:", t); ok &= t[0] is None and t[1] == "" and t[2] == "" and t[3] == left0
+    await more.fill(""); await pg.wait_for_timeout(200)
+    t = await E("[%s, document.querySelector('#view .prow input.pvin').value, (document.querySelector('#view .floormsg')||{}).textContent, %s.length]" % (pv("R", RATE), miss)); print("the text deleted - the rate, the field, its message, still needed:", t); ok &= t[0] is None and t[1] == "" and t[2] == "" and t[3] == left0
     await more.fill("3"); await pg.wait_for_timeout(200)
     t = await E("(document.querySelector('#view .floormsg')||{}).textContent"); print("below the minimum - the message:", t); ok &= bool(t)
-    await clr(r).click(); await pg.wait_for_timeout(200)
-    t = await E("[document.querySelector('#view .prow input[type=text]').value, document.querySelector('#view .floormsg').textContent, %s]" % pv("R", RATE)); print("cleared - the field, the message, the rate:", t); ok &= t == ["", "", None]
+    await row(RATE).locator("button.pvmin").click(); await row(RATE).locator("button.pvmin").click(); await pg.wait_for_timeout(200)
+    t = await E("[document.querySelector('#view .prow input.pvin').value, document.querySelector('#view .floormsg').textContent, %s]" % pv("R", RATE)); print("the minimum pressed twice - the field, the message, the rate:", t); ok &= t == ["", "", None]
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); a = row(ALLOW); await a.get_by_role("radio", name="Unlimited").click(); await pg.wait_for_timeout(300)
     t = await E(pv("A", ALLOW)); print("the Allowance Unlimited:", t); ok &= t == "unlimited"
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await clr(row(ALLOW)).click(); await pg.wait_for_timeout(300)

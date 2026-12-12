@@ -43,7 +43,7 @@ playwright install chromium
 tests/run_all.sh
 ```
 
-Each of the 99 walks drives the built page through one part of the work (adopting a licence from an empty folder to issue, the life of an issued licence, each Profile's records, the gates and the panels) and prints what it saw. A walk that finds the page wrong stops with an error. The walk `life` deliberately tries to reach a server and prints the refusal, which is the content security policy at work.
+Each of the 100 walks drives the built page through one part of the work (adopting a licence from an empty folder to issue, the life of an issued licence, each Profile's records, the gates and the panels) and prints what it saw. A walk that finds the page wrong stops with an error. The walk `life` deliberately tries to reach a server and prints the refusal, which is the content security policy at work.
 
 ## What is in this repository
 
@@ -52,7 +52,7 @@ Each of the 99 walks drives the built page through one part of the work (adoptin
 | `src/` | the page's source: template, script, styles, the form files (`src/forms`), the Declaration template, the bundled fonts and PDF.js |
 | `published-forms/` | the Published Forms the tool produces (schemas, the notation page, an example), which are **not** under the Apache licence: see the README there |
 | `docs/` | the built page, served by GitHub Pages |
-| `tests/` | the 99 walks and their fixtures |
+| `tests/` | the 100 walks and their fixtures |
 | `licenses/` | the licences of the bundled fonts |
 
 ## Licence

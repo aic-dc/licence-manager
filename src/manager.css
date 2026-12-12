@@ -1063,3 +1063,5 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .opts>button.segclr,.ticks>button.segclr{width:auto;min-width:0;min-height:0!important;height:auto;padding:0;margin:0 0 0 .4rem;border:0!important;border-radius:0;background:none!important;box-shadow:none;color:#6B7280;font:inherit;font-size:13px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;align-self:center}
 .opts>button.segclr:hover,.ticks>button.segclr:hover{color:#2a2a28}
 .opts:not(:has(input[type=radio]:checked))>button.segclr,.ticks:not(:has(input[type=radio]:checked))>button.segclr{display:none}
+
+.pv .opts input.pvin{width:4.2rem;text-align:right}.pvmin{font:inherit;font-size:.8rem;margin-left:.6rem;padding:.2rem .6rem;border:1px solid #C8CDD8;border-radius:999px;background:#fff;color:#55555a;cursor:pointer;white-space:nowrap}.pvmin.on{background:#EEF2FB;border-color:#9DB2E3;color:#1F3FBF}.pvmin:disabled{cursor:default;opacity:.6}
