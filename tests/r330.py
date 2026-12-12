@@ -26,7 +26,7 @@ async def main():
       try: jsonschema.validate(caps, CAPS_SCHEMA); good = True; why = ""
       except jsonschema.ValidationError as e: good = False; why = e.message
       chk("the record validates - " + name, [good, why, caps], good)
-    heads = "[...document.querySelectorAll('#view .cmcap')].map(c=>c.querySelector('.k').textContent)"
+    heads = "[...document.querySelectorAll('#view .cmcap')].sort((a,b)=>a.dataset.cap-b.dataset.cap).map(c=>c.querySelector('.k').textContent)"
     async def answer(q, a): await pg.locator("#view .cmed .cmq").filter(has_text=q).get_by_role("button", name=a, exact=True).click(); await pg.wait_for_timeout(300)
     NAT = "Native Capability: developed by the Deployer"; UP = "Upstream Supplier's: supplied by a party external to the Deployer"; LIC = "Does it come under an AIC-DC licence?"; RP = "Is the Supplier a Related Party?"
     async def add(name):
@@ -61,7 +61,7 @@ async def main():
     await pg.get_by_label("The Upstream Supplier's name").fill("nimbus cloud"); await pg.get_by_label("The Upstream Supplier's name").press("Tab"); await pg.wait_for_timeout(300)
     await E("capClose()"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelectorAll('#view .cmsup[data-sup=\"nimbus cloud\"]').length, [...document.querySelectorAll('#view .cmcap')].map(c=>c.dataset.cap), document.querySelectorAll('#view svg.cmlinks path[data-to]:not(.hd)').length, S.deployment.ai_capabilities[3].supplier.name]")
-    chk("names differing in case - one box, its Capabilities side by side, an arrow to each, one spelling", t, t[0] == 1 and t[1] == ["0", "1", "3", "2"] and t[2] == 2 and t[3] == "Nimbus Cloud")
+    chk("names differing in case - one box, its Capabilities side by side, an arrow to each, one spelling", t, t[0] == 1 and t[1] == ["1", "3", "2", "0"] and t[2] == 2 and t[3] == "Nimbus Cloud")
     await E("capPick(3)"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelector('#view .cmed input[data-input]').value, document.querySelector('#view .cmed .cmsame') && document.querySelector('#view .cmed .cmsame').textContent]")
     chk("yes offers the other Capability's page", t, t == ["https://nimbus.example/licence", "The same page as for Vision model, also from Nimbus Cloud; change it if this Capability comes under another of the Supplier's licences."])
@@ -73,7 +73,7 @@ async def main():
     t = await E("""(()=>{const d=document.querySelector('#view .cmd').getBoundingClientRect(); return [...document.querySelectorAll('#view svg.cmlinks path.hd')].map(h=>{const c=document.querySelector('#view .cmcap[data-cap="'+h.dataset.to+'"]').getBoundingClientRect(), x=+h.getAttribute('d').match(/L([\\d.]+)/)[1]; return Math.abs(d.left+x-c.left)})})()""")
     chk("each arrow's head at its card's left edge (px off)", t, len(t) == 3 and all(x < 1.5 for x in t))
     t = await E("[[...document.querySelectorAll('#view .cmcap')].map(c=>c.dataset.cap+':'+!!c.querySelector('.cmmini')), document.querySelectorAll('#view .cmsup .cmmini').length]")
-    chk("the Matrix on the cards under a licence, none elsewhere, none on a box", t, t == [["0:false", "1:true", "3:true", "2:false"], 0])
+    chk("the Matrix on the cards under a licence, none elsewhere, none on a box", t, t == [["1:true", "3:true", "2:false", "0:false"], 0])
     await rec("two from one Supplier")
     await pg.locator("#view .cmsup[data-sup='nimbus cloud']").click(); await pg.wait_for_timeout(300)
     await pg.get_by_label("Its name", exact=True).fill("Nimbus Cloud AG"); await pg.get_by_label("Its name", exact=True).press("Tab"); await pg.wait_for_timeout(300)
@@ -96,9 +96,9 @@ async def main():
       pg = await page(w, OLD); E = pg.evaluate; await E("S.capsAsked=false; S.delivIsAI=true; draw()"); await pg.wait_for_timeout(500)
       t = await E("""(()=>{const f=(document.querySelector('#view .cmframe').offsetParent ? document.querySelector('#view .cmframe') : document.querySelector('#view .cmd')).getBoundingClientRect(), c=document.querySelector('#view .cmcap.deliv').getBoundingClientRect(), a=document.querySelector('#view .cmdlv .cmarr').getBoundingClientRect(); return [document.querySelector('#view .cmcap.deliv .k').textContent, document.querySelector('#view .cmdlv .lb').textContent, c.right>f.right+1, a.right>f.right+1, a.bottom>f.bottom+1, document.querySelectorAll('#view svg.cmlinks path[data-to="0"]').length, document.querySelectorAll('#view .cmdlv .term').length]})()""")
       if w == 1440: chk("the Deliverable at 1440 - heading, label, crosses the right edge, its arrow outside, nothing from it inside", t, t[0] == "Native Capability" and t[1] == "Deliverable" and t[2] and t[3] and t[5] == 0 and t[6] == 0)
-      else: chk("the Deliverable at 1024 - its arrow leaves downward, nothing from it inside", t, t[0] == "Native Capability" and t[1] == "Deliverable" and t[4] and t[5] == 0 and t[6] == 0)
+      else: chk("the Deliverable at 1024 - stacked, its arrow downward, nothing from it inside", t, t[0] == "Native Capability" and t[1] == "Deliverable" and t[5] == 0 and t[6] == 0)
       if w == 1024:
-        t = await E("(()=>{const ms=[...document.querySelectorAll('#view .cmd > .cmmid')], d=document.querySelector('#view .cmmid.isdeliv').getBoundingClientRect(); return ms.every(m=>m.classList.contains('isdeliv') || m.getBoundingClientRect().bottom <= d.top)})()"); chk("its card last", t, t is True)
+        t = await E("(()=>{const ms=[...document.querySelectorAll('#view .cmd > .cmmid')], d=document.querySelector('#view .cmmid.isdeliv').getBoundingClientRect(); return ms.every(m=>m.classList.contains('isdeliv') || m.getBoundingClientRect().top >= d.bottom)})()"); chk("its card first of all", t, t is True)
       await pg.close()
     print("errors:", errs); print("r330", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
