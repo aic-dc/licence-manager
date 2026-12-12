@@ -1075,7 +1075,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .cmhead{position:relative;margin-left:310px;width:400px;box-sizing:border-box;display:flex;justify-content:space-between;padding:26px 26px 2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}.cmhead .ct{color:#9A9A94}
 .cmrow{position:relative;display:grid;grid-template-columns:262px 48px 400px 170px;align-items:center;margin:18px 0}
 .cmmid{padding:0 26px;box-sizing:border-box;min-width:0}
-.cmd button{font:inherit;text-align:left;cursor:pointer;min-height:0}
+.cmd button:not(.cmopencard *){font:inherit;text-align:left;cursor:pointer;min-height:0}
 .cmcap{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box;min-height:74px;padding:11px 20px;border:1px solid #cfcfc9;border-radius:10px;background:#fff;color:#181816;box-shadow:none}
 .cmcap.sel{border:2px solid #185fa5;padding:10px 19px}
 .cmcap.k-native::before,.cmcap.k-related::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;background:#26262A}.cmcap.k-related::before{opacity:.45}.cmcap.sel::before{left:-2px}
@@ -1193,9 +1193,8 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.opened .cmlinks{z-index:1}
 .cmopencard{display:block;width:100%;box-sizing:border-box;background:#fff;border:2px solid #185fa5!important;border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.08)!important;padding:0;cursor:default}
 .cmopencard::before{display:none!important}
-.cmd .cmohead{display:flex;flex-direction:column;align-items:flex-end;text-align:right;width:100%;background:none;border:0;border-bottom:1px solid #E5E7EB;padding:14px 20px 12px;cursor:pointer;box-shadow:none}
-.cmd .cmohead .pt:empty{display:none}
-.cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:6px 20px 18px;font:initial;font-family:var(--sans);text-align:left}
+.cmd .cmohead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;width:100%;box-sizing:border-box;padding:18px 24px 14px;border-bottom:1px solid #E5E7EB}
+.cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:0;font:400 16px/1.5 var(--sans);color:#2a2a28;text-align:left}
 .cmopencard .cmed.cmin .grid{margin-top:.6rem}
 @media (max-width:60rem){.cmd>.cmmid.cmopen{order:0}}
 #view:has(>.cmsec){max-width:1040px}#view:has(>.cmsec)>:not(.cmsec):not(.secline){max-width:960px}
@@ -1233,3 +1232,36 @@ textarea.grow.one{white-space:pre-wrap}
 .cmed .cmsync{display:flex;align-items:center;gap:.6rem;flex:0 0 auto;cursor:pointer;min-height:2.75rem;font-size:.9rem}
 .cmed .cmsite{margin:.35rem 0 0}
 @container (max-width:520px){.cmed .cmurl{flex-wrap:wrap}.cmed .cmsync{padding-bottom:0}}
+
+/* the open card */
+.cmd .cmhd{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0}
+.cmd .cmhd .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+.cmd .cmhf{display:block;min-height:0!important;width:100%;box-sizing:border-box;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 0 1px!important;margin:0;resize:none;outline:none;color:var(--ink)}
+.cmd .cmhf:hover:not(:disabled),.cmd .cmhf:focus{border-bottom-color:#C8CDD8!important}
+.cmd .cmhf:focus{border-bottom-color:#185fa5!important}
+.cmd .cmhf.nm{font-family:var(--serif);font-size:27px;line-height:1.25;font-weight:400;margin-top:4px}
+.cmd .cmhf.pt{font-family:var(--sans);font-size:15px;line-height:1.4;color:#6B7280;margin-top:4px}
+.cmd .cmhf:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.cmd .cmclose{flex:none;margin-top:2px}
+.cmd .cmpanes{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:6px 24px 0}
+.cmd .cmpanes.two{grid-template-columns:minmax(20rem,1fr) minmax(20rem,1fr)}
+@container (max-width: 760px){.cmd .cmpanes.two{grid-template-columns:minmax(0,1fr)}}
+.cmd .cmqs>*{padding:12px 0;margin:0;border-top:0}
+.cmd .cmqs>*+*{border-top:1px solid var(--hair)}
+
+.cmd .cmlic{background:#F6F8FB;border:1px solid #DCE3EA;border-radius:10px;padding:16px 18px;margin:12px 0;align-self:start}
+.cmd .cmlic .cmurl{flex-direction:column;align-items:stretch;gap:.5rem}
+.cmd .cmlic .cmurl .cmsupf{margin-top:0}
+.cmd .cmlic .cmsync{min-height:0}
+.cmd .cmlic .cmlich{font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.3;margin:1.1rem 0 .2rem}
+.cmd .cmlic .cmmx>.qh{display:block;margin:0 0 .8rem}
+.cmd .cmmxbox{display:flex;justify-content:center}
+.nmx.big .matrix{position:static;transform:none}
+.nmx.big .code{text-align:center;font-weight:600;letter-spacing:.04em;margin-top:.5rem;font-size:1.05rem}
+.nmx.big button.mk{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;line-height:inherit;min-width:0;min-height:0}
+.nmx.big .mk.o{font-size:.75em}
+.cmd .cmrm{text-align:right;padding:4px 24px 18px;margin:0}
+.cmd .cmpanes>*{min-width:0}
+.cmd .cmlic .cmurl>.cmsupf{width:100%}
+.cmd .cmlic .cmurl .f input,.cmd .cmlic .cmurl .f textarea{width:100%;box-sizing:border-box}
+.cmd .cmlic .cmsync{justify-content:space-between}

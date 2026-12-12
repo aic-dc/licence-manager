@@ -27,7 +27,7 @@ async def main():
     t = await E(lab); chk("named - URL of the Licence Page published by Nimbus Cloud", t, t == "URL of the Licence Page published by Nimbus Cloud")
     await pg.get_by_label("URL of the Licence Page published by Nimbus Cloud").fill("https://nimbus.example/licence"); await pg.get_by_label("URL of the Licence Page published by Nimbus Cloud").press("Tab"); await pg.wait_for_timeout(1200)
     await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(300)
-    t = await E("""(()=>{const o=[...document.querySelectorAll('#view .cmopen .cmed > *')], at=f=>o.findIndex(f); return [at(e=>!!e.querySelector('input[data-input]')), at(e=>e.classList.contains('cmmx')), at(e=>!!e.querySelector('input.sw'))]})()""")
+    t = await E("""(()=>{const o=[...document.querySelectorAll('#view .cmopen .cmlic > *')], at=f=>o.findIndex(f); return [at(e=>!!e.querySelector('input[data-input]')), at(e=>e.classList.contains('cmmx')), at(e=>!!e.querySelector('input.sw'))]})()""")
     chk("on yes - the field, the Matrix (the check on the field's line from 344)", t, t[0] >= 0 and t[0] < t[1] and t[2] in (t[0], t[1] + 1))
     await E("S.deployment.ai_capabilities[0].supplier.name='Nimbus Cloud AG'; draw()"); await pg.wait_for_timeout(300)
     t = await E(lab); chk("renaming the Supplier updates the label", t, t == "URL of the Licence Page published by Nimbus Cloud AG")

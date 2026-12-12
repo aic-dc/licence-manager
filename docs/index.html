@@ -1276,7 +1276,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .cmhead{position:relative;margin-left:310px;width:400px;box-sizing:border-box;display:flex;justify-content:space-between;padding:26px 26px 2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}.cmhead .ct{color:#9A9A94}
 .cmrow{position:relative;display:grid;grid-template-columns:262px 48px 400px 170px;align-items:center;margin:18px 0}
 .cmmid{padding:0 26px;box-sizing:border-box;min-width:0}
-.cmd button{font:inherit;text-align:left;cursor:pointer;min-height:0}
+.cmd button:not(.cmopencard *){font:inherit;text-align:left;cursor:pointer;min-height:0}
 .cmcap{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box;min-height:74px;padding:11px 20px;border:1px solid #cfcfc9;border-radius:10px;background:#fff;color:#181816;box-shadow:none}
 .cmcap.sel{border:2px solid #185fa5;padding:10px 19px}
 .cmcap.k-native::before,.cmcap.k-related::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;background:#26262A}.cmcap.k-related::before{opacity:.45}.cmcap.sel::before{left:-2px}
@@ -1394,9 +1394,8 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.opened .cmlinks{z-index:1}
 .cmopencard{display:block;width:100%;box-sizing:border-box;background:#fff;border:2px solid #185fa5!important;border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.08)!important;padding:0;cursor:default}
 .cmopencard::before{display:none!important}
-.cmd .cmohead{display:flex;flex-direction:column;align-items:flex-end;text-align:right;width:100%;background:none;border:0;border-bottom:1px solid #E5E7EB;padding:14px 20px 12px;cursor:pointer;box-shadow:none}
-.cmd .cmohead .pt:empty{display:none}
-.cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:6px 20px 18px;font:initial;font-family:var(--sans);text-align:left}
+.cmd .cmohead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;width:100%;box-sizing:border-box;padding:18px 24px 14px;border-bottom:1px solid #E5E7EB}
+.cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:0;font:400 16px/1.5 var(--sans);color:#2a2a28;text-align:left}
 .cmopencard .cmed.cmin .grid{margin-top:.6rem}
 @media (max-width:60rem){.cmd>.cmmid.cmopen{order:0}}
 #view:has(>.cmsec){max-width:1040px}#view:has(>.cmsec)>:not(.cmsec):not(.secline){max-width:960px}
@@ -1434,6 +1433,39 @@ textarea.grow.one{white-space:pre-wrap}
 .cmed .cmsync{display:flex;align-items:center;gap:.6rem;flex:0 0 auto;cursor:pointer;min-height:2.75rem;font-size:.9rem}
 .cmed .cmsite{margin:.35rem 0 0}
 @container (max-width:520px){.cmed .cmurl{flex-wrap:wrap}.cmed .cmsync{padding-bottom:0}}
+
+/* the open card */
+.cmd .cmhd{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0}
+.cmd .cmhd .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+.cmd .cmhf{display:block;min-height:0!important;width:100%;box-sizing:border-box;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 0 1px!important;margin:0;resize:none;outline:none;color:var(--ink)}
+.cmd .cmhf:hover:not(:disabled),.cmd .cmhf:focus{border-bottom-color:#C8CDD8!important}
+.cmd .cmhf:focus{border-bottom-color:#185fa5!important}
+.cmd .cmhf.nm{font-family:var(--serif);font-size:27px;line-height:1.25;font-weight:400;margin-top:4px}
+.cmd .cmhf.pt{font-family:var(--sans);font-size:15px;line-height:1.4;color:#6B7280;margin-top:4px}
+.cmd .cmhf:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.cmd .cmclose{flex:none;margin-top:2px}
+.cmd .cmpanes{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:6px 24px 0}
+.cmd .cmpanes.two{grid-template-columns:minmax(20rem,1fr) minmax(20rem,1fr)}
+@container (max-width: 760px){.cmd .cmpanes.two{grid-template-columns:minmax(0,1fr)}}
+.cmd .cmqs>*{padding:12px 0;margin:0;border-top:0}
+.cmd .cmqs>*+*{border-top:1px solid var(--hair)}
+
+.cmd .cmlic{background:#F6F8FB;border:1px solid #DCE3EA;border-radius:10px;padding:16px 18px;margin:12px 0;align-self:start}
+.cmd .cmlic .cmurl{flex-direction:column;align-items:stretch;gap:.5rem}
+.cmd .cmlic .cmurl .cmsupf{margin-top:0}
+.cmd .cmlic .cmsync{min-height:0}
+.cmd .cmlic .cmlich{font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.3;margin:1.1rem 0 .2rem}
+.cmd .cmlic .cmmx>.qh{display:block;margin:0 0 .8rem}
+.cmd .cmmxbox{display:flex;justify-content:center}
+.nmx.big .matrix{position:static;transform:none}
+.nmx.big .code{text-align:center;font-weight:600;letter-spacing:.04em;margin-top:.5rem;font-size:1.05rem}
+.nmx.big button.mk{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;line-height:inherit;min-width:0;min-height:0}
+.nmx.big .mk.o{font-size:.75em}
+.cmd .cmrm{text-align:right;padding:4px 24px 18px;margin:0}
+.cmd .cmpanes>*{min-width:0}
+.cmd .cmlic .cmurl>.cmsupf{width:100%}
+.cmd .cmlic .cmurl .f input,.cmd .cmlic .cmurl .f textarea{width:100%;box-sizing:border-box}
+.cmd .cmlic .cmsync{justify-content:space-between}
 
 </style>
 </head>
@@ -2755,7 +2787,7 @@ function capPick(i) { supSel = null; cmNew = null; capSel = capSel === i ? null 
 function capClose() { if (capSel == null) return; const i = capSel; capSel = null; cmNew = null; draw(); setTimeout(() => { const b = document.querySelector('#view .cmcap[data-cap="' + i + '"]'); if (b) b.focus({preventScroll: true}); }, 20); }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && capSel != null && !HOME && S && S.at === "map" && document.querySelector("#view .cmopen")) { ev.preventDefault(); capClose(); } });
 function supPick(k) { capSel = null; cmNew = null; supSel = supSel === k ? null : k; draw(); }
-function capAdd() { S.capsAsked = true; capsOf().push({name: "", part: ""}); capSel = capsOf().length - 1; supSel = null; cmNew = null; if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); setTimeout(() => { const i = document.querySelector("#view .cmopen .cmed .grid textarea, #view .cmopen .cmed .grid input"); if (i) { i.focus(); i.scrollIntoView({block: "nearest"}); } }, 40); }
+function capAdd() { S.capsAsked = true; capsOf().push({name: "", part: ""}); capSel = capsOf().length - 1; supSel = null; cmNew = null; if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); setTimeout(() => { const i = document.querySelector("#view .cmopen .cmohead .cmhf.nm"); if (i) { i.focus(); i.scrollIntoView({block: "nearest"}); } }, 40); }
 function capSource(i, x) { const c = capsOf()[i], key = capKey(c, i); if (x === true) { const st = ((S.stash || {}).sup || {})[key]; c.supplied = true; c.supplier = c.supplier || st || {name: ""}; if (st) delete S.stash.sup[key]; } else { if (c.supplier && (c.supplier.name || "").trim()) ((S.stash = S.stash || {}).sup = S.stash.sup || {})[key] = c.supplier; delete c.supplier; cmNew = null; if (x === false) c.supplied = false; else delete c.supplied; } if (S.decl.confirmed) delete S.decl.confirmed; syncUpRR(); remember(); draw(); }
 function capRemove(i) { capsOf().splice(i, 1); capSel = null; cmNew = null; syncUpRR(); if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); }
 const cmOrder = () => { const caps = capsOf(), g = supGroups(), first = caps.map((c, i) => i).filter(i => !(caps[i].supplied === true && supKey(caps[i].supplier))), groups = [...g.entries()], c0 = caps[0], dk = S.delivCap && c0 && c0.supplied === true ? supKey(c0.supplier) : "";
@@ -2785,7 +2817,7 @@ let cmRO = null;
 function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap && !!caps[0], kids = [];
   const L = "4", RC = "6", BOTH = "4 / 7", DL_N = "6 / 8", DL_S = "4 / 8", OPEN = "1 / 8";
   const card = (i, row, col) => { const c = caps[i], sel = capSel === i, isD = dv && i === 0, kd = capKind(c), k = c.supplied === true ? supKey(c.supplier) : "", m = capMx(c), nm = (c.name || "").trim();
-    if (sel) return h("div", {class: "cmmid cmopen" + (isD ? " isdeliv" : ""), style: "grid-row:" + row + ";grid-column:" + OPEN}, h("div", {class: "cmcap cmopencard k-" + kd + (isD ? " deliv" : ""), "data-open": i, "data-cap": i, role: "group", "aria-label": (nm || "New AI Capability") + ", open"}, h("button", {type: "button", class: "cmohead", "aria-expanded": "true", title: "Close", onclick: capClose}, h("span", {class: "k"}, mxFound(c) ? h("span", {class: "cmflag"}, "Matrix changed") : null, CAP_KIND[kd]), h("span", {class: "nm" + (nm ? "" : " un")}, nm || "New AI Capability"), h("span", {class: "pt"}, (c.part || "").trim())), cmBody(i)));
+    if (sel) return h("div", {class: "cmmid cmopen" + (isD ? " isdeliv" : ""), style: "grid-row:" + row + ";grid-column:" + OPEN}, h("div", {class: "cmcap cmopencard k-" + kd + (isD ? " deliv" : ""), "data-open": i, "data-cap": i, role: "group", "aria-label": (nm || "New AI Capability") + ", open"}, cmBody(i)));
     return h("div", {class: "cmmid" + (isD ? " isdeliv" : "") + (col === BOTH ? " cmboth" : ""), style: "grid-row:" + row + ";grid-column:" + col}, h("button", {type: "button", class: "cmcap k-" + kd + (isD ? " deliv" : "") + (m ? " hasmx" : ""), "data-cap": i, "data-sup": k || null, "aria-pressed": "false", onclick: () => capPick(i)}, m ? h("span", {class: "cmspine"}, mxMini(m)) : null, h("span", {class: "cmtx"}, h("span", {class: "k"}, mxFound(c) ? h("span", {class: "cmflag"}, "Matrix changed") : null, CAP_KIND[kd]), h("span", {class: "nm" + (nm ? "" : " un")}, nm || "New AI Capability"), (c.part || "").trim() ? h("span", {class: "pt"}, c.part.trim()) : null)), isD ? h("span", {class: "cmdlv", "aria-hidden": "true"}, h("span", {class: "lb"}, "Deliverable"), h("span", {class: "cmarr"})) : null); };
   const box = (k, is, r0, r1) => { const s0 = caps[is[0]].supplier, nm = (s0.name || "").trim(), at = is.indexOf(capSel);
     if (at >= 0 && is.length === 1) return null;
@@ -2822,7 +2854,7 @@ function cmBody(i) { const caps = capsOf(), c = caps[i], isD = !!S.delivCap && i
     h("label", {}, h("input", {type: "radio", name: "cmsrc", disabled: lock(), checked: c.supplied === false, onchange: () => capSource(i, false)}), "Native Capability: developed by the Deployer"),
     h("label", {}, h("input", {type: "radio", name: "cmsrc", disabled: lock(), checked: c.supplied === true, onchange: () => capSource(i, true)}), "Upstream Supplier's: supplied by a party external to the Deployer"),
     c.supplied === undefined ? null : radioClr(() => capSource(i, undefined), lock())));
-  const out = [];
+  const out = []; let cut = -1;
   if (sup) { const lic = sup.has_own_licence, key = supKey(sup), nm = (sup.name || "").trim(), g = supGroups(), mates = key ? (g.get(key) || []).filter(j => j !== i) : [], others = [...g.keys()].filter(k => k !== key || mates.length), pg = pageNorm(sup.its_licence_page);
     { const isNew = cmNew === i || (!nm && !others.length), chosen = isNew ? "__new" : key;
       out.push(h("div", {class: "cmq"}, h("span", {class: "qt"}, "Who supplies it?"), h("select", {class: "cmwho", "aria-label": "Who supplies it?", disabled: lock(), onchange: ev => { const v = ev.target.value; let rd = false; if (v === "__new") { cmNew = i; delete sup.name; delete sup.related_party; } else if (v) { cmNew = null; const j = (g.get(v) || []).find(x => x !== i), o = j != null ? caps[j].supplier : null; sup.name = supName(v); if (o) { if (o.related_party === undefined) delete sup.related_party; else sup.related_party = o.related_party; } } else { cmNew = null; delete sup.name; } if (S.decl.confirmed) delete S.decl.confirmed; syncUpRR(); remember(); draw(); if (rd) readParties([sup]); }},
@@ -2830,18 +2862,27 @@ function cmBody(i) { const caps = capsOf(), c = caps[i], isD = !!S.delivCap && i
       if (chosen === "__new") out.push(h("div", {class: "grid cmsupf"}, fld(sup, "name", "The Upstream Supplier's name", {quiet: true, onchange: () => { let rd = false; if ((sup.name || "").trim()) { sup.name = sup.name.trim(); cmNew = null; const j = (supGroups().get(supKey(sup)) || []).find(x => x !== i), o = j != null ? caps[j].supplier : null; if (o) { sup.name = (o.name || "").trim(); if (o.related_party === undefined) delete sup.related_party; else sup.related_party = o.related_party; } } syncUpRR(); remember(); draw(); if (rd) readParties([sup]); }})));
       if (nm && chosen !== "__new") out.push(h("div", {class: "cmq"}, h("span", {class: "qt"}, "Is the Supplier a Related Party?", h("span", {class: "qh"}, mates.length ? "The answer belongs to " + nm + " and holds for every AI Capability it supplies." : "Related within IAS 24 or the OECD transfer-pricing guidelines.")), ynSeg(sup.related_party, x => { [sup, ...mates.map(j => caps[j].supplier)].forEach(s => { if (x === undefined) delete s.related_party; else s.related_party = x; }); remember(); draw(); })));
       out.push(h("div", {class: "cmq cmlicq"}, h("span", {class: "qt"}, licQ(sup, c)), ynSeg(lic, x => { if (x === undefined) delete sup.has_own_licence; else sup.has_own_licence = x; if (S.decl.confirmed) delete S.decl.confirmed; syncUpRR(); remember(); draw(); })));
+      cut = out.length;
       if (lic === true) {
         out.push(h("div", {class: "cmurl"}, h("div", {class: "grid cmsupf one"}, fld(sup, "its_licence_page", "URL of the Licence Page published by " + supNm(sup), {input: "1", quiet: true, onchange: ev => { const v = pageNorm(ev.target.value); if (v) sup.its_licence_page = v; else delete sup.its_licence_page; remember(); if (v && sup.watch_page === true) readParties([sup]); else { syncUpRR(); draw(); } }})),
           h("label", {class: "cmsync"}, h("span", {}, SYNC_LAB), h("input", {type: "checkbox", class: "sw", role: "switch", "aria-label": SYNC_LAB, checked: sup.watch_page === true, disabled: lock(), onchange: ev => { if (ev.target.checked) sup.watch_page = true; else delete sup.watch_page; remember(); if (ev.target.checked && pageNorm(sup.its_licence_page)) readParties([sup]); else draw(); }}))),
           h("p", {class: "small muted cmsite"}, "Its site sees your internet address at each reading, as on any visit."));
         if (nm && pg) { const r = partyMx(sup), sync = sup.watch_page === true, hand = !sync || !!(r && r.failed) || !(r && r.read_at), f = r && r.found ? r : null;
           const line = sync && r && r.failed ? "The Licence Page could not be read; set by hand until it can be." : sync && r && r.read_at && !r.hand ? "Read from the Licence Page " + readWhen(r.read_at) + "." : sync && S._reading ? "Reading the Licence Page…" : "Set by hand.";
-          out.push(h("div", {class: "cmq cmmx"}, h("span", {class: "qt cmlich"}, "AIC-DC Licence for " + capNm(c) + " issued by " + supNm(sup), line ? h("span", {class: "qh"}, line) : null), mxFull(sup, hand)));
+          out.push(h("div", {class: "cmmx"}, h("h4", {class: "cmlich"}, "AIC-DC Licence for " + capNm(c) + " issued by " + supNm(sup)), h("p", {class: "qh"}, line), mxBig(sup, hand)));
           if (f) out.push(h("div", {class: "cmchg", role: "status"}, h("p", {class: "cmchgh"}, h("b", {}, "Its licence page has changed."), " Checked " + readWhen(f.found.read_at) + "."), h("div", {class: "cmchgm"}, h("div", {}, h("span", {class: "qh"}, "As read " + readWhen(f.read_at)), mxMini(f.matrix)), h("div", {}, h("span", {class: "qh"}, "As it reads now"), mxMini(f.found.matrix))), h("div", {class: "row"}, h("button", {type: "button", class: "btn", disabled: lock(), onclick: () => mxAccept(sup)}, "Accept the new Matrix"), h("button", {type: "button", class: "lk", disabled: lock() || !!S._reading, onclick: () => readParties([sup])}, S._reading ? "Reading…" : "Read the page again")))); }
 } } }
+  const two = cut >= 0 && out.length > cut, qs = two ? out.slice(0, cut) : out, lic = two ? out.slice(cut) : [], kd = capKind(c), nmv = (c.name || "").trim();
+  const hfld = (k, lab, cls, o = {}) => h("input", {type: "text", class: "cmhf " + cls, value: c[k] || "", placeholder: o.ph || "", disabled: lock() || !!o.dis, title: o.title || null, "aria-label": lab, oninput: ev => { const v = ev.target.value; if (v.trim()) c[k] = v; else delete c[k]; if (S.decl.confirmed) delete S.decl.confirmed; remember(); drawRail(); if (k === "name") { const o = document.querySelector("#view .cmopen"); if (o) { const q = o.querySelector(".cmlicq .qt"), hd = o.querySelector(".cmlich"); if (q && sup) q.textContent = licQ(sup, c); if (hd && sup) hd.textContent = "AIC-DC Licence for " + capNm(c) + " issued by " + supNm(sup); } } }, onchange: () => { if (k !== "name") return; syncUpRR(); const nv = document.querySelector("#view .nav"); if (nv && S.at === "map") { const nn = navRow(); nv.replaceWith(nn); linkClauses(nn); } drawRail(); }});
   return h("div", {class: "cmed cmin", "aria-label": "AI Capability " + (seq.indexOf(i) + 1) + " of " + caps.length},
-    h("div", {class: "grid"}, fld(c, "name", "Name", {dis: isD, help: isD ? "The Deliverable's name, as the first step gives it." : null, onchange: () => { syncUpRR(); draw(); }}), fld(c, "part", "Its role in the Deployment")),
-    src, ...out, isD || lock() ? null : h("p", {class: "cmrm"}, h("button", {type: "button", class: "lk", onclick: ev => askTwice(ev, !!((c.name || "").trim() || (c.part || "").trim() || c.supplied !== undefined), "Remove this AI Capability?", () => capRemove(i))}, "Remove this AI Capability"))); }
+    h("div", {class: "cmohead"}, h("div", {class: "cmhd"}, h("span", {class: "k"}, mxFound(c) ? h("span", {class: "cmflag"}, "Matrix changed") : null, CAP_KIND[kd]), hfld("name", "Name", "nm", {ph: "New AI Capability", dis: isD, title: isD ? "The Deliverable's name, as the first step gives it." : null}), hfld("part", "Its role in the Deployment", "pt", {ph: "Its role in the Deployment"})), h("button", {type: "button", class: "lk cmclose", onclick: capClose}, "Close")),
+    h("div", {class: "cmpanes" + (two ? " two" : "")}, h("div", {class: "cmqs"}, src, ...qs), two ? h("div", {class: "cmlic"}, ...lic) : null),
+    isD || lock() ? null : h("p", {class: "cmrm"}, h("button", {type: "button", class: "lk", onclick: ev => askTwice(ev, !!((c.name || "").trim() || (c.part || "").trim() || c.supplied !== undefined), "Remove this AI Capability?", () => capRemove(i))}, "Remove this AI Capability"))); }
+const mxCode = m => { const ls = LETTERS.filter(l => MX_ORDER.some(k => ((m || {})[l] || {})[k])).join(""); return "AIC-DC" + (ls ? "-" + ls : ""); };
+function mxBig(sup, hand) { const r = partyMx(sup), m = (r && r.matrix) || mxNorm([]);
+  const set = (l, k) => { const P = S.partyMx = S.partyMx || {}, key = partyKey(sup), cur = P[key] || {}, mm = JSON.parse(JSON.stringify(cur.matrix || mxNorm([]))); mm[l][k] = !mm[l][k]; P[key] = {...cur, matrix: mm, hand: true}; delete P[key].read_at; syncUpRR(); remember(); draw(); };
+  return h("div", {class: "cmmxbox"}, h("div", {class: "nmx big"}, h("div", {class: "matrix" + (hand ? " hand" : ""), role: hand ? "group" : "img", "aria-label": hand ? "The Licence Matrix, set by hand" : "The Licence Matrix: " + mxCode(m)}, h("table", {}, LETTERS.map(l => h("tr", {"data-l": l}, h("td", {}, l), ...MX_ORDER.map(k => { const on = !!(m[l] || {})[k], lab = NAMES[l] + ": " + MX_SAY[k];
+    return h("td", {}, hand ? h("button", {type: "button", role: "checkbox", class: "mk m" + (on ? " on" : " o"), "aria-checked": String(on), "aria-label": lab, disabled: lock(), onclick: () => set(l, k)}, on ? "●︎" : "❍") : h("span", {class: "mk m" + (on ? " on" : " o"), role: "img", "aria-label": lab + (on ? "" : ", not held")}, on ? "●︎" : "❍")); })))), h("div", {class: "code"}, mxCode(m))))); }
 function mxFull(sup, hand) { const r = partyMx(sup), m = (r && r.matrix) || null;
   const set = (l, k) => { const P = S.partyMx = S.partyMx || {}, key = partyKey(sup), cur = P[key] || {}, mm = JSON.parse(JSON.stringify(cur.matrix || mxNorm([]))); mm[l][k] = !mm[l][k]; P[key] = {...cur, matrix: mm, hand: true}; delete P[key].read_at; syncUpRR(); remember(); draw(); };
   const head = h("tr", {class: "mh"}, h("td", {}), ...MX_HEADS.map(t => h("td", {}, t)));

@@ -20,7 +20,7 @@ async def main():
     E = pg.evaluate
     await pg.get_by_role("button", name="+ Add an AI Capability").click(); await pg.wait_for_timeout(300)
     await pg.get_by_role("radio", name="Upstream Supplier's: supplied by a party external to the Deployer").check(); await pg.wait_for_timeout(300)
-    qs = "[...document.querySelectorAll('#view .cmopen .cmed > .cmq .qt')].map(x=>x.childNodes[0].textContent.trim())"
+    qs = "[...document.querySelectorAll('#view .cmopen .cmqs > .cmq .qt')].map(x=>x.childNodes[0].textContent.trim())"
     t = await E(qs); chk("after Upstream Supplier's - Who supplies it? before the licence question", t, "Who supplies it?" in t and t.index("Who supplies it?") < t.index("Has the Supplier issued an AIC-DC licence for this AI Capability?"))
     chk("neither named - Has the Supplier issued an AIC-DC licence for this AI Capability?", t[-1], t[-1] == "Has the Supplier issued an AIC-DC licence for this AI Capability?")
     await pg.get_by_label("Name", exact=True).fill("Translator"); await pg.get_by_label("Name", exact=True).press("Tab"); await pg.wait_for_timeout(300)

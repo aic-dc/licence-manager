@@ -5,7 +5,7 @@ _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
 SHOT = sys.argv[1] if len(sys.argv) > 1 else None
 SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R329'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.buildOn=true; S.moneyRevenue=true; for (const l of ['R','S','G','A']) ensureP(l).core=true; ensureP('O').upstream=true; S.deployment.ai_capabilities=[{name:'Vision model', part:'Reads photos', supplied:true, supplier:{name:'Nimbus', its_licence_page:'https://nimbus.example/licence'}}]; S.deployment.supply_agreements=[{form:'General terms', dealing:'the API', refers_to_licence:true}]; remember(); gateMoved(); goId('ident');}"""
-FIELDS = """[...document.querySelectorAll('#view textarea, #view input')].filter(e=>e.offsetParent!==null && !['checkbox','radio','file','hidden','button'].includes(e.type)).map(e=>{const cs=getComputedStyle(e); return {tag:e.tagName, type:e.type||'', mode:e.getAttribute('inputmode')||'', list:!!e.getAttribute('list'), resize:cs.resize, h:Math.round(e.getBoundingClientRect().height), many:e.dataset.lines==='1', pvin:e.classList.contains('pvin'), uri:!!e.dataset.uri||e.dataset.input==='1', lab:(e.getAttribute('aria-label')||e.placeholder||(e.closest('.f')&&e.closest('.f').querySelector('label')||{}).textContent||'').slice(0,40)}})"""
+FIELDS = """[...document.querySelectorAll('#view textarea, #view input')].filter(e=>e.offsetParent!==null && !['checkbox','radio','file','hidden','button'].includes(e.type)).map(e=>{const cs=getComputedStyle(e); return {tag:e.tagName, type:e.type||'', mode:e.getAttribute('inputmode')||'', list:!!e.getAttribute('list'), resize:cs.resize, h:Math.round(e.getBoundingClientRect().height), many:e.dataset.lines==='1', pvin:e.classList.contains('pvin'), uri:!!e.dataset.uri||e.dataset.input==='1', hf:e.classList.contains('cmhf'), lab:(e.getAttribute('aria-label')||e.placeholder||(e.closest('.f')&&e.closest('.f').querySelector('label')||{}).textContent||'').slice(0,40)}})"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1440, "height": 1400}, reduced_motion="reduce"); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
@@ -30,6 +30,7 @@ async def main():
         one_line_kind = f["type"] in ("date", "number", "email", "url") or f["mode"] or f["list"] or f["uri"]
         if f["tag"] == "TEXTAREA":
           areas += 1
+          if f["hf"]: continue
           if f["resize"] != "vertical" or (not f["pvin"] and abs(f["h"] - 44) > 1) or one_line_kind: bad.append((i, "area", f))
         else:
           kept += 1
