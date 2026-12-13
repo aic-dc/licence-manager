@@ -1308,3 +1308,6 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd .cmsup.cmnone{border:1.5px dashed #9AA7B4;background:none;box-shadow:none}.cmd .cmsup.cmnone:hover{border-color:#6B7280}.cmd .cmsup.cmnone .nm.un{font-style:italic;font-weight:400;color:#9AA7B4}
 .cmlinks path.ln.nn{stroke:#9AA7B4;stroke-dasharray:4 4;opacity:1}.cmlinks path.hd.nn{fill:#9AA7B4}
 @container (max-width: 951px){.cmd.cm2>.cmmid.cmtrunk:not(.cmopen){margin-left:26px}}
+.cmd .cmsup .cmnearm{display:block;margin-top:4px;font-family:var(--sans);font-size:11.5px;line-height:1.35;font-weight:400;letter-spacing:0;text-transform:none;color:#B42318}.cmd .cmsup .cmnearm .lk{font-size:inherit;color:inherit;text-decoration:underline}
+.cmd div.cmsup.cmnear2{cursor:pointer;text-align:left}.cmd div.cmsup.cmnear2:focus-visible{outline:2px solid #185fa5;outline-offset:2px}
+.cmd .cmnewbox .cmnear{margin:.45rem 0 0;font-family:var(--sans);font-size:12.5px;line-height:1.45;color:#6B7280}.cmd .cmnewbox .cmnear b{color:#181816;font-weight:600}.cmd .cmnewbox .cmnear .lk{font-size:inherit}.cmd .cmnewbox .cmnear[hidden]{display:none}
