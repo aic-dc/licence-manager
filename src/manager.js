@@ -867,6 +867,7 @@ function supCloseMotion(snap, after) { if (!snap || !snap.supOpen || reduceMotio
   cmGrow(cl, O, T, false, () => { cl.remove(); tg.style.visibility = ""; cmArrows(); if (after) after(); }); return true; }
 function capAdd() { cmNewDone(); S.capsAsked = true; const snap = cmSnap(); capsOf().push({name: "", part: ""}); capSel = capsOf().length - 1; supSel = null; if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); cmOpenMotion(capSel, snap, "#view .cmaddrow .cmadd"); setTimeout(() => { const i = document.querySelector("#view .cmopen .cmohead .cmhf.nm"); if (i) { i.focus(); i.scrollIntoView({block: "nearest"}); } }, 40); }
 function capSource(i, x) { const c = capsOf()[i], key = capKey(c, i); if (x === true) { const st = ((S.stash || {}).sup || {})[key]; c.supplied = true; c.supplier = c.supplier || st || {name: ""}; if (st) delete S.stash.sup[key]; } else { if (c.supplier && (c.supplier.name || "").trim()) ((S.stash = S.stash || {}).sup = S.stash.sup || {})[key] = c.supplier; delete c.supplier; cmNew = null; if (x === false) c.supplied = false; else delete c.supplied; } if (S.decl.confirmed) delete S.decl.confirmed; syncUpRR(); remember(); draw(); }
+function capWho(i) { if (capSel !== i) capPick(i); setTimeout(() => { const s = document.querySelector("#view .cmopen select.cmwho"); if (s) s.focus({preventScroll: true}); }, 40); }
 function capRemove(i) { capsOf().splice(i, 1); capSel = null; cmNew = null; syncUpRR(); if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); }
 const SH_COLS = ["AI Capability", "Its role in the Deployment", "Where does it come from?", "Who supplies it?", "Is the Supplier a Related Party?", "Has the Supplier issued an AIC-DC licence for it?", "URL of the Licence Page"], SH_KEYS = ["name", "part", "src", "who", "rp", "lic", "url"], SH_F = "\u0000f";
 const XLSX_T = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -993,6 +994,10 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
     else { const ys = ends.map(e => e[2]).concat(y0), top = Math.min(...ys), bot = Math.max(...ys); dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " M" + f(xm) + " " + f(top) + " V" + f(bot) + ends.map(e => " M" + f(xm) + " " + f(e[2]) + " H" + f(e[1] - b2)).join(""); }
     line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", dm(x0 - a, y0)], ...ends.map(e => [e[0], dm(e[1], e[2])])] : null); };
   d.querySelectorAll(".cmsup[data-sup]").forEach(s => { const up = s.classList.contains("cmsupopen"), p0 = p; if (up) p = ""; one(s); if (up) { pTop += p; p = p0; } });
+  d.querySelectorAll(".cmsup.cmnone").forEach(s => { const c = d.querySelector('.cmcap[data-cap="' + s.dataset.none + '"]:not(.cmopencard)'); if (!live(s) || !live(c)) return; const r = s.getBoundingClientRect(), q = c.getBoundingClientRect(), t = s.dataset.none; let dd, hd;
+    if (narrow) { const x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); dd = "M" + f(x) + " " + f(y0) + " V" + f(y1 - 6); hd = dn(x, y1); }
+    else { const x0 = X(r) + r.width, y0 = Y(r) + r.height / 2, x1 = X(q), y1 = Y(q) + q.height / 2, xm = Math.round(x0 + (x1 - x0) * .45); dd = Math.abs(y1 - y0) < 1 ? "M" + f(x0) + " " + f(y0) + " H" + f(x1 - 6) : "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " V" + f(y1) + " H" + f(x1 - 6); hd = rt(x1, y1); }
+    p += '<path class="ln nn" data-none="' + t + '" data-to="' + t + '" d="' + dd + '"/><path class="hd nn" data-none="' + t + '" data-to="' + t + '" d="' + hd + '"/>'; });
   const dv = d.querySelector(".cmmid.isdeliv:not(.cmopen)"), ar = dv && dv.querySelector(".cmdlv .cmarr"), cd = dv && dv.querySelector(".cmcap");
   if (ar && cd && live(cd) && ar.isConnected && (ar.getBoundingClientRect().width > 0 || ar.getBoundingClientRect().height > 0)) { const a = ar.getBoundingClientRect(), c = cd.getBoundingClientRect();
     if (narrow) { const x = X(a), y0 = Y(c) + c.height, y1 = Y(a) + a.height; line("M" + f(x) + " " + f(y0) + " V" + f(y1 - 6), ["out"], "", [["out", dn(x, y1)]]); }
@@ -1032,14 +1037,15 @@ function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap
     const span = at === 0 ? (r0 + 1) + " / " + r1 : at === is.length - 1 ? r0 + " / " + (r1 - 1) : r0 + " / " + r1;
     if (supSel === k) return supOpenBox(k, is, span);
     return h("button", {type: "button", class: "cmsup" + (supSel === k ? " sel" : ""), "data-sup": k, "data-rp": s0.related_party === true ? "1" : null, "aria-pressed": String(supSel === k), style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + (s0.related_party === true ? ", a Related Party" : "") + ", supplying " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")), onclick: () => supPick(k)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (s0.related_party === true ? " · Related Party" : "")), h("span", {class: "nm", dir: "auto", title: longT(nm)}, nm))); };
+  const none = (i, row) => capSel === i ? null : h("button", {type: "button", class: "cmsup cmnone", "data-none": i, style: "grid-row:" + row + ";grid-column:1", "aria-label": "Upstream Supplier not yet named, for " + ((caps[i].name || "").trim() || "an AI Capability not yet named") + ": choose who supplies it", onclick: () => capWho(i)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier"), h("span", {class: "nm un"}, "Not yet named")));
   const groups = [...supGroups().entries()], keyOf = i => caps[i].supplied === true ? supKey(caps[i].supplier) : "";
   let rowL = 2, rowR = 2;
   if (dv) { const c0 = caps[0], k0 = keyOf(0);
     if (c0.supplied === true && k0) { const gi = groups.findIndex(([k]) => k === k0), [, is] = groups.splice(gi, 1)[0], rest = is.filter(x => x !== 0), cs = [card(0, 2, DL_S)]; rowL = 3; rest.forEach(i => cs.push(card(i, rowL++, L))); kids.push(box(k0, [0, ...rest], 2, rowL), ...cs); }
-    else { kids.push(card(0, 2, c0.supplied === false ? DL_N : DL_S)); rowL = 3; }
+    else { kids.push(c0.supplied === true ? none(0, 2) : null, card(0, 2, c0.supplied === false ? DL_N : DL_S)); rowL = 3; }
     rowR = 3; }
   groups.forEach(([k, is]) => { const r0 = rowL, cs = is.map(i => card(i, rowL++, L)); kids.push(box(k, is, r0, rowL), ...cs); });
-  caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied === true && !keyOf(i)) kids.push(card(i, rowL++, L)); });
+  caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied === true && !keyOf(i)) { kids.push(none(i, rowL), card(i, rowL, L)); rowL++; } });
   caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied === false) kids.push(card(i, rowR++, RC)); });
   let row = Math.max(rowL, rowR);
   caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied !== true && c.supplied !== false) kids.push(card(i, row++, BOTH)); });
