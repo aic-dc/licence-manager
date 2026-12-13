@@ -109,7 +109,7 @@ async def main():
     await pg.route("https://nimbus.example/**", counted)
     await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(900)
     t = await E("""[...document.querySelectorAll('#view .cmcap:not(.cmopencard)')].map(c=>{const x=c.querySelector('.cmtx'), cs=getComputedStyle(x), b=getComputedStyle(c,'::before'); return [cs.alignItems, cs.textAlign, parseFloat(b.right) <= 0 && b.left !== '0px', b.width]})""")
-    chk("340.1 - every card's text to the right, its edge on the right", t, t and all(x == ["flex-end", "right", True, "3px"] for x in t))
+    chk("every card's text on the left, its edge on the right (the domino piece)", t, t and all(x == ["flex-start", "left", True, "3px"] for x in t))
     t = await E("""(()=>{const n=document.querySelector('#view .cmcap .nmx'), m=n.querySelector('.matrix'), r=n.getBoundingClientRect(), nat=mxNat(), tr=getComputedStyle(m).transform; return [!!document.querySelector('.cmmini'), !!m.querySelector('table'), m.querySelectorAll('.m').length, m.querySelectorAll('.m.o').length > 0, Math.abs(r.width/r.height - nat.w/nat.h) < .01, Math.abs(r.width - nat.w*MX_SCALE) < .6, /matrix\\(0\\.42/.test(tr), getComputedStyle(n.closest('.cmspine')).borderRightWidth]})()""")
     chk("340.5 - the spine is the notation page's Matrix, scaled whole, its box the scaled size; no .cmmini", t, t == [False, True, 18, True, True, True, True, "0px"])
     await E("capPick(1)"); await pg.wait_for_timeout(300)

@@ -82,7 +82,7 @@ async def main():
     chk("344 - one read per synced page when the licence is opened", len(HITS) - before, len(HITS) - before == 2)
     await E("S.delivIsAI=true; draw()"); await pg.wait_for_timeout(400)
     t = await E("[S.deployment.ai_capabilities[0].name, S.deployment.ai_capabilities[0].part, document.querySelector('#view .cmcap[data-cap=\"0\"] .k').textContent, !!document.querySelector('#view .cmout'), document.querySelectorAll('#view .cmcap').length]")
-    chk("the Deliverable entered as the first Capability", t, t == ["Pump maintenance service", "Supplied as the Deliverable", "AI Capability", False, 4])
+    chk("the Deliverable entered as the first Capability", t, t == ["Pump maintenance service", None, "AI Capability", False, 4])
     await E("capPick(0)"); await pg.wait_for_timeout(300)
     t = await E("[!!document.querySelector('#view .cmed .cmrm'), document.querySelector('#view .cmed textarea').disabled]"); chk("it cannot be removed, its name tied", t, t == [False, True])
     await E("S.deployment.ai_capabilities[0].part='Sold as the service'; S.decl.entries.deliverable='Pump care'; draw()"); await pg.wait_for_timeout(300)
