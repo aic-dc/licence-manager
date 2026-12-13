@@ -73,7 +73,7 @@ async def main():
     await pg.close()
     pg = await page(420); E = pg.evaluate
     await pg.locator(body).screenshot(path=_os.path.join(SHOTS, "r337-closed-420.png"))
-    t = await E("""[...document.querySelectorAll('#view svg.cmlinks path.ln')].map(p=>[p.getAttribute('d').includes('H'), getComputedStyle(p).strokeWidth])"""); chk("narrow - the connectors downward, the same line", t, len(t) == 2 and all(x == [False, "1.4px"] for x in t))
+    t = await E("""[...document.querySelectorAll('#view svg.cmlinks path.ln')].map(p=>[p.getAttribute('d').includes('H') && !document.querySelector('#view .cmtrunk .cmcap[data-sup="'+CSS.escape(p.dataset.sup)+'"]'), getComputedStyle(p).strokeWidth])"""); chk("narrow - the connectors downward (a Supplier's trunk branching sideways to its cards), the same line", t, len(t) == 2 and all(x == [False, "1.4px"] for x in t))
     await E("capPick(1)"); await pg.wait_for_timeout(500)
     t = await E("(()=>{const o=document.querySelector('#view .cmopencard').getBoundingClientRect(), d=document.querySelector('#view .cmd').getBoundingClientRect(); return [!!document.querySelector('#view .cmveil'), o.width > d.width - 40]})()"); chk("narrow - it opens to the drawing's width, the veil over the rest", t, t == [True, True])
     await pg.locator(body).screenshot(path=_os.path.join(SHOTS, "r337-supplied-open-420.png"))

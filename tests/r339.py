@@ -57,7 +57,7 @@ async def main():
     await pg.close()
     pg = await page(420); E = pg.evaluate
     t = await E("""[...document.querySelectorAll('#view svg.cmlinks path.dm')].length + ':' + [...document.querySelectorAll('#view svg.cmlinks path.hd')].length""")
-    chk("narrow - the Related Parties' connectors with diamonds, the other with its head", t, t == "4:1")
+    chk("narrow - the Related Parties' connectors with diamonds, the other with its head (a trunk for the Supplier of two)", t, t == "5:1")
     print("errors:", errs); print("r339", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
 asyncio.run(main())
