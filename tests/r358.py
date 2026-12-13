@@ -21,7 +21,7 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false")
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(700); return pg
     pg = await page(1440); E = pg.evaluate
-    dia0 = await E("[...document.querySelectorAll('#view svg.cmlinks path.dm')].length")
+    dia0 = await E("[...document.querySelectorAll('#view svg.cmlinks path.rg')].length")
     await pg.locator('#view .cmd>.cmsup[data-sup="capgemini"]').click(); await pg.wait_for_timeout(400)
     CITE = """(sel=>{const q=document.querySelector(sel); if(!q) return null; const c=q.querySelector('.cl'), cs=c?getComputedStyle(c):null, ref=document.querySelector('#view .card .cl, #view h3 .cl, #view details.sec summary .cl'); return {text: c ? c.textContent.trim() : null, links: c ? [...c.querySelectorAll('a')].map(a=>a.textContent) : [], ias: /IAS 24/.test(q.innerText), font: cs ? [cs.fontFamily, cs.fontSize] : null}})"""
     t = await E(CITE + "('#view .cmsupopen .cmsoq')")
@@ -29,7 +29,7 @@ async def main():
     t = await E("document.querySelector('#view .cmsupopen .cmsohelp').textContent")
     chk("the help line", t, t == "Supplies Control Plane and Astral Plane.")
     await pg.keyboard.press("Escape"); await pg.wait_for_timeout(400)
-    t = await E("[...document.querySelectorAll('#view svg.cmlinks path.dm')].length"); chk("Capgemini's diamonds unchanged", [dia0, t], dia0 == t and t > 0)
+    t = await E("[...document.querySelectorAll('#view svg.cmlinks path.rg')].length"); chk("Capgemini's rings unchanged", [dia0, t], dia0 == t and t > 0)
     await E("capPick(5)"); await pg.wait_for_timeout(400)
     t = await E("[...document.querySelectorAll('#view .cmopen .qt')].map(q=>q.textContent)")
     chk("an open card with an existing Supplier - no Related Party question", t, t and not any("Related Party" in x for x in t))

@@ -1259,7 +1259,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 .cmd button:not(.cmopencard *){font:inherit;text-align:left;cursor:pointer;min-height:0}
 .cmcap{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box;min-height:74px;padding:11px 20px;border:1px solid #cfcfc9;border-radius:10px;background:#fff;color:#181816;box-shadow:none}
 .cmcap.sel{border:2px solid #185fa5;padding:10px 19px}
-.cmcap.k-native::before,.cmcap.k-related::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;background:#26262A}.cmcap.k-related::before{opacity:.45}.cmcap.sel::before{left:-2px}
+.cmcap.k-native::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:3px;background:#26262A}.cmcap.sel::before{left:-2px}
 .cmcap.deliv{width:calc(100% + 120px);z-index:1}
 .cmd .k{font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
 .cmd .nm{font-family:var(--serif);font-size:18px;line-height:1.25;color:#181816;margin-top:3px;overflow-wrap:anywhere}.cmd .nm.un{color:#9A9A94}
@@ -1325,8 +1325,8 @@ textarea.grow.one{white-space:pre-wrap}
 .cmlinks{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}.cmlinks path{fill:none;stroke:#4B5563;stroke-width:1.6}.cmlinks path.hd{fill:#4B5563;stroke:none}
 .cmcap,.cmsup{border:1px solid #CBD3DC;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .cmcap.sel,.cmsup.sel{border:2px solid #185fa5}
-.cmcap.k-native::before,.cmcap.k-related::before{background:#1F5FA8;width:3px;top:-1px;bottom:-1px;left:-1px;border-radius:8px 0 0 8px}.cmcap.sel::before{top:-2px;bottom:-2px;left:-2px}
-.cmcap.k-related::before{opacity:.45}
+.cmcap.k-native::before{background:#1F5FA8;width:3px;top:-1px;bottom:-1px;left:-1px;border-radius:8px 0 0 8px}.cmcap.sel::before{top:-2px;bottom:-2px;left:-2px}
+
 .cmd .k{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;color:#4B5563}
 .cmd .nm{font-family:var(--sans);font-size:16px;font-weight:600;line-height:1.3;color:#1F2937}.cmd .nm.un{color:#9AA3AE;font-weight:500}
 .cmd .pt{font-size:13px;color:#4B5563}
@@ -1361,7 +1361,7 @@ textarea.grow.one{white-space:pre-wrap}
 .cmcap.deliv{z-index:2}
 .cmed .cmopts>button.segclr{align-self:flex-start;margin:0 0 0 1.6rem}
 .pvclr{width:auto;min-width:0;min-height:0!important;height:auto;padding:0;margin:0 0 0 .6rem;border:0!important;border-radius:0;background:none!important;box-shadow:none;color:#6B7280;font:inherit;font-family:var(--sans);font-size:13px;line-height:1.2;text-decoration:underline;cursor:pointer;align-self:center}.pvclr:hover{color:#2a2a28}.pvclr.off{visibility:hidden}.arow>.pvclr{margin:0;justify-self:start;min-width:3.6rem;text-align:left}
-.cmcap::before,.cmcap.k-native::before,.cmcap.k-related::before,.cmcap.hasmx::before{content:"";display:block;position:absolute;left:auto;right:-1px;top:-1px;bottom:-1px;width:3px;background:#1F5FA8;border-radius:0 8px 8px 0;opacity:1}.cmcap.sel::before{right:-2px;top:-2px;bottom:-2px}
+.cmcap::before,.cmcap.k-native::before,.cmcap.hasmx::before{content:"";display:block;position:absolute;left:auto;right:-1px;top:-1px;bottom:-1px;width:3px;background:#1F5FA8;border-radius:0 8px 8px 0;opacity:1}.cmcap.sel::before{right:-2px;top:-2px;bottom:-2px}
 .cmcap .cmspine{flex:0 0 auto;width:auto;border:0;background:none;padding:10px 0 10px 12px;display:flex;align-items:center}
 .cmlinks{display:block}
 .cmlinks path.ln{fill:none;stroke:#6B7280;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:.88}
@@ -1389,7 +1389,7 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.cm2>.cmaddrow{padding-bottom:22px}
 .cmd.cm2 .cmcap{width:100%;box-sizing:border-box}
 @container (max-width: 951px){.cmd.cm2{display:flex;width:auto;align-items:stretch}.cmd.cm2:has(.isdeliv){margin-bottom:0}.cmd.cm2>.cmmid.isdeliv,.cmd.cm2>.cmmid.isdeliv:not(.cmopen){order:0;margin:0 0 70px}.cmd.cm2>.cmaddrow{order:0;padding-bottom:0}.cmd.cm2>.cmmid.isdeliv:not(.cmopen) .cmdlv{left:50%;width:auto}}
-.cmlinks path.dm{fill:#fff;stroke:#6B7280;stroke-width:1.4;stroke-linejoin:round}
+.cmlinks path.rg{fill:none;stroke:#4B5563;stroke-width:1.6}
 .cmd>svg.cmlinks{z-index:2}
 .nmx{display:inline-block;position:relative;vertical-align:top;flex:none;line-height:1.55;color:#181816;letter-spacing:normal;text-transform:none;font-weight:400;text-align:left}
 .nmx .matrix{position:absolute;left:0;top:0;transform:scale(var(--mxs,1));transform-origin:0 0;background:#fff;display:inline-block;border:1.5px solid #181816;border-radius:.3rem;padding:1rem 1.3rem .8rem;font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;box-sizing:content-box}
@@ -2817,7 +2817,7 @@ function syncDelivCap() { if (!S || !S.deployment || S.mode === "issued") return
   if (S.delivCap && caps[0] && !S.delivRoleSet) { const p0 = (caps[0].part || "").trim(); if (!p0 || p0 === OLD_DELIV_PART) caps[0].part = DELIV_LINE; S.delivRoleSet = true; ch = true; }
   if (S.delivCap && caps[0] && caps[0].name !== nm) { caps[0].name = nm; ch = true; } return ch; }
 let capSel = null, supSel = null, cmNew = null;
-const capKind = c => c.supplied === undefined ? "un" : !c.supplied ? "native" : (c.supplier || {}).related_party === true ? "related" : "other", CAP_KIND = {un: "AI Capability", native: "Native Capability", related: "Upstream Supplier's · Related Capability", other: "Upstream Supplier's"};
+const capKind = c => c.supplied === undefined ? "un" : !c.supplied ? "native" : "other", CAP_KIND = {un: "AI Capability", native: "Native Capability", other: "Upstream Supplier's"};
 const supKey = s => ((s || {}).name || "").trim().toLowerCase();
 const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const supGroups = () => { const g = new Map(); capsOf().forEach((c, i) => { const k = c.supplied === true ? supKey(c.supplier) : ""; if (!k) return; if (!g.has(k)) g.set(k, []); g.get(k).push(i); }); return g; };
@@ -3011,23 +3011,23 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   const o0 = svg.getBoundingClientRect(), narrow = getComputedStyle(d).display !== "grid", f = n => (Math.round(n * 2) / 2).toString(), X = r => r.left - o0.left, Y = r => r.top - o0.top;
   const rt = (x, y) => "M" + f(x - 7) + " " + f(y - 4.5) + " L" + f(x) + " " + f(y) + " L" + f(x - 7) + " " + f(y + 4.5) + " z", dn = (x, y) => "M" + f(x - 4.5) + " " + f(y - 7) + " L" + f(x) + " " + f(y) + " L" + f(x + 4.5) + " " + f(y - 7) + " z";
   let p = ""; const live = e => { if (!e || !e.isConnected || e.closest(".cmghost") || !d.contains(e)) return false; const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0; }, drawn = new Set();
-  const dm = (x, y) => "M" + f(x - 5) + " " + f(y) + " L" + f(x) + " " + f(y - 5) + " L" + f(x + 5) + " " + f(y) + " L" + f(x) + " " + f(y + 5) + " z";
-  const line = (dd, to, sup, heads, ends) => { p += '<path class="ln" data-sup="' + xmlEsc(sup || "") + '" data-to="' + to.join(" ") + '" d="' + dd + '"/>' + (ends ? ends.map(([t, d2]) => '<path class="dm" data-to="' + t + '" d="' + d2 + '"/>').join("") : heads.map(([t, hd]) => '<path class="hd" data-to="' + t + '" d="' + hd + '"/>').join("")); };
+  const rg = (x, y, v) => { const e = (cx, cy) => { const rx = v ? 4.5 : 5, ry = v ? 5 : 4.5; return "M" + f(cx - rx) + " " + f(cy) + " a" + rx + " " + ry + " 0 1 0 " + 2 * rx + " 0 a" + rx + " " + ry + " 0 1 0 " + -2 * rx + " 0"; }; return v ? e(x, y - 3) + " " + e(x, y + 3) : e(x - 3, y) + " " + e(x + 3, y); };
+  const line = (dd, to, sup, heads, ends) => { p += '<path class="ln" data-sup="' + xmlEsc(sup || "") + '" data-to="' + to.join(" ") + '" d="' + dd + '"/>' + heads.map(([t, hd]) => '<path class="hd" data-to="' + t + '" d="' + hd + '"/>').join("") + (ends ? ends.map(([t, d2]) => '<path class="rg" data-to="' + t + '" d="' + d2 + '"/>').join("") : ""); };
   let pTop = ""; const one = s => { if (!live(s) || drawn.has(s.dataset.sup)) return; const r = s.getBoundingClientRect(), cs = [...d.querySelectorAll(".cmcap[data-sup]")].filter(c => c.dataset.sup === s.dataset.sup && live(c)); if (!cs.length) return; drawn.add(s.dataset.sup);
-    const rp = s.dataset.rp === "1", a = rp ? 5 : 0, b2 = rp ? 5 : 6;
+    const rp = s.dataset.rp === "1", a = rp ? 8 : 0, b2 = 6;
     if (narrow && cs[0].closest(".cmtrunk")) { const x = X(r) + 12, yb = Y(r) + r.height, yt = Y(r), ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), dw = ends.filter(e => e[2] > yb), up = ends.filter(e => e[2] <= yb), y0 = dw.length ? yb : yt;
       let dd = "M" + f(x) + " " + f(y0 + (y0 === yb ? a : -a));
       if (dw.length) dd += " V" + f(Math.max(...dw.map(e => e[2])));
       if (up.length) dd += (dw.length ? " M" + f(x) + " " + f(yt - a) : "") + " V" + f(Math.min(...up.map(e => e[2])));
       dd += ends.map(e => " M" + f(x) + " " + f(e[2]) + " H" + f(e[1] - b2)).join("");
-      line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", dm(x, y0)], ...ends.map(e => [e[0], dm(e[1], e[2])])] : null); return; }
-    if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]], rp ? [["from", dm(x, y0)], [cs[0].dataset.cap, dm(x, y1)]] : null); return; }
+      line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", rg(x, y0, true)]] : null); return; }
+    if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]], rp ? [["from", rg(x, y0, true)]] : null); return; }
     const x0 = X(r) + r.width + a, y0 = Y(r) + r.height / 2, ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), x1 = Math.min(...ends.map(e => e[1])), xm = Math.round(x0 + (x1 - x0) * .45);
     let dd;
     if (ends.length === 1 && Math.abs(ends[0][2] - y0) < 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(ends[0][1] - b2);
     else if (ends.length === 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " V" + f(ends[0][2]) + " H" + f(ends[0][1] - b2);
     else { const ys = ends.map(e => e[2]).concat(y0), top = Math.min(...ys), bot = Math.max(...ys); dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " M" + f(xm) + " " + f(top) + " V" + f(bot) + ends.map(e => " M" + f(xm) + " " + f(e[2]) + " H" + f(e[1] - b2)).join(""); }
-    line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", dm(x0 - a, y0)], ...ends.map(e => [e[0], dm(e[1], e[2])])] : null); };
+    line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", rg(x0 - a, y0, false)]] : null); };
   d.querySelectorAll(".cmsup[data-sup]").forEach(s => { const up = s.classList.contains("cmsupopen"), p0 = p; if (up) p = ""; one(s); if (up) { pTop += p; p = p0; } });
   d.querySelectorAll(".cmsup.cmnone").forEach(s => { const c = d.querySelector('.cmcap[data-cap="' + s.dataset.none + '"]:not(.cmopencard)'); if (!live(s) || !live(c)) return; const r = s.getBoundingClientRect(), q = c.getBoundingClientRect(), t = s.dataset.none; let dd, hd;
     if (narrow) { const x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); dd = "M" + f(x) + " " + f(y0) + " V" + f(y1 - 6); hd = dn(x, y1); }
@@ -3044,8 +3044,8 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   top.setAttribute("width", box.width); top.setAttribute("height", box.height); p = pTop;
   if (!both) { top.innerHTML = p; return; }
   const r = ob.getBoundingClientRect(), q = oc.getBoundingClientRect(), rp = ob.dataset.rp === "1", to = oc.dataset.open;
-  if (narrow) { const x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + (rp ? 5 : 0)) + " V" + f(y1 - (rp ? 5 : 6)), [to], ob.dataset.sup || "", [[to, dn(x, y1)]], rp ? [["from", dm(x, y0)], [to, dm(x, y1)]] : null); }
-  else { const hd = oc.querySelector(".cmohead"), y = Y(r) + Math.min(r.height, hd ? hd.getBoundingClientRect().height : q.height) / 2, x0 = X(r) + r.width, x1 = X(q); line("M" + f(x0 + (rp ? 5 : 0)) + " " + f(y) + " H" + f(x1 - (rp ? 5 : 6)), [to], ob.dataset.sup || "", [[to, rt(x1, y)]], rp ? [["from", dm(x0, y)], [to, dm(x1, y)]] : null); }
+  if (narrow) { const x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + (rp ? 8 : 0)) + " V" + f(y1 - 6), [to], ob.dataset.sup || "", [[to, dn(x, y1)]], rp ? [["from", rg(x, y0, true)]] : null); }
+  else { const hd = oc.querySelector(".cmohead"), y = Y(r) + Math.min(r.height, hd ? hd.getBoundingClientRect().height : q.height) / 2, x0 = X(r) + r.width, x1 = X(q); line("M" + f(x0 + (rp ? 8 : 0)) + " " + f(y) + " H" + f(x1 - 6), [to], ob.dataset.sup || "", [[to, rt(x1, y)]], rp ? [["from", rg(x0, y, false)]] : null); }
   top.innerHTML = p; }
 let cmRO = null;
 const cmMoving = d => document.getAnimations().some(a => { const t = a.effect && a.effect.target; return t && d.contains(t) && a.playState === "running" && (a.effect.getTiming().iterations || 1) !== Infinity; });
@@ -3067,17 +3067,17 @@ function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap
         return h("p", {class: "cmnear"}, "Named almost like ", h("b", {dir: "auto"}, nm2), ", already on the map. ", h("button", {type: "button", class: "lk cmuse", disabled: lock(), onclick: () => use(k2)}, "Use " + nm2)); };
       const onTab = ev => { if (ev.key !== "Tab" || ev.shiftKey) return; const f = [...ev.currentTarget.querySelectorAll("input, textarea, button:not(:disabled)")].filter(e => e.offsetParent); if (ev.target !== f[f.length - 1]) return; const n = document.querySelector("#view .cmopen .cmlicq button"); if (n) { ev.preventDefault(); n.focus(); } };
       return h("div", {class: "cmsup cmbeside cmnewbox", "data-sup": supKey(sup) || null, "data-rp": sup.related_party === true ? "1" : null, style: st, role: "group", "aria-label": "A new Upstream Supplier", onkeydown: onTab},
-        h("span", {class: "k"}, "Upstream Supplier"), h("input", {type: "text", class: "cmnewname", "aria-label": "The Upstream Supplier's name", placeholder: "Its name", value: sup.name || "", disabled: lock(), oninput: typed, onchange: named}), hint(),
+        h("span", {class: "k"}, "Upstream Supplier" + (sup.related_party === true ? " · Related" : "")), h("input", {type: "text", class: "cmnewname", "aria-label": "The Upstream Supplier's name", placeholder: "Its name", value: sup.name || "", disabled: lock(), oninput: typed, onchange: named}), hint(),
         h("div", {class: "cmnq"}, h("span", {class: "qt"}, say(), h("span", {class: "cl cmrpcl"}, RP_CL)), ynSeg(sup.related_party, x => { named(); if (x === undefined) delete sup.related_party; else sup.related_party = x; remember(); draw(); setTimeout(() => { const b = document.querySelector("#view .cmnewbox .seg button[aria-pressed=true]"); if (b) b.focus(); }, 40); }))); }
     if (!nm) return null; const k = supKey(sup);
     const nl = nearLine(k);
-    return h("div", {class: "cmsup cmbeside", "data-sup": k, "data-rp": sup.related_party === true ? "1" : null, style: st, role: nl ? "group" : "img", "aria-label": "Upstream Supplier " + nm + (sup.related_party === true ? ", a Related Party" : "")}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (sup.related_party === true ? " · Related Party" : "")), h("span", {class: "nm", dir: "auto", title: longT(nm)}, nm), nl)); };
+    return h("div", {class: "cmsup cmbeside", "data-sup": k, "data-rp": sup.related_party === true ? "1" : null, style: st, role: nl ? "group" : "img", "aria-label": "Upstream Supplier " + nm + (sup.related_party === true ? ", a Related Party" : "")}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (sup.related_party === true ? " · Related" : "")), h("span", {class: "nm", dir: "auto", title: longT(nm)}, nm), nl)); };
   const box = (k, is, r0, r1) => { const s0 = caps[is[0]].supplier, nm = (s0.name || "").trim(), at = is.indexOf(capSel);
     if (at >= 0) return null;
     const span = at === 0 ? (r0 + 1) + " / " + r1 : at === is.length - 1 ? r0 + " / " + (r1 - 1) : r0 + " / " + r1;
     if (supSel === k) return supOpenBox(k, is, span);
     const nl = nearLine(k);
-    return h(nl ? "div" : "button", {type: nl ? null : "button", role: nl ? "button" : null, tabindex: nl ? "0" : null, onkeydown: nl ? ev => { if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); supPick(k); } } : null, class: "cmsup" + (nl ? " cmnear2" : "") + (supSel === k ? " sel" : ""), "data-sup": k, "data-rp": s0.related_party === true ? "1" : null, "aria-pressed": String(supSel === k), style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + (s0.related_party === true ? ", a Related Party" : "") + ", supplying " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")), onclick: () => supPick(k)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (s0.related_party === true ? " · Related Party" : "")), h("span", {class: "nm", dir: "auto", title: longT(nm)}, nm), nl)); };
+    return h(nl ? "div" : "button", {type: nl ? null : "button", role: nl ? "button" : null, tabindex: nl ? "0" : null, onkeydown: nl ? ev => { if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); supPick(k); } } : null, class: "cmsup" + (nl ? " cmnear2" : "") + (supSel === k ? " sel" : ""), "data-sup": k, "data-rp": s0.related_party === true ? "1" : null, "aria-pressed": String(supSel === k), style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + (s0.related_party === true ? ", a Related Party" : "") + ", supplying " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")), onclick: () => supPick(k)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (s0.related_party === true ? " · Related" : "")), h("span", {class: "nm", dir: "auto", title: longT(nm)}, nm), nl)); };
   const none = (i, row) => capSel === i ? null : h("button", {type: "button", class: "cmsup cmnone", "data-none": i, style: "grid-row:" + row + ";grid-column:1", "aria-label": "Upstream Supplier not yet named, for " + ((caps[i].name || "").trim() || "an AI Capability not yet named") + ": choose who supplies it", onclick: () => capWho(i)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier"), h("span", {class: "nm un"}, "Not yet named")));
   const groups = [...supGroups().entries()], keyOf = i => caps[i].supplied === true ? supKey(caps[i].supplier) : "";
   let rowL = 2, rowR = 2;
@@ -3100,7 +3100,7 @@ function supOpenBox(k, is, span) { const caps = capsOf(), s0 = caps[is[0]].suppl
   const name = h("input", {type: "text", class: "cmhf nm", value: nm, disabled: lock(), "aria-label": "The Upstream Supplier's name", oninput: ev => { const v = ev.target.value.trim(), was = (caps[is[0]].supplier.name || "").trim(); if (!v || v === was) return; (S.deployment.requirements_received || []).forEach(x => { if (x.position === RR_UP && x.set_by === was) x.set_by = v; }); setAll(s => s.name = v); supSel = supKey({name: v}); syncUpRR(); remember(); },
     onchange: ev => { if (!ev.target.value.trim()) ev.target.value = (caps[is[0]].supplier.name || "").trim(); }});
   return h("div", {class: "cmsup cmsupopen", role: "group", "data-sup": k, "data-rp": rp ? "1" : null, style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + ", open"},
-    h("div", {class: "cmsohead"}, h("span", {class: "k"}, "Upstream Supplier" + (rp ? " · Related Party" : "")), h("button", {type: "button", class: "lk cmclose", onclick: supClose}, "Close")),
+    h("div", {class: "cmsohead"}, h("span", {class: "k"}, "Upstream Supplier" + (rp ? " · Related" : "")), h("button", {type: "button", class: "lk cmclose", onclick: supClose}, "Close")),
     name, h("p", {class: "cmsohelp"}, "Supplies " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")) + "."),
     h("div", {class: "cmq cmsoq"}, h("span", {class: "qt"}, "Is the Supplier a Related Party?", h("span", {class: "cl cmrpcl"}, RP_CL)), ynSeg(s0.related_party, x => { setAll(s => { if (x === undefined) delete s.related_party; else s.related_party = x; }); remember(); draw(); }))); }
 const SYNC_LAB = "Sync this AIC-DC licence", RP_CL = "UT.2.15, UT.2.23";

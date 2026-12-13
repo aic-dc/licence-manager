@@ -29,7 +29,7 @@ async def main():
     cap = lambda k: '#view .cmd>.cmsup[data-sup="%s"]' % k
     await pg.locator(cap("capgemini")).click(); await settle(pg)
     t = await E("(()=>{const b=document.querySelector('#view .cmd>.cmsupopen'), cs=getComputedStyle(b); return [b.dataset.sup, cs.gridColumnStart, cs.borderTopWidth+' '+cs.borderTopColor, !!document.querySelector('.cmsuped'), !!document.querySelector('#view .cmveil'), b.querySelector('.k').textContent, !!b.querySelector('.cmclose'), !!b.querySelector('.cmhf.nm'), b.querySelector('.cmsohelp').textContent]})()")
-    chk("Capgemini opens in place: in the Supplier column, the 2 px border, no editor below, the veil; kind, Close, the name in place, the Supplies line", t, t == ["capgemini", "1", "2px rgb(24, 95, 165)", False, True, "Upstream Supplier · Related Party", True, True, "Supplies Control Plane and Astral Plane."])
+    chk("Capgemini opens in place: in the Supplier column, the 2 px border, no editor below, the veil; kind, Close, the name in place, the Supplies line", t, t == ["capgemini", "1", "2px rgb(24, 95, 165)", False, True, "Upstream Supplier · Related", True, True, "Supplies Control Plane and Astral Plane."])
     t = await E(LIT)
     chk("its cards and connector above the veil; Anthropic's and OpenAI's under it", t, t["cards"] == {"cp": "lit", "ap": "lit", "sun": "veiled", "gpt": "veiled"} and t["top"] == ["capgemini"] and "capgemini" not in t["under"] and "anthropic" in t["under"] and "openai" in t["under"])
     nm = pg.locator("#view .cmsupopen .cmhf.nm")
@@ -42,7 +42,7 @@ async def main():
     chk("Escape closes it and focuses the box; the box on the map reads Capgemini SE", t, t == [False, False, "capgemini se", "Capgemini SE"])
     await pg.locator(cap("capgemini se")).click(); await settle(pg)
     await pg.locator("#view .cmsupopen .cmsoq").get_by_role("button", name="no").click(); await pg.wait_for_timeout(150)
-    t = await E("[document.querySelectorAll('#view svg.cmtop path.dm').length, document.querySelectorAll('#view svg.cmtop path.hd').length, !!document.querySelector('#view .cmsupopen')]"); chk("no to the Related Party question - both connectors turn from diamonds to heads at once, the box stays open", t, t == [0, 2, True])
+    t = await E("[document.querySelectorAll('#view svg.cmtop path.rg').length, document.querySelectorAll('#view svg.cmtop path.hd').length, !!document.querySelector('#view .cmsupopen')]"); chk("no to the Related Party question - both connectors turn from diamonds to heads at once, the box stays open", t, t == [0, 2, True])
     await E("capPick(5)"); await settle(pg)
     t = await E("[!!document.querySelector('#view .cmsupopen'), supSel, document.querySelector('#view .cmopencard .cmhf.nm').value]"); chk("opening Chat GPT while Capgemini is open closes Capgemini", t, t == [False, None, "Chat GPT"])
     await E("capClose()"); await settle(pg)

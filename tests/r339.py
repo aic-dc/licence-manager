@@ -13,8 +13,8 @@ SHOTS = _os.path.join(_T, "shots")
 DM = """(()=>{const d=document.querySelector('#view .cmd').getBoundingClientRect(), out={};
   document.querySelectorAll('#view .cmd>.cmsup').forEach(s=>{const r=s.getBoundingClientRect(), k=s.dataset.sup, ln=document.querySelector('#view svg.cmlinks path.ln[data-sup="'+k+'"]'), to=ln.dataset.to.split(' '), nx=ln.nextElementSibling, ends=[]; let e=nx; while(e && !e.classList.contains('ln')){ends.push(e); e=e.nextElementSibling;}
     const geo=p=>{const n=p.getAttribute('d').match(/-?[\\d.]+/g).map(Number); return {xs:[n[0],n[2],n[4],n[6]].filter(x=>x!==undefined), ys:[n[1],n[3],n[5],n[7]].filter(x=>x!==undefined)}};
-    const dms=ends.filter(e=>e.classList.contains('dm')), hds=ends.filter(e=>e.classList.contains('hd'));
-    const centre=p=>{const g=geo(p); return [ (Math.min(...g.xs)+Math.max(...g.xs))/2 + d.left, (Math.min(...g.ys)+Math.max(...g.ys))/2 + d.top, Math.max(...g.xs)-Math.min(...g.xs), Math.max(...g.ys)-Math.min(...g.ys)]};
+    const dms=ends.filter(e=>e.classList.contains('rg')), hds=ends.filter(e=>e.classList.contains('hd'));
+    const centre=p=>{const b=p.getBBox(), o=p.ownerSVGElement.getBoundingClientRect(); return [b.x+b.width/2+o.left, b.y+b.height/2+o.top, Math.round(b.width), Math.round(b.height)]};
     const from=dms.find(x=>x.dataset.to==='from'), cards=to.map(i=>document.querySelector('#view .cmcap[data-cap="'+i+'"]').getBoundingClientRect());
     const st=p=>{const c=getComputedStyle(p); return [c.fill, c.stroke, c.strokeWidth]};
     out[k]={rp:s.dataset.rp==='1', heads:hds.length, dms:dms.length,
@@ -36,28 +36,28 @@ async def main():
     pg = await page(1440); E = pg.evaluate
     await pg.locator("#view .cmsec .body").screenshot(path=_os.path.join(SHOTS, "r339-1440.png"))
     t = await E(DM); mg, lx, nb = t["morgenfeld digital"], t["lexa routing"], t["nimbus cloud"]
-    chk("a Related Party's connector - no arrowhead", [mg["heads"], lx["heads"]], mg["heads"] == 0 and lx["heads"] == 0)
-    chk("an open diamond at its start, centred on the box's right edge, 10 px across", mg["start"], mg["start"] == [True, True, 10, 10])
-    chk("and one at each card, centred on its left edge", mg["ends"], len(mg["ends"]) == 2 and all(e == [True, True, 10, 10] for e in mg["ends"]))
-    chk("one Supplier, one Capability - a diamond at each end", [lx["start"], lx["ends"]], lx["start"] == [True, True, 10, 10] and lx["ends"] == [[True, True, 10, 10]])
-    chk("white inside, outlined in the line's colour and width", [mg["style"], mg["line"]], mg["style"] == ["rgb(255, 255, 255)", "rgb(107, 114, 128)", "1.4px"] and mg["line"] == "1.4px")
+    chk("a Related Party's connector - an arrowhead at each card", [mg["heads"], lx["heads"]], mg["heads"] == 2 and lx["heads"] == 1)
+    chk("two linked rings at its start, centred on the box's right edge, 16 by 9 px", mg["start"], mg["start"] == [True, True, 16, 9])
+    chk("no sign at the cards", [mg["ends"], mg["dms"]], mg["ends"] == [None, None] and mg["dms"] == 1)
+    chk("one Supplier, one Capability - the rings at the Supplier, the arrowhead at the card", [lx["start"], lx["ends"], lx["heads"]], lx["start"] == [True, True, 16, 9] and lx["ends"] == [None] and lx["heads"] == 1)
+    chk("the rings unfilled, 1.6 px #4B5563", [mg["style"], mg["line"]], mg["style"] == ["none", "rgb(75, 85, 99)", "1.6px"] and mg["line"] == "1.4px")
     chk("another Supplier's connector keeps its arrowhead", [nb["heads"], nb["dms"]], nb["heads"] == 1 and nb["dms"] == 0)
     t = await E("[...document.querySelectorAll('#view .cmd>.cmsup')].map(s=>s.querySelector('.k').textContent).concat([...document.querySelectorAll('#view .cmcap[data-sup]')].map(c=>c.querySelector('.k').textContent))")
-    chk("the words as 330 has them", t, "Upstream Supplier · Related Party" in t and "Upstream Supplier's · Related Capability" in t)
+    chk("the words as 330 has them", t, "Upstream Supplier · Related" in t and "Related Capability" not in t)
     await E("supPick('morgenfeld digital')"); await pg.wait_for_timeout(400)
     await pg.locator("#view .cmsupopen .cmsoq").get_by_role("button", name="no", exact=True).click(); await pg.wait_for_timeout(300)
     await E("supClose()"); await pg.wait_for_timeout(400)
     t = await E(DM); mg = t["morgenfeld digital"]
-    chk("the answer changed to no - arrowheads at the next draw, no diamonds", [mg["heads"], mg["dms"], mg["rp"]], mg["heads"] == 2 and mg["dms"] == 0 and mg["rp"] is False)
+    chk("the answer changed to no - arrowheads at the next draw, no rings", [mg["heads"], mg["dms"], mg["rp"]], mg["heads"] == 2 and mg["dms"] == 0 and mg["rp"] is False)
     await E("supPick('morgenfeld digital')"); await pg.wait_for_timeout(400)
     await pg.locator("#view .cmsupopen .cmsoq").get_by_role("button", name="yes", exact=True).click(); await pg.wait_for_timeout(300)
     await E("supClose()"); await pg.wait_for_timeout(400)
     t = await E(DM); mg = t["morgenfeld digital"]
-    chk("and back to yes - the diamonds again", [mg["heads"], mg["dms"]], mg["heads"] == 0 and mg["dms"] == 3)
+    chk("and back to yes - the rings again, the arrowheads kept", [mg["heads"], mg["dms"]], mg["heads"] == 2 and mg["dms"] == 1)
     await pg.close()
     pg = await page(420); E = pg.evaluate
-    t = await E("""[...document.querySelectorAll('#view svg.cmlinks path.dm')].length + ':' + [...document.querySelectorAll('#view svg.cmlinks path.hd')].length""")
-    chk("narrow - the Related Parties' connectors with diamonds, the other with its head (a trunk for the Supplier of two)", t, t == "5:1")
+    t = await E("""[...document.querySelectorAll('#view svg.cmlinks path.rg')].length + ':' + [...document.querySelectorAll('#view svg.cmlinks path.hd')].length + ':' + document.querySelectorAll('#view svg.cmlinks path.dm').length""")
+    chk("narrow - the Related Parties' connectors with rings at their Suppliers, every card a head, no diamonds", t, t == "2:4:0")
     print("errors:", errs); print("r339", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
 asyncio.run(main())

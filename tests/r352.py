@@ -22,7 +22,7 @@ boxes.forEach(b=>{const k=b.dataset.sup, r=R(b), rp=b.dataset.rp==='1', mine=[..
   if(narrow) mine.sort((a,b)=>R(a).top-R(b).top); const tr=narrow&&mine.length&&!!mine[0].closest('.cmtrunk'), tu=tr&&!mine.some(c=>R(c).top+R(c).height/2>r.bottom);
   if(!mine.length){ if(ls.length) bad.push(k+': a line with no card'); return; }
   if(ls.length!==1){ bad.push(k+': '+ls.length+' lines'); return; }
-  const p0=pts(ls[0].getAttribute('d'))[0], ex=tr?r.left+12-S0.left:narrow?r.left+r.width/2-S0.left:r.right-S0.left+(rp?5:0), ey=tu?r.top-S0.top-(rp?5:0):narrow?r.bottom-S0.top+(rp?5:0):r.top+r.height/2-S0.top;
+  const p0=pts(ls[0].getAttribute('d'))[0], ex=tr?r.left+12-S0.left:narrow?r.left+r.width/2-S0.left:r.right-S0.left+(rp?8:0), ey=tu?r.top-S0.top-(rp?8:0):narrow?r.bottom-S0.top+(rp?8:0):r.top+r.height/2-S0.top;
   if(Math.abs(p0[0]-ex)>1||Math.abs(p0[1]-ey)>1) bad.push(k+': starts at '+p0+' not '+[Math.round(ex),Math.round(ey)]);
   const to=ls[0].dataset.to.split(' ');
   to.forEach(t=>{const c=d.querySelector('.cmcap[data-cap="'+t+'"]:not(.cmopencard):not(.cmghost)'); if(!c||c.dataset.sup!==k) bad.push(k+': ends at card '+t+' of '+(c?c.dataset.sup:'none'));});

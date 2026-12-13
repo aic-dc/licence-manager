@@ -54,7 +54,7 @@ async def main():
     await pg.get_by_label("The Upstream Supplier's name").fill("Morgenfeld Digital"); await pg.get_by_label("The Upstream Supplier's name").press("Tab"); await pg.wait_for_timeout(300)
     t = await E("[!!document.querySelector('#view .cmed input[data-input]'), document.querySelector('#view .cmed').innerText.includes('AIC-DC Licence for ')]"); chk("no to the licence - no page field, no Matrix", t, t == [False, False])
     await pg.locator("#view .cmnewbox").get_by_role("button", name="yes", exact=True).click(); await pg.wait_for_timeout(300)
-    t = await E(heads); chk("a Related Party's Capability", t[2], t[2] == "Upstream Supplier's · Related Capability")
+    t = await E(heads); chk("a Related Party's Capability - as any supplied one", t[2], t[2] == "Upstream Supplier's")
     await rec("a Related Party's, under no licence")
     await add("Route planner"); await pg.get_by_role("radio", name=UP).check(); await pg.wait_for_timeout(300); await answer(LIC, "yes")
     await pg.locator("#view .cmed select.cmwho").select_option("__new"); await pg.wait_for_timeout(200)
@@ -71,7 +71,7 @@ async def main():
     t = await E("S.deployment.ai_capabilities[3].supplier.related_party"); chk("and back from the other", t, t is False)
     await E("capClose()"); await pg.wait_for_timeout(500)
     t = await E("""(()=>{const d=document.querySelector('#view .cmd').getBoundingClientRect(); return [...document.querySelectorAll('#view svg.cmlinks path.hd')].map(h=>{const c=document.querySelector('#view .cmcap[data-cap="'+h.dataset.to+'"]').getBoundingClientRect(), x=+h.getAttribute('d').match(/L([\\d.]+)/)[1]; return Math.abs(d.left+x-c.left)})})()""")
-    chk("each arrow's head at its card's left edge (px off), the Related Party's with diamonds", t, len(t) == 2 and all(x < 1.5 for x in t))
+    chk("each arrow's head at its card's left edge (px off), the Related Party's too", t, len(t) == 3 and all(x < 1.5 for x in t))
     t = await E("[[...document.querySelectorAll('#view .cmcap')].map(c=>c.dataset.cap+':'+!!c.querySelector('.nmx')), document.querySelectorAll('#view .cmsup .nmx').length]")
     chk("the Matrix on the card whose own page was read, an empty one on the other licence answered yes, none elsewhere, none on a box", t, t == [["1:true", "3:true", "2:false", "0:false"], 0])
     await rec("two from one Supplier")
@@ -88,7 +88,7 @@ async def main():
     # an old licence
     pg = await page(1440, OLD); E = pg.evaluate; await E("S.capsAsked=false; draw()"); await pg.wait_for_timeout(400)
     t = await E("[%s, S.deployment.ai_capabilities.map(c=>[c.supplied, c.supplier ? c.supplier.has_own_licence : null])]" % heads)
-    chk("an old licence - headings and answers", t, t == [["Native Capability", "Upstream Supplier's", "Upstream Supplier's · Related Capability"], [[False, None], [True, True], [True, False]]])
+    chk("an old licence - headings and answers", t, t == [["Native Capability", "Upstream Supplier's", "Upstream Supplier's"], [[False, None], [True, True], [True, False]]])
     await rec("an old licence")
     await pg.close()
     # the Deliverable as a Capability

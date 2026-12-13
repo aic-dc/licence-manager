@@ -13,7 +13,7 @@ const pts=dd=>{const t=dd.match(/[MLHVZz]|-?\d+(\.\d+)?/g)||[], o=[]; let c='M',
 const o={}; d.querySelectorAll('.cmd>.cmsup[data-sup]').forEach(b=>{const k=b.dataset.sup, r=R(b), cs=[...d.querySelectorAll('.cmcap[data-sup="'+k+'"]:not(.cmopencard)')], ln=d.querySelector('svg.cmlinks:not(.cmtop) path.ln[data-sup="'+k+'"]'); if(!ln) { o[k]=null; return; } const P=pts(ln.getAttribute('d')), rp=b.dataset.rp==='1';
   o[k]={indent: cs.map(c=>Math.round(R(c.closest('.cmmid')).left-r.left)), start: [Math.round((P[0][0]-(r.left-S0.left))*2)/2, Math.round((P[0][1]-(r.bottom-S0.top))*2)/2],
     ends: cs.map(c=>{const q=R(c), es=[...d.querySelectorAll('svg.cmlinks:not(.cmtop) path[data-to="'+c.dataset.cap+'"]')].filter(e=>e.classList.contains('hd')||e.classList.contains('dm')); return es.map(e=>{const p=pts(e.getAttribute('d')), tip=e.classList.contains('dm')?[p[0][0]+5,p[0][1]]:p[1]; return [e.classList.contains('dm')?'diamond':'arrow', Math.abs(tip[0]-(q.left-S0.left))<=1&&Math.abs(tip[1]-(q.top+q.height/2-S0.top))<=1];});}),
-    from: [...d.querySelectorAll('svg.cmlinks:not(.cmtop) path.dm[data-to="from"]')].some(e=>{const p=pts(e.getAttribute('d')); return Math.abs(p[0][0]+5-P[0][0])<=1&&Math.abs(p[0][1]-(r.bottom-S0.top))<=1;}),
+    from: [...d.querySelectorAll('svg.cmlinks:not(.cmtop) path.rg[data-to="from"]')].some(e=>{const p=pts(e.getAttribute('d')); return Math.abs(p[0][0]+4.5-P[0][0])<=1&&Math.abs(p[0][1]+3-(r.bottom-S0.top))<=1;}),
     vertical: P.every(p=>Math.abs(p[0]-P[0][0])<0.6), centred: Math.abs(P[0][0]-(r.left+r.width/2-S0.left))<=1};});
 return o;})()"""
 async def main():
@@ -30,14 +30,14 @@ async def main():
       await pg.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1)))))")
     def good(t):
       a, c, o = t.get("anthropic"), t.get("capgemini"), t.get("openai")
-      return (a and c and o and a["indent"] == [26, 26] and c["indent"] == [26, 26] and a["start"] == [12, 0] and c["start"] == [12, 5]
-        and [e[0][0] for e in a["ends"]] == ["arrow", "arrow"] and all(len(e) == 1 and e[0][1] for e in a["ends"]) and [e[0][0] for e in c["ends"]] == ["diamond", "diamond"] and all(len(e) == 1 and e[0][1] for e in c["ends"]) and c["from"]
+      return (a and c and o and a["indent"] == [26, 26] and c["indent"] == [26, 26] and a["start"] == [12, 0] and c["start"] == [12, 8]
+        and [e[0][0] for e in a["ends"]] == ["arrow", "arrow"] and all(len(e) == 1 and e[0][1] for e in a["ends"]) and [e[0][0] for e in c["ends"]] == ["arrow", "arrow"] and all(len(e) == 1 and e[0][1] for e in c["ends"]) and c["from"]
         and o["indent"] == [0] and o["vertical"] and o["centred"])
     pg = await page(420); E = pg.evaluate
     t = await E(TRUNK)
     chk("420 - Anthropic's and Capgemini's cards indented 26 px", [t["anthropic"]["indent"], t["capgemini"]["indent"], t["openai"]["indent"]], t["anthropic"]["indent"] == [26, 26] and t["capgemini"]["indent"] == [26, 26] and t["openai"]["indent"] == [0])
-    chk("420 - the trunk starts at the Supplier box's bottom, 12 px in (a diamond's length lower for a Related Party)", [t["anthropic"]["start"], t["capgemini"]["start"], t["capgemini"]["from"]], t["anthropic"]["start"] == [12, 0] and t["capgemini"]["start"] == [12, 5] and t["capgemini"]["from"])
-    chk("420 - one branch to each card's left edge and middle: arrows for Anthropic, diamonds for Capgemini", [t["anthropic"]["ends"], t["capgemini"]["ends"]], good(t))
+    chk("420 - the trunk starts at the Supplier box's bottom, 12 px in (the rings' far end for a Related Party)", [t["anthropic"]["start"], t["capgemini"]["start"], t["capgemini"]["from"]], t["anthropic"]["start"] == [12, 0] and t["capgemini"]["start"] == [12, 8] and t["capgemini"]["from"])
+    chk("420 - one branch to each card's left edge and middle: arrows for Anthropic and for Capgemini", [t["anthropic"]["ends"], t["capgemini"]["ends"]], good(t))
     chk("420 - OpenAI keeps its short vertical arrow from the box's middle", t["openai"], t["openai"]["vertical"] and t["openai"]["centred"] and t["openai"]["ends"] == [[["arrow", False]]])
     t = await E("document.querySelectorAll('#view svg.cmlinks path.ln[data-to=\"out\"]').length"); chk("420 - the Deliverable's arrow unchanged", t, t == 1)
     bad = await E(CHECK); chk("420 - every connector ends at its box", bad, bad == [])
