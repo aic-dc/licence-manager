@@ -16,7 +16,7 @@ async def main():
     a=pg.locator(".allowline"); await a.locator("textarea[aria-label=Allowance]").fill("50 queries"); await a.locator("textarea[aria-label=Period]").fill("day"); await pg.keyboard.press("Tab"); await pg.wait_for_timeout(100)
     print("64:", await E("S.decl.entries.profiles.A.parameter_values['the per-person Allowance']"), await E("document.body.innerText.includes('ordinary personal use')"))
     print("65 missing:", await E("allMissing().filter(x=>/basis/.test(x[1])).length"))
-    print("66 with allowance:", await E("prepKeys('A').includes('volume_rules')"), await E("prepMissing('A')"))
+    print("66 with allowance:", await E("prepKeys('A').includes('volume_rules')"))
     print("67:", await E("allMissing().filter(x=>/free/.test(x[1])).map(x=>x[1])"))
     await E("S.mode='issued'; S.decl.signed.date='2027-03-01'; S.published='2027-03-02'; S.deployment.financial_year_closes={day:31,month:12}; S.events=[{id:'e1',kind:'a-envelope',date:'2027-04-01',p:'A',basis:'circumvention',act:'suspended'},{id:'e2',kind:'a-envelope',date:'2027-05-01',p:'A',basis:'ground',act:'ended'},{id:'e3',kind:'question',date:'2027-06-01',p:'A',aSusp:true,disposition:'upheld'}]")
     print("69 years:", await E("JSON.stringify(aYears())"))

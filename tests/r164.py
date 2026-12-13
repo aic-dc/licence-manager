@@ -12,7 +12,7 @@ async def main():
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R164'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Transit'; S.decl.entries.deployer.legal_name='City'; S.supplied=true; S.moneyRevenue=true; for (const l of LETTERS) { const q=ensureP(l); q.core=true; q.upstream=true; q.downstream=true; } draw();}""")
     await pg.wait_for_timeout(400)
     ids = await E("[...document.querySelectorAll('[data-step], .rail [data-id], nav [data-id]')].map(x=>x.dataset.step||x.dataset.id).filter(Boolean)")
-    ids = list(dict.fromkeys(ids + ["ident","agree","scope","choose","require","notes","law","declare"] + ["prep-"+l for l in "RSOGAV"] + ["scan","decl","publish"]))
+    ids = list(dict.fromkeys(ids + ["ident","agree","choose","require","declare"] + ["scan","decl","publish"]))
     found = {}
     for i in ids:
       try: await E(f"goId({i!r})")

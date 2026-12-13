@@ -24,7 +24,7 @@ async def main():
     KEEP = ["with its Deployment Matrix, as published at", "graphical form of the Deployment Matrix (UT.1.3)"]
     strip = "t => " + json.dumps(KEEP) + ".reduce((a, k) => a.split(k).join(''), t)"
     found = {}; seen = []
-    ids = await E("[...new Set([...document.querySelectorAll('#steps [data-step]')].map(b=>b.dataset.step).concat(['ident','deployer','caps','recip','rev','choose','params','map','agree','scope','notes','law','declare','scan','decl','publish']))]")
+    ids = await E("[...new Set([...document.querySelectorAll('#steps [data-step]')].map(b=>b.dataset.step).concat(['ident','deployer','caps','recip','rev','choose','params','map','agree','declare','scan','decl','publish']))]")
     for sid in ids:
       try: await E("goId(%s)" % json.dumps(sid)); await pg.wait_for_timeout(250)
       except Exception: continue

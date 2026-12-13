@@ -7,7 +7,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1300,"height":1000}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
-    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('PN',{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.decl.entries.deliverable='Bloom forecasts'; S.aiAtWork=true; S.supplied=true; S.moneyRevenue=true; const P=S.decl.entries.profiles; P.R={core:true}; P.G={core:true}; remember(); goId('notes');}""")
+    await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('PN',{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.decl.entries.deliverable='Bloom forecasts'; S.aiAtWork=true; S.supplied=true; S.moneyRevenue=true; const P=S.decl.entries.profiles; P.R={core:true}; P.G={core:true}; remember(); goId('agree');}""")
     await pg.wait_for_timeout(300)
     print("count line gone:", await pg.locator(".todo-top").count() == 0)
     print("states:", await pg.evaluate("[...document.querySelectorAll('details.sec .st')].map(x=>x.textContent)"))

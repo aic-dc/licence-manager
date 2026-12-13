@@ -7,12 +7,12 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900}, reduced_motion="reduce")
     errs=[]; pg.on("pageerror",lambda e:errs.append("PAGEERROR "+str(e)[:300]))
-    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.evaluate("NOT_IN_VERSION=()=>false"); await pg.wait_for_timeout(400)
+    await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Transit'; draw();}""")
     await pg.wait_for_timeout(700); ok = True
     E = pg.evaluate
     g = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", g); ok &= g == ["Deployment", "Licence", "Value Chain", "Deployment Scope", "Records", "Issue"]
-    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose map agree scope notes law declare scan decl publish"
+    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose map agree declare scan decl publish"
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     await E("goId('rev')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
@@ -30,12 +30,12 @@ async def main():
     t = await E("[...document.querySelectorAll('#view .mxt tr[data-l]')].map(r=>r.querySelectorAll('.mxd:not(.shut):not([data-k=core])').length)"); print("both named:", t); ok &= t == [2, 2, 2, 2, 2, 2]
     await E("['R','S','G'].forEach(l=>ensureP(l).core=true); ensureP('S').upstream=true; ensureP('G').downstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E("steps().map(x=>x.id).join(' ')"); print("steps with R, S and G held:", s)
-    ok &= s == "ident deployer caps recip rev choose params map agree layer-material layer-contribution layer-information layer-economic layer-delivery prep-R prep-S prep-G notes law declare scan decl publish"
+    ok &= s == "ident deployer caps recip rev choose params map agree declare scan decl publish"
     await E("goId('params')"); await pg.wait_for_timeout(300)
     t = await E("[[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), stepDone('params')]"); print("Parameters:", t); ok &= t == [["Reciprocity", "Sustainability", "Governance"], False]
     await E("const P=S.decl.entries.profiles; P.R.parameter_values={'the remittance rate':'5 per cent'}; PARAMS.modules.forEach(m=>{ if(['R','S'].includes(m.letter)) { P[m.letter].parameter_values={}; m.parameter_info.forEach(pi=>{ if(!pi.not_the_deployers_to_set) P[m.letter].parameter_values[pi.name]=pi.floor_text||'x'; }); } }); draw()")
-    t = await E("[stepDone('params'), allMissing().filter(x=>x[0]==='params').length, allMissing().filter(x=>x[0]==='prep-R'&&/rate/.test(x[1])).length]"); print("Parameters set - done, left, rate asked in the record:", t); ok &= t == [True, 0, 0]
-    names = await E("steps().filter(x=>x.id.startsWith('prep-')||x.id.startsWith('layer-')).map(shortT)"); print("names in the bar:", names); ok &= names == ["Material", "Contribution", "Information", "Economic", "Delivery", "Reciprocity record", "Sustainability record", "Governance record"]
+    t = await E("[stepDone('params'), allMissing().filter(x=>x[0]==='params').length]"); print("Parameters set - done, left:", t); ok &= t == [True, 0]
+    names = await E("[...document.querySelectorAll('#steps li.later .t')].map(x=>x.textContent)"); print("names in the bar:", names); ok &= names == ["Deployment Scope", "Reciprocity record", "Sustainability record", "Governance record", "Licence Notes", "Limits of law"]
     await E("S.deployment.ai_capabilities=[{name:'Bloom LM',version:'2',part:'answers',supplied:true,supplier:{name:'Bloom AI',has_own_licence:true,its_licence_page:'https://bloom.example/licence',watch_page:true}}]; goId('map')"); await pg.wait_for_timeout(300)
     await pg.route("https://bloom.example/**", lambda r: r.abort())
     await E("readParties([S.deployment.ai_capabilities[0].supplier])"); await pg.wait_for_timeout(800)
@@ -60,10 +60,8 @@ async def main():
     await pg.locator("#view .rrcard .rrl", has_text="An operator").get_by_role("button", name="Sustainability").click(); await pg.wait_for_timeout(300)
     r = await E("[JSON.stringify(S.deployment.requirements_received), allMissing().filter(x=>x[0]==='agree').map(x=>x[1])]"); print("received downstream:", r)
     ok &= r[0] == '[{"profile":"S","set_by":"Gardenly","position":"downstream operator"}]' and r[1] == ["Sustainability received from Gardenly: the date it runs from"]
-    await E("goId('prep-G')"); await pg.wait_for_timeout(300)
-    k = await E("document.querySelector('#view .kicker').textContent"); print("record title:", k); ok &= k == "The governance record"
-    await E("ensureP('O').core=true; tidyP('O')"); a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps'), stepSlug('prep-O')]"); print("addresses:", a)
-    ok &= a == ["ident", "choose", "agree", "prep-G", "layer-material", "ai-capabilities", "operations-pack"]
+    await E("ensureP('O').core=true; tidyP('O')"); a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps')]"); print("addresses:", a)
+    ok &= a == ["ident", "choose", "agree", None, None, "ai-capabilities"]
     print("errors:", errs); print("r257", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

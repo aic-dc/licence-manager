@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(300)
     t = await E("[document.querySelectorAll('#view .mxt tr[data-l]').length, document.querySelectorAll('#view .mxd').length, document.querySelectorAll('#view .mxd.shut').length, document.querySelector('#view .mxcv').textContent]")
     print("rows, marks, pale, code:", t); ok &= t == [6, 18, 14, 'AIC-DC']
-    t = await E("[document.querySelector('#view .dst').textContent, canGo('params'), canGo('law'), stepDone('choose')]"); print("no mark filled - status, Parameters open, a later step open, done:", t)
+    t = await E("[document.querySelector('#view .dst').textContent, canGo('params'), canGo('agree'), stepDone('choose')]"); print("no mark filled - status, Parameters open, a later step open, done:", t)
     ok &= t == ["At least one Commitment or Requirement is needed before you can go on.", False, False, False]
     await pg.get_by_label("Sustainability: a Commitment").click(); await pg.wait_for_timeout(200)
     t = await E("[document.querySelector('#view .dst').textContent, canGo('params'), stepDone('choose')]"); print("one mark filled:", t); ok &= t == ["", True, True]

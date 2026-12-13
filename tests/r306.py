@@ -10,7 +10,7 @@ async def main():
     await pg.evaluate("PRE_RELEASE=false"); E = pg.evaluate; ok = True
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R306'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=true; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.buildOn=true; S.moneyRevenue=true; remember(); gateMoved(); goId('choose');}""")
     await pg.wait_for_timeout(400)
-    bar = "[...document.querySelectorAll('#steps button[data-step]')].map(x=>x.dataset.step)"
+    bar = "[...document.querySelectorAll('#steps li:not(.later) button[data-step]')].map(x=>x.dataset.step)"
     t = await E("[steps().map(x=>x.id).join(' '), %s, steps().length]" % bar); print("no mark - steps, the bar:", t); ok &= "params" not in t[0].split() and t[1] == t[0].split()
     await pg.get_by_label("Governance: a Requirement of Upstream Suppliers").click(); await pg.wait_for_timeout(300)
     t = await E("[steps().map(x=>x.id).join(' '), %s, held().length, stepDone('choose'), canGo('map'), canGo('params')]" % bar); print("only a Requirement - steps, the bar, held, Profiles done, Component Map open, Parameters open:", t)

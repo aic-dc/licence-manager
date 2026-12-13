@@ -10,8 +10,8 @@ async def main():
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; HOME=true; draw();}""")
     await pg.wait_for_timeout(500); await pg.click(".cover .clist .newlic"); await pg.wait_for_timeout(1500)
-    await pg.evaluate("goId('scope')"); await pg.wait_for_timeout(900)
-    r = await pg.evaluate("""(()=>{const q=id=>document.querySelector('#steps button[data-step='+id+']'), t=q('scope').querySelector('.t'), n=q('scope').querySelector('.n'), tb=t.getBoundingClientRect(), nb=n.getBoundingClientRect();
+    await pg.wait_for_timeout(900)
+    r = await pg.evaluate("""(()=>{const q=id=>document.querySelector('#steps button[data-step='+id+']'), t=q('later-0-0').querySelector('.t'), n=q('later-0-0').querySelector('.n'), tb=t.getBoundingClientRect(), nb=n.getBoundingClientRect();
       const lh=parseFloat(getComputedStyle(t).lineHeight), shown=[...document.querySelectorAll('#steps .t')].filter(x=>x.getBoundingClientRect().width>2).length;
       const rad=id=>getComputedStyle(q(id).querySelector('.n')).borderRadius, gapIn=q('agree').getBoundingClientRect().left - q('map').getBoundingClientRect().right, gapOut=q('map').getBoundingClientRect().left - (q('params')||q('choose')).getBoundingClientRect().right;
       return [shown, Math.abs((tb.left+tb.width/2)-(nb.left+nb.width/2)) < 2, true, tb.width <= nb.width + 1, rad('map').startsWith('999px 0px 0px 999px'), rad('agree').startsWith('0px 999px 999px 0px'), gapOut > gapIn + 6]})()""")

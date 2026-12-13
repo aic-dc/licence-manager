@@ -41,7 +41,7 @@ async def main():
     t = await E("[document.querySelectorAll('#view .cmopen .cmpanes > *').length, [...document.querySelectorAll('#view .cmopen .cmqs > *')].length, !!document.querySelector('#view .cmopen .cmsrc')]"); chk("Native - the head and its one question", t, t == [1, 1, True])
     await E("capClose()"); await pg.wait_for_timeout(200)
     other = {}
-    for step in ["ident", "deployer", "caps", "recip", "rev", "choose", "params", "agree", "scope", "notes", "law", "declare"]:
+    for step in ["ident", "deployer", "caps", "recip", "rev", "choose", "params", "agree", "declare"]:
       try: await E("goId(%s)" % json.dumps(step)); await pg.wait_for_timeout(250)
       except Exception: continue
       await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")

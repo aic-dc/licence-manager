@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0. Copyright 2026 AI Commons DC Working Group. See LICENSE and NOTICE.
-"""Assembles the setup page: one file, working without a connection. Schemas, parameter names, floors, versions and layers are read
+"""Assembles the setup page: one file, working without a connection. Schemas, parameter names, floors and versions are read
 from the files the forms are built from; nothing is typed into the page. Usage: python3 build_tool.py <forms folder> <out.html>"""
 import json, sys, base64, os
 src, out = sys.argv[1], sys.argv[2]
@@ -27,7 +27,7 @@ def dver(x):
 docx = [[n, "t", dver(z.read(n).decode("utf-8"))] if n == "word/document.xml" else [n, "b", base64.b64encode(z.read(n)).decode()] for n in z.namelist() if not n.endswith("/")]
 SCH["declaration"]["description"] = re.sub(r"Universal Terms v[0-9.]*[0-9]", "Universal Terms " + REL["universal_terms"], SCH["declaration"]["description"])
 RIPPLES = open("ripples.svg", encoding="utf-8").read()
-data = {"SCHEMAS": SCH, "PARAMS": J("parameters.json"), "REL": REL, "LAYERS": {k: v for k, v in J("layers.json").items() if k != "note"}, "PAGE_FONTS": marks, "DOCX": docx, "MARK": MARK, "WORDMARK": WORDMARK, "RIPPLES": RIPPLES}
+data = {"SCHEMAS": SCH, "PARAMS": J("parameters.json"), "REL": REL, "PAGE_FONTS": marks, "DOCX": docx, "MARK": MARK, "WORDMARK": WORDMARK, "RIPPLES": RIPPLES}
 jpg = lambda f: "data:image/jpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
 data["CLAUSES"] = json.load(open("clause-text.json", encoding="utf-8"))
 data["COVER_IMG"] = jpg("rythme-n1-cover.jpg"); data["STRIP_IMG"] = jpg("rythme-n1-strip.jpg"); data["MINI_IMG"] = jpg("rythme-n1-mini.jpg")

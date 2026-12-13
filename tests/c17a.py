@@ -17,8 +17,6 @@ async def main():
     print("disabled core:", await pg.evaluate("[...document.querySelectorAll('.pick')].map(r=>r.querySelector('.pl').textContent+':'+(!r.querySelector('input.sw')||r.querySelector('input.sw').disabled))"))
     print(await pg.evaluate("[...document.querySelectorAll('.brings')].map(x=>x.textContent.slice(0,60))"))
     await pg.screenshot(path="/tmp/c17a.png", full_page=True)
-    await pg.evaluate("ensureP('O').core=true; remember(); goId('prep-O')"); await pg.wait_for_timeout(300)
-    print("O first-supply card:", await pg.locator(".readcard", has_text="Due at the first supply").count(), "| O cards:", await pg.evaluate("[...document.querySelectorAll('details.sec .ti')].map(x=>x.textContent).join('; ')"))
     await pg.evaluate("S.supplied=true; S.deployment.supply_agreements=[{form:'terms',dealing:'x',refers_to_licence:true}]; goId('choose')"); await pg.wait_for_timeout(300)
     print("supplied, disabled core:", await pg.evaluate("[...document.querySelectorAll('.pick')].map(r=>!r.querySelector('input.sw')||r.querySelector('input.sw').disabled).join(',')"))
     print(errs); await b.close()

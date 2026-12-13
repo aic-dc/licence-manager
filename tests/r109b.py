@@ -6,7 +6,7 @@ PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1440,"height":1000}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))
-    await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.evaluate("NOT_IN_VERSION=()=>false"); await pg.wait_for_timeout(300)
+    await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300)
     await pg.evaluate("PRE_RELEASE=false")
     E=pg.evaluate
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R109b'+Math.random(),{create:true}); await store.useDir(d); store.me=''; store.safety=null; HOME=true; draw();}""")
@@ -35,12 +35,7 @@ async def main():
     print("134 aside:", await E("[...document.querySelectorAll('.asidenow p')].map(p=>p.textContent)"))
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(300)
     print("134 back:", await E("[held().join(''), (S.setAside||[]).join('')]"))
-    await E("S.at='law'; draw()"); await pg.wait_for_timeout(200)
-    await pg.locator(".alaw").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(200)
-    print("137:", await E("[JSON.stringify(S.deployment.law_limits), document.querySelector('.alaw p').textContent.slice(0,60)]"))
     print("142 deck:", await E("goId('map'); document.querySelectorAll('.secline').length"))
-    await E("goId('prep-R')"); await pg.wait_for_timeout(300)
-    print("141:", await E("[...document.querySelectorAll('.prepfour li')].length"), "139 cur:", await E("!!document.getElementById('currency-in')"), await E("todoItems().filter(x=>/Currency/.test(x[1])).map(x=>x[0])"))
     print("135 reviewer kinds:", await E("Object.keys(SCHEMAS.R.properties.reviewer.properties).slice(0,2)"))
     print("140:", await E("goId('declare'); document.querySelector('.secline').textContent"))
     await pg.fill("#pub-domain", "bloom.example"); await pg.wait_for_timeout(100); print("139 page:", await E("document.getElementById('pub-page').value"))
@@ -51,11 +46,8 @@ async def main():
     i=html.find("declaration-signed.pdf"); print("133 ctx:", html[max(0,i-300):i+60].replace("\n"," ")) if i>=0 else None
     print("133 draft:", "Draft - not issued" in html, "Applied from" in html, "declaration-signed.pdf" in html, "once obtained" in html)
     print("136 help (10 December 2026: Help writes to the Working Group):", await E("document.querySelector('.appcorner a.mailhelp').textContent"))
-    await E("ensureP('S').core=true; goId('prep-S')"); await pg.wait_for_timeout(400)
-    print("136 q:", await E("[...document.querySelectorAll('.f.yn label')].map(l=>l.textContent).filter(t=>/particular place/.test(t)).length"), "terms:", await E("document.querySelectorAll('.term').length"), await E("(()=>{const t=document.body.innerText.match(/Burdened Environment|Selected Area|Open Envelope/g); return t&&t.length})()"))
-    for st in ["prep-A","prep-V","prep-O"]:
-      await E(f"ensureP('O').core=true; goId('{st}')"); await pg.wait_for_timeout(400)
-      print("136", st, await E("[document.querySelectorAll('.term').length, [...document.querySelectorAll('.term')].slice(0,2).map(t=>t.textContent+' in '+t.parentElement.tagName)]"))
+    await E("ensureP('S').core=true; ensureP('A').core=true; ensureP('V').core=true; goId('params'); document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(400)
+    print("136 params", await E("[document.querySelectorAll('.term').length, [...document.querySelectorAll('.term')].slice(0,2).map(t=>t.textContent+' in '+t.parentElement.tagName)]"))
     t=pg.locator(".term").first
     if await t.count():
       await t.click(); await pg.wait_for_timeout(100); print("136 def:", await E("(document.querySelector('.termdef')||{}).textContent"))

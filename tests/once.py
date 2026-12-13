@@ -13,11 +13,5 @@ async def main():
       S=upgrade(S); remember();
       const rec=record(); return [JSON.stringify(S.deployment.law_limits), JSON.stringify(S.deployment.withheld), JSON.stringify(S.deployment.requirements_received), Object.keys(rec.profiles.R||{}).join(','), Object.keys(rec.profiles.O||{}).join(','), 'ways_in' in SCHEMAS.R.properties, 'other_means' in SCHEMAS.deployment.properties];}""")
     for x in r: print(x)
-    await pg.evaluate("goId('law')"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.screenshot(path="/tmp/law.png", full_page=True)
-    print(await pg.evaluate("[...document.querySelectorAll('details.sec .ti')].map(x=>x.textContent)"))
-    await pg.evaluate("goId('notes')"); await pg.wait_for_timeout(300)
-    print(await pg.evaluate("[[...document.querySelectorAll('details.sec .ti')].map(x=>x.textContent), [...document.querySelectorAll('.warncard h3')].map(x=>x.textContent)]"))
-    await pg.evaluate("goId('prep-O')"); await pg.wait_for_timeout(300)
-    print(await pg.evaluate("[...document.querySelectorAll('details.sec .ti')].map(x=>x.textContent)"))
     print(errs); await b.close()
 asyncio.run(main())

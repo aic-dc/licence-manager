@@ -42,7 +42,7 @@ async def main():
     t = await E("[[...document.querySelectorAll('#view .cmed .mxt tr.mh td')].map(x=>x.textContent).slice(1), [...document.querySelectorAll('#view .cmed .nmx.big tr[data-l]')].map(r=>r.dataset.l+[...r.querySelectorAll('.mk')].map(x=>x.textContent).join('')), document.querySelectorAll('#view .cmed .nmx.big button.mk').length]")
     chk("346 - the editor's Matrix, read only, the Standard's own form without heads", t, t[0] == [] and t[1] == ["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"] and t[2] == 0)
     t = await E("[...document.querySelectorAll('#view .cmed label, #view .cmed .qt')].map(x=>x.textContent).join('|')"); chk("no version field", t, "ersion" not in t)
-    t = await E("[Object.keys(SCHEMAS.deployment.properties.ai_capabilities.items.properties).includes('version'), (SCHEMAS.deployment.properties.ai_capabilities.items.required||[]).includes('version'), S.deployment.ai_capabilities[0].version, allMissing0().some(x=>/version/i.test(x[1]||''))]")
+    t = await E("[Object.keys(SCHEMAS.deployment.properties.ai_capabilities.items.properties).includes('version'), (SCHEMAS.deployment.properties.ai_capabilities.items.required||[]).includes('version'), S.deployment.ai_capabilities[0].version, allMissing().some(x=>/version/i.test(x[1]||''))]")
     chk("version out of the schema and the count, an old file's kept", t, t == [False, False, "2.1", False])
     await E("capPick(2)"); await pg.wait_for_timeout(300)
     t = await E(ed); chk("the hand-set fallback", "The Licence Page could not be read; set by hand until it can be." in t, "The Licence Page could not be read; set by hand until it can be." in t)
