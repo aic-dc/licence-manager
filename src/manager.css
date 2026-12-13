@@ -1300,6 +1300,7 @@ textarea.grow.one{white-space:pre-wrap}
 @container (max-width: 951px){.cmd>.cmmid.cmsheet,.cmd.cm2>.cmmid.cmsheet{padding:14px 14px 16px}.cmsheet .cmsht thead{display:none}.cmsheet .cmsht,.cmsheet .cmsht tbody,.cmsheet .cmsht tr,.cmsheet .cmsht td{display:block}.cmsheet .cmsht tr{padding:8px 0;border-bottom:1px solid var(--hair)}.cmsheet .cmsht td{border:0;padding:1px 0}.cmsheet .cmsht td.cmshn{font-weight:600}.cmsheet .cmsht td[data-h]:empty{display:none}.cmsheet .cmsht td[data-h]::before{content:attr(data-h) " ";color:#6B7280}.cmsheet .cmsht td.st{margin-top:3px}}
 .cmd .cmsup:not(.cmsupopen) .cmtx>.nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:100%}
 .cmd .cmcap:not(.cmopencard) .cmtx>.pt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;overflow-wrap:anywhere}.cmd .cmcap:not(.cmopencard) .cmtx>.nm{overflow-wrap:anywhere}
+.cmd .cmcap:not(.cmopencard) .cmdhalf>.pt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
 .cmsheet .cmcl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .cmsheet .cmshw{max-height:min(62vh,640px);overflow:auto;overscroll-behavior:contain}.cmsheet .cmsht thead th{position:sticky;top:0;background:#fff;z-index:1}
 .cmsheet .cmshenc{margin:-6px 0 10px}

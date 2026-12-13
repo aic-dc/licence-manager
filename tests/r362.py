@@ -12,7 +12,7 @@ A = {"name": "Anthropic", "has_own_licence": False}; C = {"name": "Capgemini", "
 CAPS = [{"name": "Moon Box", "part": LONG, "supplied": True, "supplier": dict(A)}, {"name": "Short", "part": "One line", "supplied": True, "supplier": dict(A)}, {"name": "Long", "part": LONG, "supplied": True, "supplier": dict(A)},
         {"name": "Native Short", "part": "One line", "supplied": False}, {"name": "Native Long", "part": LONG, "supplied": False}, {"name": LONGNAME, "part": LONG, "supplied": True, "supplier": dict(C)}]
 SHOTCAPS = CAPS
-CARD = """(n=>{const c=[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard)')].find(x=>x.querySelector('.nm')&&x.querySelector('.nm').textContent===n), pt=c.querySelector('.cmtx>.pt'), nm=c.querySelector('.cmtx>.nm'), lh=parseFloat(getComputedStyle(pt).lineHeight); return {h: c.getBoundingClientRect().height, lh, lines: Math.round(pt.getBoundingClientRect().height/lh), text: pt.textContent, title: pt.title, cut: pt.scrollHeight>pt.clientHeight+1, ell: getComputedStyle(pt).webkitLineClamp, nmClamp: getComputedStyle(nm).webkitLineClamp, nmWhole: nm.scrollHeight<=nm.clientHeight+1}})"""
+CARD = """(n=>{const c=[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard)')].find(x=>x.querySelector('.nm')&&x.querySelector('.nm').textContent===n), pt=c.querySelector('.cmtx>.pt')||c.querySelector('.cmdhalf>.pt'), nm=c.querySelector('.cmtx>.nm'), lh=parseFloat(getComputedStyle(pt).lineHeight); return {h: c.getBoundingClientRect().height, lh, lines: Math.round(pt.getBoundingClientRect().height/lh), text: pt.textContent, title: pt.title, cut: pt.scrollHeight>pt.clientHeight+1, ell: getComputedStyle(pt).webkitLineClamp, nmClamp: getComputedStyle(nm).webkitLineClamp, nmWhole: nm.scrollHeight<=nm.clientHeight+1}})"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -30,7 +30,7 @@ async def main():
         chk("%d - %s, a 300-character role, no taller than %s by more than one line" % (w, long, short), [round(s["h"], 1), round(l["h"], 1), l["lh"], l["lines"]], l["h"] - s["h"] <= l["lh"] + 0.5 and l["lines"] == 2 and s["lines"] == 1)
         chk("%d - %s's role cut at two lines with an ellipsis, its text whole, the full role in its title" % (w, long), [l["cut"], l["ell"], len(l["text"]), l["title"] == LONG], l["cut"] and l["ell"] == "2" and l["text"] == LONG and l["title"] == LONG)
       d = await E(CARD + "('Moon Box')")
-      chk("%d - the supplied half of the Deliverable: its role two lines at most, whole in the text and the title" % w, [d["lines"], d["cut"], d["text"] == LONG, d["title"] == LONG], d["lines"] <= 2 and d["cut"] and d["text"] == LONG and d["title"] == LONG)
+      chk("%d - a supplied Deliverable: its role in the yellow half, two lines at most, whole in the text and the title" % w, [d["lines"], d["cut"], d["text"] == LONG, d["title"] == LONG], d["lines"] <= 2 and d["cut"] and d["text"] == LONG and d["title"] == LONG)
       n = await E(CARD + "(%r)" % LONGNAME)
       chk("%d - a long name is not cut" % w, [n["nmClamp"], n["nmWhole"]], n["nmClamp"] in ("none", "", None) and n["nmWhole"])
       t = await E("(()=>{const e=[...document.querySelectorAll('#view .cmd .cmsup:not(.cmsupopen) .cmtx>.nm')][0]; return getComputedStyle(e).webkitLineClamp})()")
