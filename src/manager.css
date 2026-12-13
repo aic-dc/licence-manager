@@ -1446,3 +1446,14 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdopen textarea.cdin{resize:vertical}
 .cdpanels{display:flex;flex-direction:column;gap:20px}
 @container (max-width: 700px){.cdpanels{grid-column:1;grid-row:3;margin-top:28px}.cdpanels .cdref{margin-top:0}}
+.cmd .cmcap .cmspine.hascap{flex-direction:column;justify-content:center;gap:4px}
+.cmscap{display:block;font-size:10.5px;line-height:1.2;text-align:center;white-space:nowrap;font-weight:600;letter-spacing:normal;text-transform:none}
+.cmscap.chg{color:#8A4B00}.cmscap.fail{color:#D3190A}.cmscap.nourl{color:#6B7280;font-weight:500}
+.cmspine.chg .nmx .matrix{border:calc(1.5px / var(--mxs,1)) dashed #C9851A}
+.cmslast{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #F1C7C2}
+.cmslast .cmshd{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7280;font-weight:600}
+.cmslast .cmsline{margin:0 0 4px;font-size:12px;line-height:1.45;display:flex;gap:7px;align-items:baseline}
+.cmslast .cmsline .dot{flex:none;width:7px;height:7px;border-radius:50%;background:#6B7280;transform:translateY(-1px)}
+.cmslast .cmsline.chg .dot{background:#8A4B00}.cmslast .cmsline.fail .dot{background:#D3190A}
+.cmslast .cmsline.none{display:block;color:#3A3A40}
+.cmslast .lk.cmsname{font-size:12px;padding:0}

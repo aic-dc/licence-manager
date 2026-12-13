@@ -70,11 +70,11 @@ async def main():
     t = await E("[...document.querySelectorAll('#view .cmcap')].filter(c=>c.classList.contains('sel')).length"); chk("pressing the selected card closes it", t, t == 0)
     MX["O"] = [False, True, False]
     await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(800)
-    t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, document.querySelector('#view .cmcap[data-cap=\"1\"] .k').textContent]"); chk("a changed Matrix read - nothing changes by itself, the card flagged", t, t == [1, True, "Matrix changedUpstream Supplier's"])
+    t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, document.querySelector('#view .cmcap[data-cap=\"1\"] .k').textContent, (document.querySelector('#view .cmcap[data-cap=\"1\"] .cmscap')||{}).textContent]"); chk("a changed Matrix read - nothing changes by itself, the card's caption says so", t, t == [1, True, "Upstream Supplier's", "changed · review"])
     await E("capPick(1)"); await pg.wait_for_timeout(300)
     t = await E("(()=>{const b=document.querySelector('#view .cmed .cmchg'); return b ? [b.querySelector('.cmchgh').textContent.startsWith('The Licence Page has changed. Checked today at '), b.querySelectorAll('.nmx').length, [...b.querySelectorAll('button')].map(x=>x.textContent)] : null})()"); chk("the change note: when, both Matrices, accept or sync now", t, t and t[0] and t[1] == 2 and t[2] == ["Accept the new Matrix", "Sync now"])
     await pg.get_by_role("button", name="Accept the new Matrix").click(); await pg.wait_for_timeout(300)
-    t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, !!document.querySelector('#view .cmflag')]"); chk("accepted - the Requirement removed with the Matrix that dropped it, the flag gone", t, t == [0, False, False])
+    t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, !!document.querySelector('#view .cmscap.chg')]"); chk("accepted - the Requirement removed with the Matrix that dropped it, the caption gone", t, t == [0, False, False])
     await E("capSel===null||capClose()"); await pg.wait_for_timeout(200)
     MX["O"] = [False, True, True]
     before = len(HITS); lid = await E("S.id")
