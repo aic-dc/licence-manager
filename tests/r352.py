@@ -79,7 +79,7 @@ async def main():
         else:
           await pg.locator("#view .cmveil").click(position={"x": 6, "y": 6})
         await settle()
-      # Em's map, by the page's own controls
+      # The sample map, built by the page's own controls
       await E("capPick(0)"); await settle(); await upstream(); await new_sup("Anthropic", False); await licence("https://anthropic.example/licence", [1, 7]); await close("click")
       await add(); await name("Sun Box", "Lights the yard"); await upstream(); await pick_sup("Anthropic"); await close("click")
       await add(); await name("Control Plane", "Runs the fleet"); await upstream(); await new_sup("Capgemini", True); await close("click")
@@ -87,7 +87,7 @@ async def main():
       await add(); await name("Chat GPT", "Answers the public"); await upstream(); await new_sup("OpenAI", False); await close("click")
       await add(); await name("Trash Sorter", "Sorts the waste"); await pg.locator("#view .cmopen").get_by_text("Native Capability: developed by the Deployer").click(); await close("click")
       t = await E("[capsOf().map(c=>c.name+'|'+(c.supplied===true?c.supplier.name+(c.supplier.related_party?'*':''):c.supplied===false?'native':'?')), !!S.delivCap]")
-      chk(tag + " - Em's map built: six Capabilities, three Suppliers, Capgemini a Related Party, Moon Box the Deliverable", t, t == [["Moon Box|Anthropic", "Sun Box|Anthropic", "Control Plane|Capgemini*", "Astral Plane|Capgemini*", "Chat GPT|OpenAI", "Trash Sorter|native"], True])
+      chk(tag + " - the sample map built: six Capabilities, three Suppliers, Capgemini a Related Party, Moon Box the Deliverable", t, t == [["Moon Box|Anthropic", "Sun Box|Anthropic", "Control Plane|Capgemini*", "Astral Plane|Capgemini*", "Chat GPT|OpenAI", "Trash Sorter|native"], True])
       await look("built")
       hows = ["click", "Escape", "veil"]
       for i in range(6):
