@@ -36,7 +36,7 @@ async def main():
     mine = {"yn": await ctl("#view .cmopen .cmlicq .seg button:nth-of-type(2)"), "radio": await ctl("#view .cmopen .cmsrc input[type=radio]"), "select": await ctl("#view .cmopen select.cmwho"), "switch": await ctl("#view .cmopen input.sw"), "clear": await ctl("#view .cmopen .cmlicq .segclr")}
     await E("capClose()"); await pg.wait_for_timeout(200)
     await E("capSel===2||capPick(2)"); await pg.wait_for_timeout(300)
-    t = await E("[document.querySelectorAll('#view .cmopen .cmpanes > *').length, !!document.querySelector('#view .cmopen .cmlic')]"); chk("under no licence - one pane", t, t == [1, False])
+    t = await E("[document.querySelectorAll('#view .cmopen .cmpanes > *').length, !!document.querySelector('#view .cmopen .cmlic')]"); chk("under no - the licence panel holds the question alone", t, t == [2, True])
     await E("capClose(); capPick(1)"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelectorAll('#view .cmopen .cmpanes > *').length, [...document.querySelectorAll('#view .cmopen .cmqs > *')].length, !!document.querySelector('#view .cmopen .cmsrc')]"); chk("Native - the head and its one question", t, t == [1, 1, True])
     await E("capClose()"); await pg.wait_for_timeout(200)

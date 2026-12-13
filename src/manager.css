@@ -1325,3 +1325,7 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 @container (max-width: 951px){.cmd.cm2>.cmsyncp{order:0;width:100%}}
 
 .cmsyncp.one{margin:1.1rem 0 1.2rem}
+
+.cmd .cmlic>.cmlicq:first-child{border-top:0;margin-top:0;padding:2px 0 14px;border-bottom:1px solid var(--hair)}
+.cmd .cmlic>.cmlicq:only-child{border-bottom:0;padding-bottom:2px}
+.cmd .cmlic>.cmlicq:first-child+*{margin-top:14px}
