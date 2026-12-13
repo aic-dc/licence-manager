@@ -36,8 +36,8 @@ async def main():
     for w in (1440, 420):
       pg = await page(w, caps()); t = await pg.evaluate(GEO)
       wide = w == 1440
-      chk("%d, a supplied Deliverable - the yellow half white, a 1.4 px yellow outline on every side (1 px border and a 0.4 px inset), flush with the box's outer edges, a 7 px spine; the supplied half framed in grey; no box border of its own" % w, t,
-          not t["one"] and t["bg"] == "rgb(255, 255, 255)" and t["yellow"] == ["1px", Y, "1px", "1px", "1px", SH] and all(abs(x) <= 1 for x in (t["edges"] if wide else t["edges"][1:])) and t["spine"] == "7px " + Y
+      chk("%d, a supplied Deliverable - the yellow half white, a 1.4 px yellow outline (1 px border and a 0.4 px inset) on every side but where the halves meet, flush with the box's outer edges, a 7 px spine; the supplied half framed in grey; no box border of its own" % w, t,
+          not t["one"] and t["bg"] == "rgb(255, 255, 255)" and (t["yellow"][:5] == ["1px", Y, "1px", "1px", "0px"] if wide else t["yellow"][:5] == ["0px", "rgb(24, 24, 22)", "1px", "1px", "1px"]) and all(abs(x) <= 1 for x in (t["edges"] if wide else t["edges"][1:])) and t["spine"] == "7px " + Y
           and t["half"][:2] == [G, G] and t["half"][3] == "1px" and (t["half"][2] == G if wide else True) and t["box"][0] == "0px" and t["stacked"] == (not wide))
       await pg.close()
       pg = await page(w, [dict(caps()[0], supplied=False, supplier=None)] + caps()[1:]); await pg.evaluate("capsOf()[0].supplied=false; delete capsOf()[0].supplier; draw()"); await pg.wait_for_timeout(400)

@@ -58,7 +58,7 @@ async def main():
     await pg.close()
     pg = await page(420, caps()); E = pg.evaluate
     t = await E("(()=>{const c=%s('Moon Box'), H=c.querySelector('.cmhalf').getBoundingClientRect(), D=c.querySelector('.cmdhalf').getBoundingClientRect(), dh=getComputedStyle(c.querySelector('.cmdhalf')); return [D.top>=H.bottom-1, Math.abs(D.width-H.width)<=1, dh.borderTopWidth+' '+dh.borderTopColor, !!(%s('Astral Plane').querySelector('.cmspine'))]})()" % (CARD, CARD))
-    chk("at 420 - the halves stack, the Deliverable half underneath at full width with its line on top; a piece keeps its Matrix end", t, t == [True, True, "1px rgb(212, 167, 44)", True])
+    chk("at 420 - the halves stack, the Deliverable half underneath at full width its line on top now the blue-to-yellow edge; a piece keeps its Matrix end", t, t[:2] == [True, True] and t[2].startswith("0px") and t[3] is True)
     t = await E(CONNECT); chk("at 420 - connectors still arrive", t, t == [])
     await pg.close()
     print("errors:", errs); ok &= not errs
