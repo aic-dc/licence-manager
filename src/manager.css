@@ -1303,3 +1303,5 @@ textarea.grow.one{white-space:pre-wrap}
 .cmsheet .cmshw{max-height:min(62vh,640px);overflow:auto;overscroll-behavior:contain}.cmsheet .cmsht thead th{position:sticky;top:0;background:#fff;z-index:1}
 .cmsheet .cmshenc{margin:-6px 0 10px}
 .cmsheet .cmsht{table-layout:fixed}.cmsheet .cmsht th:nth-child(1){width:20%}.cmsheet .cmsht th:nth-child(2){width:14%}.cmsheet .cmsht th:nth-child(3){width:18%}.cmsheet .cmsht th:nth-child(4){width:9%}.cmsheet .cmsht th:nth-child(5){width:16%}.cmsheet .cmsht th:nth-child(6){width:23%}
+
+.cmq .qt .cmrpcl,.cmnq .qt .cmrpcl{display:block;float:none;margin:.25rem 0 0;text-align:left;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--faint);font-weight:400}

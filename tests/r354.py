@@ -29,7 +29,7 @@ async def main():
     cap = lambda k: '#view .cmd>.cmsup[data-sup="%s"]' % k
     await pg.locator(cap("capgemini")).click(); await settle(pg)
     t = await E("(()=>{const b=document.querySelector('#view .cmd>.cmsupopen'), cs=getComputedStyle(b); return [b.dataset.sup, cs.gridColumnStart, cs.borderTopWidth+' '+cs.borderTopColor, !!document.querySelector('.cmsuped'), !!document.querySelector('#view .cmveil'), b.querySelector('.k').textContent, !!b.querySelector('.cmclose'), !!b.querySelector('.cmhf.nm'), b.querySelector('.cmsohelp').textContent]})()")
-    chk("Capgemini opens in place: in the Supplier column, the 2 px border, no editor below, the veil; kind, Close, the name in place, the Supplies line", t, t == ["capgemini", "1", "2px rgb(24, 95, 165)", False, True, "Upstream Supplier · Related Party", True, True, "Supplies Control Plane and Astral Plane; a new name reaches every one."])
+    chk("Capgemini opens in place: in the Supplier column, the 2 px border, no editor below, the veil; kind, Close, the name in place, the Supplies line", t, t == ["capgemini", "1", "2px rgb(24, 95, 165)", False, True, "Upstream Supplier · Related Party", True, True, "Supplies Control Plane and Astral Plane."])
     t = await E(LIT)
     chk("its cards and connector above the veil; Anthropic's and OpenAI's under it", t, t["cards"] == {"cp": "lit", "ap": "lit", "sun": "veiled", "gpt": "veiled"} and t["top"] == ["capgemini"] and "capgemini" not in t["under"] and "anthropic" in t["under"] and "openai" in t["under"])
     nm = pg.locator("#view .cmsupopen .cmhf.nm")
