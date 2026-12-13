@@ -1,4 +1,4 @@
-import asyncio, json
+import asyncio, re, json
 from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
@@ -37,10 +37,10 @@ async def main():
     chk("the Deliverable half - only The Deliverable of this Deployment, in the role's style, white, a 7 px spine rgb(212, 167, 44) at the right edge, no label beside the arrow", mb, mb["dtext"] == "The Deliverable of this Deployment" and mb["dstyle"] and mb["bg"] == "rgb(255, 255, 255)" and mb["spine"] == "7px rgb(212, 167, 44)" and mb["spineRight"] and mb["label"] == "")
     snap = await pg.locator("#view .cmcap.dsup").aria_snapshot(); l0 = snap.strip().splitlines()[0]
     nm0 = l0.split('"')[1] if '"' in l0 else l0
-    chk("its accessible name: kind and name first, ending with the Deliverable of this Deployment", nm0, nm0.replace("''", "'").startswith("Upstream Supplier's Moon Box") and nm0.rstrip().endswith(", the Deliverable of this Deployment"))
+    chk("its accessible name: kind and name first, ending with the Deliverable of this Deployment", nm0, re.sub(r"^\W*(Done|To do)\s+", "", nm0.replace("''", "'")).startswith("Upstream Supplier's Moon Box") and nm0.rstrip().endswith(", the Deliverable of this Deployment"))
     t = await E(CONNECT); chk("every card reached by a connector receives it at its left edge", t, t == [])
     await E("capPick(0)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen").get_by_text("Native Capability: developed by the Deployer").click(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(300)
-    t = await E(r"""(()=>{const c=%s('Moon Box'), tx=c.querySelector('.cmtx'), b=getComputedStyle(c,'::before'), l=c.parentElement.querySelector('.cmdlv .lb'); return [c.classList.contains('dyel'), !c.querySelector('.cmdhalf'), getComputedStyle(c).backgroundColor, b.width+' '+b.backgroundColor, [...tx.children].map(x=>x.textContent), l ? l.innerText : null]})()""" % CARD)
+    t = await E(r"""(()=>{const c=%s('Moon Box'), tx=c.querySelector('.cmtx'), b=getComputedStyle(c,'::before'), l=c.parentElement.querySelector('.cmdlv .lb'); return [c.classList.contains('dyel'), !c.querySelector('.cmdhalf'), getComputedStyle(c).backgroundColor, b.width+' '+b.backgroundColor, [...tx.children].filter(x=>!x.classList.contains('cmst')).map(x=>x.textContent), l ? l.innerText : null]})()""" % CARD)
     chk("Moon Box made Native - one piece in the yellow frame, The Deliverable of this Deployment under its name, the arrow reads DELIVERABLE", t, t == [True, True, "rgb(255, 255, 255)", "7px rgb(212, 167, 44)", ["Native Capability", "Moon Box", "The Deliverable of this Deployment"], "DELIVERABLE"])
     await pg.close()
     pg = await page(1440, caps()); E = pg.evaluate; await pg.wait_for_timeout(700)
