@@ -1298,7 +1298,8 @@ textarea.grow.one{white-space:pre-wrap}
 .cmsheet .cmshread{margin:14px 0 0}.cmsheet .cmshsw{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font-size:14px;color:var(--ink)}.cmsheet .cmshread p{margin:.4rem 0 0}
 .cmsheet .cmshbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:16px}.cmsheet .cmshbar .lk{font-size:14px}
 @container (max-width: 951px){.cmd>.cmmid.cmsheet,.cmd.cm2>.cmmid.cmsheet{padding:14px 14px 16px}.cmsheet .cmsht thead{display:none}.cmsheet .cmsht,.cmsheet .cmsht tbody,.cmsheet .cmsht tr,.cmsheet .cmsht td{display:block}.cmsheet .cmsht tr{padding:8px 0;border-bottom:1px solid var(--hair)}.cmsheet .cmsht td{border:0;padding:1px 0}.cmsheet .cmsht td.cmshn{font-weight:600}.cmsheet .cmsht td[data-h]:empty{display:none}.cmsheet .cmsht td[data-h]::before{content:attr(data-h) " ";color:#6B7280}.cmsheet .cmsht td.st{margin-top:3px}}
-.cmd .cmcap:not(.cmopencard) .cmtx>.nm,.cmd .cmcap:not(.cmopencard) .cmtx>.pt,.cmd .cmsup:not(.cmsupopen) .cmtx>.nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:100%}
+.cmd .cmsup:not(.cmsupopen) .cmtx>.nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:100%}
+.cmd .cmcap:not(.cmopencard) .cmtx>.pt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;overflow-wrap:anywhere}.cmd .cmcap:not(.cmopencard) .cmtx>.nm{overflow-wrap:anywhere}
 .cmsheet .cmcl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .cmsheet .cmshw{max-height:min(62vh,640px);overflow:auto;overscroll-behavior:contain}.cmsheet .cmsht thead th{position:sticky;top:0;background:#fff;z-index:1}
 .cmsheet .cmshenc{margin:-6px 0 10px}

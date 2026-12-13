@@ -124,7 +124,7 @@ async def main():
       chk(fn + " - no text spills out of its box", sp, sp == 0)
       if n in ("14", "24"):
         t = await E("""(()=>{const c=[...document.querySelectorAll('#view .cmd .cmcap .nm')]; const L=c.find(e=>e.textContent.startsWith('NNNN')), A=c.find(e=>e.textContent==='نموذج الرؤية'); return [L?[L.title.length, getComputedStyle(L).webkitLineClamp]:null, A?getComputedStyle(A).direction:null];})()""")
-        chk(fn + " - long names clamp with the full text on hover; right-to-left names run right to left", t, (n != "14" or t[0] == [500, "3"]) and (n != "24" or t[1] == "rtl"))
+        chk(fn + " - long names on the cards whole, the full text on hover too; right-to-left names run right to left", t, (n != "14" or t[0] == [500, "none"]) and (n != "24" or t[1] == "rtl"))
     await reset(); await E("""(()=>{S.deployment.ai_capabilities.push({name:'=1+1',part:'+SUM(A1)',supplied:false},{name:'-2',supplied:false},{name:'@x',supplied:false},{name:'\\tTab',supplied:false},{name:'\\rCR',supplied:false}); draw();})()"""); await pg.wait_for_timeout(200)
     async with pg.expect_download() as dl: await pg.get_by_role("button", name="Download the map as a spreadsheet (.xlsx)").click()
     d = await dl.value; path = await d.path(); import zipfile; x = zipfile.ZipFile(path).read("xl/worksheets/sheet1.xml").decode()
