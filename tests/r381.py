@@ -34,6 +34,16 @@ async def main():
       t = await E(FOOT); chk("%d - no licence: the download link ends one side padding above the frame's inner bottom" % width, t, abs(t["gap"] - t["side"]) <= 2)
       await E("const c=capsOf(); c[1].supplier.has_own_licence=true; c[1].supplier.its_licence_page='https://anthropic.example/licence'; c[5].supplier.has_own_licence=true; c[5].supplier.its_licence_page='https://openai.example/licence'; remember(); draw()"); await pg.wait_for_timeout(400)
       t = await E(FOOT); chk("%d - with the sync panel: the same gap, the panel's bottom level with the add row's" % width, t, abs(t["gap"] - t["side"]) <= 2 and (t["sync"] is not None and (t["sync"] <= 1 or not t["wide"])))
+      LIFT = """(()=>{const d=document.querySelector('#view .cmd'), P=d.querySelector(':scope>.cmsyncp').getBoundingClientRect(), A=d.querySelector(':scope>.cmaddrow').getBoundingClientRect(), last=Math.max(...[...d.querySelectorAll(':scope>.cmmid')].map(e=>e.getBoundingClientRect().bottom).filter(b=>b<A.top+1)), over=[...d.querySelectorAll(':scope>.cmsup')].some(e=>{const r=e.getBoundingClientRect(); return r.left<P.right&&r.right>P.left&&r.top<P.bottom&&r.bottom>P.top});
+        return {band: Math.round(A.top-last), gap: parseFloat(getComputedStyle(d).rowGap), over, level: Math.round(Math.abs(P.bottom-A.bottom)), lift: d.querySelector(':scope>.cmsyncp').style.marginTop}})()"""
+      if width == 1440:
+        await E("const c=capsOf(); c[1].supplier.its_licence_page_was=c[1].supplier.its_licence_page; delete c[1].supplier.its_licence_page; c[5].supplier.has_own_licence=false; remember(); draw()"); await pg.wait_for_timeout(400)
+        t = await E(LIFT); chk("1440 - the sample map, one licence: the panel reaches up, the add row right under the last card, no band; no Supplier's box under the panel", t, abs(t["band"] - t["gap"]) <= 1 and not t["over"] and t["level"] <= 1 and t["lift"])
+        await E("const c=capsOf(); c[1].supplier.its_licence_page=c[1].supplier.its_licence_page_was; delete c[1].supplier.its_licence_page_was; c[5].supplier.has_own_licence=true; remember(); draw()"); await pg.wait_for_timeout(400)
+        t = await E(LIFT); chk("1440 - both pages given, the panel taller: it reaches up as far as OpenAI's box allows, no overlap", t, not t["over"] and t["level"] <= 1 and t["lift"] and t["band"] > t["gap"])
+        await E("capsOf()[5].supplier.name='OpenAI Operations and Global Licensing Holdings International Limited Partnership of the Northern Hemisphere and Elsewhere'; remember(); draw()"); await pg.wait_for_timeout(400)
+        t = await E(LIFT); chk("1440 - a last Supplier's box reaching down beside the add row: the band kept, no overlap", t, t["band"] > t["gap"] + 1 and not t["over"] and t["level"] <= 1)
+        await E("capsOf()[5].supplier.name='OpenAI'; remember(); draw()"); await pg.wait_for_timeout(400)
       t = await E("document.querySelector('#view .cmd>.cmsyncp .help').textContent"); chk("%d - the panel's line" % width, t, t == HELP)
       t = await E("/Reads the Licence Pages each time the map opens\./.test(document.body.innerText)"); chk("%d - the old line nowhere" % width, t, t is False)
       await E("(()=>{const t=document.getElementById('toast'); t.textContent=''; t.classList.remove('on')})()")
