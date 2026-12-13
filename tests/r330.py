@@ -73,7 +73,7 @@ async def main():
     t = await E("""(()=>{const d=document.querySelector('#view .cmd').getBoundingClientRect(); return [...document.querySelectorAll('#view svg.cmlinks path.hd')].map(h=>{const c=document.querySelector('#view .cmcap[data-cap="'+h.dataset.to+'"]').getBoundingClientRect(), x=+h.getAttribute('d').match(/L([\\d.]+)/)[1]; return Math.abs(d.left+x-c.left)})})()""")
     chk("each arrow's head at its card's left edge (px off), the Related Party's with diamonds", t, len(t) == 2 and all(x < 1.5 for x in t))
     t = await E("[[...document.querySelectorAll('#view .cmcap')].map(c=>c.dataset.cap+':'+!!c.querySelector('.nmx')), document.querySelectorAll('#view .cmsup .nmx').length]")
-    chk("the Matrix on the card whose own page was read, none elsewhere, none on a box", t, t == [["1:true", "3:false", "2:false", "0:false"], 0])
+    chk("the Matrix on the card whose own page was read, an empty one on the other licence answered yes, none elsewhere, none on a box", t, t == [["1:true", "3:true", "2:false", "0:false"], 0])
     await rec("two from one Supplier")
     await pg.locator("#view .cmsup[data-sup='nimbus cloud']").click(); await pg.wait_for_timeout(300)
     await pg.get_by_label("The Upstream Supplier's name", exact=True).fill("Nimbus Cloud AG"); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)

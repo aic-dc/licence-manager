@@ -35,7 +35,7 @@ async def main():
     t = await E("[S.partyMx['https://nimbus.example/licence'].matrix.O, !!S.partyMx['https://nimbus.example/licence'].read_at, S.partyMx['https://nimbus.example/licence'].from, S.partyMx['https://silent.example/licence'].failed]")
     chk("the read from the answering host, the silent one failed", t, t[0] == {"upstream": False, "core": True, "downstream": True} and t[1] and t[2] == "https://nimbus.example/.well-known/aic-dc" and t[3] is True)
     t = await E("(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).map(x=>[x.profile,x.set_by])"); chk("a Requirement received from its downstream column", t, t == [["O", "Nimbus Cloud"]])
-    t = await E("[...document.querySelectorAll('#view .nmx')].map(m=>[...m.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent).join('')))"); chk("the miniature, in the Published Forms' order and marks", t, t == [["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"]])
+    t = await E("[...document.querySelectorAll('#view .nmx')].map(m=>[...m.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent).join('')))"); chk("the miniature, in the Published Forms' order and marks; a licence answered yes with no Matrix yet shows an empty one", t, t == [["R❍●︎❍", "S❍❍❍", "O❍●︎●︎", "G❍❍❍", "A❍❍❍", "V❍❍❍"], ["R❍❍❍", "S❍❍❍", "O❍❍❍", "G❍❍❍", "A❍❍❍", "V❍❍❍"]])
     await E("capPick(1)"); await pg.wait_for_timeout(300)
     ed = "document.querySelector('#view .cmed').innerText"
     t = await E(ed); chk("the read line; no Requirement lines on this step", [x for x in t.split("\n") if x.startswith(("Read from", "✓", "Its licence requires"))], "Read from the Licence Page today at " in t and "commits to" not in t and "Its licence requires" not in t and "It runs from" not in t)
