@@ -1,0 +1,7 @@
+﻿AI Capability;Its role in the Deployment;Where does it come from?;Who supplies it?;Is the Supplier a Related Party?;Has the Supplier issued an AIC-DC licence for it?;URL of the Licence Page
+Moon Box;;Upstream Supplier's;Anthropic;no;yes;https://anthropic.example/aic-dc/moon-box
+Sun Box;;Upstream Supplier's;Anthropic;no;no;
+Control Plane;;Upstream Supplier's;Capgemini;yes;no;
+Astral Plane;;Upstream Supplier's;Capgemini;yes;yes;https://capgemini.example/aic-dc/astral-plane
+Chat GPT;;Upstream Supplier's;OpenAI;no;no;
+Trash Sorter;;Native Capability;;;;

@@ -1,0 +1,4 @@
+AI Capability,Its role in the Deployment,Where does it come from?,Who supplies it?,Is the Supplier a Related Party?,Has the Supplier issued an AIC-DC licence for it?,URL of the Licence Page
+"Parser, the ""good"" one","reads files,
+splits lines",Upstream Supplier's,"Acme, Inc.",no,no,
+Second,,Native Capability,,,,
