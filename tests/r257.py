@@ -54,7 +54,7 @@ async def main():
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[S.deployment.requirements_received === undefined, !!(S.decl.entries.profiles.O||{}).core]"); print("taken out - record empty, Openness held:", r); ok &= r == [True, False]
     await E("S.deployment.supply_agreements=[{form:'Integration agreement',dealing:'the API',refers_to_licence:true}]; goId('agree')"); await pg.wait_for_timeout(300)
-    c = await E("[!!document.querySelector('#view .rrcard'), S.at]"); print("the Downstream Operators card is out of Carrying Agreements:", c); ok &= c == [False, "agree"]
+    c = await E("[!!document.querySelector('#view .rrcard'), S.at]"); print("the Downstream Operators card is out of Agreements with Recipients:", c); ok &= c == [False, "agree"]
     await E("ensureP('O').core=true; tidyP('O')"); a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps')]"); print("addresses:", a)
     ok &= a == ["ident", "choose", "agree", None, None, "ai-capabilities"]
     print("errors:", errs); print("r257", "PASS" if ok and not errs else "FAIL")

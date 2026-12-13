@@ -15,7 +15,7 @@ async def main():
     await pg.evaluate("""()=>{ const e=S.decl.entries; e.deployer.legal_name='X B.V.'; e.deliverable='Thing'; S.aiAtWork=true; S.supplied=true; S.moneyRevenue=true; S.deployment.supply_agreements=[{form:'Terms',dealing:'sale',refers_to_licence:false}];
       LETTERS.forEach(l=>{ ensureP(l).core=true; ensureP(l).upstream=true; ensureP(l).downstream=true; }); S.deployment.ai_capabilities=[{name:'Model',supplied:true,supplier:{name:'Sup'}}]; remember(); draw(); }""")
     WANT = {"ident": [["Deliverable", "UT.2.9"]], "deployer": [["Deployer", "UT.2.12"]], "caps": [["AI Capability", "UT.2.7"], ["External Supplier", "UT.2.16"]],
-            "recip": [["Supply of the Deliverable", "UT.2.18"], ["Building on the Deliverable", "UT.2.17"]], "choose": [["Licence Matrix", "UT.2.22"]], "map": [["Component Map", "UT.2.23"]], "agree": [["Carrying Agreements", "UT.2.26"]]}
+            "recip": [["Supply of the Deliverable", "UT.2.18"], ["Building on the Deliverable", "UT.2.17"]], "choose": [["Licence Matrix", "UT.2.22"]], "map": [["Component Map", "UT.2.23"]], "agree": [["Agreements with Recipients", "UT.2.26"]]}
     SHOWN = {"ident": "UT.2.9", "deployer": "UT.2.12", "choose": "UT.2.22", "map": "UT.2.23"}
     ok = True
     for s, want in WANT.items():

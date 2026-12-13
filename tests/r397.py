@@ -53,7 +53,7 @@ async def main():
     # the library
     await pg.locator("#view .cdadd").click(); await pg.wait_for_timeout(600)
     t = await E("[document.querySelectorAll('#view .cdcol>[data-i]').length, !!document.querySelector('#view .cdopen select.cdkind'), document.activeElement && document.activeElement.matches('select.cdkind'), [...document.querySelectorAll('#view .cdopen select.cdkind option')].map(o=>o.textContent)]")
-    chk("+ Add a Carrying Agreement opens a new box with the kinds", t, t[0] == 5 and t[1] and t[3] == ["Choose…", "General terms of sale or service", "Licence agreement", "Enterprise agreement", "Reseller agreement", "Internal service rules", "Something else…"])
+    chk("+ Add an agreement opens a new box with the kinds", t, t[0] == 5 and t[1] and t[3] == ["Choose…", "General terms of sale or service", "Licence agreement", "Enterprise agreement", "Reseller agreement", "Internal service rules", "Something else…"])
     await pg.locator("#view .cdopen select.cdkind").select_option("Reseller agreement"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelector('#view .cdopen .cd-form').value, S.deployment.supply_agreements[4].kind]"); chk("Reseller agreement fills the name", t, t == ["Reseller agreement", "Reseller agreement"])
     await pg.locator("#view .cdopen .cd-form").fill("Reseller agreement 2024"); await pg.locator("#view .cdopen .cd-form").press("Tab"); await pg.wait_for_timeout(200)

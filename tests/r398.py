@@ -38,7 +38,7 @@ async def main():
       await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(200)
       c = await E("navigator.clipboard.readText()"); chk("%d - Copy copies the field's text" % w, c == t["text"], c == t["text"])
       t = await E("[...document.querySelectorAll('#view *')].some(e=>e.children.length===0 && /Requirements with your Downstream Operators/.test(e.textContent)) || /Requirements with your Downstream Operators/.test(document.querySelector('#view').innerText)")
-      chk("%d - no Requirements with your Downstream Operators in Carrying Agreements" % w, t, t is False)
+      chk("%d - no Requirements with your Downstream Operators in Agreements with Recipients" % w, t, t is False)
       if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/398 - built, no address yet, %d.png" % w, full_page=False)
       await pg.locator("#view .cdrefp a.refad").click(); await pg.wait_for_timeout(500)
       t = await E("[S.at, document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent]"); chk("%d - the marked place leads to Licence Page" % w, t, t == ["pubpage", "Licence Page", "Where the licence will be published."])

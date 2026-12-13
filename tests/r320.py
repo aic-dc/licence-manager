@@ -29,7 +29,7 @@ async def main():
     for i in ("layer-material", "prep-G", "notes", "law"):
       await E("document.getElementById('toast').textContent=''; goId('%s')" % i); await pg.wait_for_timeout(120)
       t = await E("[S.at, canGo('%s'), %s]" % (i, toast)); print("goId", i, t); ok &= t == ["agree", False, ""]
-    t = await E("[document.querySelector('#view .nav .dk.n') ? 1 : 0, (document.querySelector('#view .nav .dk.n .nm')||{}).textContent || '']"); print("Carrying Agreements' foot - a next step:", t); ok &= t[0] == 0
+    t = await E("[document.querySelector('#view .nav .dk.n') ? 1 : 0, (document.querySelector('#view .nav .dk.n .nm')||{}).textContent || '']"); print("Agreements with Recipients' foot - a next step:", t); ok &= t[0] == 0
     t = await E("allMissing().filter(x=>/^(scope|layer-|prep-|notes|law)/.test(x[0])).length"); print("still needed from those steps - counted:", t); ok &= t == 0
     t = await E("[...document.querySelectorAll('#todo li, .todo li')].map(x=>x.textContent).filter(x=>/record|Licence Notes|Limits/i.test(x)).length"); print("in the to-do list:", t); ok &= t == 0
     code = await E("idCode(S.id)")
