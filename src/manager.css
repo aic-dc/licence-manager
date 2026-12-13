@@ -1329,3 +1329,4 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd .cmlic>.cmlicq:first-child{border-top:0;margin-top:0;padding:2px 0 14px;border-bottom:1px solid var(--hair)}
 .cmd .cmlic>.cmlicq:only-child{border-bottom:0;padding-bottom:2px}
 .cmd .cmlic>.cmlicq:first-child+*{margin-top:14px}
+@container (max-width: 600px){#view>.nav.dock>.dst:not(:empty){grid-column:1/-1;grid-row:1;margin-bottom:.55rem}#view>.nav.dock:has(>.dst:not(:empty))>:first-child{grid-row:2;grid-column:1}#view>.nav.dock>.dst:not(:empty)~*{grid-row:2;grid-column:3}}
