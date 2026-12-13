@@ -2921,13 +2921,13 @@ async function shRead(file) { const b = new Uint8Array(await file.arrayBuffer())
 const ynOf = v => { const s = shKey(v); return ["yes", "y", "true", "1"].includes(s) ? true : ["no", "n", "false", "0"].includes(s) ? false : undefined; }, ynSay = v => v === true ? "yes" : v === false ? "no" : "";
 const srcOf = v => { const s = String(v).toLowerCase().replace(/[‘’`]/g, "'").replace(/\s+/g, " ").trim(); return /^native( capability)?$/.test(s) ? false : /^upstream( supplier('s|s'|s)?)?$/.test(s) ? true : undefined; }, srcSay = v => v === true ? "Upstream Supplier's" : v === false ? "Native Capability" : "";
 const shUrl = v => { const s = String(v || "").trim(); if (!s) return ""; if (/^[a-z][a-z0-9+.\-]*:(?!\d)/i.test(s) && !/^https?:/i.test(s)) return null; const w = /^https?:\/\//i.test(s) ? s : /^https?:/i.test(s) ? null : "https://" + s; if (!w) return null; try { const u = new URL(w); return /^https?:$/.test(u.protocol) && u.hostname ? w : null; } catch (e) { return null; } };
-function shPlan(sh) { const caps = capsOf(), seen = new Set(), sups = new Map(), byName = new Map(), lab = k => SH_COLS[SH_KEYS.indexOf(k)];
+function shPlan(sh) { const caps = capsOf(), seen = new Set(), sups = new Map(), byName = new Map(), lab = k => SH_COLS[SH_KEYS.indexOf(k)], blanks = caps.map((c, i) => (c.name || "").trim() ? -1 : i).filter(i => i >= 0); let bi = 0;
   caps.forEach((c, i) => { const n = (c.name || "").trim().toLowerCase(); if (n && !byName.has(n)) byName.set(n, i); const k = c.supplied === true ? supKey(c.supplier) : ""; if (k && !sups.has(k)) sups.set(k, {name: c.supplier.name.trim(), rp: c.supplier.related_party, map: true}); });
   return sh.rows.map(r0 => { const r = {...r0}, p = {r, f: {}, ch: [], gaps: [], red: [], at: -1, hid: !!r0.hid}, f = p.f, fx = new Set(); SH_KEYS.forEach(k => { if (r[k] === SH_F) { fx.add(k); r[k] = ""; } });
     const nm = r.name || "", key = nm.toLowerCase();
     if (nm && seen.has(key)) { p.repeat = true; p.red.push("A repeat of " + nm + ": not taken"); return p; } if (nm) seen.add(key);
-    const at = nm && byName.has(key) ? byName.get(key) : -1, c = at >= 0 ? caps[at] : null, s0 = c && c.supplied === true ? c.supplier || {} : {}, left = c ? "left as it was" : "added as unanswered"; p.at = at;
-    if (fx.has("name")) p.gaps.push("AI Capability is a formula without a value: added without a name"); else if (!nm) p.gaps.push("AI Capability is empty: added without a name");
+    const at = nm ? (byName.has(key) ? byName.get(key) : -1) : !fx.has("name") && bi < blanks.length ? blanks[bi++] : -1, c = at >= 0 ? caps[at] : null, s0 = c && c.supplied === true ? c.supplier || {} : {}, left = c ? "left as it was" : "added as unanswered"; p.at = at;
+    if (fx.has("name")) p.gaps.push("AI Capability is a formula without a value: added without a name"); else if (!nm && at < 0) p.gaps.push("AI Capability is empty: added without a name");
     SH_KEYS.slice(1).forEach(k => { if (fx.has(k)) p.gaps.push(lab(k) + " is a formula without a value: " + left); });
     if (r.part && (!c || r.part !== partOf(c))) { f.part = r.part; p.ch.push("its role"); }
     const sv0 = r.src ? srcOf(r.src) : undefined; if (r.src && sv0 === undefined) p.gaps.push("Where does it come from? not understood: " + left);
