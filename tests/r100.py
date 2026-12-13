@@ -10,7 +10,7 @@ async def main():
     E=pg.evaluate
     await E("""async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R100'+Math.random(),{create:true}); await store.useDir(d); store.me=store.me||'Tester'; store.safety={by:'t',confirmed_on:'2026-11-29'}; await newLicence(); S.aiAtWork=true; S.decl.entries.deliverable='Pumps'; S.decl.entries.deployer.legal_name='Morgenfeld Pumps GmbH'; S.decl.entries.published_at={domain:'morgenfeld.example', page:'https://morgenfeld.example/aic-dc/'}; S.supplied=true; S.moneyRevenue=true; ['R','O'].forEach(l=>{ensureP(l).core=true}); goId('agree');}""")
     await pg.wait_for_timeout(300)
-    print("71:", await E("document.body.innerText.includes('This agreement incorporates by reference the AIC-DC licence of Pumps')"))
+    print("71:", await E("document.body.innerText.includes('This agreement incorporates by reference the AIC-DC licence issued by')"))
     print("78 roll:", await E("[rollWeekend('2027-06-05'), rollWeekend('2027-06-06'), rollWeekend('2027-06-07')]"))
     await E("S.mode='issued'; S.decl.signed.date='2027-03-01'; S.published='2027-03-02'; S._chg={l:'R', text:'Reciprocity no longer held', posted:today()}; goId('change')"); await pg.wait_for_timeout(300)
     print("78 change:", await E("[[...document.querySelectorAll('button')].filter(b=>/Prepare the re-issue/.test(b.textContent)).map(b=>b.disabled), document.body.innerText.includes('The notice has not run'), document.body.innerText.includes('runs to the close of')]"))

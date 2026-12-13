@@ -17,7 +17,7 @@ async def m():
         }""")
         print(r); ok = not r["changed"] and not r["twice"] and not r["dbl"]
         src = open(PAGE, encoding="utf-8").read()
-        for s in ["The governance record", "an Upstream Supplier changed an AI Capability", "Bring the signed Deployment Declaration", "The signed Deployment Declaration (PDF)", ">The Commitments<", "the Profile Modules named", "on Downstream Operators", "\" Incident\" +", "Each Area of the Selected Area", "the means of finding Incidents", "takes the Deliverable up free", "one of the Carrying Documents listed above", "stands for one Person", "selects among Persons", "is not a Volume Rule", "the Person concerned", "an Envelope suspended or terminated", "each suspension or termination", "\"Terminated\""]:
+        for s in ["The governance record", "an Upstream Supplier changed an AI Capability", "Bring the signed Deployment Declaration", "The signed Deployment Declaration (PDF)", ">The Commitments<", "the Profile Modules named", "on Downstream Operators", "\" Incident\" +", "Each Area of the Selected Area", "the means of finding Incidents", "take the Deliverable up under it free", "Do its terms narrow nothing Access commits", "stands for one Person", "selects among Persons", "is not a Volume Rule", "the Person concerned", "an Envelope suspended or terminated", "each suspension or termination", "\"Terminated\""]:
             if s not in src: print("MISSING", s); ok = False
         for bad in ["a an ", "A an "]:
             if re.search(r"[\"' >]" + bad, src): print("ARTICLE", bad); ok = False

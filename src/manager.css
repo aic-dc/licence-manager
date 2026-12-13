@@ -1340,3 +1340,4 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd .cmaddrow button.cmadd.over{background:#e6f0fa}
 .cmd .cmopen .cmlic{position:relative}.cmlic>svg.cardfx{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:3}.cmlic>svg.cardfx path{fill:none;stroke:none}
 .cmd .cmopencard .cmohead{flex-direction:row;padding-left:19px}.cmd .cmopencard .cmhd{text-align:left}.cmd .cmopencard .cmhf.nm,.cmd .cmopencard .cmhf.pt{text-align:left}.cmd .cmopencard .cmhf.nm{margin-top:3px}
+.refcard .refph{background:#FFF4C2;border-radius:3px;padding:0 .15em;font-style:normal;font-weight:600}.accq{border-top:1px solid var(--hair);margin-top:.6rem;padding-top:.5rem}.accq .accbad{color:var(--verm);font-size:.86rem;margin:.3rem 0 0}
