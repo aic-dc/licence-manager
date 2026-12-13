@@ -68,7 +68,7 @@ async def main():
     await E("capClose()"); await pg.wait_for_timeout(200)
     await pg.close()
     pm = await page(); E = pm.evaluate
-    nmq = "(q=>{const c=document.querySelector(q), n=c.querySelector('.nm'); const s=getComputedStyle(n); return [s.fontFamily, s.fontSize, s.fontWeight, Math.round((c.getBoundingClientRect().right - n.getBoundingClientRect().right)*2)/2]})"
+    nmq = "(q=>{const c=document.querySelector(q), n=c.querySelector('.nm'); const s=getComputedStyle(n); return [s.fontFamily, s.fontSize, s.fontWeight, Math.round((n.getBoundingClientRect().left - c.getBoundingClientRect().left)*2)/2]})"
     closed = await E(nmq + "('#view .cmcap[data-cap=\"1\"]')")
     await E("capPick(1)")
     t = await E("(()=>{const a=document.getAnimations().filter(x=>x.effect && x.effect.target && x.effect.target.classList && x.effect.target.classList.contains('cmopencard')); return a.map(x=>[x.effect.getTiming().duration, x.effect.getTiming().easing])})()")
@@ -78,7 +78,7 @@ async def main():
     t = await E("(()=>{const o=document.querySelector('#view .cmopencard').getBoundingClientRect(); return Math.round(o.width)})()")
     await E("document.getAnimations().forEach(a=>a.finish())"); await pm.wait_for_timeout(300)
     opened = await E(nmq + "('#view .cmopencard')")
-    chk("the name's typeface and size - closed, at the motion's midpoint, open; its right offset from the midpoint on", [closed, mid, opened, t], closed[:3] == mid[:3] == opened[:3] and mid == opened and closed[1] == "16px" and closed[2] == "600")
+    chk("the name's typeface and size - closed, at the motion's midpoint, open; its left offset the same throughout", [closed, mid, opened, t], closed[:3] == mid[:3] == opened[:3] and abs(mid[3] - closed[3]) <= 1 and abs(opened[3] - closed[3]) <= 1 and closed[1] == "16px" and closed[2] == "600")
     await E("capClose()"); t = await E("document.getAnimations().filter(a=>a.playState==='running').length"); chk("closing moves too", t, t > 0)
     await pm.close()
     pr = await page(motion="reduce"); await pr.evaluate("capPick(1)")

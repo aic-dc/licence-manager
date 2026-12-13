@@ -897,7 +897,7 @@ function cmBelowDy(d, snap, y, skip) { const r = e => e.getBoundingClientRect();
   const ad = d.querySelector(".cmaddrow .cmadd"); if (ad) see(ad, snap.add); return best ? best.dy : 0; }
 function cmRowGlide(cell, fromH, toH) { if (!cell || Math.abs(fromH - toH) < 1) return; return cell.animate([{height: Math.max(0, fromH) + "px"}, {height: toH + "px"}], CM_MO); }
 function cmGrow(el, from, to, show, done) { const ed = el.querySelector(":scope > .cmed"), body = ed ? [...ed.children].filter(x => !x.classList.contains("cmohead")).concat([...ed.querySelectorAll(".cmohead .cmclose")]) : [...el.children].filter(x => !x.classList.contains("k"));
-  if (ed) Object.assign(ed.style, {position: "absolute", right: "0", top: "0", width: (to.width > from.width ? to.width : from.width) - 4 + "px"});
+  if (ed) Object.assign(ed.style, {position: "absolute", left: "0", top: "0", width: (to.width > from.width ? to.width : from.width) - 4 + "px"});
   const a = el.animate([{transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px)", width: from.width + "px", height: from.height + "px", boxShadow: show ? "0 1px 2px rgba(16,24,40,.06)" : getComputedStyle(el).boxShadow}, {transform: "none", width: to.width + "px", height: to.height + "px", boxShadow: show ? getComputedStyle(el).boxShadow : "0 1px 2px rgba(16,24,40,.06)"}], CM_MO);
   cmFade(body, show); a.finished.then(() => { if (ed) ed.style.cssText = ""; if (done) done(); }, () => {}); return a; }
 function cmOpenMotion(i, snap, fromSel) { if (!snap || reduceMotion()) return; const d = document.querySelector("#view .cmd"), oc = d && d.querySelector(".cmopencard"); if (!oc) return;
