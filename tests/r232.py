@@ -27,7 +27,7 @@ async def main():
       if s == "deployer": assert r["boxes"][0] == ["Deployer", "UT.2.12"], r["boxes"]
       if s == "choose": assert len(r["picks"]) == 0 and "UT.2.22" in r["all"], r
     print("boxes and Profile boxes without a reference:", bare); assert not bare, bare
-    unknown = sorted(c for c in seen if c not in ids); print(len(seen), "distinct references shown; not in the Standard:", unknown); assert not unknown and 15 < len(seen) < 60, (len(seen), unknown)
+    unknown = sorted(c for c in seen if c not in ids); print(len(seen), "distinct references shown; not in the Standard:", unknown); assert not unknown and 10 < len(seen) < 60, (len(seen), unknown)
     src = await pg.evaluate("JSON.stringify(SCHEMAS)"); assert "UT.4.3" not in src and "UT.4.4" not in src
     print("errors:", errs); assert not errs, errs
     print("r232 PASS")

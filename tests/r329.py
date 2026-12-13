@@ -24,6 +24,7 @@ async def main():
         n = await E("(()=>{const x=document.querySelector('#view .item.shut .ih'); if (x) x.click(); return !!x})()"); await pg.wait_for_timeout(150)
         if not n: break
       if i == "map": await E("capPick(0)"); await pg.wait_for_timeout(200)
+      if i == "agree": await E("(S.deployment.supply_agreements||[]).length && (cdSel=0, draw())"); await pg.wait_for_timeout(200)
       fl = await E(FIELDS)
       if "--list" in sys.argv: print(i, [(f["tag"][0], f["type"], f["lab"][:22], f["h"], f["many"]) for f in fl])
       for f in fl:
@@ -40,7 +41,7 @@ async def main():
     nm = await E("(()=>{const t=[...document.querySelectorAll('#view textarea')].find(e=>!e.dataset.lines); return t ? (t.getAttribute('aria-label')||(t.closest('.f')&&t.closest('.f').querySelector('label')||{}).textContent||'').slice(0,50) : null})()")
     loc = pg.locator("#view textarea.one").first; await loc.click(); await loc.press("End"); await loc.press("Enter"); await loc.type(" Lines"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelector('#view textarea.one').value, JSON.stringify(S.decl.entries).includes('\\\\n')]"); chk("Enter in a one-line field (%s) - value, a break stored" % nm, t, "\n" not in t[0] and t[1] is False)
-    await E("goId('agree')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await E("(()=>{const x=document.querySelector('#view .item.shut .ih'); if (x) x.click()})()"); await pg.wait_for_timeout(300)
+    await E("goId('agree')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await E("(()=>{ if (!(S.deployment.supply_agreements||[]).length) S.deployment.supply_agreements=[{}]; cdSel=0; draw(); })()"); await pg.wait_for_timeout(300)
     many = pg.locator("#view textarea[data-lines='1']").first
     lab = await many.evaluate("e=>(e.closest('.f')&&e.closest('.f').querySelector('label')||{}).textContent")
     await many.fill(""); await many.type("First line"); await many.press("Enter"); await many.type("second line"); await pg.wait_for_timeout(300)

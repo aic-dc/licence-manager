@@ -14,9 +14,9 @@ async def main():
     t = await E("[steps().map(x=>x.id).join(' '), %s, steps().length]" % bar); print("no mark - steps, the bar:", t); ok &= "params" not in t[0].split() and t[1] == t[0].split()
     await pg.get_by_label("Governance: a Requirement of Upstream Suppliers").click(); await pg.wait_for_timeout(300)
     t = await E("[steps().map(x=>x.id).join(' '), %s, held().length, stepDone('choose'), canGo('map'), canGo('params')]" % bar); print("only a Requirement - steps, the bar, held, Profiles done, Component Map open, Parameters open:", t)
-    ok &= "params" not in t[0].split() and t[0].split()[t[0].split().index("choose") + 1] == "map" and t[1] == t[0].split() and t[2] == 0 and t[3] is True and t[4] is True and t[5] is False
+    ok &= "params" not in t[0].split() and t[0].split()[t[0].split().index("choose") + 1] == "pubpage" and t[1] == t[0].split() and t[2] == 0 and t[3] is True and t[4] is True and t[5] is False
     t = await E("[allMissing().filter(x=>x[0]==='params').length, stepDone('params'), stepStarted('params'), groupOf('map')]"); print("Parameters absent - missing, done, started, the Component Map's group:", t); ok &= t == [0, False, False, "Value Chain"]
-    t = await E("[document.querySelector('#view .nav .dk.n .nm').textContent]"); print("Profiles' next:", t); ok &= t == ["Component Map"]
+    t = await E("[document.querySelector('#view .nav .dk.n .nm').textContent]"); print("Profiles' next:", t); ok &= t == ["Licence Page"]
     await E("goId('params')"); await pg.wait_for_timeout(200)
     t = await E("[S.at, document.getElementById('toast').textContent]"); print("asked for Parameters - where, the notice:", t); ok &= t[0] == "choose" and t[1] == ""
     await E("S.at='params'; draw()"); await pg.wait_for_timeout(300)
