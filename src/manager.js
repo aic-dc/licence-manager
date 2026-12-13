@@ -1690,7 +1690,12 @@ function decorate() { const v = document.getElementById("view"); if (!v) return;
     document.querySelectorAll(".rail .n.pulse").forEach(x => x.classList.remove("pulse")); if (S && !HOME && S.mode !== "issued") { const nx = todoItems().find(x => whenOf(x) === "before"); if (nx) { const b = [...document.querySelectorAll("#steps li button")].find(bt => bt.dataset.step === nx[0]); const n = b && b.querySelector(".n"); if (n) n.classList.add("pulse"); } } }
 
 const loneMark = () => { const v = document.getElementById("view"); if (!v || HOME) return; const ss = [...v.querySelectorAll("details.sec")].filter(d => !d.parentElement.closest("details.sec")); ss.forEach(d => d.classList.remove("lone")); if (ss.length === 1) { ss[0].classList.add("lone"); ss[0].open = true; } };
-function draw() { draw0(); loneMark(); setTimeout(decorate, 30); }
+const CM_FIT = "#view .cmd textarea.cmhf, #view .cmd textarea.cmnewname";
+const cmFit = t => { if (!t || !t.isConnected) return; const cs = getComputedStyle(t), bd = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth); t.style.height = "0px"; t.style.height = Math.ceil(t.scrollHeight + bd) + "px"; };
+const cmFitAll = () => document.querySelectorAll(CM_FIT).forEach(cmFit);
+document.addEventListener("input", ev => { const t = ev.target; if (t && t.matches && t.matches(CM_FIT)) cmFit(t); }, true);
+window.addEventListener("resize", () => cmFitAll());
+function draw() { draw0(); loneMark(); cmFitAll(); setTimeout(decorate, 30); }
 
 const GLYPH = {"\u00D7": "Close", "\u2715": "Close", "+": "Add", "\u2212": "Remove", "-": "Remove", "\u25BE": "Open or close", "\u25B8": "Open", "\u2039": "Back", "\u203A": "Next", "\u2191": "Move up", "\u2193": "Move down", "\u22EF": "More", "\u2026": "More", "\u270E": "Edit"};
 let lfN = 0, lfT; function labelFields(root) { (root || document).querySelectorAll("input:not([type=hidden]), select, textarea").forEach(e => { if (e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || (e.labels && e.labels.length)) return; const f = e.closest(".f, .prow"), lab = f && f.querySelector(":scope > label, :scope > span:first-child"); if (lab && lab.tagName === "LABEL" && !lab.htmlFor && !lab.querySelector("input, select, textarea")) { if (!e.id) e.id = "fld" + (++lfN); lab.htmlFor = e.id; } else if (lab && (lab.textContent || "").trim()) e.setAttribute("aria-label", lab.textContent.trim().slice(0, 120)); else if (e.placeholder) e.setAttribute("aria-label", e.placeholder); else if (e.title) e.setAttribute("aria-label", e.title); });
