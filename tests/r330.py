@@ -76,7 +76,7 @@ async def main():
     chk("the Matrix on the card whose own page was read, none elsewhere, none on a box", t, t == [["1:true", "3:false", "2:false", "0:false"], 0])
     await rec("two from one Supplier")
     await pg.locator("#view .cmsup[data-sup='nimbus cloud']").click(); await pg.wait_for_timeout(300)
-    await pg.get_by_label("Its name", exact=True).fill("Nimbus Cloud AG"); await pg.get_by_label("Its name", exact=True).press("Tab"); await pg.wait_for_timeout(300)
+    await pg.get_by_label("The Upstream Supplier's name", exact=True).fill("Nimbus Cloud AG"); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
     t = await E("[S.deployment.ai_capabilities[1].supplier.name, S.deployment.ai_capabilities[3].supplier.name, document.querySelectorAll('#view .cmsup').length, document.body.innerText.includes('Remove the Supplier')]"); chk("a Supplier renamed in its box - in both Capabilities", t, t == ["Nimbus Cloud AG", "Nimbus Cloud AG", 2, False])
     t = await E("(()=>{const r=record(), s=JSON.stringify(r.deployment.ai_capabilities); return ['supplied','has_own_licence','capsAsked'].filter(k=>s.includes(k))})()"); chk("no working key in the record", t, t == [])
     await rec("after the rename")

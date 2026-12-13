@@ -16,7 +16,7 @@ if(document.querySelector('#view .cmghost')) bad.push('a ghost remains');
 const open=d.querySelector('.cmopencard:not(.cmghost)'), openI=open?open.dataset.open:null;
 const boxes=[...d.querySelectorAll('.cmsup[data-sup]')].filter(vis);
 const keys=boxes.map(b=>b.dataset.sup); if(new Set(keys).size!==keys.length) bad.push('two boxes for one Supplier: '+keys.join(','));
-const lines=[...svg.querySelectorAll('path.ln')], ends=[...svg.querySelectorAll('path.hd, path.dm')];
+const tops=[...d.querySelectorAll('svg.cmtop')], lines=[...svg.querySelectorAll('path.ln')].concat(...tops.map(t=>[...t.querySelectorAll('path.ln')]).flat()).filter(l=>!(open&&l.parentNode.classList.contains('cmtop')&&l.dataset.to===openI)), ends=[...svg.querySelectorAll('path.hd, path.dm')].concat(...tops.map(t=>[...t.querySelectorAll('path.hd, path.dm')]));
 boxes.forEach(b=>{const k=b.dataset.sup, r=R(b), rp=b.dataset.rp==='1', mine=[...d.querySelectorAll('.cmcap[data-sup]:not(.cmopencard)')].filter(c=>c.dataset.sup===k&&vis(c));
   const ls=lines.filter(l=>l.dataset.sup===k);
   if(narrow) mine.sort((a,b)=>R(a).top-R(b).top);
@@ -107,10 +107,11 @@ async def main():
       await look("Nova Grid removed")
       t = await E("[capsOf().length, capsOf().some(c=>c.name==='Nova Grid')]"); chk(tag + " - removed", t, t == [n - 1, False])
       await pg.locator('#view .cmd .cmsup[data-sup="capgemini"]').click(); await settle()
-      ed = pg.locator("#view .cmsuped .cmq", has_text="Related Party")
+      ed = pg.locator("#view .cmsupopen .cmsoq", has_text="Related Party")
       await ed.get_by_role("button", name="no").click(); await look("Capgemini no longer a Related Party")
       t = await E("document.querySelector('#view .cmd .cmsup[data-sup=\"capgemini\"]').dataset.rp||''"); chk(tag + " - Related Party off", t, t != "1")
-      await pg.locator("#view .cmsuped .cmq", has_text="Related Party").get_by_role("button", name="yes").click(); await look("Capgemini a Related Party again")
+      await pg.locator("#view .cmsupopen .cmsoq", has_text="Related Party").get_by_role("button", name="yes").click(); await look("Capgemini a Related Party again")
+      await pg.keyboard.press("Escape"); await look("Capgemini closed")
       if tag == "1440": await pg.locator("#view .cmsec .body").screenshot(path=_os.path.join(SHOTS, "r352-after-the-sequence.png"))
       chk(tag + " - after every step: one line from each Supplier's edge and centre, one end at each of its cards, none to another Supplier's card, nothing above the head or outside, no ghost left", problems, not problems)
       await pg.close()
