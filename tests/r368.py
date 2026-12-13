@@ -11,7 +11,7 @@ LIT = r"""(()=>{const at=n=>{const c=[...document.querySelectorAll('#view .cmd .
 const top=[...document.querySelectorAll('#view svg.cmtop path.ln')].map(l=>l.dataset.sup), under=[...document.querySelectorAll('#view svg.cmlinks:not(.cmtop) path.ln')].map(l=>l.dataset.sup);
 return {cards: {cp: at('Control Plane'), ap: at('Astral Plane'), sun: at('Sun Box'), gpt: at('Chat GPT')}, top, under};})()"""
 IDX = lambda host: {"format": "aic-dc-index", "deployments": [{"page": "https://%s/licence" % host, "record": {"matrix": [{"profile": "R", "upstream": False, "core": True, "downstream": False}]}}]}
-P = "(()=>{const p=document.querySelector('#view .cmd>.cmsyncp'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(), sb=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(); return {box:[Math.round(r.left-sb.left), Math.round(r.width-sb.width), Math.round(r.bottom-document.querySelector('#view .cmaddrow').getBoundingClientRect().bottom), Math.round(r.bottom-a.top)], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: p.querySelector('.help').textContent, now: p.querySelector('.lk.red').textContent}})()"
+P = "(()=>{const p=document.querySelector('#view .cmd>.cmsyncp'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(), sb=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(); return {box:[Math.round(r.left-sb.left), Math.round(r.width-sb.width), Math.round(r.bottom-document.querySelector('#view .cmaddrow').getBoundingClientRect().bottom), Math.round(r.bottom-a.top)], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: [...p.querySelectorAll('.swl, .help')].map(e=>e.textContent).join(' '), now: p.querySelector('.lk.red').textContent}})()"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []; HITS = []
@@ -30,7 +30,7 @@ async def main():
     t = await E(P); chk("no licence on the map - no sync panel", t, t is None)
     await E("capPick(1)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen .cmlicq").get_by_role("button", name="yes", exact=True).click(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(400)
     t = await E(P)
-    chk("yes for Sun Box - the panel, bottom left in the Supplier column, its bottom level with the add row's, the red outline, no fill, the title in that red; no address yet", t, t and t["box"][:3] == [0, 0, 0] and t["outline"] == "rgb(211, 25, 10)" and t["bg"] == "rgba(0, 0, 0, 0)" and t["title"] == "rgb(211, 25, 10)" and t["swOff"] and t["help"] == "No Licence Page given yet.")
+    chk("yes for Sun Box - the panel, bottom left in the Supplier column, its bottom level with the add row's, the red outline, no fill, the title in that red; no address yet", t, t and t["box"][:3] == [0, 0, 0] and t["outline"] == "rgb(211, 25, 10)" and t["bg"] == "rgba(0, 0, 0, 0)" and t["title"] == "rgb(211, 25, 10)" and t["swOff"] and t["help"] == "Check and update all the Licence Pages each time the Licence Manager opens No Licence Page given yet.")
     t = await E("[!!document.querySelector('#view .cmread'), (()=>{const d=document.querySelector('#view .cmaddrow .cmdown').getBoundingClientRect(), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(); return [Math.round(d.right-a.right), d.top>=a.bottom]})()]")
     chk("no line under the map; the download under the add row, its right edge at the add row's", t, t[0] is False and abs(t[1][0]) <= 1 and t[1][1])
     await E("const c=capsOf(); c[1].supplier.its_licence_page='https://anthropic.example/licence'; c[5].supplier.has_own_licence=true; c[5].supplier.its_licence_page='https://openai.example/licence'; remember(); draw()"); await pg.wait_for_timeout(400)
@@ -40,7 +40,7 @@ async def main():
     t = await E("[capsOf()[1].supplier.watch_page, capsOf()[5].supplier.watch_page]"); chk("off - both off", t, t == [None, None])
     await pg.locator("#view .cmsyncp input.sw").check(); await pg.wait_for_timeout(900)
     await E("capPick(5)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen .cmsyncp input.sw").uncheck(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(400)
-    t = await E(P); chk("one card's switch off - the panel's off, (1 of 2 sync)", t, t["sw"] is False and t["help"].endswith("(1 of 2 sync)"))
+    t = await E(P); chk("one card's switch off - the panel's off, (1 of 2 Licence Pages sync)", t, t["sw"] is False and t["help"] == "Check and update all the Licence Pages each time the Licence Manager opens 1 of 2 Licence Pages sync.")
     HITS.clear(); await pg.locator("#view .cmsyncp").get_by_role("button", name="Sync now").click(); await pg.wait_for_timeout(1200)
     chk("Sync now reads both", sorted(set(HITS)), sorted(set(HITS)) == ["anthropic.example", "openai.example"])
     await pg.close()

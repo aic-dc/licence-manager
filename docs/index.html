@@ -1581,6 +1581,13 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd .cmcap.hasmx .cmtx .cmst,.cmd .cmcap .cmhalf .cmtx .cmst{margin-right:-12px}
 .cmd .cmohr{display:inline-flex;align-items:center;gap:.7rem;flex:0 0 auto}.cmd .cmohr .cmst{float:none;margin:0}
 
+.cmsyncp .swrow{display:flex;justify-content:space-between;align-items:center;gap:.9rem;margin:.5rem 0 .55rem;cursor:pointer}
+.cmsyncp .swl{font-size:.86rem;line-height:1.4;color:var(--ink)}
+.cmsyncp.one .swrow{margin-bottom:.1rem}
+.cmsyncp .help{margin-top:0}
+.cmmx .qh.qred{color:#D3190A}
+.cmsyncp .swrow .sw{flex:0 0 auto}
+
 </style>
 </head>
 <body>
@@ -2870,24 +2877,27 @@ const partyKey = sup => pageNorm((sup || {}).its_licence_page) || "name:" + ((su
 const partyMx = sup => (S.partyMx || {})[partyKey(sup)] || null;
 const mxOf = sup => { const r = partyMx(sup); return r && r.matrix ? r.matrix : null; };
 const quietFetch = u => fetch(u, {credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", mode: "cors"});
-async function readParty(sup) { const pg = pageNorm((sup || {}).its_licence_page); if (!pg) return; const P = S.partyMx = S.partyMx || {}, old = P[pg];
-  let url = ""; try { url = "https://" + new URL(pg).host + "/.well-known/aic-dc"; const r = await quietFetch(url); if (!r.ok) throw 0; const ix = await r.json(), dep = ((ix && ix.deployments) || []).find(d => pageSame(d.page, pg)); if (!dep) throw 0;
+async function fetchParty(pg) { let url = ""; try { url = "https://" + new URL(pg).host + "/.well-known/aic-dc"; const r = await quietFetch(url); if (!r.ok) throw 0; const ix = await r.json(), dep = ((ix && ix.deployments) || []).find(d => pageSame(d.page, pg)); if (!dep) throw 0;
     let rec = dep.record; if (!(rec && Array.isArray(rec.matrix)) && dep.record_url) { const r2 = await quietFetch(dep.record_url); if (!r2.ok) throw 0; rec = await r2.json(); } if (!rec || !Array.isArray(rec.matrix)) throw 0;
-    const now = new Date().toISOString(), nm = mxNorm(rec.matrix);
-    P[pg] = old && old.matrix && (old.failed || old.kept || (old.read_at && !old.hand)) && JSON.stringify(old.matrix) !== JSON.stringify(nm) ? {...old, from: old.from || url, found: {matrix: nm, read_at: now}, failed: undefined} : {matrix: nm, read_at: now, from: url}; }
-  catch (e) { if (old && old.found) { P[pg] = {...old, recheck_failed: true}; return; } P[pg] = {matrix: old && old.matrix ? old.matrix : null, hand: true, failed: true}; if (!P[pg].matrix) delete P[pg].matrix; } }
+    return {ok: true, nm: mxNorm(rec.matrix), url}; } catch (e) { return {ok: false, url}; } }
+function applyParty(pg, x) { const P = S.partyMx = S.partyMx || {}, old = P[pg];
+  if (x.ok) { const now = new Date().toISOString(), nm = x.nm, url = x.url; P[pg] = old && old.matrix && (old.failed || old.kept || (old.read_at && !old.hand)) && JSON.stringify(old.matrix) !== JSON.stringify(nm) ? {...old, from: old.from || url, found: {matrix: nm, read_at: now}, failed: undefined} : {matrix: nm, read_at: now, from: url}; return; }
+  if (old && old.found) { P[pg] = {...old, recheck_failed: true}; return; } P[pg] = {matrix: old && old.matrix ? old.matrix : null, hand: true, failed: true}; if (!P[pg].matrix) delete P[pg].matrix; }
+async function readParty(sup) { const pg = pageNorm((sup || {}).its_licence_page); if (!pg) return; applyParty(pg, await fetchParty(pg)); }
 function mxAccept(sup) { const P = S.partyMx || {}, k = partyKey(sup), r = P[k]; if (!r || !r.found) return; P[k] = {matrix: r.found.matrix, read_at: r.found.read_at, from: r.from}; if (S.decl.confirmed) delete S.decl.confirmed; syncUpRR(); remember(); draw(); }
 const mxFound = c => { const s = c.supplied === true && c.supplier; if (!s || s.has_own_licence !== true || !pageNorm(s.its_licence_page)) return null; const r = partyMx(s); return r && r.found ? r : null; };
 const ADDR_SAY = n => n === 1 ? "The site that is being checked can see your internet address, as on any visit." : "The sites that are being checked can see your internet address, as on any visit.";
 let cmBr = {}, SYNC_FX = null; const SYNC_RED = [211, 25, 10];
 const SYNC_RUN = 1600, SYNC_FADE = 350, SYNC_RED_ON = 150, SYNC_RED_HOLD = 600, SYNC_RED_OFF = 250, SYNC_STEP = 150, SYNC_DOT = 6, SYNC_COL = ["#D3190A", "#E8836F", "#C9A58A", "#D3190A"];
-const SYNC_REDT = SYNC_RED_ON + SYNC_RED_HOLD + SYNC_RED_OFF;
+const SYNC_REDT = SYNC_RED_ON + SYNC_RED_HOLD + SYNC_RED_OFF, SYNC_GREYC = "#9AA7B4";
+const redEnv = u => u < 0 ? 0 : u < SYNC_RED_ON ? u / SYNC_RED_ON : u < SYNC_RED_ON + SYNC_RED_HOLD ? 1 : u < SYNC_REDT ? 1 - (u - SYNC_RED_ON - SYNC_RED_HOLD) / SYNC_RED_OFF : 0;
+const fxDone = (F, ks) => { const now = performance.now(); if (now - F.t0 > 30000) return true; return ks.every(k => { const r = k.w != null ? k.w : k.f; return r != null && now > r + Math.max(SYNC_REDT, SYNC_FADE) + 30; }); };
 const syncEl = i => document.querySelector('#view .cmd .cmcap[data-cap="' + i + '"]');
 function syncFx(list, pages) { const caps = capsOf(), set = new Set(pages), on = []; caps.forEach((c, i) => { const sp = c && c.supplied === true && c.supplier; if (sp && (list.includes(sp) || set.has(pageNorm(sp.its_licence_page))) && pageNorm(sp.its_licence_page) && !(CARD_FX && i === capSel) && syncEl(i)) on.push(i); }); if (!on.length) return;
   const top = i => syncEl(i).getBoundingClientRect().top; on.sort((a, b) => top(a) - top(b));
-  const t0 = performance.now(), lines = {}; on.forEach((i, k) => { lines[i] = k * SYNC_STEP; }); const still = cmStill(), last = (on.length - 1) * SYNC_STEP;
-  if (SYNC_FX) syncClear(); SYNC_FX = {t0, lines, still, touched: new Set(), orig: new WeakMap(), arrive: t0 + last + (still ? 0 : SYNC_RUN), end: t0 + last + (still ? 600 : SYNC_RUN + Math.max(SYNC_FADE, SYNC_REDT))};
-  const tick = () => { if (!SYNC_FX) return; syncPaint(); if (performance.now() < SYNC_FX.end + 30) requestAnimationFrame(tick); else syncClear(); }; requestAnimationFrame(tick); }
+  const t0 = performance.now(), lines = {}; on.forEach((i, k) => { lines[i] = k * SYNC_STEP; }); const still = cmStill();
+  if (SYNC_FX) syncClear(); const F = SYNC_FX = {t0, lines, still, wAt: {}, fAt: {}, touched: new Set(), orig: new WeakMap()};
+  const tick = () => { if (SYNC_FX !== F) return; syncPaint(); if (!fxDone(F, on.map(i => ({w: F.wAt[i], f: F.fAt[i]})))) requestAnimationFrame(tick); else syncClear(); }; requestAnimationFrame(tick); }
 function syncClear() { const F = SYNC_FX; document.querySelectorAll("svg.syncdots").forEach(e => e.remove()); if (F) F.touched.forEach(m => { m.style.borderColor = ""; m.style.boxShadow = ""; }); SYNC_FX = null; }
 function syncPath(el) { const P = document.querySelector("#view .cmd>.cmsyncp"), Fr = document.querySelector("#view .cmd>.cmframe"); if (!P || !Fr) return null; const sx = window.scrollX, sy = window.scrollY, C = el.getBoundingClientRect(), pr = P.getBoundingClientRect(), fr = Fr.getBoundingClientRect(), hd = P.querySelector(".hd"), hr = hd ? hd.getBoundingClientRect() : pr;
   const lane = (fr.left + C.left) / 2, mid = C.top + C.height / 2, ty = hd ? hr.top + Math.min(hr.height, 22) / 2 + 2 : pr.top + 16, wide = pr.right <= fr.left + 1;
@@ -2897,37 +2907,44 @@ function syncDots(pts) { const segs = [], out = []; let L = 0; for (let k = 1; k
   for (let d = 0; d <= L + .01; d += SYNC_DOT) { const s = segs.find(g => d <= g[2] + g[3] + .01) || segs[segs.length - 1], u = s[3] ? Math.min(1, (d - s[2]) / s[3]) : 0; out.push([s[0][0] + (s[1][0] - s[0][0]) * u, s[0][1] + (s[1][1] - s[0][1]) * u, d / L]); } return out; }
 function syncPaint() { const F = SYNC_FX; document.querySelectorAll("svg.syncdots").forEach(e => e.remove()); if (!F) return; const now = performance.now(), NS = "http://www.w3.org/2000/svg";
   let svg = null; const layer = () => { if (svg) return svg; const de = document.documentElement; svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "syncdots"); svg.setAttribute("aria-hidden", "true"); Object.assign(svg.style, {position: "absolute", left: "0", top: "0", width: de.scrollWidth + "px", height: de.scrollHeight + "px", pointerEvents: "none", zIndex: 60, overflow: "visible"}); document.body.append(svg); return svg; };
-  Object.keys(F.lines).forEach(i => { const t = now - F.t0 - F.lines[i], el = syncEl(i); if (t < 0 || !el) return;
-    const mx = el.querySelector(".nmx .matrix"); if (mx) { const rs = F.still ? (t < 600 ? 1 : 0) : t < SYNC_RUN ? 0 : (u => u < SYNC_RED_ON ? u / SYNC_RED_ON : u < SYNC_RED_ON + SYNC_RED_HOLD ? 1 : u < SYNC_REDT ? 1 - (u - SYNC_RED_ON - SYNC_RED_HOLD) / SYNC_RED_OFF : 0)(t - SYNC_RUN);
+  Object.keys(F.lines).forEach(i => { const t = now - F.t0 - F.lines[i], el = syncEl(i), w = F.wAt[i], fl = F.fAt[i]; if (t < 0 || !el) return;
+    const mx = el.querySelector(".nmx .matrix"); if (mx) { const rs = w != null ? redEnv(now - w) : 0;
       if (!F.orig.has(mx)) { F.orig.set(mx, getComputedStyle(mx).borderTopColor); F.touched.add(mx); }
       if (rs > 0) { const o = (F.orig.get(mx).match(/\d+(\.\d+)?/g) || [24, 24, 22]).map(Number), R = [211, 25, 10], c = "rgb(" + R.map((r, k) => Math.round(o[k] + (r - o[k]) * rs)).join(", ") + ")", sc = parseFloat(getComputedStyle(mx.closest(".nmx")).getPropertyValue("--mxs")) || 1, bw = parseFloat(getComputedStyle(mx).borderTopWidth) || 1.5, extra = Math.max(0, 1.6 / (mx.closest(".nmx.big") ? 1 : sc) - bw);
         mx.style.borderColor = c; mx.style.boxShadow = extra ? "0 0 0 " + extra.toFixed(2) + "px " + c : ""; } else { mx.style.borderColor = ""; mx.style.boxShadow = ""; } }
-    if (F.still || t >= SYNC_RUN + SYNC_FADE) return; const pts = syncPath(el); if (!pts) return; const g = layer(), fo = t < SYNC_RUN ? 0 : (t - SYNC_RUN) / SYNC_FADE;
-    syncDots(pts).forEach(([x, y, f], k) => { const u = (t - f * SYNC_RUN) / 260; if (u <= 0) return; const e = u >= 1 ? 1 : 1 - Math.pow(1 - u, 2), op = (e < .6 ? e / .6 : 1) * (1 - fo), sc = e < .6 ? .2 + 1.3 * e / .6 : 1.5 - .5 * (e - .6) / .4; if (op <= .01) return;
-      const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", (2.1 * sc).toFixed(2)); c.setAttribute("fill", SYNC_COL[k % 4]); c.setAttribute("opacity", op.toFixed(3)); c.setAttribute("data-to", i); g.append(c); }); }); }
+    if (F.still) return; const fo = fl != null ? (now - fl) / 350 : w != null ? (now - w) / SYNC_FADE : 0, tf = fl != null ? fl - F.t0 - F.lines[i] : null; if (fo >= 1) return; const pts = syncPath(el); if (!pts) return; const g = layer();
+    syncDots(pts).forEach(([x, y, f], k) => { const u = (t - f * SYNC_RUN) / 260; if (u <= 0 || (tf != null && f * SYNC_RUN > tf)) return; const e = u >= 1 ? 1 : 1 - Math.pow(1 - u, 2), op = (e < .6 ? e / .6 : 1) * (1 - fo), sc = e < .6 ? .2 + 1.3 * e / .6 : 1.5 - .5 * (e - .6) / .4; if (op <= .01) return;
+      const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", (2.1 * sc).toFixed(2)); c.setAttribute("fill", fl != null ? SYNC_GREYC : SYNC_COL[k % 4]); c.setAttribute("opacity", op.toFixed(3)); c.setAttribute("data-to", i); g.append(c); }); }); }
 let CARD_FX = null; const CARD_INK = [24, 24, 22];
+const CARD_RUN = 900;
 function cardFx(list, pages) { if (capSel == null) return; const c = capsOf()[capSel], sp = c && c.supplied === true && c.supplier, pg = sp && pageNorm(sp.its_licence_page); if (!pg || !(list.includes(sp) || pages.includes(pg))) return; if (!document.querySelector("#view .cmopen .cmsyncp.one")) return;
-  const t0 = performance.now(), still = reduceMotion() || capsOf().length > 100; CARD_FX = {sup: sp, t0, still, arrive: t0 + (still ? 0 : 900), end: t0 + (still ? 600 : 2850)};
-  const F = CARD_FX, tick = () => { if (CARD_FX !== F) return; cardPaint(); if (performance.now() < F.end) requestAnimationFrame(tick); else { CARD_FX = null; cardPaint(); } }; requestAnimationFrame(tick); }
+  const t0 = performance.now(), still = cmStill(), F = CARD_FX = {sup: sp, t0, still, arrive: t0 + (still ? 0 : CARD_RUN)};
+  const tick = () => { if (CARD_FX !== F) return; cardPaint(); if (!fxDone(F, [{w: F.wAt, f: F.fAt}])) requestAnimationFrame(tick); else { CARD_FX = null; cardPaint(); } }; requestAnimationFrame(tick); }
 function cardPaint() { document.querySelectorAll("#view svg.cardfx").forEach(e => e.remove()); document.querySelectorAll("#view .nmx.big .matrix[data-fx]").forEach(e => { e.style.borderColor = ""; e.removeAttribute("data-fx"); }); const F = CARD_FX; if (!F) return;
   const lic = document.querySelector("#view .cmopen .cmlic"), pn = lic && lic.querySelector(".cmsyncp.one"), fr = lic && lic.querySelector(".nmx.big .matrix"); if (!pn || !fr) return;
-  const t = performance.now() - F.t0, ink = u => "rgb(" + SYNC_RED.map((r, k) => Math.round(r + (CARD_INK[k] - r) * u)).join(", ") + ")", paint = c => { fr.style.borderColor = c; fr.setAttribute("data-fx", "1"); };
-  if (F.still) { if (t < 600) paint("rgb(211, 25, 10)"); return; }
-  const fail = F.failAt != null ? Math.min(500, Math.max(F.failAt, 450)) : null;
-  if (fail == null) { if (t >= 900 && t < 1800) paint("transparent"); else if (t >= 1800) paint(ink(Math.min(1, Math.max(0, (t - 2200) / 600)))); }
+  const now = performance.now(), t = now - F.t0, rs = F.wAt != null ? redEnv(now - F.wAt) : 0;
+  if (rs > 0) { fr.style.borderColor = "rgb(" + SYNC_RED.map((r, k) => Math.round(CARD_INK[k] + (r - CARD_INK[k]) * rs)).join(", ") + ")"; fr.setAttribute("data-fx", "1"); }
+  if (F.still) return; const fo = F.fAt != null ? (now - F.fAt) / 350 : F.wAt != null ? (now - F.wAt) / SYNC_FADE : 0, tf = F.fAt != null ? F.fAt - F.t0 : null; if (fo >= 1) return;
   const NS = "http://www.w3.org/2000/svg", L = lic.getBoundingClientRect(), P = pn.getBoundingClientRect(), R = fr.getBoundingClientRect(), f = n => (Math.round(n * 2) / 2).toString();
-  const x = (P.left - L.left) / 2, px = P.left - L.left, ys = P.bottom - L.top - 12, fl = R.left - L.left, fr2 = R.right - L.left, ft = R.top - L.top, fb = R.bottom - L.top, ya = ft + Math.min(24, (fb - ft) / 2);
+  const x = (P.left - L.left) / 2, px = P.left - L.left, ys = P.bottom - L.top - 12, fl = R.left - L.left, ft = R.top - L.top, fb = R.bottom - L.top, ya = ft + Math.min(24, (fb - ft) / 2);
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "cardfx"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("width", Math.round(L.width)); svg.setAttribute("height", Math.round(L.height)); lic.append(svg);
   const mk = (tag, at) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
-  const p1 = mk("path", {class: "run", d: "M" + f(px) + " " + f(ys) + " H" + f(x) + " V" + f(ya) + " H" + f(fl)}), p2 = mk("path", {class: "round", d: "M" + f(fl) + " " + f(ya) + " V" + f(ft) + " H" + f(fr2) + " V" + f(fb) + " H" + f(fl) + " V" + f(ya)}); svg.append(p1, p2);
-  const C = ["#D3190A", "#E8836F", "#C9A58A", "#D3190A"], dots = (path, t0, cls) => { const Ln = path.getTotalLength(), n = Math.max(4, Math.floor(Ln / 8));
-    for (let k = 0; k <= n; k++) { const at = t0 + k * 900 / n, u = (t - at) / 260; if (u <= 0) continue; if (fail != null && at > fail) continue; const fo = fail != null ? Math.max(0, Math.min(1, (t - fail) / 350)) : Math.max(0, Math.min(1, (t - 2200 - k * 2) / 350)); if (fo >= 1) continue;
-      const e = u >= 1 ? 1 : 1 - Math.pow(1 - u, 2), op = (e < .6 ? e / .6 : 1) * (1 - fo), sc = e < .6 ? .2 + 1.3 * e / .6 : 1.5 - .5 * (e - .6) / .4, pt = path.getPointAtLength(k * Ln / n);
-      svg.append(mk("circle", {cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: (2.1 * sc).toFixed(2), fill: fail != null ? "#9AA7B4" : C[k % 4], opacity: op.toFixed(3), class: "dot " + cls})); } };
-  dots(p1, 0, "run"); if (fail == null) dots(p2, 900, "round"); }
-async function readParties(list, say) { const pages = [...new Set(list.map(s => pageNorm((s || {}).its_licence_page)).filter(Boolean))]; if (!pages.length) return; if (say) toast(ADDR_SAY(pages.length)); S._reading = true; draw(); cardFx(list, pages); syncFx(list, pages); try { await Promise.all(pages.map(pg => readParty({its_licence_page: pg}))); const C = CARD_FX; if (C) { const r = partyMx(C.sup); if (r && r.failed) C.failAt = performance.now() - C.t0; } const w = Math.max(SYNC_FX ? SYNC_FX.arrive : 0, C && !C.failAt ? C.arrive : 0) - performance.now(); if (w > 0) await new Promise(r => setTimeout(r, w)); } finally { delete S._reading; } syncUpRR(); remember();
-  const was = CARD_FX && !CARD_FX.still ? [...document.querySelectorAll("#view .cmopen .nmx.big .mk")].map(e => e.classList.contains("on")) : null; draw();
-  if (was) document.querySelectorAll("#view .cmopen .nmx.big .mk").forEach((e, k) => { if (k < was.length && was[k] !== e.classList.contains("on") && e.animate) { e.style.display = "inline-block"; e.animate([{opacity: 0, transform: "scale(.2)"}, {opacity: 1, transform: "scale(1.5)", offset: .6}, {opacity: 1, transform: "scale(1)"}], {duration: 260, easing: "ease-out"}); } }); }
+  const p1 = mk("path", {class: "run", d: "M" + f(px) + " " + f(ys) + " H" + f(x) + " V" + f(ya) + " H" + f(fl - 3)}); svg.append(p1);
+  const C = SYNC_COL, dot = (cx, cy, at, k, cls) => { const u = (t - at) / 260; if (u <= 0 || (tf != null && at > tf)) return; const e = u >= 1 ? 1 : 1 - Math.pow(1 - u, 2), op = (e < .6 ? e / .6 : 1) * (1 - Math.max(0, fo)), sc = e < .6 ? .2 + 1.3 * e / .6 : 1.5 - .5 * (e - .6) / .4; if (op <= .01) return;
+    svg.append(mk("circle", {cx: cx.toFixed(1), cy: cy.toFixed(1), r: (2.1 * sc).toFixed(2), fill: F.fAt != null ? SYNC_GREYC : C[k % 4], opacity: op.toFixed(3), class: "dot " + cls})); };
+  const Ln = p1.getTotalLength(), n = Math.max(4, Math.floor(Ln / SYNC_DOT)); for (let k = 0; k <= n; k++) { const pt = p1.getPointAtLength(k * Ln / n); dot(pt.x, pt.y, k * CARD_RUN / n, k, "run"); }
+  [[4.5, -4.5], [9, -9], [4.5, 4.5], [9, 9]].forEach(([dx, dy], k) => dot(fl - 3 - dx, ya + dy, CARD_RUN - 60 + (Math.abs(dx) > 5 ? 60 : 0), k + 1, "head")); }
+const mkSnap = () => { const m = new Map(); document.querySelectorAll("#view .nmx .matrix").forEach(x => { const k = x.closest(".cmopen") ? "o" : "c" + ((x.closest("[data-cap]") || {dataset: {}}).dataset.cap || ""); if (!m.has(k)) m.set(k, [...x.querySelectorAll(".mk")].map(e => e.classList.contains("on"))); }); return m; };
+function mkPop(was) { document.querySelectorAll("#view .nmx .matrix").forEach(x => { const k = x.closest(".cmopen") ? "o" : "c" + ((x.closest("[data-cap]") || {dataset: {}}).dataset.cap || ""), w = was.get(k); if (!w) return;
+  x.querySelectorAll(".mk").forEach((e, n) => { if (n < w.length && w[n] !== e.classList.contains("on") && e.animate) { e.style.display = "inline-block"; e.animate([{opacity: 0, transform: "scale(.2)"}, {opacity: 1, transform: "scale(1.5)", offset: .6}, {opacity: 1, transform: "scale(1)"}], {duration: 260, easing: "ease-out"}); } }); }); }
+async function readParties(list, say) { const pages = [...new Set(list.map(s => pageNorm((s || {}).its_licence_page)).filter(Boolean))]; if (!pages.length) return; if (say) toast(ADDR_SAY(pages.length)); S._reading = true; draw(); cardFx(list, pages); syncFx(list, pages);
+  const F = SYNC_FX, C = CARD_FX; let left = pages.length;
+  const on = pg => F ? Object.keys(F.lines).filter(i => { const c = capsOf()[i], sp = c && c.supplier; return sp && pageNorm(sp.its_licence_page) === pg; }) : [], card = pg => !!C && pageNorm(C.sup.its_licence_page) === pg;
+  const one = async pg => { const x = await fetchParty(pg), is = on(pg), cd = card(pg);
+    if (x.ok) { let at = performance.now(); is.forEach(i => { at = Math.max(at, F.t0 + F.lines[i] + (F.still ? 0 : SYNC_RUN)); }); if (cd) at = Math.max(at, C.arrive); const w = at - performance.now(); if (w > 0) await new Promise(r => setTimeout(r, w)); }
+    const was = mkSnap(); applyParty(pg, x); const now = performance.now(); is.forEach(i => { (x.ok ? F.wAt : F.fAt)[i] = now; }); if (cd) { if (x.ok) C.wAt = now; else C.fAt = now; }
+    if (--left === 0) delete S._reading; syncUpRR(); remember(); draw(); if (x.ok && !((F && F.still) || (C && C.still))) mkPop(was); };
+  try { await Promise.all(pages.map(one)); } finally { if (S._reading) { delete S._reading; draw(); } } }
 const readWhen = iso => { const d = new Date(iso), p = n => String(n).padStart(2, "0"), hm = p(d.getHours()) + ":" + p(d.getMinutes()), day = x => x.getFullYear() + "-" + p(x.getMonth() + 1) + "-" + p(x.getDate()); return day(d) === day(new Date()) ? "today at " + hm : "on " + nice(day(d)) + " at " + hm; };
 function syncUpRR() { if (!S.deployment) return false; nearPrune(); const D = S.deployment, list = D.requirements_received || [], want = [];
   ((D.ai_capabilities) || []).forEach(c => { if (!c || !c.supplied || !c.supplier) return; const n = (c.supplier.name || "").trim(), m = mxOf(c.supplier); if (!n || !m) return; LETTERS.forEach(l => { if ((m[l] || {}).downstream && !want.some(w => w.set_by === n && w.profile === l)) want.push({profile: l, set_by: n, page: pageNorm(c.supplier.its_licence_page)}); }); });
@@ -3106,15 +3123,14 @@ const licSups = () => suppliedCaps().map(([c]) => c.supplier).filter(x => x && x
 let syncHold = 0;
 function syncOne(sup, onchange, field) { const ok = !!pageNorm(sup.its_licence_page);
   const typing = ev => { if (!ev.target.matches || !ev.target.matches(".cmurl input, .cmurl textarea") || lock()) return; const has = !!ev.target.value.trim(), p = ev.currentTarget; p.querySelector("input.sw").disabled = !has; const b = p.querySelector(".lk.red"); if (b) b.disabled = !has || !!S._reading; };
-  return h("div", {class: "cmsyncp one", role: "group", "aria-label": SYNC_LAB, oninput: typing, onpointerdown: ev => { if (ev.target.closest("input.sw, .lk.red")) syncHold = Date.now(); }}, h("div", {class: "hd"}, h("span", {class: "t"}, SYNC_LAB), h("input", {type: "checkbox", class: "sw red", role: "switch", "aria-label": SYNC_LAB, checked: sup.watch_page === true, disabled: !ok || lock(), onchange})),
+  return h("div", {class: "cmsyncp one", role: "group", "aria-label": SYNC_LAB, oninput: typing, onpointerdown: ev => { if (ev.target.closest("input.sw, .lk.red")) syncHold = Date.now(); }}, h("div", {class: "hd"}, h("span", {class: "t"}, SYNC_LAB)), h("label", {class: "swrow"}, h("span", {class: "swl"}, SYNC_ONE), h("input", {type: "checkbox", class: "sw red", role: "switch", checked: sup.watch_page === true, disabled: !ok || lock(), onchange})),
     field || null,
-    h("p", {class: "help"}, "Reads the Licence Page each time the map opens."),
     h("button", {type: "button", class: "lk red", disabled: !ok || !!S._reading || lock(), onclick: () => readParties([sup], true)}, S._reading ? "Syncing…" : "Sync now")); }
 function syncPanel(row) { const all = licSups(); if (!all.length) return null; const pg = all.filter(x => pageNorm(x.its_licence_page)), on = pg.filter(x => x.watch_page === true), every = pg.length > 0 && on.length === pg.length, none = !pg.length;
-  const help = none ? "No Licence Page given yet." : "Checks and updates all the Licence Pages each time this page opens." + (on.length && !every ? " (" + on.length + " of " + pg.length + " sync)" : "");
+  const help = none ? "No Licence Page given yet." : on.length && !every ? on.length + " of " + pg.length + " Licence Pages sync." : null;
   return h("div", {class: "cmsyncp", role: "group", "aria-label": "Sync all AIC-DC licences", style: "grid-row:" + row + ";grid-column:1"},
-    h("div", {class: "hd"}, h("span", {class: "t"}, "Sync all AIC-DC licences"), h("input", {type: "checkbox", class: "sw red", role: "switch", "aria-label": "Sync all AIC-DC licences", checked: every, disabled: none || lock(), onchange: ev => { if (ev.target.checked) { pg.forEach(x => { x.watch_page = true; }); remember(); readParties(pg, true); } else { pg.forEach(x => { delete x.watch_page; }); remember(); draw(); } }})),
-    h("p", {class: "help"}, help),
+    h("div", {class: "hd"}, h("span", {class: "t"}, "Sync all AIC-DC licences")), h("label", {class: "swrow"}, h("span", {class: "swl"}, SYNC_ALL), h("input", {type: "checkbox", class: "sw red", role: "switch", checked: every, disabled: none || lock(), onchange: ev => { if (ev.target.checked) { pg.forEach(x => { x.watch_page = true; }); remember(); readParties(pg, true); } else { pg.forEach(x => { delete x.watch_page; }); remember(); draw(); } }})),
+    help ? h("p", {class: "help"}, help) : null,
     h("button", {type: "button", class: "lk red", disabled: none || !!S._reading || lock(), onclick: () => readParties(pg, true)}, S._reading ? "Syncing…" : "Sync now")); }
 function shAddRow(row, col) { const btn = h("button", {type: "button", class: "cmadd", disabled: lock(), onclick: capAdd}, h("span", {class: "cmat"}, "+ Add an AI Capability"), h("span", {class: "cmdrl", "aria-hidden": "true"}, "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"), h("span", {class: "cmov", "aria-hidden": "true"}, h("span", {class: "cmat"}, "Drop to see what it adds"), h("span", {class: "cmdrl cmfn"}, "")));
   const off = () => btn.classList.remove("over"), over = ev => { ev.preventDefault(); if (lock()) { ev.dataTransfer.dropEffect = "none"; return; } ev.dataTransfer.dropEffect = "copy"; const dt = ev.dataTransfer, f = dt.files && dt.files[0], it = dt.items && dt.items[0], ty = it ? it.type : ""; btn.querySelector(".cmfn").textContent = f ? f.name : /sheet|excel/i.test(ty) ? "an Excel workbook" : /csv/i.test(ty) ? "a CSV file" : "the file"; btn.classList.add("over"); };
@@ -3243,7 +3259,7 @@ function supOpenBox(k, is, span) { const caps = capsOf(), s0 = caps[is[0]].suppl
     h("div", {class: "cmsohead"}, h("span", {class: "k"}, "Upstream Supplier" + (rp ? " · Related" : "")), h("span", {class: "cmohr"}, cmMark("s:" + k), h("button", {type: "button", class: "lk cmclose", onclick: supClose}, "Close"))),
     name, h("p", {class: "cmsohelp"}, "Supplies " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")) + "."),
     h("div", {class: "cmq cmsoq"}, h("span", {class: "qt"}, "Is the Supplier a Related Party?", h("span", {class: "cl cmrpcl"}, RP_CL)), ynSeg(s0.related_party, x => { setAll(s => { if (x === undefined) delete s.related_party; else s.related_party = x; }); remember(); draw(); }))); }
-const SYNC_LAB = "Sync this AIC-DC licence", RP_CL = "UT.2.15";
+const SYNC_LAB = "Sync this AIC-DC licence", RP_CL = "UT.2.15", SYNC_ONE = "Check and update the Licence Page each time the Licence Manager opens", SYNC_ALL = "Check and update all the Licence Pages each time the Licence Manager opens";
 const DELIV_LINE = "The Deliverable of this Deployment", OLD_DELIV_PART = "Supplied as the Deliverable", partOf = c => ((c && c.part) || "").trim();
 const supNm = sup => ((sup && sup.name) || "").trim() || "the Supplier", capNm = c => ((c && c.name) || "").trim() || "this AI Capability", licQ = (sup, c) => "Has " + supNm(sup) + " issued an AIC-DC licence for " + capNm(c) + "?";
 function cmBody(i) { const caps = capsOf(), c = caps[i], isD = !!S.delivCap && i === 0, sup = c.supplied === true ? (c.supplier = c.supplier || {name: ""}) : null;
@@ -3264,8 +3280,8 @@ function cmBody(i) { const caps = capsOf(), c = caps[i], isD = !!S.delivCap && i
       if (lic === true) {
         out.push(syncOne(sup, ev => { if (ev.target.checked) sup.watch_page = true; else delete sup.watch_page; remember(); if (ev.target.checked && pageNorm(sup.its_licence_page)) readParties([sup], true); else draw(); }, h("div", {class: "cmurl"}, h("div", {class: "grid cmsupf one"}, fld(sup, "its_licence_page", "URL of the Licence Page published by " + supNm(sup), {input: "1", quiet: true, onchange: ev => { const v = pageNorm(ev.target.value); if (v) sup.its_licence_page = v; else delete sup.its_licence_page; if (v && sup.hand_matrix) { const P = S.partyMx = S.partyMx || {}; if (!P[v] || !P[v].matrix) P[v] = {matrix: JSON.parse(JSON.stringify(sup.hand_matrix)), hand: true, kept: true}; } remember(); if (Date.now() - syncHold < 1500) { syncUpRR(); return; } if (v && sup.watch_page === true) readParties([sup]); else { syncUpRR(); draw(); } }})))));
         if (nm) { const r = pg ? partyMx(sup) : null, sync = !!pg && sup.watch_page === true, hand = !sync || !!(r && r.failed) || !(r && r.read_at), f = r && r.found ? r : null;
-          const line = sync && r && r.failed ? "The Licence Page could not be read; set by hand until it can be." : sync && r && r.read_at && !r.hand ? "Read from the Licence Page " + readWhen(r.read_at) + "." : sync && S._reading ? "Reading the Licence Page…" : "Set by hand.";
-          out.push(h("div", {class: "cmmx"}, h("h4", {class: "cmlich"}, "AIC-DC Licence for " + capNm(c) + " issued by " + supNm(sup)), h("p", {class: "qh"}, line), mxBig(sup, hand)));
+          const red = !!(sync && r && (r.failed || (r.read_at && !r.hand))), line = sync && r && r.failed ? "The Licence Page could not be read; filled in manually until it can be." : sync && r && r.read_at && !r.hand ? "Synced with the Licence Page " + readWhen(r.read_at) + "." : sync && S._reading ? "Reading the Licence Page…" : "Filled in manually.";
+          out.push(h("div", {class: "cmmx"}, h("h4", {class: "cmlich"}, "AIC-DC Licence for " + capNm(c) + " issued by " + supNm(sup)), h("p", {class: "qh" + (red ? " qred" : "")}, line), mxBig(sup, hand)));
           if (f) out.push(h("div", {class: "cmchg", role: "status"}, h("p", {class: "cmchgh"}, h("b", {}, "The Licence Page has changed."), " Checked " + readWhen(f.found.read_at) + "."), h("div", {class: "cmchgm"}, h("div", {}, h("span", {class: "qh"}, "As read " + readWhen(f.read_at)), mxMini(f.matrix)), h("div", {}, h("span", {class: "qh"}, "As it reads now"), mxMini(f.found.matrix))), h("div", {class: "row"}, h("button", {type: "button", class: "btn", disabled: lock(), onclick: () => mxAccept(sup)}, "Accept the new Matrix"), h("button", {type: "button", class: "lk red", disabled: lock() || !!S._reading, onclick: () => readParties([sup], true)}, S._reading ? "Syncing…" : "Sync now")))); }
 } } }
   const two = cut >= 0, qs = two ? out.slice(0, cut) : out, lic = two ? out.slice(cut) : [], kd = capKind(c), nmv = (c.name || "").trim();
@@ -3277,7 +3293,7 @@ function cmBody(i) { const caps = capsOf(), c = caps[i], isD = !!S.delivCap && i
 const mxCode = m => { const ls = LETTERS.filter(l => MX_ORDER.some(k => ((m || {})[l] || {})[k])).join(""); return "AIC-DC" + (ls ? "-" + ls : ""); };
 function mxBig(sup, hand) { const pg = pageNorm(sup.its_licence_page), r = pg ? partyMx(sup) : {matrix: sup.hand_matrix}, m = (r && r.matrix) || mxNorm([]);
   const set = (l, k) => { if (!pg) { const mm = JSON.parse(JSON.stringify(sup.hand_matrix || mxNorm([]))); mm[l][k] = !mm[l][k]; sup.hand_matrix = mm; if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); return; } const P = S.partyMx = S.partyMx || {}, key = partyKey(sup), cur = P[key] || {}, mm = JSON.parse(JSON.stringify(cur.matrix || mxNorm([]))); mm[l][k] = !mm[l][k]; P[key] = {...cur, matrix: mm, hand: true}; delete P[key].read_at; syncUpRR(); remember(); draw(); };
-  return h("div", {class: "cmmxbox"}, h("div", {class: "nmx big"}, h("div", {class: "matrix" + (hand ? " hand" : ""), role: hand ? "group" : "img", "aria-label": hand ? "The Licence Matrix, set by hand" : "The Licence Matrix: " + mxCode(m)}, h("table", {}, LETTERS.map(l => h("tr", {"data-l": l}, h("td", {}, l), ...MX_ORDER.map(k => { const on = !!(m[l] || {})[k], lab = NAMES[l] + ": " + MX_SAY[k];
+  return h("div", {class: "cmmxbox"}, h("div", {class: "nmx big"}, h("div", {class: "matrix" + (hand ? " hand" : ""), role: hand ? "group" : "img", "aria-label": hand ? "The Licence Matrix, filled in manually" : "The Licence Matrix: " + mxCode(m)}, h("table", {}, LETTERS.map(l => h("tr", {"data-l": l}, h("td", {}, l), ...MX_ORDER.map(k => { const on = !!(m[l] || {})[k], lab = NAMES[l] + ": " + MX_SAY[k];
     return h("td", {}, hand ? h("button", {type: "button", role: "checkbox", class: "mk m" + (on ? " on" : " o"), "aria-checked": String(on), "aria-label": lab, disabled: lock(), onclick: () => set(l, k)}, on ? "●︎" : "❍") : h("span", {class: "mk m" + (on ? " on" : " o"), role: "img", "aria-label": lab + (on ? "" : ", not held")}, on ? "●︎" : "❍")); })))), h("div", {class: "code"}, mxCode(m))))); }
 function mxFull(sup, hand) { const r = partyMx(sup), m = (r && r.matrix) || null;
   const set = (l, k) => { const P = S.partyMx = S.partyMx || {}, key = partyKey(sup), cur = P[key] || {}, mm = JSON.parse(JSON.stringify(cur.matrix || mxNorm([]))); mm[l][k] = !mm[l][k]; P[key] = {...cur, matrix: mm, hand: true}; delete P[key].read_at; syncUpRR(); remember(); draw(); };

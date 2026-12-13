@@ -44,7 +44,7 @@ async def main():
     m3 = await E(marks); chk("sync on and read - a click on a mark changes nothing", m2 == m3, m2 == m3)
     await E("S.partyMx={}; draw()"); UP["on"] = False; await E("readParties([S.deployment.ai_capabilities[0].supplier])"); await pg.wait_for_timeout(900); await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(200)
     t = await E("[document.querySelectorAll('#view .cmopen .cmmx button.mk').length, document.querySelector('#view .cmopen .cmmx .qh').textContent]")
-    chk("sync on, page unreadable - marks can be set, the line says so", t, t == [18, "The Licence Page could not be read; set by hand until it can be."])
+    chk("sync on, page unreadable - marks can be set, the line says so", t, t == [18, "The Licence Page could not be read; filled in manually until it can be."])
     await pg.locator("#view .cmopen .cmmx button.mk").nth(3).click(); await pg.wait_for_timeout(300)
     hand = await E(marks)
     UP["on"] = True; await E("readParties([S.deployment.ai_capabilities[0].supplier])"); await pg.wait_for_timeout(900); await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(200)

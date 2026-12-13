@@ -39,16 +39,17 @@ async def main():
       HITS.clear(); await pg.locator("#view .cmd>.cmsyncp .lk.red").click()
       if rm:
         await pg.wait_for_timeout(200); t = [await E("document.querySelectorAll('svg.syncdots circle').length"), await E(FR)]
-        chk(W + " - no dots; the two Matrix frames red at once", t, t[0] == 0 and t[1] == ["rgb(211, 25, 10)"] * 2)
-        await pg.wait_for_timeout(800); t = [await E("document.querySelectorAll('svg.syncdots circle').length"), await E(FR)]
-        chk(W + " - back after 0.6 s", t, t[0] == 0 and t[1] == f0); await pg.close(); continue
+        rd = lambda c: (lambda v: v[0] > 120 and v[1] < 90)([int(x) for x in c[4:-1].split(",")[:3]])
+        chk(W + " - no dots; the two Matrix frames red as the readings are written", t, t[0] == 0 and all(rd(c) for c in t[1]))
+        await pg.wait_for_timeout(1300); t = [await E("document.querySelectorAll('svg.syncdots circle').length"), await E(FR)]
+        chk(W + " - back after about a second", t, t[0] == 0 and t[1] == f0); await pg.close(); continue
       await pg.wait_for_timeout(400); t = await E("document.querySelectorAll('svg.syncdots circle').length"); chk(W + " - a real Sync now: dots under way", t, t > 0)
       await pg.wait_for_timeout(3200); t = [await E("document.querySelectorAll('svg.syncdots').length"), await E(FR)]
       chk(W + " - and by 3.6 s gone, the frames their own colour", t, t == [0, f0])
       chk(W + " - both pages read", sorted(set(HITS)), sorted(set(HITS)) == ["anthropic.example", "openai.example"])
       # stepped
       await E(CLOCK); await E("draw()"); await pg.wait_for_timeout(300)
-      await E("(()=>{window._clk=1e6; window._t0=1e6; syncFx(capsOf().map(c=>c.supplier).filter(Boolean), ['https://anthropic.example/licence','https://openai.example/licence']); return 0})()")
+      await E("(()=>{window._clk=1e6; window._t0=1e6; syncFx(capsOf().map(c=>c.supplier).filter(Boolean), ['https://anthropic.example/licence','https://openai.example/licence']); Object.keys(SYNC_FX.lines).forEach(i => { SYNC_FX.wAt[i] = window._t0 + 1600 + SYNC_FX.lines[i]; }); return 0})()")
       G = await E(GEO); P, Fr, C = G["P"], G["F"], G["cards"]
       looks = []
       for ms in (100, 400, 800, 1200, 1700, 1750, 2000, 2200, 2400, 3400):

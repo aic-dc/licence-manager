@@ -1383,3 +1383,10 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd .cmopencard .cmohead>.cmohr{position:absolute;top:8px;right:19px}
 .cmd .cmopencard .cmohead>.cmhd>.k{display:block;padding-right:124px;box-sizing:border-box;min-height:24px}
 .cmd .cmohr{display:inline-flex;align-items:center;gap:.7rem;flex:0 0 auto}.cmd .cmohr .cmst{float:none;margin:0}
+
+.cmsyncp .swrow{display:flex;justify-content:space-between;align-items:center;gap:.9rem;margin:.5rem 0 .55rem;cursor:pointer}
+.cmsyncp .swl{font-size:.86rem;line-height:1.4;color:var(--ink)}
+.cmsyncp.one .swrow{margin-bottom:.1rem}
+.cmsyncp .help{margin-top:0}
+.cmmx .qh.qred{color:#D3190A}
+.cmsyncp .swrow .sw{flex:0 0 auto}

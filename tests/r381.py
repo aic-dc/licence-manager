@@ -11,10 +11,10 @@ LIT = r"""(()=>{const at=n=>{const c=[...document.querySelectorAll('#view .cmd .
 const top=[...document.querySelectorAll('#view svg.cmtop path.ln')].map(l=>l.dataset.sup), under=[...document.querySelectorAll('#view svg.cmlinks:not(.cmtop) path.ln')].map(l=>l.dataset.sup);
 return {cards: {cp: at('Control Plane'), ap: at('Astral Plane'), sun: at('Sun Box'), gpt: at('Chat GPT')}, top, under};})()"""
 IDX = lambda host: {"format": "aic-dc-index", "deployments": [{"page": "https://%s/licence" % host, "record": {"matrix": [{"profile": "R", "upstream": False, "core": True, "downstream": False}]}}]}
-P = "(()=>{const p=document.querySelector('#view .cmd>.cmsyncp'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(), sb=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(); return {box:[Math.round(r.left-sb.left), Math.round(r.width-sb.width), Math.round(r.top-a.top), Math.round(r.bottom-a.top)], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: p.querySelector('.help').textContent, now: p.querySelector('.lk.red').textContent}})()"
+P = "(()=>{const p=document.querySelector('#view .cmd>.cmsyncp'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(), sb=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(); return {box:[Math.round(r.left-sb.left), Math.round(r.width-sb.width), Math.round(r.top-a.top), Math.round(r.bottom-a.top)], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: [...p.querySelectorAll('.swl, .help')].map(e=>e.textContent).join(' '), now: p.querySelector('.lk.red').textContent}})()"
 PL = "The sites that are being checked can see your internet address, as on any visit."
 SG = "The site that is being checked can see your internet address, as on any visit."
-HELP = "Checks and updates all the Licence Pages each time this page opens."
+HELP = "Check and update all the Licence Pages each time the Licence Manager opens"
 FOOT = """(()=>{const d=document.querySelector('#view .cmd'), f=d.querySelector(':scope>.cmframe'), wide=f && getComputedStyle(f).display!=='none', box=wide?f:d, b=box.getBoundingClientRect(), cs=getComputedStyle(box), dl=d.querySelector('.cmaddrow .cmdownrow').getBoundingClientRect(), ad=d.querySelector('.cmaddrow').getBoundingClientRect(), sp=d.querySelector(':scope>.cmsyncp'), side = wide ? d.querySelector('.cmaddrow').getBoundingClientRect().left - b.left - parseFloat(cs.borderLeftWidth) : parseFloat(cs.paddingLeft);
   return {gap: Math.round((b.bottom - parseFloat(cs.borderBottomWidth) - dl.bottom)*10)/10, side: Math.round(side*10)/10, sync: sp ? Math.round(Math.abs(sp.getBoundingClientRect().bottom - ad.bottom)*10)/10 : null, wide}})()"""
 async def main():
@@ -38,20 +38,20 @@ async def main():
         return {band: Math.round(A.top-last), gap: parseFloat(getComputedStyle(d).rowGap), over, level: Math.round(Math.abs(P.bottom-A.bottom)), lift: d.querySelector(':scope>.cmsyncp').style.marginTop}})()"""
       if width == 1440:
         await E("const c=capsOf(); c[1].supplier.its_licence_page_was=c[1].supplier.its_licence_page; delete c[1].supplier.its_licence_page; c[5].supplier.has_own_licence=false; remember(); draw()"); await pg.wait_for_timeout(400)
-        t = await E(LIFT); chk("1440 - the sample map, one licence: the panel reaches up, the add row right under the last card, no band; no Supplier's box under the panel", t, abs(t["band"] - t["gap"]) <= 1 and not t["over"] and t["level"] <= 1 and t["lift"])
+        t = await E(LIFT); chk("1440 - the sample map, one licence: the panel, with its switch's label, reaches up as far as the box above allows; the add row under it, no overlap", t, t["band"] >= t["gap"] - 1 and not t["over"] and t["level"] <= 1 and t["lift"])
         await E("const c=capsOf(); c[1].supplier.its_licence_page=c[1].supplier.its_licence_page_was; delete c[1].supplier.its_licence_page_was; c[5].supplier.has_own_licence=true; remember(); draw()"); await pg.wait_for_timeout(400)
         t = await E(LIFT); chk("1440 - both pages given, the panel taller: it reaches up as far as OpenAI's box allows, no overlap", t, not t["over"] and t["level"] <= 1 and t["lift"] and t["band"] > t["gap"])
         await E("capsOf()[5].supplier.name='OpenAI Operations and Global Licensing Holdings International Limited Partnership of the Northern Hemisphere and Elsewhere'; remember(); draw()"); await pg.wait_for_timeout(400)
         t = await E(LIFT); chk("1440 - a last Supplier's box reaching down beside the add row: the band kept, no overlap", t, t["band"] > t["gap"] + 1 and not t["over"] and t["level"] <= 1)
         await E("capsOf()[5].supplier.name='OpenAI'; remember(); draw()"); await pg.wait_for_timeout(400)
-      t = await E("document.querySelector('#view .cmd>.cmsyncp .help').textContent"); chk("%d - the panel's line" % width, t, t == HELP)
+      t = await E("[document.querySelector('#view .cmd>.cmsyncp .swl').textContent, !document.querySelector('#view .cmd>.cmsyncp .help')]"); chk("%d - the panel's line, the switch's label" % width, t, t == [HELP, True])
       t = await E("/Reads the Licence Pages each time the map opens\./.test(document.body.innerText)"); chk("%d - the old line nowhere" % width, t, t is False)
       await E("(()=>{const t=document.getElementById('toast'); t.textContent=''; t.classList.remove('on')})()")
       await pg.locator("#view .cmd>.cmsyncp input.sw").check(); await pg.wait_for_timeout(150)
       t = await E("document.getElementById('toast').textContent"); chk("%d - the map's switch on: the notice in the new words" % width, t, t == PL)
       await pg.wait_for_timeout(1000)
       await E("capsOf()[5].supplier.watch_page=false; delete capsOf()[5].supplier.watch_page; remember(); draw()"); await pg.wait_for_timeout(300)
-      t = await E("document.querySelector('#view .cmd>.cmsyncp .help').textContent"); chk("%d - some sync: the count follows" % width, t, t == HELP + " (1 of 2 sync)")
+      t = await E("document.querySelector('#view .cmd>.cmsyncp .help').textContent"); chk("%d - some sync: the count follows" % width, t, t == "1 of 2 Licence Pages sync.")
       await E("capPick(5)"); await pg.wait_for_timeout(400); await E("(()=>{const t=document.getElementById('toast'); t.textContent=''; t.classList.remove('on')})()")
       await pg.locator("#view .cmopen .cmsyncp input.sw").check(); await pg.wait_for_timeout(150)
       t = await E("document.getElementById('toast').textContent"); chk("%d - a card's switch on: the notice, singular" % width, t, t == SG)
