@@ -826,23 +826,29 @@ function cmSnap() { const d = document.querySelector("#view .cmd"); if (!d) retu
   const bx = d.querySelector(".cmsup.cmbeside"); if (bx) { const cl = bx.cloneNode(true), src = bx.querySelectorAll("input, textarea"), dst = cl.querySelectorAll("input, textarea"); src.forEach((e, k) => { if (dst[k]) dst[k].value = e.value; }); o.beside = {el: cl, rect: r(bx), sup: bx.dataset.sup || "", isNew: bx.classList.contains("cmnewbox")}; }
   return o; }
 const cmFade = (els, show) => els.forEach(e => e.animate(show ? [{opacity: 0}, {opacity: 1}] : [{opacity: 1}, {opacity: 0}], show ? {duration: CM_MO.duration / 2, delay: CM_MO.duration / 2, easing: CM_MO.easing, fill: "backwards"} : {duration: CM_MO.duration / 2, easing: CM_MO.easing, fill: "forwards"}));
+function cmBelowDy(d, snap, y, skip) { const r = e => e.getBoundingClientRect(); let best = null;
+  const see = (e, was) => { if (!was) return; const t = r(e).top; if (t < y - 1) return; if (!best || t < best.t) best = {t, dy: t - was.top}; };
+  d.querySelectorAll(".cmcap[data-cap]:not(.cmopencard)").forEach(c => see(c, snap.cards[c.dataset.cap])); d.querySelectorAll(".cmsup[data-sup]:not(.cmbeside)").forEach(b => { if (b.dataset.sup !== skip) see(b, snap.sups[b.dataset.sup]); });
+  const ad = d.querySelector(".cmaddrow .cmadd"); if (ad) see(ad, snap.add); return best ? best.dy : 0; }
+function cmRowGlide(cell, fromH, toH) { if (!cell || Math.abs(fromH - toH) < 1) return; return cell.animate([{height: Math.max(0, fromH) + "px"}, {height: toH + "px"}], CM_MO); }
 function cmGrow(el, from, to, show, done) { const ed = el.querySelector(":scope > .cmed"), body = ed ? [...ed.children].filter(x => !x.classList.contains("cmohead")).concat([...ed.querySelectorAll(".cmohead .cmclose")]) : [...el.children].filter(x => !x.classList.contains("k"));
   if (ed) Object.assign(ed.style, {position: "absolute", right: "0", top: "0", width: (to.width > from.width ? to.width : from.width) - 4 + "px"});
   const a = el.animate([{transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px)", width: from.width + "px", height: from.height + "px", boxShadow: show ? "0 1px 2px rgba(16,24,40,.06)" : getComputedStyle(el).boxShadow}, {transform: "none", width: to.width + "px", height: to.height + "px", boxShadow: show ? getComputedStyle(el).boxShadow : "0 1px 2px rgba(16,24,40,.06)"}], CM_MO);
   cmFade(body, show); a.finished.then(() => { if (ed) ed.style.cssText = ""; if (done) done(); }, () => {}); return a; }
 function cmOpenMotion(i, snap, fromSel) { if (!snap || reduceMotion()) return; const d = document.querySelector("#view .cmd"), oc = d && d.querySelector(".cmopencard"); if (!oc) return;
   const from = snap.cards[i] || (fromSel && snap.add); if (!from) return;
-  const cell = oc.parentElement, F = oc.getBoundingClientRect(); cell.style.height = F.height + "px"; Object.assign(oc.style, {position: "absolute", left: "0", top: "0", width: F.width + "px", height: F.height + "px", overflow: "hidden"});
+  const cell = oc.parentElement, F = oc.getBoundingClientRect(), C = cell.getBoundingClientRect(), dy = cmBelowDy(d, snap, C.bottom); cell.style.height = F.height + "px"; cmRowGlide(cell, F.height - dy, F.height); Object.assign(oc.style, {position: "absolute", left: "0", top: "0", width: F.width + "px", height: F.height + "px", overflow: "hidden"});
   const vl = document.querySelector("#view .cmveil"); if (vl) vl.animate([{opacity: 0}, {opacity: 1}], CM_MO);
   cmGrow(oc, from, F, true, () => { oc.style.cssText = ""; cell.style.height = ""; cmArrows(); });
   const bx = d.querySelector(".cmsup.cmbeside"); if (bx) { const B = bx.getBoundingClientRect(), o = snap.sups[bx.dataset.sup || ""];
     if (o && !bx.classList.contains("cmnewbox")) bx.animate([{transform: "translate(" + (o.left - B.left) + "px," + (o.top - B.top) + "px)"}, {transform: "none"}], CM_MO);
     else { bx.animate([{clipPath: "inset(0 0 100% 0 round 8px)"}, {clipPath: "inset(0 0 0 0 round 8px)"}], CM_MO); cmFade([...bx.children].filter(x => !x.classList.contains("k")), true); } }
   const sv = d.querySelector("svg.cmtop"); if (sv) sv.animate([{opacity: 0}, {opacity: 0, offset: .7}, {opacity: 1}], CM_MO); }
-function cmCloseMotion(i, snap) { if (!snap || !snap.open || reduceMotion()) return; const d = document.querySelector("#view .cmd"), tg = d && d.querySelector('.cmcap[data-cap="' + i + '"]'); if (!tg) return;
+function cmCloseMotion(i, snap) { if (!snap || !snap.open || reduceMotion()) return; const b0 = snap.beside; const d = document.querySelector("#view .cmd"), tg = d && d.querySelector('.cmcap[data-cap="' + i + '"]'); if (!tg) return;
   const D = d.getBoundingClientRect(), O = snap.open.rect, T = tg.getBoundingClientRect(), cl = snap.open.el; cl.classList.add("cmghost");
   Object.assign(cl.style, {position: "absolute", left: O.left - D.left + "px", top: O.top - D.top + "px", width: O.width + "px", height: O.height + "px", overflow: "hidden", zIndex: 6, margin: 0, pointerEvents: "none"}); d.append(cl); tg.style.visibility = "hidden";
   const w = d.parentElement, vl = h("div", {class: "cmveil cmghost", "aria-hidden": "true"}); w.append(vl); vl.animate([{opacity: 1}, {opacity: 0}], CM_MO).finished.then(() => vl.remove(), () => vl.remove());
+  const tc = tg.closest(".cmmid") || tg, TC = tc.getBoundingClientRect(), dy = cmBelowDy(d, snap, TC.bottom, b0 && b0.sup); cmRowGlide(tc, TC.height - dy, TC.height);
   cmGrow(cl, O, T, false, () => { cl.remove(); tg.style.visibility = ""; });
   const b = snap.beside; if (b) { const nb = b.sup && d.querySelector('.cmsup[data-sup="' + b.sup + '"]');
     if (nb) { const N = nb.getBoundingClientRect(); nb.animate([{transform: "translate(" + (b.rect.left - N.left) + "px," + (b.rect.top - N.top) + "px)"}, {transform: "none"}], CM_MO); }
