@@ -12,8 +12,8 @@ const top=[...document.querySelectorAll('#view svg.cmtop path.ln')].map(l=>l.dat
 return {cards: {cp: at('Control Plane'), ap: at('Astral Plane'), sun: at('Sun Box'), gpt: at('Chat GPT')}, top, under};})()"""
 IDX = lambda host: {"format": "aic-dc-index", "deployments": [{"page": "https://%s/licence" % host, "record": {"matrix": [{"profile": "R", "upstream": False, "core": True, "downstream": False}]}}]}
 P = "(()=>{const p=document.querySelector('#view .cmd>.cmsyncp'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(), sb=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(); return {box:[Math.round(r.left-sb.left), Math.round(r.width-sb.width), Math.round(r.top-a.top), Math.round(r.bottom-a.top)], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: p.querySelector('.help').textContent, now: p.querySelector('.lk.red').textContent}})()"
-PL = "The sites you read see your internet address, as on any visit."
-SG = "Its site sees your internet address, as on any visit."
+PL = "The sites that are being checked can see your internet address, as on any visit."
+SG = "The site that is being checked can see your internet address, as on any visit."
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []; HITS = []
