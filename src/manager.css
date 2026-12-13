@@ -1307,3 +1307,4 @@ textarea.grow.one{white-space:pre-wrap}
 .cmq .qt .cmrpcl,.cmnq .qt .cmrpcl{display:block;float:none;margin:.25rem 0 0;text-align:left;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--faint);font-weight:400}
 .cmd .cmsup.cmnone{border:1.5px dashed #9AA7B4;background:none;box-shadow:none}.cmd .cmsup.cmnone:hover{border-color:#6B7280}.cmd .cmsup.cmnone .nm.un{font-style:italic;font-weight:400;color:#9AA7B4}
 .cmlinks path.ln.nn{stroke:#9AA7B4;stroke-dasharray:4 4;opacity:1}.cmlinks path.hd.nn{fill:#9AA7B4}
+@container (max-width: 951px){.cmd.cm2>.cmmid.cmtrunk:not(.cmopen){margin-left:26px}}

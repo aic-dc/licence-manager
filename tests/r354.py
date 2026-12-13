@@ -61,7 +61,7 @@ async def main():
     pg = await page(420, "no-preference"); E = pg.evaluate
     await pg.locator(cap("capgemini")).click(); await settle(pg)
     t = await E("(()=>{const b=document.querySelector('#view .cmsupopen').getBoundingClientRect(), c=[...document.querySelectorAll('#view .cmd .cmcap')].find(x=>x.querySelector('.nm').textContent==='Control Plane').getBoundingClientRect(); return [Math.round(b.width), Math.round(c.width), b.bottom<=c.top]})()")
-    chk("at 420 - the box opens at full width, its cards beneath it", t, abs(t[0] - t[1]) <= 2 and t[2])
+    chk("at 420 - the box opens at full width, its cards beneath it, indented 26 px under it", t, abs(t[0] - t[1] - 26) <= 2 and t[2])
     t = await E(LIT); chk("at 420 - its cards lit", [t["cards"]["cp"], t["cards"]["ap"]], [t["cards"]["cp"], t["cards"]["ap"]] == ["lit", "lit"])
     await pg.close()
     src = open(_os.path.join(_T, "..", "src", "manager.js")).read()

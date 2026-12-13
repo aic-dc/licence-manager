@@ -19,16 +19,16 @@ const keys=boxes.map(b=>b.dataset.sup); if(new Set(keys).size!==keys.length) bad
 const tops=[...d.querySelectorAll('svg.cmtop')], lines=[...svg.querySelectorAll('path.ln')].concat(...tops.map(t=>[...t.querySelectorAll('path.ln')]).flat()).filter(l=>!(open&&l.parentNode.classList.contains('cmtop')&&l.dataset.to===openI)), ends=[...svg.querySelectorAll('path.hd, path.dm')].concat(...tops.map(t=>[...t.querySelectorAll('path.hd, path.dm')]));
 boxes.forEach(b=>{const k=b.dataset.sup, r=R(b), rp=b.dataset.rp==='1', mine=[...d.querySelectorAll('.cmcap[data-sup]:not(.cmopencard)')].filter(c=>c.dataset.sup===k&&vis(c));
   const ls=lines.filter(l=>l.dataset.sup===k);
-  if(narrow) mine.sort((a,b)=>R(a).top-R(b).top);
+  if(narrow) mine.sort((a,b)=>R(a).top-R(b).top); const tr=narrow&&mine.length&&!!mine[0].closest('.cmtrunk'), tu=tr&&!mine.some(c=>R(c).top+R(c).height/2>r.bottom);
   if(!mine.length){ if(ls.length) bad.push(k+': a line with no card'); return; }
   if(ls.length!==1){ bad.push(k+': '+ls.length+' lines'); return; }
-  const p0=pts(ls[0].getAttribute('d'))[0], ex=narrow?r.left+r.width/2-S0.left:r.right-S0.left+(rp?5:0), ey=narrow?r.bottom-S0.top+(rp?5:0):r.top+r.height/2-S0.top;
+  const p0=pts(ls[0].getAttribute('d'))[0], ex=tr?r.left+12-S0.left:narrow?r.left+r.width/2-S0.left:r.right-S0.left+(rp?5:0), ey=tu?r.top-S0.top-(rp?5:0):narrow?r.bottom-S0.top+(rp?5:0):r.top+r.height/2-S0.top;
   if(Math.abs(p0[0]-ex)>1||Math.abs(p0[1]-ey)>1) bad.push(k+': starts at '+p0+' not '+[Math.round(ex),Math.round(ey)]);
   const to=ls[0].dataset.to.split(' ');
   to.forEach(t=>{const c=d.querySelector('.cmcap[data-cap="'+t+'"]:not(.cmopencard):not(.cmghost)'); if(!c||c.dataset.sup!==k) bad.push(k+': ends at card '+t+' of '+(c?c.dataset.sup:'none'));});
-  (narrow?mine.slice(0,1):mine).forEach(c=>{const t=c.dataset.cap, q=R(c), es=ends.filter(e=>e.dataset.to===t); if(es.length!==1){ bad.push(k+': card '+t+' gets '+es.length+' ends'); return; }
+  (narrow&&!tr?mine.slice(0,1):mine).forEach(c=>{const t=c.dataset.cap, q=R(c), es=ends.filter(e=>e.dataset.to===t); if(es.length!==1){ bad.push(k+': card '+t+' gets '+es.length+' ends'); return; }
     const e=es[0], ps=pts(e.getAttribute('d')), tip=e.classList.contains('dm')?[ps[0][0]+5,ps[0][1]]:ps[1];
-    const tx=narrow?null:q.left-S0.left, ty=narrow?q.top-S0.top:q.top+q.height/2-S0.top;
+    const tx=narrow&&!tr?null:q.left-S0.left, ty=narrow&&!tr?q.top-S0.top:q.top+q.height/2-S0.top;
     if((tx!==null&&Math.abs(tip[0]-tx)>1)||Math.abs(tip[1]-ty)>1) bad.push(k+': card '+t+' end at '+tip+' not '+[tx===null?'-':Math.round(tx),Math.round(ty)]);});});
 const dv=d.querySelector('.cmmid.isdeliv:not(.cmopen)'); if(dv&&lines.filter(l=>l.dataset.to==='out').length!==1) bad.push("the Deliverable's arrow: "+lines.filter(l=>l.dataset.to==='out').length+' drawn');
 lines.forEach(l=>{ if(l.dataset.to==='out') return; pts(l.getAttribute('d')).forEach(p=>{ if(p[1]<headB-0.5||p[0]<-0.5||p[0]>S0.width+0.5||p[1]>S0.height+0.5) bad.push((l.dataset.sup||'?')+': a point at '+p+' outside the drawing or above its head'); }); });
