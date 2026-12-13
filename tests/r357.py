@@ -68,7 +68,7 @@ async def main():
     stored = "(async()=>{await new Promise(r=>setTimeout(r,900)); return [savePending, await (await store.read(S.id, WORK)).text()];})()"
     pg = await page(1440, CAPS); E = pg.evaluate
     t = await E("(()=>{const a=document.querySelector('#view .cmaddrow .cmadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cmdrl')).color, [...document.querySelectorAll('#view .cmaddrow .cmdownrow > *')].map(e=>e.textContent)]})()")
-    chk("the add row - + Add an AI Capability, then the drop line in the help style; the download under it", t, t[0] == ["+ Add an AI Capability", "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"] and t[1] == "rgb(85, 85, 90)" and t[2] == ["Download the map as a spreadsheet (.xlsx)"])
+    chk("the add row - + Add an AI Capability, then the drop line in the help style; the download under it", t, t[0] == ["+ Add an AI Capability", "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"] and t[1] == "rgb(75, 85, 99)" and t[2] == ["Download the map as a spreadsheet (.xlsx)"])
     t = await pg.get_by_role("button", name="+ Add an AI Capability", exact=True).count(); chk("the add button keeps its accessible name", t, t == 1)
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
     chk("the download - Moon Box - AI Capabilities.xlsx, one sheet AI Capabilities, a sound zip", [fn, names, bad], fn == "Moon Box - AI Capabilities.xlsx" and names == ["AI Capabilities"] and bad is None)
