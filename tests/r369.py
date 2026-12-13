@@ -35,7 +35,7 @@ async def main():
       await pg.get_by_label("URL of the Licence Page published by").fill("https://anthropic.example/licence"); await pg.get_by_label("URL of the Licence Page published by").press("Tab"); await pg.wait_for_timeout(500)
       HITS.clear(); await pg.get_by_role("switch", name="Sync this AIC-DC licence").check(); await pg.wait_for_timeout(1200)
       t = await E(Q)
-      chk("%d - the address, switched on - read, the panel above the Matrix's heading, its line" % width, [t, HITS[:1]], t and t["sw"] and t["help"] == "Reads the Licence Page each time the map opens. Its site sees your internet address." and t["below"] and t["above"] and HITS == ["anthropic.example"])
+      chk("%d - the address, switched on - read, the panel above the Matrix's heading, its line" % width, [t, HITS[:1]], t and t["sw"] and t["help"] == "Reads the Licence Page each time the map opens." and t["below"] and t["above"] and HITS == ["anthropic.example"])
       HITS.clear(); await pg.locator("#view .cmopen .cmsyncp").get_by_role("button", name="Sync now").click(); await pg.wait_for_timeout(1000)
       chk("%d - Sync now reads the page" % width, HITS, HITS == ["anthropic.example"])
       if SHOT:

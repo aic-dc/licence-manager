@@ -116,7 +116,7 @@ async def main():
     t = await E("""(()=>{const o=[...document.querySelectorAll('#view .cmopen .cmlic > *')], at=f=>o.findIndex(f); return [at(e=>e.classList.contains('cmmx')), at(e=>!!e.querySelector('input[data-input]')), at(e=>e.classList.contains('cmsyncp'))]})()""")
     chk("on yes: the Licence Page, its sync panel, then the Matrix", t, t[1] >= 0 and t[1] < t[2] < t[0])
     t = await E("""(()=>{const w=document.querySelector('#view .cmopen .cmsyncp'), i=w.querySelector('input.sw'); return [w.querySelector('.t').textContent, i.checked, i.getAttribute('role'), w.querySelector('.help').textContent]})()""")
-    chk("the sync panel - a switch, on once switched on, with its line", t, t == ["Sync this AIC-DC licence", True, "switch", "Reads the Licence Page each time the map opens. Its site sees your internet address."])
+    chk("the sync panel - a switch, on once switched on, with its line", t, t == ["Sync this AIC-DC licence", True, "switch", "Reads the Licence Page each time the map opens."])
     t = await E("/commits to|which you require upstream|It runs from|Its licence requires/.test(document.querySelector('#view .cmed').innerText) || !!document.querySelector('#view .cmed input[type=date]')"); chk("340.3 - no Requirement lines on this step", t, t is False)
     t = await E("[...document.querySelectorAll('#view .cmopen .cmohead .cmhf')].map(x=>x.getAttribute('aria-label'))"); chk("340.7 - Name and Its role in the Deployment", t, t == ["Name", "Its role in the Deployment"])
     await pg.locator("#view .cmopen .cmsyncp input.sw").uncheck(); await pg.wait_for_timeout(200); await pg.locator("#view .cmopen .cmsyncp input.sw").check(); await pg.wait_for_timeout(600)
