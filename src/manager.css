@@ -1208,9 +1208,7 @@ textarea.grow.one{white-space:pre-wrap}
 .cmed .cmurl{display:flex;align-items:flex-end;gap:1rem}
 .cmed .cmurl>.cmsupf{display:block;flex:1 1 auto;min-width:0;margin-bottom:0;padding-bottom:0}
 .cmed .cmurl .f{margin-bottom:0}
-.cmed .cmsync{display:flex;align-items:center;gap:.6rem;flex:0 0 auto;cursor:pointer;min-height:2.75rem;font-size:.9rem}
-.cmed .cmsite{margin:.35rem 0 0}
-@container (max-width:520px){.cmed .cmurl{flex-wrap:wrap}.cmed .cmsync{padding-bottom:0}}
+@container (max-width:520px){.cmed .cmurl{flex-wrap:wrap}}
 
 /* the open card */
 .cmd .cmhd{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0;text-align:right}
@@ -1230,7 +1228,6 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd .cmlic{background:#F6F8FB;border:1px solid #DCE3EA;border-radius:10px;padding:16px 18px;margin:12px 0;align-self:start}
 .cmd .cmlic .cmurl{flex-direction:column;align-items:stretch;gap:.5rem}
 .cmd .cmlic .cmurl .cmsupf{margin-top:0}
-.cmd .cmlic .cmsync{min-height:0}
 .cmd .cmlic .cmlich{font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.3;margin:1.1rem 0 .2rem}
 .cmd .cmlic .cmmx>.qh{display:block;margin:0 0 .8rem}
 .cmd .cmmxbox{display:flex;justify-content:center}
@@ -1242,7 +1239,6 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd .cmpanes>*{min-width:0}
 .cmd .cmlic .cmurl>.cmsupf{width:100%}
 .cmd .cmlic .cmurl .f input,.cmd .cmlic .cmurl .f textarea{width:100%;box-sizing:border-box}
-.cmd .cmlic .cmsync{justify-content:space-between}
 
 /* the open card beside its Supplier */
 .cmd.cm2>.cmsup.cmbeside{align-self:start;position:relative;z-index:7;box-shadow:0 10px 30px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06)}
@@ -1315,7 +1311,8 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd .cmcap .cmdhalf{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box;display:flex;align-items:center;padding:11px 27px 11px 20px;background:#fff;border:1px solid #D4A72C;box-shadow:inset 0 0 0 .4px #D4A72C;border-radius:0 9px 9px 0}
 .cmd .cmcap .cmdhalf::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:7px;background:#D4A72C;border-radius:0 9px 9px 0}
 @container (max-width: 951px){.cmd .cmcap.dsup:not(.cmopencard){flex-direction:column}.cmd .cmcap .cmhalf{flex:1 1 auto;border:1px solid #CBD3DC;border-bottom:0;border-radius:8px 8px 0 0}.cmd .cmcap .cmdhalf{border-radius:0 0 9px 9px}.cmd .cmcap .cmdhalf::after{border-radius:0 0 9px 0}}
-.cmd>.cmsyncp{grid-column:1;align-self:start;box-sizing:border-box;border:1px solid var(--verm);box-shadow:inset 0 0 0 .2px var(--verm);border-radius:10px;background:none;padding:11px 14px 12px;font-family:var(--sans)}
+.cmd>.cmsyncp{grid-column:1;align-self:start}
+.cmsyncp{box-sizing:border-box;border:1px solid var(--verm);box-shadow:inset 0 0 0 .2px var(--verm);border-radius:10px;background:none;padding:11px 14px 12px;font-family:var(--sans)}
 .cmsyncp .hd{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
 .cmsyncp .t{font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--verm);font-size:.68rem;line-height:1.35}
 .cmsyncp .help{font-size:.8rem;line-height:1.4;color:var(--muted);margin:.45rem 0 .55rem}
@@ -1326,3 +1323,5 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmaddrow .cmdownrow{display:flex;justify-content:flex-end;margin:.45rem 0 0;font-family:var(--sans)}
 .cmaddrow .cmdownrow .lk{font-size:.88rem}
 @container (max-width: 951px){.cmd.cm2>.cmsyncp{order:0;width:100%}}
+
+.cmsyncp.one{margin:1.1rem 0 1.2rem}

@@ -37,7 +37,7 @@ async def main():
     chk("sync off - marks can be set", n, n == 18)
     await pg.locator("#view .cmopen .cmmx button.mk").nth(0).click(); await pg.wait_for_timeout(300); await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(200)
     m1 = await E(marks); chk("sync off - a click sets a mark", m1 != m0, m1 != m0)
-    await pg.locator("#view .cmopen .cmsync input.sw").check(); await pg.wait_for_timeout(1200); await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(200)
+    await pg.locator("#view .cmopen .cmsyncp input.sw").check(); await pg.wait_for_timeout(1200); await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(200)
     t = await E("[document.querySelectorAll('#view .cmopen .cmmx button.mk').length, document.querySelectorAll('#view .cmopen .cmmx span.mk').length]")
     chk("sync on and read - the marks are read only", t, t == [0, 18])
     m2 = await E(marks); await pg.locator("#view .cmopen .cmmx .mk").nth(0).click(force=True); await pg.wait_for_timeout(300)

@@ -39,7 +39,7 @@ async def main():
     await pg.locator("#view .cmsyncp input.sw").uncheck(); await pg.wait_for_timeout(300)
     t = await E("[capsOf()[1].supplier.watch_page, capsOf()[5].supplier.watch_page]"); chk("off - both off", t, t == [None, None])
     await pg.locator("#view .cmsyncp input.sw").check(); await pg.wait_for_timeout(900)
-    await E("capPick(5)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen .cmsync input").uncheck(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(400)
+    await E("capPick(5)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen .cmsyncp input.sw").uncheck(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(400)
     t = await E(P); chk("one card's switch off - the panel's off, (1 of 2 sync)", t, t["sw"] is False and t["help"].endswith("(1 of 2 sync)"))
     HITS.clear(); await pg.locator("#view .cmsyncp").get_by_role("button", name="Sync now").click(); await pg.wait_for_timeout(1200)
     chk("Sync now reads both", sorted(set(HITS)), sorted(set(HITS)) == ["anthropic.example", "openai.example"])
