@@ -1199,7 +1199,7 @@ function mxFull(sup, hand) { const r = partyMx(sup), m = (r && r.matrix) || null
 function drawMap(v) { capsUp(S); if (syncDelivCap() | nearPrune() | syncUpRR()) remember(); if (cmSheet && (cmSheet.id !== S.id || lock())) cmSheet = null;
   if (capSel != null && !capsOf()[capSel]) capSel = null; if (supSel != null && !supGroups().has(supSel)) supSel = null;
   if (S.aiAtWork !== true) return R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The first step's question about an AI Capability at work comes first."), navRow());
-  R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The AI Capabilities developed, put to work, or supplied in producing or providing the Deliverable."),
+  R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The map of AI Capabilities involved in producing or providing the Deliverable."),
     h("details", {class: "sec lone mxsec cmsec", open: true}, h("summary", {}, h("span", {class: "ti"}, "Component Map"), h("span", {class: "cl"}, "UT.2.23")), h("div", {class: "body"}, h("p", {class: "cl small mxref"}, "UT.2.23"),
       h("div", {class: "cmw"}, cmDrawing(), cmSheet ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: shClose}) : capSel != null && capsOf()[capSel] ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: capClose}) : supSel != null && supGroups().has(supSel) ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: supClose}) : null),
       )), navRow()); }
