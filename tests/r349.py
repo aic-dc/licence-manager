@@ -20,10 +20,10 @@ async def main():
     await E("PRE_RELEASE=false")
     await E("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const d=await root.getDirectoryHandle('R349',{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-13'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Pump maintenance service'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.buildOn=true; S.moneyRevenue=true; ensureP('R').upstream=true; ensureP('O').core=true; S.deployment.ai_capabilities=[{name:'Fault predictor', part:'Flags pumps likely to fail', supplied:false},{name:'Vision model', part:'Reads site photos', supplied:true, supplier:{name:'Nimbus Cloud', has_own_licence:true, watch_page:true, its_licence_page:'https://nimbus.example/licence'}}]; remember(); gateMoved(); goId('map');}""")
     await pg.wait_for_timeout(500)
-    await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(800)
+    await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(800)
     t = await E("!!S.partyMx['https://nimbus.example/licence'].read_at"); chk("the Supplier's licence page read", t, t is True)
     MX["O"] = [False, True, False]
-    await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(800)
+    await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(800)
     t = await E("!!S.partyMx['https://nimbus.example/licence'].found"); chk("then changed", t, t is True)
     await E("capPick(1)"); await pg.wait_for_timeout(300)
     t = await E("(()=>{const b=document.querySelector('#view .cmed .cmchg .cmchgh b'); return b && b.textContent})()"); chk("the note's bold", t, t == "The Licence Page has changed.")

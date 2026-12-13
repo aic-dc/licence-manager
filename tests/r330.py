@@ -107,7 +107,7 @@ async def main():
     async def counted(r):
       HITS.append(r.request.url); await r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body=json.dumps(IDX))
     await pg.route("https://nimbus.example/**", counted)
-    await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(900)
+    await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(900)
     t = await E("""[...document.querySelectorAll('#view .cmcap:not(.cmopencard)')].map(c=>{const x=c.querySelector('.cmtx'), cs=getComputedStyle(x), b=getComputedStyle(c,'::before'); return [cs.alignItems, cs.textAlign, parseFloat(b.right) <= 0 && b.left !== '0px', b.width]})""")
     chk("every card's text on the left, its edge on the right (the domino piece)", t, t and all(x == ["flex-start", "left", True, "3px"] for x in t))
     t = await E("""(()=>{const n=document.querySelector('#view .cmcap .nmx'), m=n.querySelector('.matrix'), r=n.getBoundingClientRect(), nat=mxNat(), tr=getComputedStyle(m).transform; return [!!document.querySelector('.cmmini'), !!m.querySelector('table'), m.querySelectorAll('.m').length, m.querySelectorAll('.m.o').length > 0, Math.abs(r.width/r.height - nat.w/nat.h) < .01, Math.abs(r.width - nat.w*MX_SCALE) < .6, /matrix\\(0\\.42/.test(tr), getComputedStyle(n.closest('.cmspine')).borderRightWidth]})()""")
@@ -126,7 +126,7 @@ async def main():
     await E("goId('map')"); await pg.wait_for_timeout(300)
     IDX["deployments"][0]["record"]["matrix"].append({"profile": "S", "upstream": False, "core": True, "downstream": False})
     kept = await E("JSON.stringify(S.partyMx['https://nimbus.example/licence'].matrix)")
-    await pg.get_by_role("button", name="Read the Suppliers' pages again").click(); await pg.wait_for_timeout(900)
+    await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(900)
     t = await E("""(()=>{const c=document.querySelector('#view .cmcap[data-cap="1"]'), f=c.querySelector('.cmflag'); return [JSON.stringify(S.partyMx['https://nimbus.example/licence'].matrix), f && f.textContent, f && getComputedStyle(f).color, getComputedStyle(c).backgroundColor, getComputedStyle(c.querySelector('.cmspine')).backgroundColor]})()""")
     warn = await E("getComputedStyle(document.body).getPropertyValue('--warn').trim()")
     chk("340.4 - a change found: nothing changes by itself; Matrix changed in the heading, warning colour, no shading", [t, warn], t[0] == kept and t[1] == "Matrix changed" and t[2] != "rgb(75, 85, 99)" and t[3] == "rgb(255, 255, 255)" and t[4] in ("rgba(0, 0, 0, 0)", "rgb(255, 255, 255)"))

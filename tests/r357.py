@@ -67,8 +67,8 @@ async def main():
       return over
     stored = "(async()=>{await new Promise(r=>setTimeout(r,900)); return [savePending, await (await store.read(S.id, WORK)).text()];})()"
     pg = await page(1440, CAPS); E = pg.evaluate
-    t = await E("(()=>{const a=document.querySelector('#view .cmaddrow .cmadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cmdrl')).color, [...document.querySelectorAll('#view .cmread .cmrl > *')].map(e=>e.textContent)]})()")
-    chk("the add row - + Add an AI Capability, then the drop line in the help style; the download beside Read the Suppliers' pages again, by a middle dot", t, t[0] == ["+ Add an AI Capability", "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"] and t[1] == "rgb(85, 85, 90)" and t[2] == ["Read the Suppliers' pages again", "·", "Download the map as a spreadsheet (.xlsx)"])
+    t = await E("(()=>{const a=document.querySelector('#view .cmaddrow .cmadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cmdrl')).color, [...document.querySelectorAll('#view .cmaddrow .cmdownrow > *')].map(e=>e.textContent)]})()")
+    chk("the add row - + Add an AI Capability, then the drop line in the help style; the download under it", t, t[0] == ["+ Add an AI Capability", "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"] and t[1] == "rgb(85, 85, 90)" and t[2] == ["Download the map as a spreadsheet (.xlsx)"])
     t = await pg.get_by_role("button", name="+ Add an AI Capability", exact=True).count(); chk("the add button keeps its accessible name", t, t == 1)
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
     chk("the download - Moon Box - AI Capabilities.xlsx, one sheet AI Capabilities, a sound zip", [fn, names, bad], fn == "Moon Box - AI Capabilities.xlsx" and names == ["AI Capabilities"] and bad is None)
@@ -121,7 +121,7 @@ async def main():
     await pg.close()
     pg = await page(1440, []); E = pg.evaluate
     await E("S.delivIsAI=false; S.deployment.ai_capabilities=[]; draw()"); await pg.wait_for_timeout(300)
-    t = await E("[...document.querySelectorAll('#view .cmread .cmrl > *')].map(e=>e.textContent)"); chk("nothing to read - the download alone", t, t == ["Download the map as a spreadsheet (.xlsx)"])
+    t = await E("[[...document.querySelectorAll('#view .cmaddrow .cmdownrow > *')].map(e=>e.textContent), !!document.querySelector('#view .cmsyncp')]"); chk("no licence - the download under the add row, no sync panel", t, t == [["Download the map as a spreadsheet (.xlsx)"], False])
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
     chk("an empty map's download - the header row only", rows, rows == [HEADERS])
     await pg.close()

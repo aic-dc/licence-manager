@@ -1315,3 +1315,14 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd .cmcap .cmdhalf{position:relative;flex:1 1 auto;min-width:0;box-sizing:border-box;display:flex;align-items:center;padding:11px 27px 11px 20px;background:#fff;border:1px solid #D4A72C;box-shadow:inset 0 0 0 .4px #D4A72C;border-radius:0 9px 9px 0}
 .cmd .cmcap .cmdhalf::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:7px;background:#D4A72C;border-radius:0 9px 9px 0}
 @container (max-width: 951px){.cmd .cmcap.dsup:not(.cmopencard){flex-direction:column}.cmd .cmcap .cmhalf{flex:1 1 auto;border:1px solid #CBD3DC;border-bottom:0;border-radius:8px 8px 0 0}.cmd .cmcap .cmdhalf{border-radius:0 0 9px 9px}.cmd .cmcap .cmdhalf::after{border-radius:0 0 9px 0}}
+.cmd>.cmsyncp{grid-column:1;align-self:start;box-sizing:border-box;border:1px solid var(--verm);box-shadow:inset 0 0 0 .2px var(--verm);border-radius:10px;background:none;padding:11px 14px 12px;font-family:var(--sans)}
+.cmsyncp .hd{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.cmsyncp .t{font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--verm);font-size:.68rem;line-height:1.35}
+.cmsyncp .help{font-size:.8rem;line-height:1.4;color:var(--muted);margin:.45rem 0 .55rem}
+.cmsyncp .lk.red{color:var(--verm);font-size:.85rem;padding:0}
+.cmsyncp .lk.red:disabled{color:#c9a19c;cursor:not-allowed}
+input.sw.red:checked{background:var(--verm)}
+input.sw.red:focus-visible{outline-color:var(--verm)}
+.cmaddrow .cmdownrow{display:flex;justify-content:flex-end;margin:.45rem 0 0;font-family:var(--sans)}
+.cmaddrow .cmdownrow .lk{font-size:.88rem}
+@container (max-width: 951px){.cmd.cm2>.cmsyncp{order:0;width:100%}}
