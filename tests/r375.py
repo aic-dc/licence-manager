@@ -63,7 +63,6 @@ async def main():
       t = await E("!!document.querySelector('#view .cmfold[data-sup=\"anthropic\"]')"); chk("%d - closed, the group folds back" % w, t, t)
       errs += pg.errs; await pg.close()
     # the Deliverable is never folded into a group
-    s = open(os.path.join(_T, "r383.py")).read(); import re
     pg = await b.new_page(viewport={"width": 1440, "height": 1000}); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
     await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false")
