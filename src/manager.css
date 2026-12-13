@@ -1344,3 +1344,10 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd .cmopen .cmlic{position:relative}.cmlic>svg.cardfx{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:3}.cmlic>svg.cardfx path{fill:none;stroke:none}
 .cmd .cmopencard .cmohead{flex-direction:row;padding-left:19px}.cmd .cmopencard .cmhd{text-align:left}.cmd .cmopencard .cmhf.nm,.cmd .cmopencard .cmhf.pt{text-align:left}.cmd .cmopencard .cmhf.nm{margin-top:3px}
 .refcard .refph{background:#FFF4C2;border-radius:3px;padding:0 .15em;font-style:normal;font-weight:600}.accq{border-top:1px solid var(--hair);margin-top:.6rem;padding-top:.5rem}.accq .accbad{color:var(--verm);font-size:.86rem;margin:.3rem 0 0}
+.item .ih .reftick{display:flex;align-items:center;gap:1.4rem;min-width:0;flex:0 1 auto;font-family:var(--sans);font-size:.8rem;text-transform:none;letter-spacing:0}.item .ih .reftick.none{display:none}
+.item .ih .reftick .rtk{display:inline-flex;align-items:center;gap:.5rem;flex:0 0 auto;background:none;border:0;padding:.15rem 0;font:inherit;color:#181816;cursor:pointer;white-space:nowrap}.item .ih .reftick .rtk:disabled{cursor:default}
+.item .ih .reftick .rtb{box-sizing:border-box;width:17px;height:17px;border-radius:3px;border:1.5px solid #185fa5;background:#185fa5;display:inline-grid;place-items:center}.item .ih .reftick.on .rtb::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.item .ih .reftick.gap .rtb{background:#fff;border-color:#B42318}.item .ih .reftick.gap .rtw{color:#B42318}
+.item .ih .reftick .rtr{min-width:0;max-width:22rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B7280;font-size:.78rem}
+.item .ih .reftick .rtk:focus-visible{outline:2px solid #185fa5;outline-offset:2px;border-radius:3px}
+@media (max-width: 640px){.item .ih{flex-wrap:wrap}.item .ih .reftick{order:5;flex:1 0 100%;flex-direction:column;align-items:flex-start;gap:.9rem;padding:.4rem 0 .2rem 2.6rem}.item .ih .reftick .rtr{white-space:normal;max-width:none}}
