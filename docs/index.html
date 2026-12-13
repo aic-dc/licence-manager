@@ -1553,6 +1553,28 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .item .ih .reftick .rtk:focus-visible{outline:2px solid #185fa5;outline-offset:2px;border-radius:3px}
 @media (max-width: 640px){.item .ih{flex-wrap:wrap}.item .ih .reftick{order:5;flex:1 0 100%;flex-direction:column;align-items:flex-start;gap:.9rem;padding:.4rem 0 .2rem 2.6rem}.item .ih .reftick .rtr{white-space:normal;max-width:none}}
 
+.cmd .cmcap.cmfold{cursor:default;text-align:left}.cmd .cmcap.cmfold .cmtx .nm{font-weight:600}
+.cmd .cmcap.cmfold .cmfl{display:block;margin-top:4px;font-family:var(--sans);font-size:12.5px;line-height:1.4;text-transform:none;letter-spacing:0}.cmd .cmcap.cmfold .cmfl .lk{font-size:inherit}.cmd .cmcap.cmfold .cmfop{color:#B42318}
+.cmd .cmfoldrow{position:relative;z-index:2;align-self:start;margin-top:-10px;font-family:var(--sans);font-size:12.5px}.cmd .cmfoldrow .lk{font-size:inherit}
+.cmw>.cmbar{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 10px;padding:10px 12px;background:#F3F6F9;border:1px solid #E1E6EC;border-radius:10px;font-family:var(--sans);font-size:13px}
+.cmw>.cmbar.cmbar0{position:static;background:none;border:0;padding:0 0 4px}
+.cmbar .cmfind{flex:1 1 16rem;min-width:0;max-width:26rem;box-sizing:border-box;height:34px;padding:0 .7rem;border:1px solid #CBD3DC;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+.cmbar .cmfind:focus-visible{outline:2px solid #185fa5;outline-offset:1px}
+.cmbar .seg button{font-size:13px}.cmbar .cmfound{color:#4B5563}.cmbar .cmfound:empty{display:none}.cmbar .cmbsp{display:none}.cmbar .cmvw{margin-left:auto}
+@media (max-width: 640px){.cmw>.cmbar{gap:.5rem .6rem;padding:8px}.cmbar .cmfind{flex:1 1 100%;max-width:none}.cmbar .seg button{padding-left:.6rem;padding-right:.6rem}}
+.cmd .cmhit{outline:2px solid #185fa5;outline-offset:2px}.cmd .cmcur{outline-width:3px}
+.cmd .cmdim{opacity:.28;transition:opacity .15s}.cmd svg.cmlinks.cmdim{opacity:.45}
+.cmlist{max-height:calc(100vh - 170px);overflow:auto;border:1px solid #E1E6EC;border-radius:10px;background:#fff}
+.cmlist table{border-collapse:separate;border-spacing:0;width:100%;font-family:var(--sans);font-size:13px;line-height:1.4}
+.cmlist thead th{position:sticky;top:0;z-index:2;background:#F3F6F9;text-align:left;font-weight:600;white-space:nowrap;border-bottom:1px solid #E1E6EC;padding:0}
+.cmlist thead th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;cursor:pointer;color:#181816}.cmlist thead th button:focus-visible{outline:2px solid #185fa5;outline-offset:-2px}
+.cmlist tbody th,.cmlist td{padding:8px 12px;border-bottom:1px solid #EEF1F4;vertical-align:top;text-align:left;font-weight:400}
+.cmlist tbody th{font-weight:600;color:#181816}.cmlist tbody tr{cursor:pointer}.cmlist tbody tr:hover>*{background:#F6F9FC}.cmlist tbody tr:focus-visible{outline:2px solid #185fa5;outline-offset:-2px}
+.cmlist tr>:first-child{position:sticky;left:0;z-index:1;background:#fff;min-width:9rem}.cmlist thead tr>:first-child{z-index:3;background:#F3F6F9}
+.cmlist .mono{font-family:var(--mono);font-size:12px;white-space:nowrap}.cmlist .cmlop{color:#B42318;min-width:10rem}.cmlist .un{color:#6B7280;font-weight:400;font-style:italic}.cmlist .lk{font-size:inherit;text-align:left}
+.cmlist tr.cmhit>*{background:#EEF4FA}.cmlist tr.cmcur>*{background:#E1ECF7}
+.cmlist tbody th,.cmlist td{white-space:nowrap}.cmlist td.cmlrole{white-space:normal;min-width:10rem}.cmlist td.cmlop{white-space:normal}.cmlist tbody th{white-space:normal;max-width:16rem}
+
 </style>
 </head>
 <body>
@@ -2903,7 +2925,7 @@ let capSel = null, supSel = null, cmNew = null;
 const capKind = c => c.supplied === undefined ? "un" : !c.supplied ? "native" : "other", CAP_KIND = {un: "AI Capability", native: "Native Capability", other: "Upstream Supplier's"};
 const supKey = s => ((s || {}).name || "").trim().toLowerCase();
 const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-const supGroups = () => { const g = new Map(); capsOf().forEach((c, i) => { const k = c.supplied === true ? supKey(c.supplier) : ""; if (!k) return; if (!g.has(k)) g.set(k, []); g.get(k).push(i); }); return g; };
+let SG_HELD = null; const supGroups = () => { if (SG_HELD) return SG_HELD; const g = new Map(); capsOf().forEach((c, i) => { const k = c.supplied === true ? supKey(c.supplier) : ""; if (!k) return; if (!g.has(k)) g.set(k, []); g.get(k).push(i); }); return g; };
 const nearKey = n => String(n || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const nearMap = () => { const g = new Map(); supGroups().forEach((is, k) => { const n = nearKey(supName(k)); if (!n) return; if (!g.has(n)) g.set(n, []); g.get(n).push(k); }); return g; };
 const nearOf = k => { const n = nearKey(supName(k)); if (!n || (S.suppliersNotSame || []).includes(n)) return []; return (nearMap().get(n) || []).filter(x => x !== k); };
@@ -2917,7 +2939,7 @@ let MX_NAT = null; const mxNat = () => { if (MX_NAT) return MX_NAT; const w = h(
 const MX_SCALE = .42, mxMini = (m, sc = MX_SCALE) => { const n = mxNat(), say = LETTERS.map(l => NAMES[l] + ": " + (MX_ORDER.filter(k => (m[l] || {})[k]).map(k => MX_SAY[k]).join(", ") || "not held")).join("; "); return h("span", {class: "nmx", role: "img", "aria-label": "Its Licence Matrix. " + say, style: "width:" + (n.w * sc).toFixed(2) + "px;height:" + (n.h * sc).toFixed(2) + "px;--mxs:" + sc}, mxStd(m)); };
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { MX_NAT = null; if (S && !HOME && S.at === "map") draw(); });
 function cmNewDone() { if (cmNew == null) return; const c = capsOf()[cmNew], sup = c && c.supplied === true && c.supplier; if (sup) { if ((sup.name || "").trim()) sup.name = sup.name.trim(); else { delete sup.name; delete sup.related_party; } } cmNew = null; syncUpRR(); remember(); }
-function capPick(i) { const snap = cmSnap(), was = capSel, wasS = supSel; supSel = null; cmNewDone(); capSel = capSel === i ? null : i; draw(); if (wasS != null) supCloseMotion(snap); if (capSel != null) cmOpenMotion(capSel, snap); else if (was != null) cmCloseMotion(was, snap); if (capSel != null) setTimeout(() => { const e = document.querySelector("#view .cmopen"); if (e) e.scrollIntoView({block: "nearest", behavior: reduceMotion() ? "auto" : "smooth"}); }, 30); }
+function capPick(i) { const snap = cmSnap(), was = capSel, wasS = supSel; supSel = null; cmNewDone(); capSel = capSel === i ? null : i; draw(); if (wasS != null) supCloseMotion(snap); if (capSel != null) cmOpenMotion(capSel, snap); else if (was != null) cmCloseMotion(was, snap); if (capSel != null) setTimeout(() => { const e = document.querySelector("#view .cmopen"); if (e) e.scrollIntoView({block: "nearest", behavior: cmStill() ? "auto" : "smooth"}); }, 30); }
 const CM_MO = {duration: 360, easing: "cubic-bezier(.215,.61,.355,1)"};
 function cmSnap() { const d = document.querySelector("#view .cmd"); if (!d) return null; const r = e => e.getBoundingClientRect(), o = {cards: {}, sups: {}, add: null, sx: window.scrollX, sy: window.scrollY};
   d.querySelectorAll(".cmcap[data-cap]:not(.cmopencard)").forEach(c => { o.cards[c.dataset.cap] = r(c); }); d.querySelectorAll(".cmsup[data-sup]").forEach(b => { o.sups[b.dataset.sup] = r(b); });
@@ -2936,8 +2958,10 @@ function cmGrow(el, from, to, show, done) { const ed = el.querySelector(":scope 
   if (ed) Object.assign(ed.style, {position: "absolute", left: "0", top: "0", width: (to.width > from.width ? to.width : from.width) - 4 + "px"});
   const a = el.animate([{transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px)", width: from.width + "px", height: from.height + "px", boxShadow: show ? "0 1px 2px rgba(16,24,40,.06)" : getComputedStyle(el).boxShadow}, {transform: "none", width: to.width + "px", height: to.height + "px", boxShadow: show ? getComputedStyle(el).boxShadow : "0 1px 2px rgba(16,24,40,.06)"}], CM_MO);
   cmFade(body, show); a.finished.then(() => { if (ed) ed.style.cssText = ""; if (done) done(); }, () => {}); return a; }
-function cmOpenMotion(i, snap, fromSel) { if (!snap || reduceMotion()) return; const d = document.querySelector("#view .cmd"), oc = d && d.querySelector(".cmopencard"); if (!oc) return;
-  const from = snap.cards[i] || (fromSel && snap.add); if (!from) return;
+const cmFoldOf = i => { const c = capsOf()[i], k = c && c.supplied === true ? supKey(c.supplier) : ""; if (!k) return null; const is = (supGroups().get(k) || []).filter(x => !(S.delivCap && x === 0)); return is.length ? "f" + is[0] : null; };
+function cmOpenMotion(i, snap, fromSel) { if (!snap || cmStill()) return; const d = document.querySelector("#view .cmd"), oc = d && d.querySelector(".cmopencard"); if (!oc) return;
+  const fk = cmFoldOf(i), from = snap.cards[i] || (fk && snap.cards[fk]) || (fromSel && snap.add); if (!from) return;
+  if (!snap.cards[i] && fk) d.querySelectorAll(".cmcap[data-cap]:not(.cmopencard)").forEach(c => { if (!snap.cards[c.dataset.cap]) (c.closest(".cmmid") || c).animate([{opacity: 0}, {opacity: 1}], CM_MO); });
   const cell = oc.parentElement, F = oc.getBoundingClientRect(), C = cell.getBoundingClientRect(), dy = cmBelowDy(d, snap, C.bottom); cell.style.height = F.height + "px"; cmRowGlide(cell, F.height - dy, F.height); Object.assign(oc.style, {position: "absolute", left: "0", top: "0", width: F.width + "px", height: F.height + "px", overflow: "hidden"});
   const vl = document.querySelector("#view .cmveil"); if (vl) vl.animate([{opacity: 0}, {opacity: 1}], CM_MO);
   cmGrow(oc, from, F, true, () => { oc.style.cssText = ""; cell.style.height = ""; cmArrows(); });
@@ -2945,7 +2969,7 @@ function cmOpenMotion(i, snap, fromSel) { if (!snap || reduceMotion()) return; c
     if (o && !bx.classList.contains("cmnewbox")) bx.animate([{transform: "translate(" + (o.left - B.left) + "px," + (o.top - B.top) + "px)"}, {transform: "none"}], CM_MO);
     else { bx.animate([{clipPath: "inset(0 0 100% 0 round 8px)"}, {clipPath: "inset(0 0 0 0 round 8px)"}], CM_MO); cmFade([...bx.children].filter(x => !x.classList.contains("k")), true); } }
   const sv = d.querySelector("svg.cmtop"); if (sv) sv.animate([{opacity: 0}, {opacity: 0, offset: .7}, {opacity: 1}], CM_MO); }
-function cmCloseMotion(i, snap) { if (!snap || !snap.open || reduceMotion()) return; const b0 = snap.beside; const d = document.querySelector("#view .cmd"), tg = d && d.querySelector('.cmcap[data-cap="' + i + '"]'); if (!tg) return;
+function cmCloseMotion(i, snap) { if (!snap || !snap.open || cmStill()) return; const b0 = snap.beside; const d = document.querySelector("#view .cmd"), fk = cmFoldOf(i), tg = d && (d.querySelector('.cmcap[data-cap="' + i + '"]') || (fk && d.querySelector('.cmcap[data-cap="' + CSS.escape(fk) + '"]'))); if (!tg) return;
   const D = d.getBoundingClientRect(), O = snap.open.rect, T = tg.getBoundingClientRect(), cl = snap.open.el; cl.classList.add("cmghost");
   Object.assign(cl.style, {position: "absolute", left: O.left - D.left + "px", top: O.top - D.top + "px", width: O.width + "px", height: O.height + "px", overflow: "hidden", zIndex: 6, margin: 0, pointerEvents: "none"}); d.append(cl); tg.style.visibility = "hidden";
   const w = d.parentElement, vl = h("div", {class: "cmveil cmghost", "aria-hidden": "true"}); w.append(vl); vl.animate([{opacity: 1}, {opacity: 0}], CM_MO).finished.then(() => vl.remove(), () => vl.remove());
@@ -2957,13 +2981,13 @@ function cmCloseMotion(i, snap) { if (!snap || !snap.open || reduceMotion()) ret
       cmFade([...g.children].filter(x => !x.classList.contains("k")), false); g.animate([{clipPath: "inset(0 0 0 0 round 8px)"}, {clipPath: "inset(0 0 100% 0 round 8px)"}], CM_MO).finished.then(() => g.remove(), () => g.remove()); } } }
 function capClose() { if (capSel == null) return; const i = capSel, snap = cmSnap(); cmNewDone(); capSel = null; draw(); cmCloseMotion(i, snap); setTimeout(() => { const b = document.querySelector('#view .cmcap[data-cap="' + i + '"]'); if (b) b.focus({preventScroll: true}); }, 20); }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && supSel != null && capSel == null && !HOME && S && S.at === "map" && document.querySelector("#view .cmsupopen")) { ev.preventDefault(); supClose(); return; } if (ev.key === "Escape" && capSel != null && !HOME && S && S.at === "map" && document.querySelector("#view .cmopen")) { ev.preventDefault(); capClose(); } });
-function supPick(k) { const snap = cmSnap(), wasC = capSel, wasS = supSel; cmNewDone(); capSel = null; supSel = supSel === k ? null : k; draw(); if (wasC != null) cmCloseMotion(wasC, snap); if (wasS != null && wasS !== supSel) supCloseMotion(snap); if (supSel != null) { supOpenMotion(supSel, snap); setTimeout(() => { const e = document.querySelector("#view .cmsupopen"); if (e) { const n = e.querySelector(".cmhf.nm"); if (n) n.focus({preventScroll: true}); e.scrollIntoView({block: "nearest", behavior: reduceMotion() ? "auto" : "smooth"}); } }, 40); } }
+function supPick(k) { const snap = cmSnap(), wasC = capSel, wasS = supSel; cmNewDone(); capSel = null; supSel = supSel === k ? null : k; draw(); if (wasC != null) cmCloseMotion(wasC, snap); if (wasS != null && wasS !== supSel) supCloseMotion(snap); if (supSel != null) { supOpenMotion(supSel, snap); setTimeout(() => { const e = document.querySelector("#view .cmsupopen"); if (e) { const n = e.querySelector(".cmhf.nm"); if (n) n.focus({preventScroll: true}); e.scrollIntoView({block: "nearest", behavior: cmStill() ? "auto" : "smooth"}); } }, 40); } }
 function supClose() { if (supSel == null) return; const snap = cmSnap(); supSel = null; draw(); const so = snap && snap.supOpen, back = () => { const b = so && [...document.querySelectorAll("#view .cmd>.cmsup[data-sup]")].find(x => x.dataset.sup === so.k || x.dataset.sup === supKey({name: so.name || ""})); if (b) b.focus({preventScroll: true}); }; if (!supCloseMotion(snap, back)) setTimeout(back, 20); }
 const cmNow = (snap, r) => { if (!r) return r; const dx = (snap.sx || 0) - window.scrollX, dy = (snap.sy || 0) - window.scrollY; return dx || dy ? {left: r.left + dx, top: r.top + dy, width: r.width, height: r.height, right: r.right + dx, bottom: r.bottom + dy} : r; };
-function supOpenMotion(k, snap) { if (!snap || reduceMotion()) return; const d = document.querySelector("#view .cmd"), bx = d && d.querySelector(".cmsupopen"), from = cmNow(snap, snap.sups[k]); if (!bx || !from) return;
+function supOpenMotion(k, snap) { if (!snap || cmStill()) return; const d = document.querySelector("#view .cmd"), bx = d && d.querySelector(".cmsupopen"), from = cmNow(snap, snap.sups[k]); if (!bx || !from) return;
   const vl = document.querySelector("#view .cmveil"); if (vl) vl.animate([{opacity: 0}, {opacity: 1}], CM_MO); cmGrow(bx, from, bx.getBoundingClientRect(), true, () => cmArrows());
   const sv = d.querySelector("svg.cmtop"); if (sv) sv.animate([{opacity: 0}, {opacity: 0, offset: .7}, {opacity: 1}], CM_MO); }
-function supCloseMotion(snap, after) { if (!snap || !snap.supOpen || reduceMotion()) return false; const d = document.querySelector("#view .cmd"); if (!d) return false; const so = snap.supOpen, tg = [...d.querySelectorAll(".cmd>.cmsup[data-sup]")].find(x => x.dataset.sup === so.k || x.dataset.sup === supKey({name: so.name})); if (!tg) return false;
+function supCloseMotion(snap, after) { if (!snap || !snap.supOpen || cmStill()) return false; const d = document.querySelector("#view .cmd"); if (!d) return false; const so = snap.supOpen, tg = [...d.querySelectorAll(".cmd>.cmsup[data-sup]")].find(x => x.dataset.sup === so.k || x.dataset.sup === supKey({name: so.name})); if (!tg) return false;
   const D = d.getBoundingClientRect(), O = cmNow(snap, so.rect), T = tg.getBoundingClientRect(), cl = so.el; cl.classList.add("cmghost"); Object.assign(cl.style, {position: "absolute", left: T.left - D.left + "px", top: T.top - D.top + "px", width: T.width + "px", height: T.height + "px", overflow: "hidden", zIndex: 6, margin: 0, pointerEvents: "none", transform: "none"}); d.append(cl);
   { const G = cl.getBoundingClientRect(); cl.style.left = parseFloat(cl.style.left) + T.left - G.left + "px"; cl.style.top = parseFloat(cl.style.top) + T.top - G.top + "px"; cl.style.transform = ""; } tg.style.visibility = "hidden";
   if (!document.querySelector("#view .cmveil:not(.cmghost)")) { const w = d.parentElement, vl = h("div", {class: "cmveil cmghost", "aria-hidden": "true"}); w.append(vl); vl.animate([{opacity: 1}, {opacity: 0}], CM_MO).finished.then(() => vl.remove(), () => vl.remove()); }
@@ -3094,7 +3118,9 @@ function shPreview(row) { const P = cmSheet, pl = P.plan, n = pl.length, cnt = k
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && cmSheet && !HOME && S && S.at === "map" && document.querySelector("#view .cmsheet")) { ev.preventDefault(); shClose(); } });
 const cmOrder = () => { const caps = capsOf(), g = supGroups(), first = caps.map((c, i) => i).filter(i => !(caps[i].supplied === true && supKey(caps[i].supplier))), groups = [...g.entries()], c0 = caps[0], dk = S.delivCap && c0 && c0.supplied === true ? supKey(c0.supplier) : "";
   if (dk) { const gi = groups.findIndex(([k]) => k === dk), grp = groups.splice(gi, 1)[0]; return [first, [[grp[0], [0, ...grp[1].filter(x => x !== 0)]], ...groups], true]; } return [first, groups, false]; };
-function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) return; let svg = d.querySelector("svg.cmlinks"); if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "cmlinks"); svg.setAttribute("aria-hidden", "true"); d.prepend(svg); }
+const CM_BIG = 100, cmBig = () => { const d = document.querySelector("#view .cmd"); return !!d && d.querySelectorAll(".cmcap, .cmsup").length > CM_BIG; }, cmStill = () => reduceMotion() || cmBig();
+let cmArrT = 0; function cmArrows() { if (cmBig()) { clearTimeout(cmArrT); cmArrT = setTimeout(cmArrowsNow, 40); return; } clearTimeout(cmArrT); cmArrowsNow(); }
+function cmArrowsNow() { const d = document.querySelector("#view .cmd"); if (!d) return; let svg = d.querySelector("svg.cmlinks"); if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "cmlinks"); svg.setAttribute("aria-hidden", "true"); d.prepend(svg); }
   const box = d.getBoundingClientRect(); svg.setAttribute("width", box.width); svg.setAttribute("height", box.height); if (getComputedStyle(svg).display === "none" || !box.width) { svg.innerHTML = ""; return; }
   const o0 = svg.getBoundingClientRect(), narrow = getComputedStyle(d).display !== "grid", f = n => (Math.round(n * 2) / 2).toString(), X = r => r.left - o0.left, Y = r => r.top - o0.top;
   const rt = (x, y) => "M" + f(x - 7) + " " + f(y - 4.5) + " L" + f(x) + " " + f(y) + " L" + f(x - 7) + " " + f(y + 4.5) + " z", dn = (x, y) => "M" + f(x - 4.5) + " " + f(y - 7) + " L" + f(x) + " " + f(y) + " L" + f(x + 4.5) + " " + f(y - 7) + " z";
@@ -3139,8 +3165,9 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   top.innerHTML = p; }
 let cmRO = null;
 const cmMoving = d => document.getAnimations().some(a => { const t = a.effect && a.effect.target; return t && d.contains(t) && a.playState === "running" && (a.effect.getTiming().iterations || 1) !== Infinity; });
-function cmWatch(d) { if (!d || d._watch) return; d._watch = true; let still = 0; const step = () => { if (document.querySelector("#view .cmd") !== d) { d._watch = false; return; } cmArrows(); if (cmMoving(d)) still = 0; else still++; if (still < 2) requestAnimationFrame(step); else d._watch = false; }; requestAnimationFrame(step); }
-function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap && !!caps[0], kids = [];
+function cmWatch(d) { if (!d || d._watch) return; if (d.querySelectorAll(".cmcap, .cmsup").length > CM_BIG) { cmArrows(); return; } d._watch = true; let still = 0; const step = () => { if (document.querySelector("#view .cmd") !== d) { d._watch = false; return; } cmArrows(); if (cmMoving(d)) still = 0; else still++; if (still < 2) requestAnimationFrame(step); else d._watch = false; }; requestAnimationFrame(step); }
+function cmDrawing() { SG_HELD = null; SG_HELD = supGroups(); try { return cmDrawing0(); } finally { SG_HELD = null; } }
+function cmDrawing0() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap && !!caps[0], kids = [];
   const L = "4", RC = "6", BOTH = "4 / 7", DL_N = "6 / 8", DL_S = "4 / 8", OPEN = "4 / 7";
   const card = (i, row, col) => { const c = caps[i], sel = capSel === i, isD = dv && i === 0, kd = capKind(c), k = c.supplied === true ? supKey(c.supplier) : "", m = capMx(c), nm = (c.name || "").trim();
     if (sel) return [besideBox(i, row), h("div", {class: "cmmid cmopen" + (isD ? " isdeliv" : ""), style: "grid-row:" + row + ";grid-column:" + OPEN}, h("div", {class: "cmcap cmopencard k-" + kd + (isD ? " deliv" : ""), "data-open": i, "data-cap": i, role: "group", "aria-label": (nm || "New AI Capability") + ", open"}, cmBody(i)))];
@@ -3169,13 +3196,18 @@ function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap
     const nl = nearLine(k);
     return h(nl ? "div" : "button", {type: nl ? null : "button", role: nl ? "button" : null, tabindex: nl ? "0" : null, onkeydown: nl ? ev => { if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); supPick(k); } } : null, class: "cmsup" + (nl ? " cmnear2" : "") + (supSel === k ? " sel" : ""), "data-sup": k, "data-rp": s0.related_party === true ? "1" : null, "aria-pressed": String(supSel === k), style: "grid-row:" + span + ";grid-column:1", "aria-label": "Upstream Supplier " + nm + (s0.related_party === true ? ", a Related Party" : "") + ", supplying " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")), onclick: () => supPick(k)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier" + (s0.related_party === true ? " · Related" : "")), h("span", {class: "nm", dir: "auto", title: longT(nm)}, nm), nl)); };
   const none = (i, row) => capSel === i ? null : h("button", {type: "button", class: "cmsup cmnone", "data-none": i, style: "grid-row:" + row + ";grid-column:1", "aria-label": "Upstream Supplier not yet named, for " + ((caps[i].name || "").trim() || "an AI Capability not yet named") + ": choose who supplies it", onclick: () => capWho(i)}, h("span", {class: "cmtx"}, h("span", {class: "k"}, "Upstream Supplier"), h("span", {class: "nm un"}, "Not yet named")));
+  const q = cmQ(), OB = cmOpenBy(), shown = S.cmShown || [], hit = i => capHit(caps[i], q);
+  const folded = (k, is) => is.length >= CM_FOLD && !shown.includes(k) && !is.includes(capSel) && !is.includes(cmNew) && !(q && is.some(hit));
+  const foldCard = (k, is, row) => { const n = is.length, nm = supName(k), names = is.slice(0, 3).map(i => (caps[i].name || "").trim() || "New AI Capability"), op = is.filter(i => OB.caps.has(i)).length;
+    return h("div", {class: "cmmid cmfoldm", style: "grid-row:" + row + ";grid-column:" + L}, h("div", {class: "cmcap cmfold k-other", "data-sup": k, "data-cap": "f" + is[0], "data-is": is.join(","), role: "group", "aria-label": n + " AI Capabilities from " + nm + ", folded"}, h("span", {class: "cmtx"}, h("span", {class: "k"}, n + " AI Capabilities from " + nm), h("span", {class: "nm", dir: "auto", title: is.map(i => (caps[i].name || "").trim()).filter(Boolean).join(", ")}, names.join(", ") + " …"), h("span", {class: "cmfl"}, h("button", {type: "button", class: "lk cmshow", onclick: ev => { ev.stopPropagation(); cmFold(k, true); }}, "Show all " + n), op ? h("span", {class: "cmfop"}, " · " + op + " still open") : null)))); };
+  const foldRow = (k, row) => shown.includes(k) ? h("div", {class: "cmfoldrow", style: "grid-row:" + row + ";grid-column:" + L}, h("button", {type: "button", class: "lk cmfoldlk", "data-fold": k, onclick: () => cmFold(k, false)}, "Fold")) : null;
   const groups = [...supGroups().entries()], keyOf = i => caps[i].supplied === true ? supKey(caps[i].supplier) : "";
   let rowL = 2, rowR = 2;
   if (dv) { const c0 = caps[0], k0 = keyOf(0);
-    if (c0.supplied === true && k0) { const gi = groups.findIndex(([k]) => k === k0), [, is] = groups.splice(gi, 1)[0], rest = is.filter(x => x !== 0), cs = [card(0, 2, DL_S)]; rowL = 3; rest.forEach(i => cs.push(card(i, rowL++, L))); kids.push(box(k0, [0, ...rest], 2, rowL), ...cs); }
+    if (c0.supplied === true && k0) { const gi = groups.findIndex(([k]) => k === k0), [, is] = groups.splice(gi, 1)[0], rest = is.filter(x => x !== 0), cs = [card(0, 2, DL_S)]; rowL = 3; if (folded(k0, is)) { cs.push(foldCard(k0, rest, rowL++)); kids.push(box(k0, [0, ...rest], 2, rowL), ...cs); } else { rest.forEach(i => cs.push(card(i, rowL++, L))); kids.push(box(k0, [0, ...rest], 2, rowL), ...cs); if (is.length >= CM_FOLD) { const fr = foldRow(k0, rowL); if (fr) { kids.push(fr); rowL++; } } } }
     else { kids.push(c0.supplied === true ? none(0, 2) : null, card(0, 2, c0.supplied === false ? DL_N : DL_S)); rowL = 3; }
     rowR = 3; }
-  groups.forEach(([k, is]) => { const r0 = rowL, cs = is.map(i => card(i, rowL++, L)); kids.push(box(k, is, r0, rowL), ...cs); });
+  groups.forEach(([k, is]) => { const r0 = rowL; if (folded(k, is)) { const fc = foldCard(k, is, rowL++); kids.push(box(k, is, r0, rowL), fc); return; } const cs = is.map(i => card(i, rowL++, L)); kids.push(box(k, is, r0, rowL), ...cs); if (is.length >= CM_FOLD) { const fr = foldRow(k, rowL); if (fr) { kids.push(fr); rowL++; } } });
   caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied === true && !keyOf(i)) { kids.push(none(i, rowL), card(i, rowL, L)); rowL++; } });
   caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied === false) kids.push(card(i, rowR++, RC)); });
   let row = Math.max(rowL, rowR);
@@ -3183,7 +3215,7 @@ function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap
   if (!cmSheet) { const sp = syncPanel(row); if (sp) kids.push(sp); }
   kids.push(cmSheet ? shPreview(row) : shAddRow(row, BOTH));
   const d = h("div", {class: "cmd cm2 noterm" + (capSel != null && caps[capSel] ? " opened" : "")}, h("div", {class: "cmframe", "aria-hidden": "true", style: "grid-row:1 / " + (row + 1)}), h("div", {class: "cmhead", style: "grid-row:1"}, h("span", {}, "The Deployment"), h("span", {class: "ct"}, n + " AI Capabilit" + (n === 1 ? "y" : "ies"))), ...kids.flat().filter(Boolean));
-  cmWatch(d); if (window.ResizeObserver) { if (cmRO) cmRO.disconnect(); cmRO = new ResizeObserver(() => cmArrows()); cmRO.observe(d); }
+  d._q = q; cmWatch(d); if (window.ResizeObserver) { if (cmRO) cmRO.disconnect(); cmRO = new ResizeObserver(() => cmArrows()); cmRO.observe(d); }
   return d; }
 function supOpenBox(k, is, span) { const caps = capsOf(), s0 = caps[is[0]].supplier, nm = (s0.name || "").trim(), rp = s0.related_party === true;
   const setAll = f => { is.forEach(i => f(caps[i].supplier)); if (S.decl.confirmed) delete S.decl.confirmed; };
@@ -3234,13 +3266,65 @@ function mxFull(sup, hand) { const r = partyMx(sup), m = (r && r.matrix) || null
   const head = h("tr", {class: "mh"}, h("td", {}), ...MX_HEADS.map(t => h("td", {}, t)));
   return h("table", {class: "mxt mxsm" + (hand ? " hand" : "")}, head, ...LETTERS.map(l => h("tr", {"data-l": l}, h("td", {class: "mxl"}, h("b", {}, l), h("span", {}, NAMES[l])), ...MX_ORDER.map(k => { const on = !!(m && (m[l] || {})[k]), lab = NAMES[l] + ": " + MX_SAY[k];
     return h("td", {}, hand ? h("button", {type: "button", role: "checkbox", class: "mk" + (on ? " on" : ""), "aria-checked": String(on), "aria-label": lab, disabled: lock(), onclick: () => set(l, k)}, on ? "●︎" : "❍") : h("span", {class: "mk" + (on ? " on" : ""), role: "img", "aria-label": lab + (on ? "" : ", not held")}, on ? "●︎" : "❍")); })))); }
-function drawMap(v) { capsUp(S); if (syncDelivCap() | nearPrune() | syncUpRR()) remember(); if (cmSheet && (cmSheet.id !== S.id || lock())) cmSheet = null;
+const CM_FOLD = 4, CM_FIND = 10;
+let cmFind = "", cmFilt = "all", cmFindAt = 0, cmFindT = 0, cmSort = null, cmFindOf = null;
+const normT = t => String(t || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const cmQ = () => capsOf().length >= CM_FIND ? normT(cmFind.trim()) : "", cmFlt = () => capsOf().length >= CM_FIND && cmFilt === "open";
+const capHit = (c, q) => !!q && !!c && [c.name, partOf(c), c.supplied === true && (c.supplier || {}).name].some(x => x && normT(x).includes(q));
+const cmOpenBy = () => { const caps = new Map(), sups = new Set(); mapOpen().forEach(x => { if (x.k != null) sups.add(x.k); else caps.set(x.i, [...(caps.get(x.i) || []), x]); }); return {caps, sups}; };
+function cmFold(k, show) { const snap = cmSnap(), a = (S.cmShown || []).filter(x => x !== k); if (show) a.push(k); if (a.length) S.cmShown = a; else delete S.cmShown; remember(); draw(); cmGlide(snap);
+  setTimeout(() => { const e = show ? document.querySelector('#view .cmd .cmfoldlk[data-fold="' + CSS.escape(k) + '"]') : document.querySelector('#view .cmd .cmfold[data-sup="' + CSS.escape(k) + '"] .cmshow'); if (e) e.focus({preventScroll: true}); }, 30); }
+function cmGlide(snap) { if (!snap || cmStill()) return; const d = document.querySelector("#view .cmd"); if (!d) return; const MO = {duration: 350, easing: "cubic-bezier(.215,.61,.355,1)"};
+  d.querySelectorAll(".cmcap[data-cap]:not(.cmopencard), .cmsup[data-sup]").forEach(e => { const was = e.classList.contains("cmsup") ? snap.sups[e.dataset.sup] : snap.cards[e.dataset.cap], el = e.classList.contains("cmsup") ? e : e.closest(".cmmid") || e, now = e.getBoundingClientRect();
+    if (!was) { el.animate([{opacity: 0}, {opacity: 1}], MO); return; } const w = cmNow(snap, was), dy = w.top - now.top, dh = w.height - now.height; if (Math.abs(dy) < 1 && Math.abs(dh) < 1) return;
+    if (e.classList.contains("cmsup") && Math.abs(dh) >= 1) el.animate([{transform: "translateY(" + dy + "px)", height: w.height + "px"}, {transform: "none", height: now.height + "px"}], MO); else el.animate([{transform: "translateY(" + dy + "px)"}, {transform: "none"}], MO); });
+  d.querySelectorAll(".cmfoldrow").forEach(e => e.animate([{opacity: 0}, {opacity: 1}], MO)); cmWatch(d); }
+function cmBar() { const n = capsOf().length; if (!n) return null; const list = S.cmView === "list", OB = cmOpenBy(), op = new Set([...OB.caps.keys()]); capsOf().forEach((c, i) => { if (c.supplied === true && OB.sups.has(supKey(c.supplier))) op.add(i); });
+  const view = x => { if ((S.cmView || "map") === x) return; capSel = null; supSel = null; cmNew = null; if (x === "list") S.cmView = "list"; else delete S.cmView; remember(); draw(); setTimeout(() => { const b = document.querySelector('#view .cmbar .cmvw button[data-v="' + x + '"]'); if (b) b.focus(); }, 20); };
+  const sw = h("div", {class: "seg cmvw", role: "group", "aria-label": "Show the Capabilities as"}, h("button", {type: "button", "data-v": "map", "aria-pressed": String(!list), onclick: () => view("map")}, "Map"), h("button", {type: "button", "data-v": "list", "aria-pressed": String(list), onclick: () => view("list")}, "List"));
+  if (n < CM_FIND) return h("div", {class: "cmbar cmbar0"}, h("span", {class: "cmbsp"}), sw);
+  const inp = h("input", {type: "search", class: "cmfind", placeholder: "Find an AI Capability or Supplier", "aria-label": "Find an AI Capability or Supplier", value: cmFind, autocomplete: "off", spellcheck: "false",
+    oninput: ev => { cmFind = ev.target.value; cmFindAt = 0; clearTimeout(cmFindT); cmFindT = setTimeout(() => cmFindApply(true), 120); },
+    onkeydown: ev => { if (ev.key === "Enter") { ev.preventDefault(); clearTimeout(cmFindT); cmFindApply(false); cmFindNext(ev.shiftKey ? -1 : 1); } else if (ev.key === "Escape" && cmFind) { ev.preventDefault(); ev.stopPropagation(); cmFind = ""; ev.target.value = ""; cmFindAt = 0; cmFindApply(false); } }});
+  const filt = x => { cmFilt = x; cmFindApply(false); document.querySelectorAll("#view .cmbar .cmflt button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === x))); };
+  return h("div", {class: "cmbar", role: "search"}, inp, h("div", {class: "seg cmflt", role: "group", "aria-label": "Show"}, h("button", {type: "button", "data-f": "all", "aria-pressed": String(cmFilt === "all"), onclick: () => filt("all")}, "All " + n), h("button", {type: "button", "data-f": "open", "aria-pressed": String(cmFilt === "open"), onclick: () => filt("open")}, "Still open " + op.size)), h("span", {class: "cmfound", role: "status", "aria-live": "polite"}), h("span", {class: "cmbsp"}), sw); }
+function cmFindApply(jump) { const q = cmQ(), d = document.querySelector("#view .cmd"), caps = capsOf();
+  if (d) { const need = [...supGroups().entries()].filter(([k, is]) => is.length >= CM_FOLD && !(S.cmShown || []).includes(k) && q && is.some(i => capHit(caps[i], q))).map(([k]) => k).sort().join("|"), had = [...d.querySelectorAll(".cmfold")].length, now = [...supGroups().entries()].filter(([k, is]) => is.length >= CM_FOLD && !(S.cmShown || []).includes(k) && d._q && is.some(i => capHit(caps[i], d._q))).map(([k]) => k).sort().join("|");
+    if (need !== now) { const a = document.activeElement, was = a && a.classList.contains("cmfind") ? [a.selectionStart, a.selectionEnd] : null; draw(); if (was) { const b = document.querySelector("#view .cmbar .cmfind"); if (b) { b.focus({preventScroll: true}); b.setSelectionRange(was[0], was[1]); } } } }
+  cmPaint(); if (jump && q) cmFindNext(0); }
+function cmPaint() { const q = cmQ(), caps = capsOf(), OB = cmOpenBy(), fo = cmFlt(), on = !!q || fo, hits = [];
+  const t = document.querySelector("#view .cmlist");
+  if (t) { t.querySelectorAll("tbody tr[data-cap]").forEach(r => { const i = +r.dataset.cap, c = caps[i], sk = c && c.supplied === true ? supKey(c.supplier) : "", ok = (!q || capHit(c, q)) && (!fo || OB.caps.has(i) || (sk && OB.sups.has(sk))); r.hidden = !ok; r.classList.toggle("cmhit", !!q && ok); if (q && ok) hits.push(r); }); }
+  const d = document.querySelector("#view .cmd");
+  if (d) d.querySelectorAll(".cmcap[data-cap]:not(.cmopencard), .cmsup[data-sup], .cmsup.cmnone").forEach(e => { let m = true, o = true;
+    if (e.classList.contains("cmnone")) { const i = +e.dataset.none; m = capHit(caps[i], q); o = OB.caps.has(i); }
+    else if (e.classList.contains("cmsup")) { const k = e.dataset.sup; m = normT(supName(k)).includes(q); o = OB.sups.has(k); }
+    else if (e.classList.contains("cmfold")) { const is = e.dataset.is.split(",").map(Number); m = is.some(i => capHit(caps[i], q)); o = is.some(i => OB.caps.has(i)); }
+    else { const i = +e.dataset.cap; m = capHit(caps[i], q); o = OB.caps.has(i); }
+    const ok = (!q || m) && (!fo || o), cell = e.classList.contains("cmsup") ? e : e.closest(".cmmid") || e; e.classList.toggle("cmhit", !!q && ok); cell.classList.toggle("cmdim", on && !ok); if (q && ok) hits.push(e); });
+  if (d) { const sv = d.querySelector("svg.cmlinks"); if (sv) sv.classList.toggle("cmdim", on); }
+  hits.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left); cmPaint.hits = hits;
+  const f = document.querySelector("#view .cmbar .cmfound"); if (f) f.textContent = q ? (t ? hits.length : hits.filter(e => !e.classList.contains("cmsup")).length) + " found" : ""; }
+function cmFindNext(step) { const hs = cmPaint.hits || []; if (!hs.length) return; cmFindAt = ((cmFindAt + step) % hs.length + hs.length) % hs.length; const e = hs[cmFindAt]; document.querySelectorAll("#view .cmcur").forEach(x => x.classList.remove("cmcur")); e.classList.add("cmcur"); e.scrollIntoView({block: "center", behavior: cmStill() ? "auto" : "smooth"}); }
+function cmList() { const caps = capsOf(), OB = cmOpenBy(), yn = v => v === true ? "Yes" : v === false ? "No" : "";
+  const rows = caps.map((c, i) => { const up = c.supplied === true, sp = up ? c.supplier || {} : {}, sn = (sp.name || "").trim(), m = up ? capMx(c) : null, it = (OB.caps.get(i) || []).map(x => x.t.replace(/^[^:]*:\s*/, "")); if (up && sn && OB.sups.has(supKey(sp))) it.push("whether " + sn + " is a Related Party");
+    return {i, name: (c.name || "").trim(), role: partOf(c), from: up ? "Upstream Supplier" : c.supplied === false ? "Native" : "", sup: sn, k: up && sn ? supKey(sp) : null, rp: up && sn ? yn(sp.related_party) : "", lic: up ? yn(sp.has_own_licence) : "", code: m && mxMarked(m) ? mxCode(m) : "", open: it}; });
+  const COLS = [["name", "AI Capability"], ["role", "Its role"], ["from", "Comes from"], ["sup", "Supplier"], ["rp", "Related Party"], ["lic", "AIC-DC licence"], ["code", "Licence Matrix"], ["open", "Still open"]];
+  if (cmSort) { const [c, dir] = cmSort, v = r => c === "open" ? String(r.open.length).padStart(4, "0") : normT(r[c]); rows.sort((a, b) => (v(a) < v(b) ? -1 : v(a) > v(b) ? 1 : a.i - b.i) * dir); }
+  const sortBy = c => { cmSort = cmSort && cmSort[0] === c ? [c, -cmSort[1]] : [c, 1]; draw(); setTimeout(() => { const b = document.querySelector('#view .cmlist th button[data-c="' + c + '"]'); if (b) b.focus(); }, 20); };
+  const go = (i, k) => { delete S.cmView; remember(); if (k != null) supPick(k); else capPick(i); };
+  return h("div", {class: "cmlist"}, h("table", {}, h("thead", {}, h("tr", {}, COLS.map(([c, t]) => h("th", {scope: "col", "aria-sort": cmSort && cmSort[0] === c ? (cmSort[1] > 0 ? "ascending" : "descending") : null}, h("button", {type: "button", "data-c": c, onclick: () => sortBy(c)}, t, h("span", {class: "cmsrt", "aria-hidden": "true"}, cmSort && cmSort[0] === c ? (cmSort[1] > 0 ? " ▲" : " ▼") : "")))))),
+    h("tbody", {}, rows.map(r => h("tr", {"data-cap": r.i, tabindex: "0", onclick: () => go(r.i), onkeydown: ev => { if (ev.target === ev.currentTarget && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); go(r.i); } }},
+      h("th", {scope: "row", dir: "auto"}, r.name || h("span", {class: "un"}, "Not yet named")), h("td", {dir: "auto", class: "cmlrole"}, r.role), h("td", {}, r.from), h("td", {dir: "auto"}, r.k ? h("button", {type: "button", class: "lk cmls", onclick: ev => { ev.stopPropagation(); go(r.i, r.k); }}, r.sup) : r.sup), h("td", {}, r.rp), h("td", {}, r.lic), h("td", {class: "mono"}, r.code), h("td", {class: "cmlop"}, r.open.join("; ")))))));
+}
+
+function drawMap(v) { capsUp(S); if (cmFindOf !== S) { cmFindOf = S; cmFind = ""; cmFilt = "all"; cmSort = null; } if (S.cmView === "list" && (capSel != null || supSel != null || cmSheet || cmNew != null)) delete S.cmView; if (syncDelivCap() | nearPrune() | syncUpRR()) remember(); if (cmSheet && (cmSheet.id !== S.id || lock())) cmSheet = null;
   if (capSel != null && !capsOf()[capSel]) capSel = null; if (supSel != null && !supGroups().has(supSel)) supSel = null;
   if (S.aiAtWork !== true) return R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The first step's question about an AI Capability at work comes first."), navRow());
   R(v, h("div", {class: "kicker"}, "Component Map"), h("p", {class: "lead"}, "The map of AI Capabilities involved in producing or providing the Deliverable."),
     h("details", {class: "sec lone mxsec cmsec", open: true}, h("summary", {}, h("span", {class: "ti"}, "Component Map"), h("span", {class: "cl"}, "UT.2.23")), h("div", {class: "body"}, h("p", {class: "cl small mxref"}, "UT.2.23"),
-      h("div", {class: "cmw"}, cmDrawing(), cmSheet ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: shClose}) : capSel != null && capsOf()[capSel] ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: capClose}) : supSel != null && supGroups().has(supSel) ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: supClose}) : null),
-      )), navRow()); }
+      h("div", {class: "cmw"}, cmBar(), S.cmView === "list" && capsOf().length ? cmList() : cmDrawing(), S.cmView === "list" && capsOf().length ? null : cmSheet ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: shClose}) : capSel != null && capsOf()[capSel] ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: capClose}) : supSel != null && supGroups().has(supSel) ? h("div", {class: "cmveil", "aria-hidden": "true", onclick: supClose}) : null),
+      )), navRow()); if (cmQ() || cmFlt()) cmPaint(); }
 const ensureP = l => S.decl.entries.profiles[l] = S.decl.entries.profiles[l] || {module_version: [].concat(REL.modules[l])[0], upstream: false, core: false, downstream: false};
 const tidyP = l => { const p = S.decl.entries.profiles[l]; if (p && !p.core && p.parameter_values) { (S.stash = S.stash || {})[l] = p.parameter_values; delete p.parameter_values; } if (p && p.core && !p.parameter_values && (S.stash || {})[l]) { p.parameter_values = S.stash[l]; delete S.stash[l]; } if (p && !p.upstream && !p.core && !p.downstream) delete S.decl.entries.profiles[l]; };
 
