@@ -38,7 +38,7 @@ async def main():
     print("142 deck:", await E("goId('map'); document.querySelectorAll('.secline').length"))
     print("135 reviewer kinds:", await E("Object.keys(SCHEMAS.R.properties.reviewer.properties).slice(0,2)"))
     print("140:", await E("goId('declare'); document.querySelector('.secline').textContent"))
-    await E("goId('pubpage')"); await pg.wait_for_timeout(200); await pg.fill("#pub-domain", "bloom.example"); await pg.wait_for_timeout(100); print("139 page:", await E("document.getElementById('pub-page').value"))
+    await E("goId('pubpage')"); await pg.wait_for_timeout(200); await pg.fill("#pub-page", "https://bloom.example/aic-dc/"); await pg.wait_for_timeout(100); print("139 page:", await E("document.getElementById('pub-page').value"))
     xml=await E("""(async()=>{ ensureP('O').upstream=true; const u=declDocx(prune(S.decl.entries)); const blob=new Blob([u]); const b=await blob.arrayBuffer(); let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i+=8192) s+=String.fromCharCode(...a.subarray(i,i+8192)); return btoa(s)})()""")
     z=zipfile.ZipFile(io.BytesIO(base64.b64decode(xml))); t=re.sub(r'<[^>]+>','',z.read('word/document.xml').decode())
     i=t.find('SCHEDULE 2'); j=t.find('SCHEDULE 3'); print("132:", re.sub(r'\s+',' ',t[i:j])[:900])
