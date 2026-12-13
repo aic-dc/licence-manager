@@ -1536,6 +1536,7 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd.cm2>.cmaddrow{padding-bottom:0;align-self:end}.cmd.cm2>.cmsyncp{align-self:end}.cmd.cm2>.cmframe{margin-bottom:-22px}
 @container (max-width: 951px){.cmd.cm2{padding-bottom:14px}}
 .cmsyncp.one .cmurl{margin:.65rem 0 0}.cmsyncp.one .cmurl .f{margin-bottom:0}
+.cmlinks .syncoff{visibility:hidden}.cmlinks g.syncgrey{opacity:.88}.cmlinks g.syncgrey path.br{fill:none;stroke:#6B7280;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}.cmlinks g.syncfx path.br.on{fill:none;stroke:#D3190A;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;opacity:.88}.cmlinks g.syncfx path.hd.on{fill:#D3190A;stroke:none}.cmlinks g.syncfx circle{stroke:none}
 
 </style>
 </head>
@@ -2826,7 +2827,27 @@ async function readParty(sup) { const pg = pageNorm((sup || {}).its_licence_page
 function mxAccept(sup) { const P = S.partyMx || {}, k = partyKey(sup), r = P[k]; if (!r || !r.found) return; P[k] = {matrix: r.found.matrix, read_at: r.found.read_at, from: r.from}; if (S.decl.confirmed) delete S.decl.confirmed; syncUpRR(); remember(); draw(); }
 const mxFound = c => { const s = c.supplied === true && c.supplier; if (!s || s.has_own_licence !== true || !pageNorm(s.its_licence_page)) return null; const r = partyMx(s); return r && r.found ? r : null; };
 const ADDR_SAY = n => n === 1 ? "The site that is being checked can see your internet address, as on any visit." : "The sites that are being checked can see your internet address, as on any visit.";
-async function readParties(list, say) { const pages = [...new Set(list.map(s => pageNorm((s || {}).its_licence_page)).filter(Boolean))]; if (!pages.length) return; if (say) toast(ADDR_SAY(pages.length)); S._reading = true; draw(); try { await Promise.all(pages.map(pg => readParty({its_licence_page: pg}))); } finally { delete S._reading; } syncUpRR(); remember(); draw(); }
+let cmBr = {}, SYNC_FX = null; const SYNC_GREY = [107, 114, 128], SYNC_RED = [211, 25, 10];
+function syncFx(list, pages) { const caps = capsOf(), set = new Set(pages), on = []; caps.forEach((c, i) => { const sp = c && c.supplied === true && c.supplier; if (sp && (list.includes(sp) || set.has(pageNorm(sp.its_licence_page))) && pageNorm(sp.its_licence_page)) on.push(i); }); if (!on.length) return;
+  const top = i => { const e = document.querySelector('#view .cmcap[data-cap="' + i + '"]:not(.cmopencard)'); return e ? e.getBoundingClientRect().top : 1e6 + i; }; on.sort((a, b) => top(a) - top(b));
+  const t0 = performance.now(), lines = {}; on.forEach((i, k) => { lines[i] = k * 150; }); const still = reduceMotion() || caps.length > 100;
+  SYNC_FX = {t0, lines, still, arrive: t0 + (on.length - 1) * 150 + (still ? 0 : 900), end: t0 + (on.length - 1) * 150 + (still ? 600 : 2400)}; const tick = () => { syncPaint(); if (SYNC_FX && performance.now() < SYNC_FX.end + 50) requestAnimationFrame(tick); else { SYNC_FX = null; syncPaint(); } }; requestAnimationFrame(tick); }
+function syncPaint() { const svg = document.querySelector("#view .cmd>svg.cmlinks"); if (!svg) return; const NS = "http://www.w3.org/2000/svg"; svg.querySelectorAll("g.syncfx").forEach(g => g.remove()); svg.querySelectorAll(".syncoff").forEach(e => e.classList.remove("syncoff")); const F = SYNC_FX; if (!F) return;
+  const now = performance.now(), mix = u => "rgb(" + SYNC_RED.map((r, k) => Math.round(r + (SYNC_GREY[k] - r) * u)).join(", ") + ")", act = {}, sups = new Set();
+  Object.keys(F.lines).forEach(i => { const b = cmBr[i]; if (!b) return; const t = now - F.t0 - F.lines[i]; if (t < 0 || t >= (F.still ? 600 : 2400)) return; act[i] = t; sups.add(b.sup); });
+  if (!sups.size) return; const g = document.createElementNS(NS, "g"); g.setAttribute("class", "syncfx"); const grey = document.createElementNS(NS, "g"); grey.setAttribute("class", "syncgrey"); g.append(grey); svg.append(g);
+  const mk = (tag, at) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+  sups.forEach(sp => { svg.querySelectorAll('path.ln[data-sup="' + CSS.escape(sp) + '"]').forEach(e => e.classList.add("syncoff"));
+    Object.keys(cmBr).filter(i => cmBr[i].sup === sp && !(i in act)).forEach(i => grey.append(mk("path", {d: cmBr[i].d, class: "br", "data-to": i}))); });
+  Object.keys(act).forEach(i => { const b = cmBr[i], t = act[i]; svg.querySelectorAll('path.hd[data-to="' + i + '"]').forEach(e => { if (!e.closest("g.syncfx")) e.classList.add("syncoff"); });
+    const ln = mk("path", {d: b.d, class: "br on", "data-to": i}), hd = mk("path", {d: b.hd, class: "hd on", "data-to": i}); g.append(ln, hd);
+    if (F.still) return;
+    const L = ln.getTotalLength(), n = Math.max(4, Math.floor(L / 8)), COL = SYNC_RED.join(), C = ["#D3190A", "#E8836F", "#C9A58A", "#D3190A"];
+    if (t < 900) { ln.style.display = "none"; hd.style.display = "none"; } else { const u = Math.min(1, Math.max(0, (t - 1300) / 600)), c = mix(u); ln.style.stroke = c; hd.style.fill = c; }
+    for (let k = 0; k <= n; k++) { const u = (t - k * 900 / n) / 260; if (u <= 0) continue; const fo = Math.max(0, Math.min(1, (t - 1300 - k * 4) / 350)); if (fo >= 1) continue;
+      const e = u >= 1 ? 1 : 1 - Math.pow(1 - u, 2), op = (e < .6 ? e / .6 : 1) * (1 - fo), sc = e < .6 ? .2 + 1.3 * e / .6 : 1.5 - .5 * (e - .6) / .4, pt = ln.getPointAtLength(k * L / n);
+      g.append(mk("circle", {cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: (2.1 * sc).toFixed(2), fill: C[k % 4], opacity: op.toFixed(3), class: "dot", "data-to": i})); } }); }
+async function readParties(list, say) { const pages = [...new Set(list.map(s => pageNorm((s || {}).its_licence_page)).filter(Boolean))]; if (!pages.length) return; if (say) toast(ADDR_SAY(pages.length)); S._reading = true; draw(); syncFx(list, pages); try { await Promise.all(pages.map(pg => readParty({its_licence_page: pg}))); const w = SYNC_FX ? SYNC_FX.arrive - performance.now() : 0; if (w > 0) await new Promise(r => setTimeout(r, w)); } finally { delete S._reading; } syncUpRR(); remember(); draw(); }
 const readWhen = iso => { const d = new Date(iso), p = n => String(n).padStart(2, "0"), hm = p(d.getHours()) + ":" + p(d.getMinutes()), day = x => x.getFullYear() + "-" + p(x.getMonth() + 1) + "-" + p(x.getDate()); return day(d) === day(new Date()) ? "today at " + hm : "on " + nice(day(d)) + " at " + hm; };
 function syncUpRR() { if (!S.deployment) return false; nearPrune(); const D = S.deployment, list = D.requirements_received || [], want = [];
   ((D.ai_capabilities) || []).forEach(c => { if (!c || !c.supplied || !c.supplier) return; const n = (c.supplier.name || "").trim(), m = mxOf(c.supplier); if (!n || !m) return; LETTERS.forEach(l => { if ((m[l] || {}).downstream && !want.some(w => w.set_by === n && w.profile === l)) want.push({profile: l, set_by: n, page: pageNorm(c.supplier.its_licence_page)}); }); });
@@ -3038,20 +3059,22 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   let p = ""; const live = e => { if (!e || !e.isConnected || e.closest(".cmghost") || !d.contains(e)) return false; const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0; }, drawn = new Set();
   const rg = (x, y, v) => { const e = (cx, cy) => { const rx = v ? 4.5 : 5, ry = v ? 5 : 4.5; return "M" + f(cx - rx) + " " + f(cy) + " a" + rx + " " + ry + " 0 1 0 " + 2 * rx + " 0 a" + rx + " " + ry + " 0 1 0 " + -2 * rx + " 0"; }; return v ? e(x, y - 3) + " " + e(x, y + 3) : e(x - 3, y) + " " + e(x + 3, y); };
   const line = (dd, to, sup, heads, ends) => { p += '<path class="ln" data-sup="' + xmlEsc(sup || "") + '" data-to="' + to.join(" ") + '" d="' + dd + '"/>' + heads.map(([t, hd]) => '<path class="hd" data-to="' + t + '" d="' + hd + '"/>').join("") + (ends ? ends.map(([t, d2]) => '<path class="rg" data-to="' + t + '" d="' + d2 + '"/>').join("") : ""); };
-  let pTop = ""; const one = s => { if (!live(s) || drawn.has(s.dataset.sup)) return; const r = s.getBoundingClientRect(), cs = [...d.querySelectorAll(".cmcap[data-sup]")].filter(c => c.dataset.sup === s.dataset.sup && live(c)); if (!cs.length) return; drawn.add(s.dataset.sup);
+  let pTop = ""; cmBr = {}; const br = (sup, to, dd, hd) => { cmBr[to] = {sup, d: dd, hd}; }; const one = s => { if (!live(s) || drawn.has(s.dataset.sup)) return; const r = s.getBoundingClientRect(), cs = [...d.querySelectorAll(".cmcap[data-sup]")].filter(c => c.dataset.sup === s.dataset.sup && live(c)); if (!cs.length) return; drawn.add(s.dataset.sup);
     const rp = s.dataset.rp === "1", a = rp ? 8 : 0, b2 = 6;
     if (narrow && cs[0].closest(".cmtrunk")) { const x = X(r) + 12, yb = Y(r) + r.height, yt = Y(r), ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), dw = ends.filter(e => e[2] > yb), up = ends.filter(e => e[2] <= yb), y0 = dw.length ? yb : yt;
       let dd = "M" + f(x) + " " + f(y0 + (y0 === yb ? a : -a));
       if (dw.length) dd += " V" + f(Math.max(...dw.map(e => e[2])));
       if (up.length) dd += (dw.length ? " M" + f(x) + " " + f(yt - a) : "") + " V" + f(Math.min(...up.map(e => e[2])));
       dd += ends.map(e => " M" + f(x) + " " + f(e[2]) + " H" + f(e[1] - b2)).join("");
+      ends.forEach(e => br(s.dataset.sup, e[0], "M" + f(x) + " " + f(e[2] > yb ? yb + a : yt - a) + " V" + f(e[2]) + " H" + f(e[1] - b2), rt(e[1], e[2])));
       line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", rg(x, y0, true)]] : null); return; }
-    if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]], rp ? [["from", rg(x, y0, true)]] : null); return; }
+    if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); br(s.dataset.sup, cs[0].dataset.cap, "M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), dn(x, y1)); line("M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]], rp ? [["from", rg(x, y0, true)]] : null); return; }
     const x0 = X(r) + r.width + a, y0 = Y(r) + r.height / 2, ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), x1 = Math.min(...ends.map(e => e[1])), xm = Math.round(x0 + (x1 - x0) * .45);
     let dd;
     if (ends.length === 1 && Math.abs(ends[0][2] - y0) < 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(ends[0][1] - b2);
     else if (ends.length === 1) dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " V" + f(ends[0][2]) + " H" + f(ends[0][1] - b2);
     else { const ys = ends.map(e => e[2]).concat(y0), top = Math.min(...ys), bot = Math.max(...ys); dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " M" + f(xm) + " " + f(top) + " V" + f(bot) + ends.map(e => " M" + f(xm) + " " + f(e[2]) + " H" + f(e[1] - b2)).join(""); }
+    ends.forEach(e => br(s.dataset.sup, e[0], ends.length === 1 ? dd : "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " V" + f(e[2]) + " H" + f(e[1] - b2), rt(e[1], e[2])));
     line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", rg(x0 - a, y0, false)]] : null); };
   d.querySelectorAll(".cmsup[data-sup]").forEach(s => { const up = s.classList.contains("cmsupopen"), p0 = p; if (up) p = ""; one(s); if (up) { pTop += p; p = p0; } });
   d.querySelectorAll(".cmsup.cmnone").forEach(s => { const c = d.querySelector('.cmcap[data-cap="' + s.dataset.none + '"]:not(.cmopencard)'); if (!live(s) || !live(c)) return; const r = s.getBoundingClientRect(), q = c.getBoundingClientRect(), t = s.dataset.none; let dd, hd;
@@ -3062,7 +3085,7 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   if (ar && cd && live(cd) && ar.isConnected && (ar.getBoundingClientRect().width > 0 || ar.getBoundingClientRect().height > 0)) { const a = ar.getBoundingClientRect(), c = cd.getBoundingClientRect();
     if (narrow) { const x = X(a), y0 = Y(c) + c.height, y1 = Y(a) + a.height; line("M" + f(x) + " " + f(y0) + " V" + f(y1 - 6), ["out"], "", [["out", dn(x, y1)]]); }
     else { const y = Y(a), x0 = X(c) + c.width, x1 = X(a) + a.width; line("M" + f(x0) + " " + f(y) + " H" + f(x1 - 6), ["out"], "", [["out", rt(x1, y)]]); } }
-  svg.innerHTML = p;
+  svg.innerHTML = p; syncPaint();
   let top = d.querySelector("svg.cmtop"); const ob = d.querySelector(".cmsup.cmbeside:not(.cmghost)"), oc = d.querySelector(".cmopencard:not(.cmghost)");
   const both = live(ob) && live(oc); if (!both && !pTop) { if (top) top.remove(); return; }
   if (!top) { top = document.createElementNS("http://www.w3.org/2000/svg", "svg"); top.setAttribute("class", "cmlinks cmtop"); top.setAttribute("aria-hidden", "true"); d.append(top); }
