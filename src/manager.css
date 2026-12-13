@@ -1334,3 +1334,4 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd textarea.cmhf,.cmd textarea.cmnewname{overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmd.cm2>.cmaddrow{padding-bottom:0;align-self:end}.cmd.cm2>.cmsyncp{align-self:end}.cmd.cm2>.cmframe{margin-bottom:-22px}
 @container (max-width: 951px){.cmd.cm2{padding-bottom:14px}}
+.cmsyncp.one .cmurl{margin:.65rem 0 0}.cmsyncp.one .cmurl .f{margin-bottom:0}

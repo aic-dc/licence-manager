@@ -24,8 +24,8 @@ async def main():
     await pg.evaluate(SETUP, [{"name": "Translator", "part": "Translates", "supplied": True, "supplier": {"name": "Nimbus Cloud", "has_own_licence": True}}]); await pg.wait_for_timeout(400)
     E = pg.evaluate
     await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(300)
-    t = await E("(()=>{const o=document.querySelector('#view .cmopen'), u=o.querySelector('.cmurl'), p=o.querySelector('.cmsyncp'); return u && p ? [p.querySelector('.t').textContent.trim(), !!u.querySelector('input[data-input]'), p.querySelector('input.sw').checked, p.getBoundingClientRect().top >= u.querySelector('input[data-input]').getBoundingClientRect().bottom] : null})()")
-    chk("the panel Sync this AIC-DC licence under the URL, off", t, t == ["Sync this AIC-DC licence", True, False, True])
+    t = await E("(()=>{const o=document.querySelector('#view .cmopen'), u=o.querySelector('.cmurl'), p=o.querySelector('.cmsyncp'); return u && p ? [p.querySelector('.t').textContent.trim(), !!u.querySelector('input[data-input]'), p.querySelector('input.sw').checked, p.contains(u)] : null})()")
+    chk("the panel Sync this AIC-DC licence holding the URL, off", t, t == ["Sync this AIC-DC licence", True, False, True])
     f = pg.get_by_label("URL of the Licence Page published by Nimbus Cloud"); await f.fill("https://nimbus.example/licence"); await f.press("Tab"); await pg.wait_for_timeout(1000)
     await E("capSel===0||capPick(0)"); await pg.wait_for_timeout(300)
     t = await E("[document.querySelectorAll('#view .cmopen .cmmx .matrix.hand button.mk').length, document.querySelector('#view .cmopen .cmmx .qh').textContent]")
