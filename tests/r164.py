@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-TERMS = ["(?:[Mm]aterial|[Cc]ontribution|[Ii]nformation|[Ee]conomic|[Dd]elivery) layer", "deliverable", "carrying document", "upstream supplier", "downstream operator", "scope layer", "affected group", "ai capabilit", "evoked part", "related part"]
+TERMS = ["(?:[Mm]aterial|[Cc]ontribution|[Ii]nformation|[Ee]conomic|[Dd]elivery) layer", "deliverable", "carrying agreement", "upstream supplier", "downstream operator", "scope layer", "affected group", "ai capabilit", "evoked part", "related part"]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1440,"height":1100}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:300]))

@@ -13,7 +13,7 @@ async def main():
       await pg.wait_for_timeout(300)
       Q = "(()=>{const s=document.querySelector('.app>svg.hereline'), t=document.querySelector('#steps li.incur button[aria-current=step] .t'), d=s&&s.querySelector('.ln').getAttribute('d'); return [!!s, s?s.querySelectorAll('circle').length:0, d, getComputedStyle(t).color, getComputedStyle(document.querySelector('#steps li.incur button[aria-current=step]'),'::after').borderBottomColor]})()"
       await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(200); a = await pg.evaluate(Q)
-      print(rm, "on arriving at Carrying Documents: line, dots laying it, path, name colour, notch colour:", a)
+      print(rm, "on arriving at Carrying Agreements: line, dots laying it, path, name colour, notch colour:", a)
       ok &= a[0] and a[3] == "rgb(211, 25, 10)" and a[4] == "rgb(211, 25, 10)" and len(a[2].split()) > 4 and ((a[1] > 10) if rm == "no-preference" else a[1] == 0)
       await pg.wait_for_timeout(2000); await pg.evaluate("draw()"); await pg.wait_for_timeout(100); a2 = await pg.evaluate(Q); print(rm, "redrawn in the same step, dots:", a2[1]); ok &= a2[0] and a2[1] == 0
       await pg.evaluate("goId('ident')"); await pg.wait_for_timeout(1900); a3 = await pg.evaluate(Q); print(rm, "at Identify, the path:", a3[2])

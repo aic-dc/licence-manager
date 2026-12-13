@@ -28,18 +28,18 @@ async def main():
       await E(PREP); await pg.wait_for_timeout(500)
       code = await E("stateOf(S).code")
       want = "This agreement incorporates by reference the AIC-DC licence issued by Orbit Works for its Deployment Moon Box, Licence Code %s, with its Licence Matrix, in its current version, published at https://flowers.example/aic-dc/flowers. The [Recipient] takes up the Deliverable as a Recipient under that licence and accepts the rights it confers on Recipients, including the right to enforce it against Orbit Works." % code
-      t = await E("[document.querySelector('#view .cdref .reftxt').textContent, document.querySelectorAll('#view .cdref .refph').length]")
+      t = await E("[document.querySelector('#view .cdrefp .reftxt').textContent, document.querySelectorAll('#view .cdrefp .refph').length]")
       chk("%d - the reference card: the agreed clause, filled; [Recipient] marked" % w, t, t[0] == want and t[1] == 1)
-      await E("navigator.clipboard.writeText=async x=>{window._copied=x}; 0"); await pg.locator("#view .cdref .refcopy").click(); await pg.wait_for_timeout(100)
+      await E("navigator.clipboard.writeText=async x=>{window._copied=x}; 0"); await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(100)
       t = await E("window._copied"); chk("%d - Copy copies it" % w, t == want, t == want)
       await E("ensureP('R').downstream=true; remember(); draw()"); await pg.wait_for_timeout(400)
-      t = await E("[document.querySelector('#view .cdref .reftxt').textContent, document.querySelectorAll('#view .cdref .refph').length]")
+      t = await E("[document.querySelector('#view .cdrefp .reftxt').textContent, document.querySelectorAll('#view .cdrefp .refph').length]")
       chk("%d - a Profile bound Downstream: the text unchanged, no holds sentence" % w, t, t[0] == want and t[1] == 1)
-      if SHOT: await pg.locator("#view .cdref").screenshot(path=SHOT + "/389 - built, the reference, %d.png" % w)
+      if SHOT: await pg.locator("#view .cdrefp").screenshot(path=SHOT + "/389 - built, the reference, %d.png" % w)
       seen = []
       for st in ("choose", "agree", "map", "publish", "declare"):
         await E("goId('%s')" % st); await pg.wait_for_timeout(300); seen.append(await E("/Deployment Code/.test(document.body.innerText)"))
-      chk("%d - no visible Deployment Code on the Profiles, Carrying Documents, map, declaring and publishing steps" % w, seen, not any(seen))
+      chk("%d - no visible Deployment Code on the Profiles, Carrying Agreements, map, declaring and publishing steps" % w, seen, not any(seen))
       t = await E("document.querySelector('#view .mxck') ? document.querySelector('#view .mxck').textContent : null"); await E("goId('choose')"); await pg.wait_for_timeout(300)
       t = await E("document.querySelector('#view .mxck') && document.querySelector('#view .mxck').textContent"); chk("%d - the Matrix's code reads Licence Code" % w, t, t == "Licence Code")
       await E("goId('agree')"); await pg.wait_for_timeout(400)

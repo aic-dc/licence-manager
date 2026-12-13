@@ -33,7 +33,7 @@ async def main():
     t = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>[g.firstChild.textContent.trim(), !!g.querySelector('.gclock'), !!g.querySelector('.glock:not(.gclock)'), (g.querySelector('.glock .lockcard')||{}).textContent || ''])")
     chk("the bands: the two shut names with the clock and the notice; Issue with its lock", t, [x for x in t if x[1]] == [["Deployment Scope", True, False, SAY], ["Records", True, False, SAY]] and any(x[0] == "Issue" and x[2] and "first edition" in x[3] for x in t))
     t = await E("[...document.querySelectorAll('#steps li')].map(li=>li.classList.contains('grp') ? '|' + li.firstChild.textContent.trim() : (li.querySelector('.t')||{}).textContent).join(' ')")
-    chk("the bar in order", t, "|Value Chain Component Map Carrying Documents |Deployment Scope Deployment Scope |Records Reciprocity record Sustainability record Governance record Licence Notes Limits of law |Issue" in t)
+    chk("the bar in order", t, "|Value Chain Component Map Carrying Agreements |Deployment Scope Deployment Scope |Records Reciprocity record Sustainability record Governance record Licence Notes Limits of law |Issue" in t)
     t = await E("[...document.querySelectorAll('#steps li.later button')].map(b=>[b.title, b.getAttribute('aria-disabled'), b.disabled, getComputedStyle(b.querySelector('.n')).backgroundImage.includes('repeating-linear-gradient'), getComputedStyle(b.querySelector('.n')).backgroundImage.includes('url(')])")
     chk("their segments striped, without icon, each tip its full name", t, [x[0] for x in t] == ["Deployment Scope", "The reciprocity record", "The sustainability record", "The governance record", "Licence Notes", "Limits set by law and withholdings"] and all(x[1] == "true" and x[2] is False and x[3] and not x[4] for x in t))
     t = await E("[getComputedStyle(document.querySelector('.gclock')).color === getComputedStyle(document.querySelector('.glock:not(.gclock)')).color]"); chk("the clock in the lock's colour", t, t == [True])
@@ -53,7 +53,7 @@ async def main():
       t = await E("[S.at, canGo('%s')]" % i)
       if t != ["agree", False]: chk("goId " + i, t, False)
     print("goId of each old step id: stays at agree")
-    t = await E("[!!document.querySelector('#view .nav .dk.n'), !!document.querySelector('#view .nav .dk.b')]"); chk("Carrying Documents' foot: no next step, a step back", t, t == [False, True])
+    t = await E("[!!document.querySelector('#view .nav .dk.n'), !!document.querySelector('#view .nav .dk.b')]"); chk("Carrying Agreements' foot: no next step, a step back", t, t == [False, True])
     t = await E("[allMissing().filter(x=>!steps().some(s=>s.id===x[0]) && !['declare','scan','decl','publish'].includes(x[0])).map(x=>x[0]), todoItems().filter(x=>/^(scope|layer-|prep-|notes|law)/.test(x[0])).length]"); chk("nothing counted for a step that is not there", t, t == [[], 0])
     code = await E("idCode(S.id)")
     for slug in ("governance-record", "deployment-scope", "licence-notes", "limits-of-law", "material"):

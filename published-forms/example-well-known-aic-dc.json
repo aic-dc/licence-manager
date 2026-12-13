@@ -1,14 +1,14 @@
 {
  "format": "aic-dc-index",
  "format_version": "1",
- "schema": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-index.schema.json",
+ "schema": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-index.schema.json",
  "deployer": "Example Flowers B.V.",
  "generated": "2026-12-05T13:04:48Z",
  "deployments": [
   {
    "deliverable": "Fresh cut flowers, grown and dispatched by an automated operation",
    "code": "AIC-DC-RV",
-   "universal_terms": "v0.9.16",
+   "universal_terms": "v0.9.17",
    "page": "https://flowers.example/aic-dc/flowers",
    "notation": "https://flowers.example/aic-dc/notation.html",
    "signed_declaration": "https://flowers.example/aic-dc/declaration-signed.pdf",
@@ -16,8 +16,8 @@
    "record_url": "https://flowers.example/aic-dc/licence-record.json",
    "declaration": {
     "form": "aic-dc-declaration",
-    "schema": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-declaration.schema.json",
-    "universal_terms": "v0.9.16",
+    "schema": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-declaration.schema.json",
+    "universal_terms": "v0.9.17",
     "entries": {
      "issue": {
       "kind": "first issue"
@@ -73,8 +73,8 @@
    },
    "record": {
     "format": "aic-dc-licence-record",
-    "schema": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-licence-record.schema.json",
-    "universal_terms": "v0.9.16",
+    "schema": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-licence-record.schema.json",
+    "universal_terms": "v0.9.17",
     "marks": {
      "independent_assurance_current": false,
      "suspended": []
@@ -163,7 +163,13 @@
       {
        "form": "General terms of sale",
        "dealing": "sale of flowers to retailers",
-       "refers_to_licence": true,
+       "applied_from": "2027-11-12"
+      },
+      {
+       "form": "Supply agreement with Bloemenveiling",
+       "dealing": "sale of flowers at auction",
+       "pre_existing": true,
+       "notice_given_on": "2027-11-14",
        "applied_from": "2027-11-12"
       }
      ],

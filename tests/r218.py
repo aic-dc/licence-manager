@@ -18,7 +18,7 @@ async def main():
     print("names shown, centred under its segment, broken into lines, within its segment, capsule ends, groups set apart:", r)
     assert r == [0, True, True, True, True, True, True], r
     await pg.evaluate("goId('agree')"); await pg.wait_for_timeout(600)
-    br = await pg.evaluate("(()=>{const t=document.querySelector('#steps button[data-step=agree] .t'); return t.getBoundingClientRect().width <= 1 && t.textContent === 'Carrying Documents'})()"); print("the name kept for screen readers, not shown:", br); assert br
+    br = await pg.evaluate("(()=>{const t=document.querySelector('#steps button[data-step=agree] .t'); return t.getBoundingClientRect().width <= 1 && t.textContent === 'Carrying Agreements'})()"); print("the name kept for screen readers, not shown:", br); assert br
     print("errors:", errs); assert not errs, errs
     print("r218 PASS")
     await b.close()

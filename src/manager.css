@@ -1444,3 +1444,5 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdref .hd .cl{font-size:.66rem;font-weight:400;letter-spacing:.08em;flex:0 0 auto}
 .cdref .hd .cl a,.cdref .hd .cl .cite{font-size:inherit}
 .cdopen textarea.cdin{resize:vertical}
+.cdpanels{display:flex;flex-direction:column;gap:20px}
+@container (max-width: 700px){.cdpanels{grid-column:1;grid-row:3;margin-top:28px}.cdpanels .cdref{margin-top:0}}

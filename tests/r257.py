@@ -42,6 +42,7 @@ async def main():
     await E("capPick(0)"); await pg.wait_for_timeout(300)
     c = await E("[document.querySelectorAll('#view .rrcard').length, document.querySelectorAll('#view .cmed .matrix.hand button.mk').length, /could not be read|Could not be read|Read from/.test(document.querySelector('#view .cmed').innerText)]"); print("map - old box, hand marks, the could-not-be-read line:", c)
     ok &= c == [0, 18, True]
+    await E("capsOf().forEach(c=>{ if (c.supplier) c.supplier.ut74 = Object.fromEntries(upReq().map(l=>[l, true])); }); remember(); draw()"); await pg.wait_for_timeout(200)
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[!!(S.decl.entries.profiles.O||{}).core, JSON.stringify(S.deployment.requirements_received), rrOpen('upstream supplier').length, stepDone('map')]"); print("Openness received - held, record, open, map done:", r)
     ok &= r[0] is False and r[1] == '[{"profile":"O","set_by":"Bloom AI","position":"upstream supplier","its_licence_page":"https://bloom.example/licence"}]' and r[2] == 1 and r[3] is True
@@ -53,7 +54,7 @@ async def main():
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[S.deployment.requirements_received === undefined, !!(S.decl.entries.profiles.O||{}).core]"); print("taken out - record empty, Openness held:", r); ok &= r == [True, False]
     await E("S.deployment.supply_agreements=[{form:'Integration agreement',dealing:'the API',refers_to_licence:true}]; goId('agree')"); await pg.wait_for_timeout(300)
-    c = await E("[!!document.querySelector('#view .rrcard'), S.at]"); print("the Downstream Operators card is out of Carrying Documents:", c); ok &= c == [False, "agree"]
+    c = await E("[!!document.querySelector('#view .rrcard'), S.at]"); print("the Downstream Operators card is out of Carrying Agreements:", c); ok &= c == [False, "agree"]
     await E("ensureP('O').core=true; tidyP('O')"); a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps')]"); print("addresses:", a)
     ok &= a == ["ident", "choose", "agree", None, None, "ai-capabilities"]
     print("errors:", errs); print("r257", "PASS" if ok and not errs else "FAIL")

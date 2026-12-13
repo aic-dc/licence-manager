@@ -109,7 +109,7 @@
   "supply_agreements": {
    "title": "Agreements under which the product or service is supplied",
    "description": "One line for each form of agreement, however many parties take it up. No party is named and no contents are shown.",
-   "x-clause": "UT.2.26, UT.3.3(a), UT.4.1",
+   "x-clause": "UT.2.26, UT.2.27, UT.3.3(a), UT.5.2(c)",
    "type": "array",
    "items": {
     "type": "object",
@@ -127,44 +127,29 @@
       "x-clause": "UT.5.2(c)",
       "type": "string"
      },
-     "refers_to_licence": {
-      "title": "Refers to the licence",
-      "description": "Yes where the agreement names this licence by reference. No where it does not yet.",
-      "x-clause": "UT.0.4, UT.2.26",
-      "type": "boolean",
-      "default": true
+     "pre_existing": {
+      "title": "A Pre-existing Agreement",
+      "description": "True for an agreement in force on issue of the licence and not since renewed or varied; left out for a Carrying Agreement.",
+      "x-clause": "UT.2.27",
+      "type": "boolean"
      },
-     "reason_if_not": {
-      "title": "If not, why",
-      "description": "The reason the reference is outstanding, for example an existing contract not yet renewed.",
-      "x-clause": "UT.4.1, UT.7.4",
-      "type": "string"
+     "notice_given_on": {
+      "title": "Notice given on",
+      "description": "The date notice of the licence was given to the parties to this Pre-existing Agreement; left out until it is given.",
+      "x-clause": "UT.0.5, UT.5.2(c)",
+      "type": "string",
+      "format": "date"
      }
     },
     "required": [
      "form",
-     "dealing",
-     "refers_to_licence"
+     "dealing"
     ],
-    "allOf": [
-     {
-      "if": {
-       "properties": {
-        "refers_to_licence": {
-         "const": false
-        }
-       },
-       "required": [
-        "refers_to_licence"
-       ]
-      },
-      "then": {
-       "required": [
-        "reason_if_not"
-       ]
-      }
-     }
-    ]
+    "dependentRequired": {
+     "notice_given_on": [
+      "pre_existing"
+     ]
+    }
    },
    "default": []
   },
@@ -322,7 +307,7 @@
   "withheld": {
    "title": "Withheld on command of law",
    "description": "Anything left out of this form because a law commands it, described without disclosing it, with the command.",
-   "x-clause": "UT.0.6",
+   "x-clause": "UT.0.7",
    "type": "array",
    "items": {
     "type": "object",

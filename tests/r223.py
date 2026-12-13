@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-WANT = {"ident": ["Deliverable", "Deliverable"], "deployer": ["Deployer", "Deployer"], "caps": ["AI Capabilities", "AI Capabilities"], "recip": ["Recipients", "Recipients"], "rev": ["Revenue", "Revenue"], "choose": ["Profiles", "Profiles"], "params": ["Parameters", "Parameters"], "map": ["Component Map", "Component Map"], "agree": ["Carrying Documents", "Carrying Documents"]}
+WANT = {"ident": ["Deliverable", "Deliverable"], "deployer": ["Deployer", "Deployer"], "caps": ["AI Capabilities", "AI Capabilities"], "recip": ["Recipients", "Recipients"], "rev": ["Revenue", "Revenue"], "choose": ["Profiles", "Profiles"], "params": ["Parameters", "Parameters"], "map": ["Component Map", "Component Map"], "agree": ["Carrying Agreements", "Carrying Agreements"]}
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1360,"height":900})

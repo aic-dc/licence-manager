@@ -62,7 +62,7 @@ ref = {"type": "string", "format": "uri-reference"}
 
 dep = dated(loosen_required(public(J("deployment.form.schema.json"))))
 dep["properties"]["evoked_parties"] = {"title": "Evoked Parties", "description": "Composed from the records, never entered: the classes the Deployment evokes, a party named only where no agreement with the Deployer carries it notice of the Declaration.", "x-clause": "UT.5.2(c), UT.2.19", "type": "array", "items": {"type": "object"}}
-dep["properties"]["law_limits"] = {"title": "What a command of law requires withheld", "x-clause": "UT.0.6", "type": "array", "items": {"type": "object"}}
+dep["properties"]["law_limits"] = {"title": "What a command of law requires withheld", "x-clause": "UT.0.7", "type": "array", "items": {"type": "object"}}
 dep["properties"]["declarations"] = {"title": "The Deployment Declarations", "x-clause": "UT.5.2(a), UT.9.1", "type": "array", "items": {"type": "object", "additionalProperties": False, "properties": {"signed": date, "published": date, "document": ref, "data": ref}}}
 
 profiles = {}
@@ -98,7 +98,7 @@ record = {
         "signed": signed,
         "issue": entries["issue"], "deployer": entries["deployer"], "deliverable": entries["deliverable"], "published_at": entries["published_at"],
         "code": {"type": "string", "pattern": "^AIC-DC(-R?S?O?G?A?V?)?$", "description": "UT.2.20: the letters of the Profiles held at the Core, in the order R S O G A V; the bare prefix where none is held at the Core."},
-        "matrix": {"type": "array", "items": row, "description": "UT.2.22: the Deployment Matrix, a row for each Profile the Declaration states; a Profile not listed stands as a row of open positions."},
+        "matrix": {"type": "array", "items": row, "description": "UT.2.22: the Licence Matrix, a row for each Profile the Declaration states; a Profile not listed stands as a row of open positions."},
         "declared": {"type": "array", "items": declared, "description": "UT.5.2(b): the Matrix with each pattern's prose form, and, for a Profile held at the Core, its Module version and Parameters."},
         "earlier_declarations": {"type": "array", "items": {"type": "object"}, "x-clause": "UT.5.2(a), UT.9.1"},
         "final_declaration": {"type": "object", "x-clause": "UT.12", "properties": {"kind": {"type": "string"}, "ends": date, "shown": date, "document": ref}},

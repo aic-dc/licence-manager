@@ -8,7 +8,7 @@ async def m():
         b = await p.chromium.launch(); pg = await b.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto("file://" + PAGE); await pg.wait_for_timeout(800)
         r = await pg.evaluate("""()=>{
-          const already = ["The Upstream Supplier's name", "Each Upstream Supplier", "an AI Capability", "AI Capabilities supplied", "Carrying Documents", "the Burdened Environment", "the Deliverable", "one Person", "a Volume Rule", "each Incident", "the Selected Area", "Each Area of the Selected Area", "a Downstream Operator", "the Profile Modules named", "an Envelope suspended or terminated"];
+          const already = ["The Upstream Supplier's name", "Each Upstream Supplier", "an AI Capability", "AI Capabilities supplied", "Carrying Agreements", "the Burdened Environment", "the Deliverable", "one Person", "a Volume Rule", "each Incident", "the Selected Area", "Each Area of the Selected Area", "a Downstream Operator", "the Profile Modules named", "an Envelope suspended or terminated"];
           const changed = already.filter(t => vocab(t) !== t).map(t => t + " -> " + vocab(t));
           const titles = []; const walk = o => { if (o && typeof o === "object") for (const k in o) { if (["title","description","x-ask","x-more"].includes(k) && typeof o[k] === "string") titles.push(o[k]); walk(o[k]); } };
           walk(DATA.SCHEMAS); const twice = titles.filter(t => vocab(vocab(t)) !== vocab(t)).slice(0, 5);

@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-declaration.schema.json",
+ "$id": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-declaration.schema.json",
  "title": "AIC-DC Deployment Declaration as executed - its entries, machine-readable",
- "description": "UT.5.2(a), UT.3.1: the entries of the Deployment Declaration as executed. Published Form of the release v0.9.16. The signed document governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "description": "UT.5.2(a), UT.3.1: the entries of the Deployment Declaration as executed. Published Form of the release v0.9.17. The signed document governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
  "type": "object",
  "additionalProperties": false,
  "required": [

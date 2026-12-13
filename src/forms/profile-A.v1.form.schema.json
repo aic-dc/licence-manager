@@ -154,7 +154,7 @@
   "limits_of_law": {
    "title": "Limits set by law",
    "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-   "x-clause": "UT.0.5",
+   "x-clause": "UT.0.6",
    "type": "array",
    "items": {
     "type": "object",
@@ -177,7 +177,7 @@
   "withheld": {
    "title": "Withheld on command of law",
    "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-   "x-clause": "UT.0.6",
+   "x-clause": "UT.0.7",
    "type": "array",
    "items": {
     "type": "object",

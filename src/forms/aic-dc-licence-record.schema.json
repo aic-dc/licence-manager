@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://aic-dc.net/published-forms/v0.9.16/aic-dc-licence-record.schema.json",
+ "$id": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-licence-record.schema.json",
  "title": "AIC-DC - the machine-readable version of one licence page",
- "description": "UT.5.1(b), UT.5.2, UT.5.3: what the licence page of one Deployment carries, and nothing else. Published Form of the release v0.9.16. Where it and the Deployment Declaration as executed differ, the Declaration governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "description": "UT.5.1(b), UT.5.2, UT.5.3: what the licence page of one Deployment carries, and nothing else. Published Form of the release v0.9.17. Where it and the Deployment Declaration as executed differ, the Declaration governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -244,7 +244,7 @@
      }
     }
    },
-   "description": "UT.2.22: the Deployment Matrix, a row for each Profile the Declaration states; a Profile not listed stands as a row of open positions."
+   "description": "UT.2.22: the Licence Matrix, a row for each Profile the Declaration states; a Profile not listed stands as a row of open positions."
   },
   "declared": {
    "type": "array",
@@ -428,7 +428,7 @@
     "supply_agreements": {
      "title": "Agreements under which the product or service is supplied",
      "description": "One line for each form of agreement, however many parties take it up. No party is named and no contents are shown.",
-     "x-clause": "UT.2.26, UT.3.3(a), UT.4.1",
+     "x-clause": "UT.2.26, UT.2.27, UT.3.3(a), UT.5.2(c)",
      "type": "array",
      "items": {
       "type": "object",
@@ -446,17 +446,18 @@
         "x-clause": "UT.5.2(c)",
         "type": "string"
        },
-       "refers_to_licence": {
-        "title": "Refers to the licence",
-        "description": "Yes where the agreement names this licence by reference. No where it does not yet.",
-        "x-clause": "UT.0.4, UT.2.26",
+       "pre_existing": {
+        "title": "A Pre-existing Agreement",
+        "description": "True for an agreement in force on issue of the licence and not since renewed or varied; left out for a Carrying Agreement.",
+        "x-clause": "UT.2.27",
         "type": "boolean"
        },
-       "reason_if_not": {
-        "title": "If not, why",
-        "description": "The reason the reference is outstanding, for example an existing contract not yet renewed.",
-        "x-clause": "UT.4.1, UT.7.4",
-        "type": "string"
+       "notice_given_on": {
+        "title": "Notice given on",
+        "description": "The date notice of the licence was given to the parties to this Pre-existing Agreement; left out until it is given.",
+        "x-clause": "UT.0.5, UT.5.2(c)",
+        "type": "string",
+        "format": "date"
        },
        "applied_from": {
         "type": "string",
@@ -469,18 +470,11 @@
         "x-clause": "UT.9.1"
        }
       },
-      "allOf": [
-       {
-        "if": {
-         "properties": {
-          "refers_to_licence": {
-           "const": false
-          }
-         }
-        },
-        "then": {}
-       }
-      ]
+      "dependentRequired": {
+       "notice_given_on": [
+        "pre_existing"
+       ]
+      }
      }
     },
     "shared_layers": {
@@ -651,7 +645,7 @@
     "withheld": {
      "title": "Withheld on command of law",
      "description": "Anything left out of this form because a law commands it, described without disclosing it, with the command.",
-     "x-clause": "UT.0.6",
+     "x-clause": "UT.0.7",
      "type": "array",
      "items": {
       "type": "object",
@@ -687,7 +681,7 @@
     },
     "law_limits": {
      "title": "What a command of law requires withheld",
-     "x-clause": "UT.0.6",
+     "x-clause": "UT.0.7",
      "type": "array",
      "items": {
       "type": "object"
@@ -1190,7 +1184,7 @@
       "limits_of_law": {
        "title": "Limits set by law",
        "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-       "x-clause": "UT.0.5",
+       "x-clause": "UT.0.6",
        "type": "array",
        "items": {
         "type": "object",
@@ -1218,7 +1212,7 @@
       "withheld": {
        "title": "Withheld on command of law",
        "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-       "x-clause": "UT.0.6",
+       "x-clause": "UT.0.7",
        "type": "array",
        "items": {
         "type": "object",
@@ -1848,7 +1842,7 @@
       "limits_of_law": {
        "title": "Limits set by law",
        "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-       "x-clause": "UT.0.5",
+       "x-clause": "UT.0.6",
        "type": "array",
        "items": {
         "type": "object",
@@ -1876,7 +1870,7 @@
       "withheld": {
        "title": "Withheld on command of law",
        "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-       "x-clause": "UT.0.6",
+       "x-clause": "UT.0.7",
        "type": "array",
        "items": {
         "type": "object",
@@ -2586,7 +2580,7 @@
       "limits_of_law": {
        "title": "Limits set by law",
        "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-       "x-clause": "UT.0.5",
+       "x-clause": "UT.0.6",
        "type": "array",
        "items": {
         "type": "object",
@@ -2614,7 +2608,7 @@
       "withheld": {
        "title": "Withheld on command of law",
        "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-       "x-clause": "UT.0.6",
+       "x-clause": "UT.0.7",
        "type": "array",
        "items": {
         "type": "object",
@@ -3061,7 +3055,7 @@
       "limits_of_law": {
        "title": "Limits set by law",
        "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-       "x-clause": "UT.0.5",
+       "x-clause": "UT.0.6",
        "type": "array",
        "items": {
         "type": "object",
@@ -3089,7 +3083,7 @@
       "withheld": {
        "title": "Withheld on command of law",
        "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-       "x-clause": "UT.0.6",
+       "x-clause": "UT.0.7",
        "type": "array",
        "items": {
         "type": "object",
@@ -3345,7 +3339,7 @@
       "limits_of_law": {
        "title": "Limits set by law",
        "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-       "x-clause": "UT.0.5",
+       "x-clause": "UT.0.6",
        "type": "array",
        "items": {
         "type": "object",
@@ -3373,7 +3367,7 @@
       "withheld": {
        "title": "Withheld on command of law",
        "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-       "x-clause": "UT.0.6",
+       "x-clause": "UT.0.7",
        "type": "array",
        "items": {
         "type": "object",
@@ -3717,7 +3711,7 @@
       "limits_of_law": {
        "title": "Limits set by law",
        "description": "Where mandatory law limits what this profile may require here: the limit and the law.",
-       "x-clause": "UT.0.5",
+       "x-clause": "UT.0.6",
        "type": "array",
        "items": {
         "type": "object",
@@ -3745,7 +3739,7 @@
       "withheld": {
        "title": "Withheld on command of law",
        "description": "Anything of this profile's record left out because a law commands it, described without disclosing it, with the command.",
-       "x-clause": "UT.0.6",
+       "x-clause": "UT.0.7",
        "type": "array",
        "items": {
         "type": "object",

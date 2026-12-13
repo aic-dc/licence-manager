@@ -10,10 +10,10 @@ AGS = [{"form": "General terms of sale", "dealing": "Moon Box to consumers", "ca
        {"form": "Enterprise agreement with the City", "dealing": "Moon Box to the City of Utrecht", "carriage": "notified", "notified_on": "2026-12-16", "refers_to_licence": False},
        {"form": "Pilot agreement", "dealing": "Moon Box to a school"}]
 RR = [{"profile": "R", "position": "downstream operator", "set_by": "Pilot School", "runs_from": "2026-12-01"}]
-PANEL = """(()=>{const p=document.querySelector('#view .cdd .cdref'); if(!p) return null; const r=p.getBoundingClientRect(), f=document.querySelector('#view .cdframe').getBoundingClientRect(), a=document.querySelector('#view .cdadd').getBoundingClientRect(), last=[...document.querySelectorAll('#view .cdcol>[data-i]')].pop().getBoundingClientRect(), cs=getComputedStyle(p), fld=p.querySelector('.reftxt'), fs=getComputedStyle(fld);
+PANEL = """(()=>{const p=document.querySelector('#view .cdd .cdrefp'); if(!p) return null; const r=p.getBoundingClientRect(), col=document.querySelector('#view .cdd .cdpanels').getBoundingClientRect(), f=document.querySelector('#view .cdframe').getBoundingClientRect(), a=document.querySelector('#view .cdadd').getBoundingClientRect(), last=[...document.querySelectorAll('#view .cdcol>[data-i]')].pop().getBoundingClientRect(), cs=getComputedStyle(p), fld=p.querySelector('.reftxt'), fs=getComputedStyle(fld);
   return {kids: [...p.children].map(x=>x.className), title: p.querySelector('.t').textContent, cite: (p.querySelector('.hd .cl')||{}).textContent, line: p.querySelector('.help').textContent, copy: (p.querySelector('.refcopy')||{}).textContent,
     border: cs.borderTopWidth+' '+cs.borderTopColor, radius: cs.borderTopLeftRadius, fill: cs.backgroundColor, field: [fs.backgroundColor, fs.borderTopWidth+' '+fs.borderTopColor, fs.borderTopLeftRadius, fs.fontStyle],
-    underFrame: r.top >= f.bottom - 1 && Math.abs(r.left - f.left) <= 1, leftHalf: r.right < a.left, footGap: Math.abs(r.bottom - a.bottom), underDocs: r.top > last.bottom && r.top > a.bottom - 1, text: fld.textContent, marks: [...fld.querySelectorAll('.refph')].map(x=>[x.tagName, x.textContent])}})()"""
+    underFrame: r.top >= f.bottom - 1 && Math.abs(r.left - f.left) <= 1, leftHalf: r.right < a.left, footGap: Math.abs(col.bottom - a.bottom), underDocs: r.top > last.bottom && r.top > a.bottom - 1, text: fld.textContent, marks: [...fld.querySelectorAll('.refph')].map(x=>[x.tagName, x.textContent])}})()"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -35,12 +35,12 @@ async def main():
       if w == 1440: chk("1440 - bottom-left under the frame, its foot level with the add row", [t["underFrame"], t["leftHalf"], t["footGap"]], t["underFrame"] and t["leftHalf"] and t["footGap"] <= 2)
       else: chk("420 - under the documents", t["underDocs"], t["underDocs"])
       chk("%d - no holds sentence, no B.V..; the address and [Recipient] marked, the address a link" % w, [t["text"], t["marks"]], "holds" not in t["text"] and "B.V.." not in t["text"] and t["text"].endswith("against Flowers B.V.") and t["marks"] == [["A", "[the address of the Licence Page]"], ["SPAN", "[Recipient]"]])
-      await pg.locator("#view .cdref .refcopy").click(); await pg.wait_for_timeout(200)
+      await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(200)
       c = await E("navigator.clipboard.readText()"); chk("%d - Copy copies the field's text" % w, c == t["text"], c == t["text"])
       t = await E("[...document.querySelectorAll('#view *')].some(e=>e.children.length===0 && /Requirements with your Downstream Operators/.test(e.textContent)) || /Requirements with your Downstream Operators/.test(document.querySelector('#view').innerText)")
-      chk("%d - no Requirements with your Downstream Operators in Carrying Documents" % w, t, t is False)
+      chk("%d - no Requirements with your Downstream Operators in Carrying Agreements" % w, t, t is False)
       if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/398 - built, no address yet, %d.png" % w, full_page=False)
-      await pg.locator("#view .cdref a.refad").click(); await pg.wait_for_timeout(500)
+      await pg.locator("#view .cdrefp a.refad").click(); await pg.wait_for_timeout(500)
       t = await E("[S.at, document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent]"); chk("%d - the marked place leads to Licence Page" % w, t, t == ["pubpage", "Licence Page", "Where the licence will be published."])
       t = await E("steps().filter(x=>groupOf(x.id)==='Licence').map(x=>x.t)"); chk("%d - the Licence band: Licence Page third" % w, t, t == ["Profiles", "Parameters", "Licence Page"])
       await pg.fill("#pub-domain", "flowers.example"); await pg.wait_for_timeout(200)

@@ -19,7 +19,7 @@ async def main():
     await pg.locator("#view [data-k=deliverable] textarea").first.fill("Fresh cut flowers")
     await pg.evaluate("ensureP('S').upstream=true; const _e=S.decl.entries; _e.deliverable=_e.deliverable||'Transit'; _e.deployer.legal_name=_e.deployer.legal_name||'City'; _e.deployer.legal_form_and_registration=_e.deployer.legal_form_and_registration||'Municipality'; if(S.aiAtWork===undefined)S.aiAtWork=true; if(S.delivIsAI===undefined)S.delivIsAI=false; if(S.delivIsAI!==true && !((S.deployment||{}).ai_capabilities||[]).length){S.deployment=S.deployment||{}; S.deployment.ai_capabilities=[{name:'Walk model',part:'Works',supplied:false}]}; if(S.hasUp===undefined)S.hasUp=true; if(S.supplied===undefined)S.supplied=true; if(S.supplied&&!S.supplyTo)S.supplyTo='external'; if(S.moneyRevenue===undefined)S.moneyRevenue=true; draw()")
     await pg.wait_for_timeout(900); await pg.click("#steps button[data-step=agree]"); await pg.wait_for_timeout(300)
-    a1 = await h(); print("a step:", a1); assert a1.startswith("#/fresh-cut-flowers-") and a1.endswith("/carrying-documents"), a1
+    a1 = await h(); print("a step:", a1); assert a1.startswith("#/fresh-cut-flowers-") and a1.endswith("/carrying-agreements"), a1
     await pg.click("#steps button[data-step=choose]"); await pg.wait_for_timeout(300)
     a2 = await h(); print("next step:", a2); assert a2.endswith("/profiles"), a2
     await pg.go_back(); await pg.wait_for_timeout(600); print("after Back:", await h(), await pg.evaluate("S.at")); assert await pg.evaluate("S.at") == "agree"

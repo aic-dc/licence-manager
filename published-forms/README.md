@@ -2,7 +2,7 @@
 
 These files are **Published Forms** of the AIC-DC Clauses (UT.2.2): the formats and notation the Clauses fix for a Deployment's licence page and its machine-readable version. They belong to the release of the Clauses they serve, here the draft Standard v0.9, which is not yet released.
 
-They are copied here beside the tool that produces them. **They are not Apache-licensed code.** Under UT.17.11 of the Clauses they may be copied, adapted and republished freely and without permission; that confers no right in the name Deployment Commitments, the AIC-DC mark, the names and letters of the Profiles, or the graphical form of the Deployment Matrix.
+They are copied here beside the tool that produces them. **They are not Apache-licensed code.** Under UT.17.11 of the Clauses they may be copied, adapted and republished freely and without permission; that confers no right in the name Deployment Commitments, the AIC-DC mark, the names and letters of the Profiles, or the graphical form of the Licence Matrix.
 
 | File | What it is |
 |---|---|
