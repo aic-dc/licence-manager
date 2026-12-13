@@ -857,12 +857,12 @@ const cmOrder = () => { const caps = capsOf(), g = supGroups(), first = caps.map
   if (dk) { const gi = groups.findIndex(([k]) => k === dk), grp = groups.splice(gi, 1)[0]; return [first, [[grp[0], [0, ...grp[1].filter(x => x !== 0)]], ...groups], true]; } return [first, groups, false]; };
 function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) return; let svg = d.querySelector("svg.cmlinks"); if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "cmlinks"); svg.setAttribute("aria-hidden", "true"); d.prepend(svg); }
   const box = d.getBoundingClientRect(); svg.setAttribute("width", box.width); svg.setAttribute("height", box.height); if (getComputedStyle(svg).display === "none" || !box.width) { svg.innerHTML = ""; return; }
-  const narrow = getComputedStyle(d).display !== "grid", f = n => (Math.round(n * 2) / 2).toString(), X = r => r.left - box.left, Y = r => r.top - box.top;
+  const o0 = svg.getBoundingClientRect(), narrow = getComputedStyle(d).display !== "grid", f = n => (Math.round(n * 2) / 2).toString(), X = r => r.left - o0.left, Y = r => r.top - o0.top;
   const rt = (x, y) => "M" + f(x - 7) + " " + f(y - 4.5) + " L" + f(x) + " " + f(y) + " L" + f(x - 7) + " " + f(y + 4.5) + " z", dn = (x, y) => "M" + f(x - 4.5) + " " + f(y - 7) + " L" + f(x) + " " + f(y) + " L" + f(x + 4.5) + " " + f(y - 7) + " z";
-  let p = "";
+  let p = ""; const live = e => { if (!e || !e.isConnected || e.closest(".cmghost") || !d.contains(e)) return false; const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0; }, drawn = new Set();
   const dm = (x, y) => "M" + f(x - 5) + " " + f(y) + " L" + f(x) + " " + f(y - 5) + " L" + f(x + 5) + " " + f(y) + " L" + f(x) + " " + f(y + 5) + " z";
   const line = (dd, to, sup, heads, ends) => { p += '<path class="ln" data-sup="' + (sup || "") + '" data-to="' + to.join(" ") + '" d="' + dd + '"/>' + (ends ? ends.map(([t, d2]) => '<path class="dm" data-to="' + t + '" d="' + d2 + '"/>').join("") : heads.map(([t, hd]) => '<path class="hd" data-to="' + t + '" d="' + hd + '"/>').join("")); };
-  d.querySelectorAll(".cmsup[data-sup]").forEach(s => { const r = s.getBoundingClientRect(), cs = [...d.querySelectorAll(".cmcap[data-sup]")].filter(c => c.dataset.sup === s.dataset.sup); if (!cs.length) return;
+  d.querySelectorAll(".cmsup[data-sup]").forEach(s => { if (!live(s) || drawn.has(s.dataset.sup)) return; const r = s.getBoundingClientRect(), cs = [...d.querySelectorAll(".cmcap[data-sup]")].filter(c => c.dataset.sup === s.dataset.sup && live(c)); if (!cs.length) return; drawn.add(s.dataset.sup);
     const rp = s.dataset.rp === "1", a = rp ? 5 : 0, b2 = rp ? 5 : 6;
     if (narrow) { const q = cs[0].getBoundingClientRect(), x = X(r) + r.width / 2, y0 = Y(r) + r.height, y1 = Y(q); line("M" + f(x) + " " + f(y0 + a) + " V" + f(y1 - b2), [cs[0].dataset.cap], s.dataset.sup, [[cs[0].dataset.cap, dn(x, y1)]], rp ? [["from", dm(x, y0)], [cs[0].dataset.cap, dm(x, y1)]] : null); return; }
     const x0 = X(r) + r.width + a, y0 = Y(r) + r.height / 2, ends = cs.map(c => { const q = c.getBoundingClientRect(); return [c.dataset.cap, X(q), Y(q) + q.height / 2]; }), x1 = Math.min(...ends.map(e => e[1])), xm = Math.round(x0 + (x1 - x0) * .45);
@@ -872,12 +872,12 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
     else { const ys = ends.map(e => e[2]).concat(y0), top = Math.min(...ys), bot = Math.max(...ys); dd = "M" + f(x0) + " " + f(y0) + " H" + f(xm) + " M" + f(xm) + " " + f(top) + " V" + f(bot) + ends.map(e => " M" + f(xm) + " " + f(e[2]) + " H" + f(e[1] - b2)).join(""); }
     line(dd, ends.map(e => e[0]), s.dataset.sup, ends.map(e => [e[0], rt(e[1], e[2])]), rp ? [["from", dm(x0 - a, y0)], ...ends.map(e => [e[0], dm(e[1], e[2])])] : null); });
   const dv = d.querySelector(".cmmid.isdeliv:not(.cmopen)"), ar = dv && dv.querySelector(".cmdlv .cmarr"), cd = dv && dv.querySelector(".cmcap");
-  if (ar && cd) { const a = ar.getBoundingClientRect(), c = cd.getBoundingClientRect();
+  if (ar && cd && live(cd) && ar.isConnected && (ar.getBoundingClientRect().width > 0 || ar.getBoundingClientRect().height > 0)) { const a = ar.getBoundingClientRect(), c = cd.getBoundingClientRect();
     if (narrow) { const x = X(a), y0 = Y(c) + c.height, y1 = Y(a) + a.height; line("M" + f(x) + " " + f(y0) + " V" + f(y1 - 6), ["out"], "", [["out", dn(x, y1)]]); }
     else { const y = Y(a), x0 = X(c) + c.width, x1 = X(a) + a.width; line("M" + f(x0) + " " + f(y) + " H" + f(x1 - 6), ["out"], "", [["out", rt(x1, y)]]); } }
   svg.innerHTML = p;
-  let top = d.querySelector("svg.cmtop"); const ob = d.querySelector(".cmsup.cmbeside"), oc = d.querySelector(".cmopencard");
-  if (!ob || !oc) { if (top) top.remove(); return; }
+  let top = d.querySelector("svg.cmtop"); const ob = d.querySelector(".cmsup.cmbeside:not(.cmghost)"), oc = d.querySelector(".cmopencard:not(.cmghost)");
+  if (!live(ob) || !live(oc)) { if (top) top.remove(); return; }
   if (!top) { top = document.createElementNS("http://www.w3.org/2000/svg", "svg"); top.setAttribute("class", "cmlinks cmtop"); top.setAttribute("aria-hidden", "true"); d.append(top); }
   top.setAttribute("width", box.width); top.setAttribute("height", box.height); p = "";
   const r = ob.getBoundingClientRect(), q = oc.getBoundingClientRect(), rp = ob.dataset.rp === "1", to = oc.dataset.open;
@@ -885,6 +885,8 @@ function cmArrows() { const d = document.querySelector("#view .cmd"); if (!d) re
   else { const hd = oc.querySelector(".cmohead"), y = Y(r) + Math.min(r.height, hd ? hd.getBoundingClientRect().height : q.height) / 2, x0 = X(r) + r.width, x1 = X(q); line("M" + f(x0 + (rp ? 5 : 0)) + " " + f(y) + " H" + f(x1 - (rp ? 5 : 6)), [to], ob.dataset.sup || "", [[to, rt(x1, y)]], rp ? [["from", dm(x0, y)], [to, dm(x1, y)]] : null); }
   top.innerHTML = p; }
 let cmRO = null;
+const cmMoving = d => document.getAnimations().some(a => { const t = a.effect && a.effect.target; return t && d.contains(t) && a.playState === "running" && (a.effect.getTiming().iterations || 1) !== Infinity; });
+function cmWatch(d) { if (!d || d._watch) return; d._watch = true; let still = 0; const step = () => { if (document.querySelector("#view .cmd") !== d) { d._watch = false; return; } cmArrows(); if (cmMoving(d)) still = 0; else still++; if (still < 2) requestAnimationFrame(step); else d._watch = false; }; requestAnimationFrame(step); }
 function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap && !!caps[0], kids = [];
   const L = "4", RC = "6", BOTH = "4 / 7", DL_N = "6 / 8", DL_S = "4 / 8", OPEN = "4 / 7";
   const card = (i, row, col) => { const c = caps[i], sel = capSel === i, isD = dv && i === 0, kd = capKind(c), k = c.supplied === true ? supKey(c.supplier) : "", m = capMx(c), nm = (c.name || "").trim();
@@ -917,7 +919,7 @@ function cmDrawing() { const caps = capsOf(), n = caps.length, dv = !!S.delivCap
   caps.forEach((c, i) => { if (!(dv && i === 0) && c.supplied !== true && c.supplied !== false) kids.push(card(i, row++, BOTH)); });
   kids.push(h("div", {class: "cmmid cmaddrow", style: "grid-row:" + row + ";grid-column:" + BOTH}, h("button", {type: "button", class: "cmadd", disabled: lock(), onclick: capAdd}, "+ Add an AI Capability")));
   const d = h("div", {class: "cmd cm2 noterm" + (capSel != null && caps[capSel] ? " opened" : "")}, h("div", {class: "cmframe", "aria-hidden": "true", style: "grid-row:1 / " + (row + 1)}), h("div", {class: "cmhead", style: "grid-row:1"}, h("span", {}, "The Deployment"), h("span", {class: "ct"}, n + " AI Capabilit" + (n === 1 ? "y" : "ies"))), ...kids.flat().filter(Boolean));
-  requestAnimationFrame(cmArrows); if (window.ResizeObserver) { if (cmRO) cmRO.disconnect(); cmRO = new ResizeObserver(() => cmArrows()); cmRO.observe(d); }
+  cmWatch(d); if (window.ResizeObserver) { if (cmRO) cmRO.disconnect(); cmRO = new ResizeObserver(() => cmArrows()); cmRO.observe(d); }
   return d; }
 function supEditor() { const is = supGroups().get(supSel); if (!is) { supSel = null; return null; } const caps = capsOf(), s0 = caps[is[0]].supplier, nm = (s0.name || "").trim();
   const setAll = f => { is.forEach(i => f(caps[i].supplier)); if (S.decl.confirmed) delete S.decl.confirmed; };
