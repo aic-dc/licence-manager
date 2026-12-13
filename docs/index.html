@@ -1088,10 +1088,11 @@ body.atstart .app>main{padding-bottom:0}
 .nav.dock .dst{text-align:center;font-size:13.5px}.nav.dock .dst p{margin:0;font-size:13.5px}
 .nav.dock .dst p.okline::before{content:"\2713\00a0 "}
 @media (min-width:60.01rem){
- .app>main{container-type:inline-size}
- .app>main:has(#view>.nav.dock){padding-bottom:0}
- #view>.nav.dock{position:sticky;bottom:0;z-index:5;box-sizing:border-box;width:calc(100cqw + 80px);margin:2.4rem 0 0 -40px;padding:.85rem 40px .95rem;border-top:1px solid #DCE3EA;background:linear-gradient(#fff,#F4F8FC);border-radius:0 0 14px 14px}
+ .app #view>.nav.dock{--mpx:40px}
 }
+.app>main{container-type:inline-size}
+.app>main:has(#view>.nav.dock){padding-bottom:0}
+#view>.nav.dock{--mpx:16px;position:sticky;bottom:0;z-index:5;box-sizing:border-box;width:calc(100cqw + 2 * var(--mpx));max-width:none;margin:2.4rem 0 0 calc(-1 * var(--mpx));padding:.85rem calc(100cqw - 100% + var(--mpx)) .95rem var(--mpx);border-top:1px solid #DCE3EA;background:linear-gradient(#fff,#F4F8FC);border-radius:0 0 14px 14px;grid-template-columns:minmax(9rem,auto) minmax(0,1fr) minmax(9rem,auto)}
 
 .app>.rail #steps li button[aria-current=step]{position:relative}
 .app>.rail #steps li.incur button[aria-current=step]::after{content:"";position:absolute;left:50%;top:13px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid var(--verm)}
@@ -1376,7 +1377,7 @@ textarea.grow.one{white-space:pre-wrap}
 .cmopencard .cmed.cmin{margin:0;max-width:none;border:0;border-radius:0;background:none;padding:0;font:400 16px/1.5 var(--sans);color:#2a2a28;text-align:left}
 .cmopencard .cmed.cmin .grid{margin-top:.6rem}
 @media (max-width:60rem){.cmd>.cmmid.cmopen{order:0}}
-#view:has(>.cmsec){max-width:1040px}#view:has(>.cmsec)>:not(.cmsec):not(.secline){max-width:960px}
+#view:has(>.cmsec){max-width:1040px}#view:has(>.cmsec)>:not(.cmsec):not(.secline):not(.dock){max-width:960px}
 .cmd.cm2{grid-template-columns:210px 56px 22px 250px 22px 250px 22px 120px;width:952px;row-gap:16px;align-items:start}
 .cmd.cm2>.cmframe{grid-column:3 / 8}
 .cmd.cm2>.cmhead{grid-column:3 / 8;padding:22px 22px 6px}
