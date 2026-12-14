@@ -8,7 +8,7 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   S.deployment.supply_agreements=[{form:'Reseller agreement 2024', dealing:'Moon Box to resellers', carriage:'to_notify', pre_existing:true}, {form:'General terms of sale', dealing:'Moon Box to consumers', carriage:'referenced'}, {form:'API terms', dealing:'Moon Box to developers', carriage:'referenced'}];
   _e.published_at={page:'https://flowers.example/aic-dc/flowers'}; remember(); gateMoved(); S.at='agree'; draw();}"""
 COL = "[...document.querySelectorAll('#view .cdcol>.cdbox')].map(b=>[b.matches('[data-acc]') ? 'ACCESS' : b.querySelector('.nm').textContent, b.matches('[data-acc]')||b.classList.contains('cdaccm'), !!b.querySelector('.cdst')])"
-TILES = "(()=>{const t=[...document.querySelectorAll('#view svg.cdlinks .atile')]; return t.map(g=>{const r=g.querySelector('rect').getBoundingClientRect(); return [g.querySelector('text').textContent, Math.round(r.width), Math.round(r.top)]})})()"
+TILES = "[...document.querySelectorAll('#view svg.cdlinks text.blab')].filter(t=>/^access$/i.test(t.textContent)).map(t=>[t.textContent, Math.round(t.getBoundingClientRect().top)])"
 OPEN = "allMissing().filter(x=>/^Access: .*A\\.2\\.6/.test(x[1])).map(x=>x[1])"
 async def main():
   async with async_playwright() as p:
@@ -23,8 +23,7 @@ async def main():
       t = await E("(()=>{const b=document.querySelector('#view .cdacc'), cs=getComputedStyle(b); return [b.querySelector('.k').textContent, b.querySelector('.nm').textContent, b.querySelector('.dl').textContent, cs.borderTopStyle, cs.borderTopColor, cs.backgroundColor, !!b.querySelector('.dl .term[data-term=\"Open Envelope\"]'), [...b.querySelectorAll('.accacts .lk')].map(x=>x.textContent)]})()")
       chk("%d - its words, dashed amber, Open Envelope a term, the two links" % w, t, t == ["Access · Free access terms", "Not yet pointed at an agreement", "The terms under which people take up the Deliverable free, within the Open Envelope (A.2.6).", "dashed", "rgb(201, 133, 26)", "rgb(255, 251, 243)", True, ["Choose an agreement", "+ Add one"]])
       t = await E("[...document.querySelectorAll('#view svg.cdlinks path.ln.acc')].length"); t2 = await E(TILES)
-      chk("%d - its branch dashed amber (and, beside the frame, the trunk up to it), the A tile, 22 px" % w, [t, t2], t == (2 if w == 1440 else 1) and len(t2) == 1 and t2[0][:2] == ["A", 22])
-      t = await E("(()=>{const r=document.querySelector('#view svg.cdlinks .atile rect'); return [getComputedStyle(r).fill, getComputedStyle(r.nextSibling).fontFamily]})()"); chk("%d - the tile #1F2937, the mono face" % w, t, t[0] == "rgb(31, 41, 55)" and "mono" in t[1].lower() or "Mono" in t[1])
+      chk("%d - its branch dashed amber (and, beside the frame, the trunk up to it), the Access label" % w, [t, t2], t == (2 if w == 1440 else 1) and len(t2) == 1)
       t = await E(OPEN); chk("%d - an open item, the step To do" % w, t, t == ["Access: the free access terms - not yet pointed at an agreement (A.2.6)"])
       if SHOT: await pg.screenshot(path=SHOT + "/423 - built, nothing marked, %d.png" % w, full_page=False)
       await pg.get_by_role("button", name="Choose an agreement").click(); await pg.wait_for_timeout(300)
@@ -34,7 +33,7 @@ async def main():
       t = await E("(()=>{const b=document.querySelector('#view .cdaccm'), c=b.querySelector('.acctick input'); return [b.querySelector('.acctick').textContent, c.checked]})()")
       chk("%d - the tick, unticked" % w, t, t == ["Its terms are the same as every other Recipient's, apart from payment, and limit nothing Access commits (A.2.6, A.2.7).", False])
       t = await E(OPEN); chk("%d - counted" % w, t, t == ["Access: General terms of sale - whether its terms are the same as every other Recipient's, apart from payment (A.2.6, A.2.7)"])
-      t = await E(TILES); chk("%d - the A tile at its branch" % w, t, len(t) == 1)
+      t = await E(TILES); chk("%d - the Access label at its branch" % w, t, len(t) == 1)
       await pg.locator("#view .cdaccm .acctick input").click(); await pg.wait_for_timeout(400)
       t = await E("[" + OPEN + ", !!document.querySelector('#view .cdopen'), !!document.querySelector('#view .cdaccm .cdst')]"); chk("%d - ticking clears the item, opens nothing" % w, t, t == [[], False, False])
       if SHOT: await pg.screenshot(path=SHOT + "/423 - built, General terms of sale marked and ticked, %d.png" % w)
@@ -44,13 +43,13 @@ async def main():
       await pg.locator("#view .cdopen .accq .seg button", has_text="yes").click(); await pg.wait_for_timeout(400)
       await E("cdSel=null; draw()"); await pg.wait_for_timeout(500)
       t = await E(COL); t2 = await E(TILES)
-      chk("%d - API terms too: two A boxes first, in the list's order, two tiles" % w, [t, t2], [x[0] for x in t[:2]] == ["General terms of sale", "API terms"] and t[0][1] and t[1][1] and not t[2][1] and len(t2) == 2)
+      chk("%d - API terms too: two marked boxes first, in the list's order, two Access labels" % w, [t, t2], [x[0] for x in t[:2]] == ["General terms of sale", "API terms"] and t[0][1] and t[1][1] and not t[2][1] and len(t2) == 2)
       if SHOT: await pg.screenshot(path=SHOT + "/423 - built, two marked, %d.png" % w)
       # unmark both: the reserved box back
       await E("S.deployment.supply_agreements.forEach(a=>accPut(a,'free',false)); remember(); draw()"); await pg.wait_for_timeout(400)
       t = await E(COL); chk("%d - unmarking the last brings the reserved box back" % w, t[0], t[0][0] == "ACCESS")
       await E("S.deployment.supply_agreements[1]._access={free:true, terms:true}; delete S.decl.entries.profiles.A.core; tidyP('A'); remember(); draw()"); await pg.wait_for_timeout(500)
-      t = await E("[document.querySelectorAll('#view .cdacc, #view .cdaccm, #view .acctick, #view .accq, #view svg.cdlinks .atile').length, S.deployment.supply_agreements[1]._access, " + OPEN + "]")
+      t = await E("[document.querySelectorAll('#view .cdacc, #view .cdaccm, #view .acctick, #view .accq, #view svg.cdlinks text.blab').length, S.deployment.supply_agreements[1]._access, " + OPEN + "]")
       chk("%d - Access not held: no A anywhere, the marks kept" % w, t, t == [0, {"free": True, "terms": True}, []])
       t = await E("/Does a Person take/.test(document.body.innerText + document.documentElement.outerHTML)"); chk("%d - no text reads Does a Person take" % w, t, t is False)
       await pg.close()
