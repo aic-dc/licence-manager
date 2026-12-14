@@ -108,7 +108,8 @@ GATHER = """async () => { const out = [], add = (w, t) => { t = (t || '').replac
 
 def write(path=None):
   out = ["# Lines - every warning and foot line, by step", "",
-         "Written by `tests/lines_catalogue.py`, run by `tests/run_all.sh`. In the bar's order; for each line its exact words, every form, and when it shows.", ""]
+         "Written by `tests/lines_catalogue.py`, run by `tests/run_all.sh`. In the bar's order; for each line its exact words, every form, and when it shows.", "",
+         "Marks, not lines: the To do dot (the To do mark's amber dot, its size) at the end of a required field still empty, in an open card, an open Supplier's box, an agreement's or an Operator's box and the fields of any step whose empties count as entries; inside a text field's right edge, after a yes/no or a choice. It goes as soon as the field is answered. Optional fields have none.", ""]
   n = 0
   for i, name, L in STEPS:
     out += ["## " + name, ""]

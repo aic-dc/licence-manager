@@ -1548,3 +1548,5 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdopen .acctick{display:flex;gap:.55rem;align-items:flex-start;margin-top:.5rem;font-size:14.5px;line-height:1.45}.cdopen .acctick input{margin:.2rem 0 0;flex:none}
 .cdd>svg.cdlinks path.ln.acc{stroke:#C9851A;stroke-dasharray:5 4}.cdd>svg.cdlinks path.hd.acc{fill:#C9851A}
 .cdd>svg.cdlinks .atile rect{fill:#1F2937}.cdd>svg.cdlinks .atile text{fill:#fff;font-family:var(--mono);font-size:13px;font-weight:700}
+
+.rqdot{position:absolute;z-index:3;display:block;pointer-events:none;line-height:1;color:#8A5300;font-family:var(--sans);font-size:12px}.rqdot::before{content:"\25CF";font-size:.6rem}
