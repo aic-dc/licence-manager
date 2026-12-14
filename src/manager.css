@@ -1457,3 +1457,10 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmslast .cmsline.chg .dot{background:#8A4B00}.cmslast .cmsline.fail .dot{background:#D3190A}
 .cmslast .cmsline.none{display:block;color:#3A3A40}
 .cmslast .lk.cmsname{font-size:12px;padding:0}
+
+.app>.rail #steps li.inq .n,.app>.rail #steps li.inq button[aria-current=step] .n{background:#C9851A}
+.app>.rail #steps li.inq button:hover .n,.app>.rail #steps li.ghover.inq .n{background:#B87816;filter:none}
+.rail #steps li.inq .n,.rail #steps li.inq button[aria-current=step] .n{background:#C9851A;border-color:#C9851A}
+.rail #steps li.inq .n::after{border-color:#fff}
+.rail #steps li.grp.ginq::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#C9851A;margin-right:6px;vertical-align:1px}
+.rail #steps li.inq button::after{border-color:#C9851A}
