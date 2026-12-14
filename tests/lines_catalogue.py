@@ -2,7 +2,9 @@
 
 Run by tests/run_all.sh. It writes `.briefs/Lines - every warning and foot line, by step.md`
 when the folder `.briefs` is beside `tests` (a working copy), and always prints the line count.
-FOOT_FORMS gives each step's foot lines as patterns, {n} for a number, for the walk r421."""
+foot_forms() gives each step's foot lines as patterns, {n} for a number; known() tells whether a text
+met anywhere (a foot, a note, a warning, a band card, a dot card, a checklist note) is one of the catalogue's
+forms; GATHER is the script the walks run in the page to meet them, step by step."""
 import os, re, sys
 
 COUNT = "{n} entries are still needed here. You can go on and come back."
@@ -24,6 +26,7 @@ STEPS = [
     ("foot", ["A Related Party cannot take the role named above. Name another, and the step goes on."], "the party named in a role is a Related Party")]),
   ("caps", "AI Capabilities", counted() + [
     ("foot", ["As answered under AI Capability, this step cannot lead to a licence."], "AI Capability is answered no (the words AI Capability are a link to the question)"),
+    ("warning", [NOCAP], "under the question AI Capability, while it is answered no"),
     ("band card", [NOCAP + " See the answer under AI Capabilities."], "on the warning before the Deployment band's name, while AI Capability is answered no"),
     ("bar", ["the step's segment amber"], "AI Capability is answered no")]),
   ("recip", "Recipients", counted()),
@@ -43,7 +46,9 @@ STEPS = [
     ("dot card", ["{agreements and Operators}: … The Requirement of Downstream Operators cannot be set while you deal with it/them (UT.7.4)."], "Downstream Operators, while a ticked agreement is Pre-existing or a named Operator does not hold the Profile"),
     ("dot card", ["{Parties} require(s) this Profile of you (UT.7.5). It is held once it is a Commitment here."], "Commitment, empty, while a Requirement received names the Profile"),
     ("dot card, added", ["This position no longer fits your earlier answers; empty it."], "under a closed card's text, on a filled amber dot not from UT.7.4"),
-    ("bar", ["the step's segment amber"], "the step is done and holds open items (in question)")]),
+    ("bar", ["the step's segment amber"], "the step is done and holds open items (in question)"),
+    ("checklist note", ["{Profile} · Commitment: required by a Requirement received (UT.7.5)"], "in What is still to do, under Notes, while a Requirement received names an empty Commitment; it does not hold up issue"),
+    ("checklist note", ["These do not hold up issue."], "under the heading Notes in What is still to do")]),
   ("params", "Parameters", counted()),
   ("pubpage", "Licence Page", [("foot", ["The URL is still needed. You can go on and come back."], "the URL is empty"), ("foot", [OK], "the URL is given")]),
   ("map", "Component Map", counted() + [
@@ -57,7 +62,9 @@ STEPS = [
     ("note", ["No Operator named; the agreement stands for them."], "a ticked agreement names no Operator")]),
   ("scope", "Deployment Scope", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("records", "Records (Reciprocity, Sustainability, Governance records, Licence Notes, Limits of law)", [("closed", [LATER], "on the band's clock and each of its segments")]),
-  ("declare", "Declaration", [("foot", [], "no foot line")]),
+  ("declare", "Declaration", [("foot", [], "no foot line"),
+    ("warning", ["Do not sign yet: 1 thing must stand first, and the three days start at signature. The form can be downloaded for reading meanwhile.",
+                 "Do not sign yet: {n} things must stand first, and the three days start at signature. The form can be downloaded for reading meanwhile."], "under Take it for signing, while entries due before signing are open")]),
   ("scan", "Sign", [("foot", [], "no foot line")]),
   ("decl", "Check the scan", [("foot", [], "no foot line")]),
   ("publish", "Publish", [("toast", ["Not yet: complete what is still open first (listed above)."], "Publish is pressed while entries are open")]),
@@ -71,6 +78,32 @@ def matches(step, text):
   for f in foot_forms().get(step, []):
     if re.fullmatch(re.escape(f).replace(r"\{n\}", r"\d+"), text): return True
   return False
+
+def _rx(f):
+  r = re.escape(f)
+  r = re.sub(r"\\\{[^}]*\\\}", ".+?", r)              # {anything} stands for words
+  r = r.replace("…", ".*").replace(r"\(s\)", "s?")  # … for anything, (s) for a plural
+  r = re.sub(r"(\w+)/(\w+)", r"(?:\1|\2)", r)        # it/them
+  return r
+
+def forms(steps=None):
+  return [f for i, n, L in (steps or STEPS) for k, fs, c in L for f in fs]
+
+def known(text, steps=None):
+  text = re.sub(r"\s+", " ", text).strip()
+  return any(re.fullmatch(_rx(f), text) for f in forms(steps))
+
+# Run in the page as an async function: visits every step in the bar, returns [where, text] for every
+# foot line, note, warning line, band card and closed line, the Profiles dots' cards, and the checklist's notes.
+GATHER = """async () => { const out = [], add = (w, t) => { t = (t || '').replace(/\\s+/g, ' ').trim(); if (t) out.push([w, t]); }, wait = ms => new Promise(r => setTimeout(r, ms)), at0 = S.at;
+  for (const id of steps().map(x => x.id)) { S.at = id; draw(); await wait(120);
+    const d = document.querySelector('#view .nav.dock .dst'); if (d) d.querySelectorAll('p').forEach(p => add(id + ' foot', p.textContent));
+    document.querySelectorAll('#view .dnpre, #view .dnnone').forEach(p => add(id + ' note', p.textContent));
+    document.querySelectorAll('#view p').forEach(p => { if (!p.closest('.nav') && /--warn/.test(p.getAttribute('style') || '')) add(id + ' warning', p.textContent); });
+    if (id === 'choose') document.querySelectorAll('#view button.mxd').forEach(b => { const tr = b.closest('tr'), l = tr && tr.dataset.l, k = b.dataset.k; if (!l || !k) return; mxCard(b, l, k, true, b.classList.contains('amber')); const c = document.querySelector('.clcard.mxcard'); if (c) c.querySelectorAll('.clb p').forEach(p => add('choose dot card ' + l + '/' + k, p.textContent)); clClose(); }); }
+  document.querySelectorAll('.lockcard').forEach(c => add('band card', c.textContent));
+  openTodo(); document.querySelectorAll('#todo .tnotes p').forEach(p => add('checklist note', p.textContent)); document.querySelectorAll('#todo .tnotes li').forEach(li => add('checklist note', (li.firstChild || {}).textContent)); const t = document.getElementById('todo'); if (t) t.remove();
+  S.at = at0; draw(); return out; }"""
 
 def write(path=None):
   out = ["# Lines - every warning and foot line, by step", "",

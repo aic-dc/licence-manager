@@ -46,9 +46,9 @@ async def main():
       t = await E("[document.querySelector('#view .cdopen button.cdkind').getAttribute('aria-expanded'), (document.querySelector('#view .cdopen .cdkrow.hi .t')||{}).textContent]")
       chk("%d - keyboard: ArrowDown opens on the chosen kind" % w, t, t == ["true", "Data licence"])
       await pg.keyboard.press("Home"); await pg.keyboard.press("ArrowDown"); await pg.wait_for_timeout(150)
-      await pg.keyboard.press("F2"); await pg.wait_for_timeout(300); await pg.keyboard.press("ControlOrMeta+a"); await pg.keyboard.type("Software licence 2"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(400)
+      await pg.keyboard.press("Tab"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(300); await pg.keyboard.press("ControlOrMeta+a"); await pg.keyboard.type("Software licence 2"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(400)
       t = await E("[%s[1], document.activeElement && document.activeElement.matches('button.cdkind'), S.deployment.supply_agreements[1].form]" % KS)
-      chk("%d - keyboard: F2 renames, Enter saves, the focus back on the dropdown, the Name untouched" % w, t, t == ["Software licence 2", True, "Data licence"])
+      chk("%d - keyboard: Tab to Rename, Enter renames, Enter saves, the focus back on the dropdown, the Name untouched" % w, t, t == ["Software licence 2", True, "Data licence"])
       await pg.keyboard.type("en"); await pg.wait_for_timeout(150); t = await E("(document.querySelector('#view .cdopen .cdkrow.hi .t')||{}).textContent"); chk("%d - type-ahead" % w, t, t == "Enterprise agreement")
       await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
       t = await E("[!!document.querySelector('#view .cdopen .cdklist'), document.querySelector('#view .cdopen button.cdkind').textContent]"); chk("%d - Escape closes, the choice unchanged" % w, t, t == [False, "Data licence"])
@@ -62,4 +62,4 @@ async def main():
       await pg.close()
     print("errors:", errs); ok &= not errs
     print("r419", "PASS" if ok else "FAIL")
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

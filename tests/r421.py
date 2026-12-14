@@ -11,6 +11,13 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   _e.published_at={page:'https://flowers.example/aic-dc/8owers'}; remember(); gateMoved(); S.at='choose'; draw();}""" % SUP
 FOOT = "(()=>{const d=document.querySelector('#view .nav.dock .dst'); return d ? [d.textContent.trim(), d.querySelectorAll('a, button').length, d.querySelectorAll('p').length] : null})()"
 F = LC.AMBER
+LC_STATES = [("as set", "0"),
+  ("a filled position that no longer fits", "ensureP('O').downstream=true; S.buildOn=false; remember(); draw()"),
+  ("closed by answers", "delete S.decl.entries.profiles.O.downstream; tidyP('O'); S.buildOn=true; S.supplied=false; S.moneyRevenue=false; S.hasUp=false; remember(); draw()"),
+  ("the Deliverable not an AI Capability", "S.supplied=true; S.moneyRevenue=true; S.hasUp=true; S.delivIsAI=false; remember(); draw()"),
+  ("a Commitment required", "S.delivIsAI=true; S.deployment.requirements_received=[{profile:'R', set_by:'Lunar Logistics', position:'downstream operator'}]; remember(); draw()"),
+  ("a Pre-existing Agreement, no Operator", "Object.assign(S.deployment.supply_agreements[0], {pre_existing:true, downstream:true}); remember(); draw()"),
+  ("no AI Capability", "S.aiAtWork=false; remember(); draw()")]
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -51,6 +58,15 @@ async def main():
       t = await E(FOOT)
       if t and t[0]: seen.append([i, t[0], LC.matches(i, t[0])])
     chk("every visible foot line is in the catalogue", [x for x in seen if not x[2]], all(x[2] for x in seen))
+    # and every note, warning, band card, dot card and checklist note the walk can reach, in its states
+    met, unknown = set(), []
+    for nm, js in LC_STATES:
+      await E(js); await pg.wait_for_timeout(300)
+      for w, t in await E(LC.GATHER):
+        met.add(w.split(" ")[1] if " " in w and not w.startswith(("band", "checklist")) else w)
+        if not LC.known(t): unknown.append([nm, w, t])
+    chk("the kinds of text met", sorted(met), {"foot", "note", "warning", "dot", "band card", "checklist note"} <= met)
+    chk("every text met is in the catalogue", unknown, not unknown)
     print("errors:", errs); ok &= not errs
     print("r421", "PASS" if ok else "FAIL")
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())
