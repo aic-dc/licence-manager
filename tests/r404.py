@@ -24,10 +24,10 @@ async def main():
     t = await E("record().published_at"); chk("the record keeps the domain from the URL's host", t, t == {"page": "https://flowers.example/aic-dc/", "domain": "flowers.example"})
     for sup in ("false", "undefined"):
       await E("S.supplied=%s; delete S.deployment.supply_agreements; remember(); S.at='agree'; draw()" % sup); await pg.wait_for_timeout(500)
-      t = await E("[S.at, !!document.querySelector('#view .cdsec .cdw'), [...document.querySelectorAll('#view button')].some(b=>b.textContent.trim()==='+ Add an agreement'), (document.querySelector('#view .cdfoot')||{}).textContent, stepDone('agree'), document.querySelector('#view').innerText.includes('come with the first supply'), document.querySelector('#view').innerText.includes('Recipients says first')]")
+      t = await E("[S.at, !!document.querySelector('#view .cdsec .cdw'), [...document.querySelectorAll('#view button')].some(b=>b.getAttribute('aria-label')==='Add an agreement'), (document.querySelector('#view .cdfoot')||{}).textContent, stepDone('agree'), document.querySelector('#view').innerText.includes('come with the first supply'), document.querySelector('#view').innerText.includes('Recipients says first')]")
       chk("Supply of the Deliverable %s: the diagram and + Add an agreement; with none, complete" % ("no" if sup == "false" else "unanswered"), t, t == ["agree", True, True, "This step looks complete.", True, False, False])
     await E("S.supplied=false; remember(); draw()"); await pg.wait_for_timeout(300)
-    await pg.get_by_role("button", name="+ Add an agreement").click(); await pg.wait_for_timeout(700)
+    await pg.get_by_role("button", name="Add an agreement", exact=True).click(); await pg.wait_for_timeout(700)
     t = await E("[(S.deployment.supply_agreements||[]).length, !!document.querySelector('#view .cdopen'), stepDone('agree'), (document.querySelector('#view .cdfoot')||{}).textContent]")
     chk("with supply answered no, an agreement can be added; while it is unfinished the step is not complete", t, t[0] == 1 and t[1] and t[2] is False)
     await pg.locator("#view .cdopen select.cdkind").select_option("Licence agreement"); await pg.wait_for_timeout(300); await pg.locator("#view .cdopen .cd-form").fill("Pilot terms"); await pg.locator("#view .cdopen .cd-dealing").fill("Moon Box to a pilot partner"); await pg.wait_for_timeout(200)

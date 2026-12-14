@@ -1133,9 +1133,6 @@ textarea.grow.one{white-space:pre-wrap}
 .cmspine{border:1px solid #9AA7B4;border-radius:0 8px 8px 0;background:#F4F7FA}
 .cmadd{border:1px dashed #9AA7B4;border-radius:8px}
 .cmcap.deliv{width:calc(100% + 96px)}
-.cmdlv{position:absolute;left:calc(100% + 70px);top:50%;width:92px;display:flex;flex-direction:column;align-items:stretch;gap:3px;transform:translateY(-100%)}
-.cmdlv .lb{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#374151;text-align:center}
-.cmdlv .cmarr{border-top:1.6px solid #4B5563;margin:0}
 .cmarr{border-top:1.6px solid #4B5563}
 .cmarr::after{border:0;width:0;height:0;top:-5.2px;right:-2px;border-left:8px solid #4B5563;border-top:4.4px solid transparent;border-bottom:4.4px solid transparent;transform:none}
 .cmed .cmsrc{align-items:flex-start;flex-direction:column}.cmed .cmopts{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;font-family:var(--sans);font-size:.92rem}
@@ -1150,9 +1147,6 @@ textarea.grow.one{white-space:pre-wrap}
   .cmd>.cmsup{position:relative;margin-bottom:22px}.cmd>.cmsup::after{content:"";position:absolute;left:50%;bottom:-20px;height:16px;border-left:1.6px solid #4B5563}.cmd>.cmsup::before{content:"";position:absolute;left:calc(50% - 4.4px);bottom:-22px;border-top:8px solid #4B5563;border-left:4.4px solid transparent;border-right:4.4px solid transparent}
   .cmd>.cmmid{padding:0}.cmd>.cmmid.isdeliv{order:99}.cmd:has(.isdeliv){margin-bottom:60px}.cmd>.cmaddrow{order:98}
   .cmcap.deliv{width:100%}
-  .cmdlv{left:50%;top:100%;width:auto;transform:none;flex-direction:row-reverse;align-items:flex-start;gap:8px;margin-top:2px}
-  .cmdlv .cmarr{width:0;height:58px;border-top:0;border-left:1.6px solid #4B5563}.cmdlv .cmarr::after{right:auto;left:-5.2px;top:auto;bottom:-2px;border-left:4.4px solid transparent;border-right:4.4px solid transparent;border-top:8px solid #4B5563;border-bottom:0}
-  .cmdlv .lb{margin-top:12px}
 }
 .cmcap{flex-direction:row;align-items:stretch;padding:0;overflow:visible}.cmcap .cmtx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:11px 20px}.cmcap.sel{padding:0}.cmcap.sel .cmtx{padding:10px 19px}
 .cmcap .cmspine{flex:0 0 78px;width:78px;margin:0;border:0;border-right:1px solid #CBD3DC;border-radius:8px 0 0 8px;background:#fff}
@@ -1183,7 +1177,6 @@ textarea.grow.one{white-space:pre-wrap}
 .cmd.cm2>.cmmid{padding:0}
 .cmd.cm2>.cmsup{grid-column:1;align-self:center}
 .cmd.cm2>.cmmid.isdeliv:not(.cmopen){margin-right:-34px}
-.cmd.cm2>.cmmid.isdeliv:not(.cmopen) .cmdlv{left:calc(100% + 12px);width:84px}
 .cmd.cm2>.cmmid.cmopen{grid-column:4 / 7;position:relative}
 .cmd.cm2>.cmaddrow{padding-bottom:22px}
 .cmd.cm2 .cmcap{width:100%;box-sizing:border-box}
@@ -1488,3 +1481,13 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cmd .cm74tile .ln{font-family:var(--sans);font-size:11px;line-height:1.2;color:#6B7280}
 .cmd .cmsupopen .cm74 .cm74none{align-self:center;margin:0 0 14px 6px;font-family:var(--sans);font-size:13px;color:#4B5563;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
 .cmd>.cmsup.cmsupopen{z-index:12}
+
+.cdd .cdcol>.cdaddrow{margin-top:0;padding-top:4px}
+.cdd .cdadd{position:relative;display:flex;align-items:center;width:100%;min-height:64px;padding:0 22px;box-sizing:border-box;border:1.5px dashed #9DB8D6;border-radius:10px;background:rgba(238,244,250,.6);color:#185fa5;font-family:var(--sans);font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.cdd .cdadd:hover{background:rgba(226,237,248,.9)}
+.cdd .cdadd:focus-visible{outline:2px solid rgba(24,95,165,.5);outline-offset:2px}
+.cdd .cdadd .cdplus{position:absolute;left:var(--plusx,-40px);top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;box-sizing:border-box;border:2px solid #185FA5;border-radius:50%;background:#EEF4FA;z-index:2}
+.cdd .cdadd .cdplus::before,.cdd .cdadd .cdplus::after{content:"";position:absolute;left:50%;top:50%;background:#185FA5;border-radius:1px}
+.cdd .cdadd .cdplus::before{width:14px;height:2px;margin:-1px 0 0 -7px}.cdd .cdadd .cdplus::after{width:2px;height:14px;margin:-7px 0 0 -1px}
+.cdd .cdadd:hover .cdplus{background:#E2EDF8}
+.cdd>svg.cdlinks path.ln.dash{stroke:#185FA5;stroke-dasharray:4 4}

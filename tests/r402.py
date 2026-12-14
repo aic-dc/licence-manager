@@ -20,7 +20,7 @@ async def main():
       chk("%d - the step bar, the rail and the heading" % w, t, t == ["agree", N, [N], N])
       t = await E("(()=>{const l=document.querySelector('#view .lead'); return [l.textContent, [...l.querySelectorAll('.term')].map(x=>x.dataset.term)]})()")
       chk("%d - the lead with its two term links" % w, t, t[0] == "Agreements under which the Deliverable is supplied to the Recipients." and t[1] == ["Deliverable", "Recipients"])
-      t = await E("document.querySelector('#view .cdadd').textContent"); chk("%d - the add button" % w, t, t == "+ Add an agreement")
+      t = await E("document.querySelector('#view .cdadd').textContent"); chk("%d - the add control" % w, t, t == "Add an agreement")
       if SHOT: await pg.screenshot(path=SHOT + "/402 - built, %d.png" % w)
       nb = await E("(()=>{const st=steps(), i=st.findIndex(x=>x.id==='agree'); return [st[i-1].id, st[i+1].id]})()")
       foot = []
