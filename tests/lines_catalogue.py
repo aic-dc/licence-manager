@@ -55,6 +55,7 @@ STEPS = [
     ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
     ("bar", ["the step's segment amber"], "no AI Capability on the map")]),
   ("agree", "Agreements with Recipients", counted() + [
+    ("panel help", ["Put the Recipient's name in place of [Recipient].", "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page."], "on the notice to each party to a Pre-existing Agreement (UT.0.5), while one is listed; the second while no address is given"),
     ("note", ["Not yet pointed at an agreement"], "the name in the reserved Access box, while Access is held and no agreement is marked as its free access terms"),
     ("note", ["The terms under which people take up the Deliverable free, within the Open Envelope (A.2.6)."], "under it, in the same box"),
     ("note", ["Its terms are the same as every other Recipient's, apart from payment, and limit nothing Access commits (A.2.6, A.2.7)."], "the tick on each agreement marked as free access terms, while Access is held; an open item until ticked")]),

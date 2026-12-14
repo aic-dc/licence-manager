@@ -1711,9 +1711,9 @@ const refFill = () => { const e = S.decl.entries, st = stateOf(S), pg = ((e.publ
 function refPanel() { const f = refFill(), R = "[Recipient]";
   return copyPanel("cdrefp", "The reference to copy into each agreement", "UT.0.4", "Put the Recipient's name in place of " + R + "." + (f.pg ? "" : " Give the address in Licence Page."),
     ["This agreement incorporates by reference the AIC-DC licence issued by " + f.dp + " for its Deployment " + f.dv + ", with its current Licence Matrix, in its current version, published at ", f.pg || f.AD, ". The ", R, " takes up the Deliverable as a Recipient under that licence and accepts the rights it confers on Recipients."], {[R]: "Put the Recipient's name here", [f.AD]: "ad"}); }
-function noticePanel() { if (!cdAgs().some(a => a && (a.carriage === "to_notify" || a.carriage === "notified"))) return null; const f = refFill(), P = "[Party]", A = "[the agreement]";
-  return copyPanel("cdnotp", "The notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the party's name and the agreement in place of " + P + " and " + A + "." + (f.pg ? "" : " Give the address in Licence Page."),
-    ["To ", P, ": " + f.dp + " has issued an AIC-DC licence for " + f.dv + ", Licence Code " + f.code + ", published at ", f.pg || f.AD, ". You take up " + f.dv + " under ", A, " as a Recipient under that licence. Nothing in your agreement changes by this notice; the reference to the licence will be written into it when it is next renewed or varied."], {[P]: "Put the party's name here", [A]: "Put the agreement here", [f.AD]: "ad"}); }
+function noticePanel() { if (!cdAgs().some(a => a && (a.carriage === "to_notify" || a.carriage === "notified"))) return null; const f = refFill(), R = "[Recipient]";
+  return copyPanel("cdnotp", "The notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the Recipient's name in place of " + R + "." + (f.pg ? "" : " Give the address in Licence Page."),
+    ["To ", R, ": " + f.dp + " has issued an AIC-DC licence for " + f.dv + ", published at ", f.pg || f.AD, ". Under that licence you are a Recipient, given or offered the rights it confers on Recipients, and when your agreement with " + f.dp + " is next renewed or varied, " + f.dp + " is obliged to reference the licence in it."], {[R]: "Put the Recipient's name here", [f.AD]: "ad"}); }
 
 const accessOn = () => held().includes("A") && S.supplied === true;
 const accessOf = a => (a && a._access) || {};
