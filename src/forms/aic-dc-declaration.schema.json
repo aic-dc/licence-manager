@@ -111,7 +111,7 @@
          "title": "Version of the module",
          "description": "Printed on the form; not typed.",
          "x-clause": "UT.17.9",
-         "const": "v0.9.16"
+         "const": "v0.9.17"
         },
         "upstream": {
          "title": "Upstream",
@@ -304,7 +304,7 @@
          "title": "Version of the module",
          "description": "Printed on the form; not typed.",
          "x-clause": "UT.17.9",
-         "const": "v0.9.16"
+         "const": "v0.9.17"
         },
         "upstream": {
          "title": "Upstream",
@@ -360,7 +360,7 @@
          "title": "Version of the module",
          "description": "Printed on the form; not typed.",
          "x-clause": "UT.17.9",
-         "const": "v0.9.12"
+         "const": "v0.9.17"
         },
         "upstream": {
          "title": "Upstream",
@@ -416,7 +416,7 @@
          "title": "Version of the module",
          "description": "Printed on the form; not typed.",
          "x-clause": "UT.17.9",
-         "const": "v0.9.14"
+         "const": "v0.9.17"
         },
         "upstream": {
          "title": "Upstream",
