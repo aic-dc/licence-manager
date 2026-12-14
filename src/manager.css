@@ -1491,3 +1491,16 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdd .cdadd .cdplus::before{width:14px;height:2px;margin:-1px 0 0 -7px}.cdd .cdadd .cdplus::after{width:2px;height:14px;margin:-7px 0 0 -1px}
 .cdd .cdadd:hover .cdplus{background:#E2EDF8}
 .cdd>svg.cdlinks path.ln.dash{stroke:#185FA5;stroke-dasharray:4 4}
+
+
+.cmw>.cmlveil{position:absolute;inset:0;z-index:10;background:transparent;cursor:default}
+.cmlist.cmlover tbody tr:not(.cmlfrom){opacity:.55}
+.cmlist tbody tr.cmlfrom>*{background:#EEF4FA}
+.cmlist tbody tr.cmlback{outline:2px solid #185fa5;outline-offset:-2px}
+.cmw>.cmd.cmlpanel{position:absolute;left:24px;top:48px;z-index:12;display:block;width:min(var(--cmlw,640px),calc(100% - 48px));min-height:0;margin:0;padding:0;grid-template-columns:none;box-shadow:0 12px 32px rgba(17,24,39,.18);border-radius:12px;background:transparent}
+.cmw>.cmd.cmlpanel::before,.cmw>.cmd.cmlpanel::after{display:none}
+.cmw>.cmd.cmlpanel>.cmmid.cmopen{display:block;width:100%;margin:0;padding:0;grid-row:auto!important;grid-column:auto!important}
+.cmw>.cmd.cmlpanel>.cmsup.cmsupopen{position:relative;width:100%!important;max-width:none;margin:0;grid-row:auto!important;grid-column:auto!important;box-sizing:border-box}
+@container (max-width:951px){.cmw>.cmd.cmlpanel{left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.cmlist tbody tr.cmlback{transition:none}}
+.cmlist td.cmlrole,.cmlist .cmlop{min-width:8rem}

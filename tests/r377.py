@@ -63,11 +63,10 @@ async def main():
       i = await E("(()=>{const r=[...document.querySelectorAll('#view .cmlist tbody tr')].find(r=>r.children[0].textContent==='Anthropic model 20'); return +r.dataset.cap})()")
       await pg.locator("#view .cmlist tbody tr[data-cap='%d'] > th" % i).click(); await pg.wait_for_timeout(900)
       t = await E("[S.cmView || 'map', capSel, !!document.querySelector('#view .cmd .cmopen'), (document.querySelector('#view .cmopen .cmhf.nm')||{}).value]")
-      chk("%d - a click on a row switches to the map with that card open" % w, t, t == ["map", i, True, "Anthropic model 20"])
+      chk("%d - a click on a row opens that card over the list" % w, t, t == ["list", i, True, "Anthropic model 20"])
       await E("capClose()"); await pg.wait_for_timeout(600)
-      await pg.locator("#view .cmbar .cmvw button[data-v='list']").click(); await pg.wait_for_timeout(400)
       await pg.locator("#view .cmlist tbody tr[data-cap='%d'] .cmls" % i).click(); await pg.wait_for_timeout(900)
-      t = await E("[S.cmView || 'map', supSel, !!document.querySelector('#view .cmsupopen')]"); chk("%d - from the Supplier cell, its box opens" % w, t, t == ["map", "anthropic", True])
+      t = await E("[S.cmView || 'map', supSel, !!document.querySelector('#view .cmsupopen')]"); chk("%d - from the Supplier cell, its box opens over the list" % w, t, t == ["list", "anthropic", True])
       errs += pg.errs; await pg.close()
     print("errors:", errs); ok &= not errs
     print("r377", "PASS" if ok else "FAIL")
