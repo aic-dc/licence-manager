@@ -40,11 +40,11 @@ async def main():
     await E("ensureP('R').upstream=true; capsOf()[1].supplier.ut74={R:true}; capsOf()[1].supplier.hand_matrix=mxNorm([{profile:'O',core:true},{profile:'R',core:true}]); remember(); draw()")
     await E("capsOf()[1].supplier.hand_matrix=mxNorm([{profile:'O',core:true}]); S.at='choose'; draw()"); await pg.wait_for_timeout(500)
     t = await E("document.querySelector('#view .nav.dock .dst').textContent.trim()")
-    chk("Profiles, a UT.7.4 conflict: only the entries line", t, t == "1 entry is still needed here. You can go on and come back.")
+    chk("Profiles, a UT.7.4 conflict: only the one amber line (421)", t, t == "Something here no longer fits your answer in another step.")
     await E("delete S.decl.entries.profiles.R.upstream; tidyP('R'); remember(); draw()"); print("before the conflict: stepDone(choose), stepOK(params):", await E("[stepDone('choose'), stepOK('params')]"))
     await E("ensureP('O').downstream=true; S.buildOn=false; remember(); S.at='choose'; draw()"); await pg.wait_for_timeout(500)
     t = await E("[document.querySelector('#view .nav.dock .dst').textContent.trim(), [...document.querySelectorAll('#view .nav.dock .dst button.lk')].map(b=>b.textContent), (()=>{const st=steps(), i=st.findIndex(x=>x.id==='choose'); return [st[i+1].id, stepOK(st[i+1].id), canGo(st[i+1].id)]})()]")
-    chk("Profiles, a Downstream position after no to building on: the line as ruled, no link (420)", t, t[0] == "A filled position no longer fits your earlier answers; empty it." and t[1] == [])
+    chk("Profiles, a Downstream position after no to building on: the line as ruled, no link (420)", t, t[0] == "Something here no longer fits your answer in another step." and t[1] == [])
     chk("going on stays open (no gate at the end of the Licence band)", t[2], t[2][0] == "params" and t[2][1] is True)
     print("errors:", errs); ok &= not errs
     print("r411", "PASS" if ok else "FAIL")

@@ -32,7 +32,7 @@ async def main():
       elif SHOT: await pg.screenshot(path=SHOT + "/405 - built, in question, from the map, 1440.png")
       await E("goId('choose')"); await pg.wait_for_timeout(500)
       t = await E("[S.at, document.querySelector('#view .nav.dock .dst').textContent.trim()]"); bar = await E(BAR)
-      chk("%d - on Profiles: the foot counts the entry, the current segment stays amber" % w, [t, bar], t == ["choose", "1 entry is still needed here. You can go on and come back."] and bar["bg"] == AMBER and bar["cls"] == "done inq")
+      chk("%d - on Profiles: the one amber line (421), the current segment stays amber" % w, [t, bar], t == ["choose", "Something here no longer fits your answer in another step."] and bar["bg"] == AMBER and bar["cls"] == "done inq")
       if SHOT: await pg.screenshot(path=SHOT + "/405 - built, in question, Profiles, %d.png" % w)
       await pg.locator('#view tr[data-l="R"] button.mxd[data-k="upstream"]').click(force=True); await pg.wait_for_timeout(500)
       t = await E("[!!S.decl.entries.profiles.R && !!S.decl.entries.profiles.R.upstream, document.querySelector('#view .nav.dock .dst').textContent.trim()]"); bar = await E(BAR)

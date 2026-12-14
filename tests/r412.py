@@ -29,7 +29,7 @@ async def main():
     s = await E(ST); print("rail classes of Profiles:", s["cls"], s["seg"])
     chk("a misfit Downstream Requirement: the later steps stay open", [s["map"], s["agree"], s["params"]], s["map"] and s["agree"] and s["params"])
     chk("Profiles in question (amber)", [s["cls"], s["seg"]], "inq" in s["cls"].split() and s["seg"] == "rgb(201, 133, 26)")
-    chk("the line as ruled, no link", [s["foot"], s["links"]], s["foot"].strip() == "A filled position no longer fits your earlier answers; empty it." and s["links"] == [])
+    chk("the line as ruled, no link", [s["foot"], s["links"]], s["foot"].strip() == "Something here no longer fits your answer in another step." and s["links"] == [])
     chk("issue lists it and is blocked", s["todo"], "no longer fits your earlier answers" in s["todo"])
     t = await E("(async()=>{const sc=S.scan; S.scan={b64:'x'}; await publishFiles(); await new Promise(r=>setTimeout(r,100)); S.scan=sc; return [allMissing().length > 0, (document.getElementById('toast')||{}).textContent||null]})()")
     chk("issue refuses while it stands", t, t[0] and t[1] and t[1].startswith("Not yet"))

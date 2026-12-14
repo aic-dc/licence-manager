@@ -1539,4 +1539,4 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdopen .cdkedit .lk{font-size:13px;text-decoration:none;color:#185FA5}
 .cdopen .cdkfoot{margin-top:.35rem;padding:.7rem 1rem .5rem;border-top:1px solid #E5E9EE;font-size:15px;font-weight:600;color:#185FA5;cursor:pointer}
 .cdopen .cdkfoot.hi{background:#EEF4FA}
-@media (hover:none){.cdopen .cdkrow .cdkact{display:flex}}
+@media (hover:none){.cdopen .cdkrow .cdkact{display:flex}}.mxd.amber:not(.on) .face.open{color:var(--warn)}

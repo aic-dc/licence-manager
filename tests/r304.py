@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-STOP = "A filled position no longer fits your earlier answers; empty it."
+STOP = "Something here no longer fits your answer in another step."
 NONE = "1 entry is still needed here. You can go on and come back."
 REV_V = "Closed by your answer under Revenue: the Deployment does not realize Deployment Revenue. The Deployment can commit to this Profile once it realizes Deployment Revenue (V.2.1)."
 NOT_AI = "Closed by your answer under The Deliverable as an AI Capability: the Deliverable is not an AI Capability, so there can be no Downstream Operators in the Standard's sense (UT.2.17)."

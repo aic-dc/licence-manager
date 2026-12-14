@@ -6,7 +6,7 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   S.deployment.ai_capabilities=[{name:'Moon Box', part:'The Deliverable of this Deployment', supplied:false}];
   S.deployment.supply_agreements=[{form:'General terms of sale', dealing:'Moon Box to consumers', carriage:'referenced'}];
   _e.published_at={page:'https://flowers.example/aic-dc/8owers'}; ensureP('O').downstream=true; remember(); gateMoved(); S.at='choose'; draw();}"""
-LINE = "A filled position no longer fits your earlier answers; empty it."
+LINE = "Something here no longer fits your answer in another step."
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
