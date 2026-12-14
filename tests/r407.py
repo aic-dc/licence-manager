@@ -8,7 +8,7 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   _e.published_at={page:'https://flowers.example/aic-dc/'}; remember(); gateMoved(); S.at='map'; draw();}"""
 MK = "#view .cmcap[data-cap=\"1\"] .cmst"
 LIST = "(()=>{const c=document.querySelector('.clcard.todocard'); return c?[...c.querySelectorAll('li')].map(l=>l.textContent):null})()"
-ROLE = "(()=>{const e=document.querySelector('#view .cmopen .cmhf.pt'); if(!e) return null; const c=getComputedStyle(e), p=getComputedStyle(e,'::placeholder'); return {v:e.value, bw:c.borderTopWidth, bc:c.borderTopColor, br:c.borderTopLeftRadius, pad:[c.paddingTop,c.paddingLeft], ph:p.color}})()"
+ROLE = "(()=>{const e=document.querySelector('#view .cmopen .cmhf.pt'); if(!e) return null; const c=getComputedStyle(e), p=getComputedStyle(e,'::placeholder'); return {v:e.value, bw:c.outlineStyle==='none'?'0px':c.outlineWidth, bc:c.outlineColor, off:c.outlineOffset, br:c.borderTopLeftRadius, pad:[c.paddingTop,c.paddingLeft], ph:p.color}})()"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -33,7 +33,7 @@ async def main():
       t = await E("[capSel, (document.activeElement||{}).className]")
       chk("%d - leads to it: the card open, the focus in the role field" % w, t, t[0] == 1 and "cmhf pt" in t[1])
       r = await E(ROLE)
-      chk("%d - the empty role field: a faint outline and the lighter placeholder" % w, r, r["bw"] == "1px" and r["br"] == "4px" and r["pad"] == ["4px", "6px"] and r["ph"] == "rgb(154, 164, 177)" and (r["bc"] in ("rgb(203, 211, 220)", "rgb(24, 95, 165)")))
+      chk("%d - the empty role field: a faint outline around it (the field keeps its size) and the lighter placeholder" % w, r, r["bw"] == "1px" and r["br"] == "4px" and r["off"] == "3px" and r["pad"] == ["0px", "0px"] and r["ph"] == "rgb(154, 164, 177)" and (r["bc"] in ("rgb(203, 211, 220)", "rgb(24, 95, 165)")))
       await pg.mouse.click(5, 5); await pg.wait_for_timeout(200); r = await E(ROLE); chk("%d - unfocused, the outline #CBD3DC" % w, r["bc"], r["bc"] == "rgb(203, 211, 220)")
       t = await E("(document.querySelector('#view .cmopen .cmohead .cmst')||{}).getAttribute?.call(document.querySelector('#view .cmopen .cmohead .cmst'),'aria-label')")
       chk("%d - the open card's head carries the same list" % w, t, t == "To do: Its role in the Deployment")

@@ -42,8 +42,8 @@ async def main():
     await pg.get_by_label("URL of the Licence Page published by").fill("https://nimbus.example/licence"); await pg.get_by_label("URL of the Licence Page published by").press("Tab"); await pg.wait_for_timeout(300); await pg.get_by_role("switch", name="Check and update the Licence Page each time the Licence Manager opens").check(); await pg.wait_for_timeout(200); await pg.wait_for_timeout(1200)
     await E("capClose()"); await pg.wait_for_timeout(400)
     t = await E(heads); chk("its heading follows - Upstream Supplier's", t, t == ["Upstream Supplier's"])
-    t = await E("""(()=>{const c=document.querySelector('#view .cmcap.deliv'), b=document.querySelector('#view .cmsup'), p=document.querySelector('#view svg path[data-to="0"]'), cr=c.getBoundingClientRect(), br=b && b.getBoundingClientRect(); return [!!b && b.textContent.includes('Nimbus Cloud'), !!b && br.right <= cr.left && br.top < cr.bottom && br.bottom > cr.top, !!p, !!c.querySelector('.nmx'), !!document.querySelector('#view .cmdlv'), c.closest('.cmmid').classList.contains('isdeliv')]})()""")
-    chk("the Supplier's box beside the card, its arrow, the Matrix on the card, the Deliverable arrow out", t, all(t))
+    t = await E("""(()=>{const c=document.querySelector('#view .cmcap.deliv'), b=document.querySelector('#view .cmsup'), p=document.querySelector('#view svg path[data-to="0"]'), cr=c.getBoundingClientRect(), br=b && b.getBoundingClientRect(); return [!!b && b.textContent.includes('Nimbus Cloud'), !!b && br.right <= cr.left && br.top < cr.bottom && br.bottom > cr.top, !!p, !!c.querySelector('.nmx'), !document.querySelector('#view .cmdlv'), c.closest('.cmmid').classList.contains('isdeliv')]})()""")
+    chk("the Supplier's box beside the card, its arrow, the Matrix on the card, no arrow out of the Deliverable", t, all(t))
     await pg.locator("#view .cmd").screenshot(path=_os.path.join(_T, "shots", "r336-deliverable-supplied.png"))
     await E("capPick(0)"); await pg.wait_for_timeout(300)
     t = [await pg.get_by_label("Name", exact=True).is_disabled(), await pg.locator("#view .cmed .cmrm").count()]

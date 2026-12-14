@@ -44,8 +44,8 @@ async def main():
     await E("delete S.decl.entries.profiles.R.upstream; tidyP('R'); remember(); draw()"); print("before the conflict: stepDone(choose), stepOK(params):", await E("[stepDone('choose'), stepOK('params')]"))
     await E("ensureP('O').downstream=true; S.buildOn=false; remember(); S.at='choose'; draw()"); await pg.wait_for_timeout(500)
     t = await E("[document.querySelector('#view .nav.dock .dst').textContent.trim(), [...document.querySelectorAll('#view .nav.dock .dst button.lk')].map(b=>b.textContent), (()=>{const st=steps(), i=st.findIndex(x=>x.id==='choose'); return [st[i+1].id, stepOK(st[i+1].id), canGo(st[i+1].id)]})()]")
-    chk("Profiles, a Downstream position after no to building on: the new line, naming and linking the question", t, t[0] == "A filled position no longer fits your answer under Building on the Deliverable; empty it before you can go on." and t[1] == ["Building on the Deliverable"])
-    chk("it blocks going on, as the Manager does", t[2], t[2] == ["params", False, False])
+    chk("Profiles, a Downstream position after no to building on: the new line, naming and linking the question", t, t[0] == "A filled position no longer fits your answer under Building on the Deliverable; empty it." and t[1] == ["Building on the Deliverable"])
+    chk("going on stays open (no gate at the end of the Licence band)", t[2], t[2][0] == "params" and t[2][1] is True)
     await pg.locator("#view .nav.dock .dst button.lk").click(); await pg.wait_for_timeout(600)
     t = await E("[S.at, !!document.querySelector('#view details.sec[data-mk$=\"/buildon\"][open]')]"); chk("the link leads to the question", t, t == ["recip", True])
     print("errors:", errs); ok &= not errs

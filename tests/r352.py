@@ -30,7 +30,7 @@ boxes.forEach(b=>{const k=b.dataset.sup, r=R(b), rp=b.dataset.rp==='1', mine=[..
     const e=es[0], ps=pts(e.getAttribute('d')), tip=e.classList.contains('dm')?[ps[0][0]+5,ps[0][1]]:ps[1];
     const tx=narrow&&!tr?null:q.left-S0.left, ty=narrow&&!tr?q.top-S0.top:q.top+q.height/2-S0.top;
     if((tx!==null&&Math.abs(tip[0]-tx)>1)||Math.abs(tip[1]-ty)>1) bad.push(k+': card '+t+' end at '+tip+' not '+[tx===null?'-':Math.round(tx),Math.round(ty)]);});});
-const dv=d.querySelector('.cmmid.isdeliv:not(.cmopen)'); if(dv&&lines.filter(l=>l.dataset.to==='out').length!==1) bad.push("the Deliverable's arrow: "+lines.filter(l=>l.dataset.to==='out').length+' drawn');
+const dv=d.querySelector('.cmmid.isdeliv:not(.cmopen)'); if(dv&&lines.filter(l=>l.dataset.to==='out').length!==0) bad.push("the Deliverable's arrow: "+lines.filter(l=>l.dataset.to==='out').length+' drawn');
 lines.forEach(l=>{ if(l.dataset.to==='out') return; pts(l.getAttribute('d')).forEach(p=>{ if(p[1]<headB-0.5||p[0]<-0.5||p[0]>S0.width+0.5||p[1]>S0.height+0.5) bad.push((l.dataset.sup||'?')+': a point at '+p+' outside the drawing or above its head'); }); });
 return bad;})()"""
 

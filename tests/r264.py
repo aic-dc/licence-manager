@@ -18,7 +18,7 @@ async def main():
     await E("S.decl.entries.deployer.legal_name='Ceres'; S.decl.entries.deployer.legal_form_and_registration='sp. z o.o.'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; goId('rev')"); await pg.wait_for_timeout(500)
     r = await E("[" + shut + ", document.querySelector('#view .nav .dst').textContent.trim()]"); print("all but revenue answered - shut, foot:", r); ok &= r[0].startswith("choose ") and r[1] == "All previous entries are needed before you can go on."
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.locator(".f.yn", has_text="generate revenue").get_by_role("button", name="yes").click(); await pg.wait_for_timeout(400)
-    s = await E(shut); print("the band complete, no mark on the Matrix - shut:", s); ok &= s == "pubpage map agree declare scan decl publish"
+    s = await E(shut); print("the band complete, no mark on the Matrix - shut (no gate at the end of the Licence band):", s); ok &= s == "agree declare scan decl publish"
     await E("ensureP('S').upstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E(shut); print("the band complete, one mark - shut:", s); ok &= s in ("declare scan decl publish", "agree declare scan decl publish")
     await E("goId('recip')"); await pg.wait_for_timeout(500); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)

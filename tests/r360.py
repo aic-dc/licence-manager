@@ -39,7 +39,7 @@ async def main():
     chk("420 - the trunk starts at the Supplier box's bottom, 12 px in (the rings' far end for a Related Party)", [t["anthropic"]["start"], t["capgemini"]["start"], t["capgemini"]["from"]], t["anthropic"]["start"] == [12, 0] and t["capgemini"]["start"] == [12, 8] and t["capgemini"]["from"])
     chk("420 - one branch to each card's left edge and middle: arrows for Anthropic and for Capgemini", [t["anthropic"]["ends"], t["capgemini"]["ends"]], good(t))
     chk("420 - OpenAI keeps its short vertical arrow from the box's middle", t["openai"], t["openai"]["vertical"] and t["openai"]["centred"] and t["openai"]["ends"] == [[["arrow", False]]])
-    t = await E("document.querySelectorAll('#view svg.cmlinks path.ln[data-to=\"out\"]').length"); chk("420 - the Deliverable's arrow unchanged", t, t == 1)
+    t = await E("document.querySelectorAll('#view svg.cmlinks path.ln[data-to=\"out\"]').length"); chk("420 - no arrow out of the Deliverable", t, t == 0)
     bad = await E(CHECK); chk("420 - every connector ends at its box", bad, bad == [])
     for i in (0, 1, 3, 4):
       await E("capPick(%d)" % i); await pg.wait_for_timeout(300); bad = await E(CHECK)

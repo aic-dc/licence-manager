@@ -68,8 +68,9 @@ async def main():
     chk("+ Add an AI Capability opens the new card, its Name focused", t, t == [True, 5, True, "Name"])
     await pg.locator(body).screenshot(path=_os.path.join(SHOTS, "r337-new-open-1440.png"))
     await E("capClose(); S.delivIsAI=true; draw()"); await pg.wait_for_timeout(500)
-    t = await E("""(()=>{const a=document.querySelector('#view .cmdlv .cmarr'), l=document.querySelector('#view svg.cmlinks path.ln[data-to="out"]'), hd=document.querySelector('#view svg.cmlinks path.hd[data-to="out"]'), r=a.getBoundingClientRect(), d=document.querySelector('#view .cmd').getBoundingClientRect(); return [getComputedStyle(a).borderTopWidth, getComputedStyle(a,'::after').display, !!l && /^M[\\d.]+ [\\d.]+ H[\\d.]+$/.test(l.getAttribute('d')), !!hd && Math.abs(d.left + +hd.getAttribute('d').match(/L([\\d.]+)/)[1] - r.right) < 1.5, l && getComputedStyle(l).strokeWidth]})()""")
-    chk("the Deliverable's straight arrow - the same SVG line and head, no CSS border", t, t == ["0px", "none", True, True, "1.4px"])
+    t = await E("""(()=>{const l=document.querySelector('#view svg.cmlinks path.ln[data-to="out"]'), hd=document.querySelector('#view svg.cmlinks path.hd[data-to="out"]'); return [!!document.querySelector('#view .cmdlv'), !!l, !!hd]})()""")
+    chk("no arrow out of the Deliverable", t, t == [False, False, False])
+    t = None and await E("""(()=>{const a=document.querySelector('#view .cmdlv .cmarr'), l=document.querySelector('#view svg.cmlinks path.ln[data-to="out"]'), hd=document.querySelector('#view svg.cmlinks path.hd[data-to="out"]'), r=a.getBoundingClientRect(), d=document.querySelector('#view .cmd').getBoundingClientRect(); return [getComputedStyle(a).borderTopWidth, getComputedStyle(a,'::after').display, !!l && /^M[\\d.]+ [\\d.]+ H[\\d.]+$/.test(l.getAttribute('d')), !!hd && Math.abs(d.left + +hd.getAttribute('d').match(/L([\\d.]+)/)[1] - r.right) < 1.5, l && getComputedStyle(l).strokeWidth]})()""")
     await pg.close()
     pg = await page(420); E = pg.evaluate
     await pg.locator(body).screenshot(path=_os.path.join(SHOTS, "r337-closed-420.png"))

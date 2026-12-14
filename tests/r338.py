@@ -42,7 +42,7 @@ async def main():
       chk(NAMES[case] + " - no column labels", [g["head"], g["extra"]], g["head"].lower() == ("The Deployment %d AI Capabilities" % len(cs)).lower() and g["extra"] == 0)
       dl = [c for c in cs if c["deliv"]]
       if case == "1": chk(NAMES[case] + " - not drawn", dl, dl == [])
-      else: chk(NAMES[case] + " - it starts at the %s column's left edge and runs out of the frame, its arrow beyond" % ("right" if case == "2" else "left"), [dl, g["frameR"], g["arrow"]], len(dl) == 1 and abs(dl[0]["left"] - (g["colR"] if case == "2" else g["colL"])) <= 1 and dl[0]["right"] > g["frameR"] + 4 and g["arrow"] > dl[0]["right"] + 40)
+      else: chk(NAMES[case] + " - it starts at the %s column's left edge and runs out of the frame, no arrow out of it" % ("right" if case == "2" else "left"), [dl, g["frameR"], g["arrow"]], len(dl) == 1 and abs(dl[0]["left"] - (g["colR"] if case == "2" else g["colL"])) <= 1 and dl[0]["right"] > g["frameR"] + 4 and g["arrow"] is None)
       if case != "1":
         t = await E("(()=>{const d=document.querySelector('#view .cmcap.deliv').getBoundingClientRect(); return [...document.querySelectorAll('#view .cmcap:not(.deliv)')].every(c=>c.getBoundingClientRect().top >= d.bottom)})()"); chk(NAMES[case] + " - first, above both columns", t, t is True)
       chk(NAMES[case] + " - nothing past the step's box", [g["widest"], g["box"], g["page"]], g["widest"] <= g["box"] and g["page"])
