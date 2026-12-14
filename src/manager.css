@@ -1420,11 +1420,7 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdadd{width:100%;min-height:70px;border:2px solid #185fa5;border-radius:10px;background:#EEF4FA;color:#185fa5;font-family:var(--sans);font-size:18px;font-weight:600;cursor:pointer}
 .cdadd:hover{background:#e6f0fa}
 @container (max-width: 700px){.cdd{grid-template-columns:1fr;padding-top:12px}.cdleft{display:contents}.cdframe{grid-column:1;grid-row:1;padding:20px 20px 22px}.cddv{margin:0}.cdcol{grid-column:1;grid-row:2;margin:30px 0 0 40px}.cdref{grid-column:1;grid-row:3;margin-top:28px}}
-.cdopen .cdkind{width:100%;box-sizing:border-box}
 .cdopen .cdnew{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.5rem 0 0}.cdopen .cdnew .cdnewin{flex:1 1 14rem;min-width:0}
-.cdopen .cdlibl{margin:.3rem 0 0}.cdopen .cdlibl .lk{font-size:13px}
-.cdopen .cdlib{margin:.4rem 0 0;padding:.7rem .9rem;border:1px solid #D5DCE4;border-radius:8px;background:#F7F9FB}
-.cdopen .cdlib ul{list-style:none;margin:.4rem 0 .6rem;padding:0;display:flex;flex-direction:column;gap:.4rem}.cdopen .cdlib li{display:flex;align-items:center;gap:.7rem}.cdopen .cdlib li .cdlibin{flex:1;min-width:0}
 .cdref{box-sizing:border-box;border:1px solid #D3190A;box-shadow:inset 0 0 0 .2px #D3190A;border-radius:10px;background:none;padding:13px 16px 12px;font-family:var(--sans)}
 .cdref .hd{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
 .cdref .t{font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D3190A;font-size:.68rem;line-height:1.35}
@@ -1520,3 +1516,27 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .app>.rail #steps li.stop .n,.app>.rail #steps li.stop.blocked .n,.app>.rail #steps li.stop button[aria-current=step] .n,.app>.rail #steps li.stop.blocked button[aria-current=step] .n{background:#C9851A!important}
 .app>.rail #steps li.stop button:hover .n{background:#B87816!important}
 .rail #steps li.stop button::after{border-color:#C9851A}
+
+.cdopen .cdkdd{position:relative}
+.cdopen button.cdkind{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;box-sizing:border-box;min-height:42px;padding:.55rem .8rem;border:1px solid #CBD3DC;border-radius:6px;background:#fff;font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.cdopen button.cdkind.none .v{color:#6B7280}
+.cdopen button.cdkind .car{width:8px;height:8px;border-right:2px solid #374151;border-bottom:2px solid #374151;transform:translateY(-2px) rotate(45deg);flex:none}
+.cdopen button.cdkind[aria-expanded=true] .car{transform:translateY(2px) rotate(-135deg)}
+.cdopen button.cdkind:focus-visible,.cdopen button.cdkind[aria-expanded=true]{outline:2px solid rgba(24,95,165,.45);outline-offset:1px}
+.cdopen button.cdkind:disabled{cursor:default;background:#F7F7F5}
+.cdopen .cdklist{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:.35rem 0;list-style:none;background:#fff;border:1px solid #D5DCE4;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);max-height:22rem;overflow:auto}
+.cdopen .cdkrow{display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;font-size:15px;line-height:1.35;cursor:pointer}
+.cdopen .cdkrow .t{flex:1;min-width:0}
+.cdopen .cdkrow[aria-selected=true] .t{font-weight:600}
+.cdopen .cdkrow.hi{background:#EEF4FA}
+.cdopen .cdkact{display:none;gap:.9rem;flex:none}
+.cdopen .cdkrow.hi .cdkact{display:flex}
+.cdopen .cdkact .lk{font-size:13px;color:#6B7280;text-decoration-color:#9CA3AF}
+.cdopen .cdkact .lk:hover{color:#185FA5}
+.cdopen .cdkrow.editing{cursor:default;padding:.35rem .6rem}
+.cdopen .cdkedit{display:flex;align-items:center;gap:.6rem;flex:1;border:1.5px solid #185FA5;border-radius:6px;padding:.3rem .7rem;background:#fff}
+.cdopen .cdkedit input{flex:1;min-width:0;border:0;outline:0;padding:.2rem 0;font:inherit;font-size:15px;background:transparent}
+.cdopen .cdkedit .lk{font-size:13px;text-decoration:none;color:#185FA5}
+.cdopen .cdkfoot{margin-top:.35rem;padding:.7rem 1rem .5rem;border-top:1px solid #E5E9EE;font-size:15px;font-weight:600;color:#185FA5;cursor:pointer}
+.cdopen .cdkfoot.hi{background:#EEF4FA}
+@media (hover:none){.cdopen .cdkrow .cdkact{display:flex}}

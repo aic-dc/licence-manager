@@ -30,7 +30,7 @@ async def main():
     await pg.get_by_role("button", name="Add an agreement", exact=True).click(); await pg.wait_for_timeout(700)
     t = await E("[(S.deployment.supply_agreements||[]).length, !!document.querySelector('#view .cdopen'), stepDone('agree'), (document.querySelector('#view .cdfoot')||{}).textContent]")
     chk("with supply answered no, an agreement can be added; while it is unfinished the step is not complete", t, t[0] == 1 and t[1] and t[2] is False)
-    await pg.locator("#view .cdopen select.cdkind").select_option("Licence agreement"); await pg.wait_for_timeout(300); await pg.locator("#view .cdopen .cd-form").fill("Pilot terms"); await pg.locator("#view .cdopen .cd-dealing").fill("Moon Box to a pilot partner"); await pg.wait_for_timeout(200)
+    await pg.locator("#view .cdopen button.cdkind").click(); await pg.wait_for_timeout(300); await pg.locator("#view .cdopen .cdklist .cdkrow", has_text="Licence agreement").locator(".t").click(); await pg.wait_for_timeout(300); await pg.locator("#view .cdopen .cd-form").fill("Pilot terms"); await pg.locator("#view .cdopen .cd-dealing").fill("Moon Box to a pilot partner"); await pg.wait_for_timeout(200)
     await pg.locator("#view .cdopen .cdq button", has_text="no").first.click(); await pg.wait_for_timeout(400)
     t = await E("[S.deployment.supply_agreements[0].carriage, stepDone('agree'), (document.querySelector('#view .cdfoot')||{}).textContent]")
     chk("a Pre-existing Agreement may be entered before the first supply", t, t[0] == "to_notify" and t[1] is True and t[2] == "This step looks complete.")

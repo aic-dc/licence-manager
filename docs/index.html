@@ -1621,11 +1621,7 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdadd{width:100%;min-height:70px;border:2px solid #185fa5;border-radius:10px;background:#EEF4FA;color:#185fa5;font-family:var(--sans);font-size:18px;font-weight:600;cursor:pointer}
 .cdadd:hover{background:#e6f0fa}
 @container (max-width: 700px){.cdd{grid-template-columns:1fr;padding-top:12px}.cdleft{display:contents}.cdframe{grid-column:1;grid-row:1;padding:20px 20px 22px}.cddv{margin:0}.cdcol{grid-column:1;grid-row:2;margin:30px 0 0 40px}.cdref{grid-column:1;grid-row:3;margin-top:28px}}
-.cdopen .cdkind{width:100%;box-sizing:border-box}
 .cdopen .cdnew{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.5rem 0 0}.cdopen .cdnew .cdnewin{flex:1 1 14rem;min-width:0}
-.cdopen .cdlibl{margin:.3rem 0 0}.cdopen .cdlibl .lk{font-size:13px}
-.cdopen .cdlib{margin:.4rem 0 0;padding:.7rem .9rem;border:1px solid #D5DCE4;border-radius:8px;background:#F7F9FB}
-.cdopen .cdlib ul{list-style:none;margin:.4rem 0 .6rem;padding:0;display:flex;flex-direction:column;gap:.4rem}.cdopen .cdlib li{display:flex;align-items:center;gap:.7rem}.cdopen .cdlib li .cdlibin{flex:1;min-width:0}
 .cdref{box-sizing:border-box;border:1px solid #D3190A;box-shadow:inset 0 0 0 .2px #D3190A;border-radius:10px;background:none;padding:13px 16px 12px;font-family:var(--sans)}
 .cdref .hd{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
 .cdref .t{font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D3190A;font-size:.68rem;line-height:1.35}
@@ -1722,6 +1718,29 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .app>.rail #steps li.stop button:hover .n{background:#B87816!important}
 .rail #steps li.stop button::after{border-color:#C9851A}
 
+.cdopen .cdkdd{position:relative}
+.cdopen button.cdkind{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;box-sizing:border-box;min-height:42px;padding:.55rem .8rem;border:1px solid #CBD3DC;border-radius:6px;background:#fff;font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.cdopen button.cdkind.none .v{color:#6B7280}
+.cdopen button.cdkind .car{width:8px;height:8px;border-right:2px solid #374151;border-bottom:2px solid #374151;transform:translateY(-2px) rotate(45deg);flex:none}
+.cdopen button.cdkind[aria-expanded=true] .car{transform:translateY(2px) rotate(-135deg)}
+.cdopen button.cdkind:focus-visible,.cdopen button.cdkind[aria-expanded=true]{outline:2px solid rgba(24,95,165,.45);outline-offset:1px}
+.cdopen button.cdkind:disabled{cursor:default;background:#F7F7F5}
+.cdopen .cdklist{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:.35rem 0;list-style:none;background:#fff;border:1px solid #D5DCE4;border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.12);max-height:22rem;overflow:auto}
+.cdopen .cdkrow{display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;font-size:15px;line-height:1.35;cursor:pointer}
+.cdopen .cdkrow .t{flex:1;min-width:0}
+.cdopen .cdkrow[aria-selected=true] .t{font-weight:600}
+.cdopen .cdkrow.hi{background:#EEF4FA}
+.cdopen .cdkact{display:none;gap:.9rem;flex:none}
+.cdopen .cdkrow.hi .cdkact{display:flex}
+.cdopen .cdkact .lk{font-size:13px;color:#6B7280;text-decoration-color:#9CA3AF}
+.cdopen .cdkact .lk:hover{color:#185FA5}
+.cdopen .cdkrow.editing{cursor:default;padding:.35rem .6rem}
+.cdopen .cdkedit{display:flex;align-items:center;gap:.6rem;flex:1;border:1.5px solid #185FA5;border-radius:6px;padding:.3rem .7rem;background:#fff}
+.cdopen .cdkedit input{flex:1;min-width:0;border:0;outline:0;padding:.2rem 0;font:inherit;font-size:15px;background:transparent}
+.cdopen .cdkedit .lk{font-size:13px;text-decoration:none;color:#185FA5}
+.cdopen .cdkfoot{margin-top:.35rem;padding:.7rem 1rem .5rem;border-top:1px solid #E5E9EE;font-size:15px;font-weight:600;color:#185FA5;cursor:pointer}
+.cdopen .cdkfoot.hi{background:#EEF4FA}
+@media (hover:none){.cdopen .cdkrow .cdkact{display:flex}}
 </style>
 </head>
 <body>
@@ -3799,22 +3818,50 @@ function cdOpenBox(a, i) { const st = cdSt(a), txt = (key, lab, ph, lines) => h(
     accessQs(a, i),
     lock() ? null : h("p", {class: "cmrm"}, h("button", {type: "button", class: "lk", onclick: ev => askTwice(ev, prune(a) !== undefined, "Remove this Carrying Agreement?", () => cdRemove(i))}, "Remove this Carrying Agreement"))); }
 const CD_KINDS = ["General terms of sale or service", "Licence agreement", "Enterprise agreement", "Reseller agreement", "Internal service rules"], CD_LIBF = "carrying-kinds.json";
-let cdLib = null, cdLibOf = null, cdLibEdit = false, cdOther = null;
+let cdLib = null, cdLibOf = null, cdDD = null;
 const cdLibKey = () => store.kind === "folder" && store.dir ? store.dir : "here";
-async function cdLibLoad() { const key = cdLibKey(); let list = []; try { if (key !== "here") { const f = await (await key.getFileHandle(CD_LIBF)).getFile(); list = (JSON.parse(await f.text()) || {}).kinds || []; } else list = (await idb.get("kv", "cdKinds")) || []; } catch (e) {} if (cdLibKey() !== key) return; cdLib = [...new Set(list.filter(x => typeof x === "string" && x.trim() && !CD_KINDS.includes(x.trim())).map(x => x.trim()))]; cdLibOf = key; }
-function cdLibWant() { if (cdLibOf === cdLibKey() && cdLib) return; cdLibOf = cdLibKey(); cdLib = cdLib || []; cdLibLoad().then(() => { if (!HOME && S && S.at === "agree") draw(); }); }
-async function cdLibSave() { const key = cdLibKey(), body = JSON.stringify({format: "aic-dc-carrying-kinds", kinds: cdLib}, null, 1) + "\n"; try { if (key !== "here") { const fh = await key.getFileHandle(CD_LIBF, {create: true}), w = await fh.createWritable(); await w.write(body); await w.close(); } else await idb.set("kv", "cdKinds", cdLib); } catch (e) { toast("The library of kinds could not be saved."); } }
+const cdKinds = () => cdLib || CD_KINDS;
+async function cdLibLoad() { const key = cdLibKey(); let got = null; try { if (key !== "here") { const f = await (await key.getFileHandle(CD_LIBF)).getFile(); got = JSON.parse(await f.text()) || {}; } else { const v = await idb.get("kv", "cdKinds"); got = Array.isArray(v) ? {kinds: v} : v || null; } } catch (e) {} if (cdLibKey() !== key) return;
+  const clean = a => [...new Set((a || []).filter(x => typeof x === "string" && x.trim()).map(x => x.trim()))];
+  cdLib = !got ? [...CD_KINDS] : got.all === true ? clean(got.kinds) : clean([...CD_KINDS, ...clean(got.kinds)]); cdLibOf = key; }
+function cdLibWant() { if (cdLibOf === cdLibKey() && cdLib) return; cdLibOf = cdLibKey(); cdLib = null; cdLibLoad().then(() => { if (!HOME && S && S.at === "agree") draw(); }); }
+async function cdLibSave() { const key = cdLibKey(), doc = {format: "aic-dc-carrying-kinds", all: true, kinds: cdKinds()}, body = JSON.stringify(doc, null, 1) + "\n"; try { if (key !== "here") { const fh = await key.getFileHandle(CD_LIBF, {create: true}), w = await fh.createWritable(); await w.write(body); await w.close(); } else await idb.set("kv", "cdKinds", doc); } catch (e) { toast("The kinds of agreement could not be saved."); } }
 const cdFill = (a, v) => { const old = a.kind; if (v) a.kind = v; else delete a.kind; if (v && (!((a.form || "").trim()) || (a.form || "").trim() === old)) a.form = v; };
-function cdKindField(a, i) { const lib = cdLib || [], have = a.kind && !CD_KINDS.includes(a.kind) && !lib.includes(a.kind) ? [a.kind] : [], dis = lock();
-  const sel = h("select", {class: "cdkind", "aria-label": "Kind of agreement", disabled: dis, onchange: ev => { const v = ev.target.value; if (v === "__new") { cdOther = i; cdLibEdit = false; draw(); setTimeout(() => { const n = document.querySelector("#view .cdopen .cdnewin"); if (n) n.focus(); }, 30); return; } cdOther = null; cdFill(a, v); remember(); draw(); }},
-    h("option", {value: "", selected: !a.kind}, "Choose…"), ...[...CD_KINDS, ...lib, ...have].map(k => h("option", {value: k, selected: a.kind === k}, k)), h("option", {value: "__new", selected: cdOther === i}, "Something else…"));
-  const add = () => { const n = document.querySelector("#view .cdopen .cdnewin"), v = n ? n.value.trim() : ""; if (!v) { if (n) n.focus(); return; } if (!CD_KINDS.includes(v) && !(cdLib || []).includes(v)) { cdLib = [...(cdLib || []), v]; cdLibSave(); } cdOther = null; cdFill(a, v); remember(); draw(); };
-  const other = cdOther === i ? h("div", {class: "cdnew"}, h("input", {type: "text", class: "cdnewin", "aria-label": "The name of the kind", placeholder: "The name of the kind", onkeydown: ev => { if (ev.key === "Enter") { ev.preventDefault(); add(); } if (ev.key === "Escape") { cdOther = null; draw(); } }}), h("button", {type: "button", class: "btn quiet", onclick: add}, "Add to the library"), h("button", {type: "button", class: "lk", onclick: () => { cdOther = null; draw(); }}, "Cancel")) : null;
-  const edit = cdLibEdit ? h("div", {class: "cdlib", role: "group", "aria-label": "The library of kinds"}, h("p", {class: "small muted"}, "Kept with the licences in this folder, for every licence here. The first five are built in."),
-    lib.length ? h("ul", {}, ...lib.map((k, n) => h("li", {"data-kind": k}, h("input", {type: "text", class: "cdlibin", value: k, "aria-label": "Rename " + k, onchange: ev => { const v = ev.target.value.trim(); if (!v || v === k || CD_KINDS.includes(v) || lib.includes(v)) { ev.target.value = k; return; } cdLib = lib.map(x => x === k ? v : x); cdAgs().forEach(x => { if (x && x.kind === k) x.kind = v; }); cdLibSave(); remember(); draw(); }}),
-      h("button", {type: "button", class: "lk", onclick: () => { cdLib = lib.filter(x => x !== k); cdLibSave(); draw(); }}, "Remove")))) : h("p", {class: "small muted"}, "No kinds of your own yet: choose Something else… to add one."),
-    h("button", {type: "button", class: "lk", onclick: () => { cdLibEdit = false; draw(); }}, "Done")) : null;
-  return h("div", {class: "f cdf cdkf"}, h("label", {}, "Kind of agreement"), sel, other, dis ? null : h("p", {class: "cdlibl"}, h("button", {type: "button", class: "lk small", "aria-expanded": String(cdLibEdit), onclick: () => { cdLibEdit = !cdLibEdit; cdOther = null; draw(); }}, "Edit the library")), edit); }
+function cdKindField(a, i) { const dis = lock(), ks = () => cdKinds(), cur = a.kind && ks().includes(a.kind) ? a.kind : null, lid = "cdkl" + i;
+  const st = () => cdDD && cdDD.i === i ? cdDD : null;
+  const btn = h("button", {type: "button", class: "cdkind" + (cur ? "" : " none"), role: "combobox", "aria-label": "Kind of agreement", "aria-haspopup": "listbox", "aria-controls": lid, "aria-expanded": String(!!st()), disabled: dis,
+    onclick: () => { if (st()) shut(); else open(cur ? ks().indexOf(cur) : 0); }, onkeydown: ev => key(ev)}, h("span", {class: "v"}, cur || "Choose…"), h("span", {class: "car", "aria-hidden": "true"}));
+  const wrap = h("div", {class: "cdkdd"}, btn);
+  const focusBtn = () => { const b = document.querySelector("#view .cdopen .cdkind"); if (b) b.focus({preventScroll: true}); };
+  const shut = () => { cdDD = null; draw(); focusBtn(); };
+  const open = n => { cdDD = {i, hi: Math.max(0, n), edit: null, ta: "", tat: 0}; draw(); focusBtn(); };
+  const choose = v => { cdDD = null; cdFill(a, v); remember(); draw(); focusBtn(); };
+  const editStart = n => { const s = st(); if (!s) return; s.edit = n; s.hi = n === "new" ? ks().length : n; draw(); setTimeout(() => { const x = document.querySelector("#view .cdopen .cdkedit input"); if (x) { x.focus(); x.select(); } }, 20); };
+  const editSave = v => { const s = st(), L = ks(); v = (v || "").trim(); if (!s) return; if (s.edit === "new") { if (!v) return; if (!L.includes(v)) cdLib = [...L, v]; cdLibSave(); cdDD = null; cdFill(a, v); remember(); draw(); focusBtn(); return; }
+    const k = L[s.edit]; if (v && v !== k && !L.includes(v)) { cdLib = L.map(x => x === k ? v : x); cdAgs().forEach(x => { if (x && x.kind === k) x.kind = v; }); cdLibSave(); remember(); } s.edit = null; draw(); focusBtn(); };
+  const remove = n => { const L = ks(), k = L[n]; cdLib = L.filter(x => x !== k); cdAgs().forEach(x => { if (x && x.kind === k) delete x.kind; }); cdLibSave(); remember(); const s = st(); if (s) s.hi = Math.min(s.hi, cdLib.length); draw(); focusBtn(); };
+  const key = ev => { if (dis) return; const s = st(), L = ks(), last = L.length; const k = ev.key;
+    if (!s) { if (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === " ") { ev.preventDefault(); open(cur ? L.indexOf(cur) : 0); } return; }
+    if (k === "Escape") { ev.preventDefault(); shut(); return; }
+    if (k === "Tab") { cdDD = null; draw(); return; }
+    if (k === "ArrowDown" || k === "ArrowUp") { ev.preventDefault(); s.hi = Math.min(last, Math.max(0, s.hi + (k === "ArrowDown" ? 1 : -1))); paint(); return; }
+    if (k === "Home" || k === "End") { ev.preventDefault(); s.hi = k === "Home" ? 0 : last; paint(); return; }
+    if (k === "Enter" || k === " ") { ev.preventDefault(); if (s.hi === last) editStart("new"); else choose(L[s.hi]); return; }
+    if (k === "F2" && s.hi < last) { ev.preventDefault(); editStart(s.hi); return; }
+    if ((k === "Delete" || k === "Backspace") && s.hi < last) { ev.preventDefault(); remove(s.hi); return; }
+    if (k.length === 1 && !ev.metaKey && !ev.ctrlKey && !ev.altKey) { const now = Date.now(); s.ta = (now - s.tat < 700 ? s.ta : "") + k.toLowerCase(); s.tat = now; const n = L.findIndex(x => x.toLowerCase().startsWith(s.ta)); if (n >= 0) { s.hi = n; paint(); } } };
+  const paint = () => { const s = st(), ul = document.getElementById(lid); if (!s || !ul) return; ul.querySelectorAll("[role=option]").forEach(o => { const on = +o.dataset.n === s.hi; o.classList.toggle("hi", on); if (on) { const b = document.querySelector("#view .cdopen .cdkind"); if (b) b.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({block: "nearest"}); } }); };
+  const s = st();
+  if (s && !dis) { const L = ks(), ed = (val, lab) => h("div", {class: "cdkedit"}, h("input", {type: "text", "data-input": "1", value: val, "aria-label": lab, placeholder: "The name of the kind", onkeydown: ev => { if (ev.key === "Enter") { ev.preventDefault(); editSave(ev.target.value); } else if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); if (st()) st().edit = null; draw(); focusBtn(); } }}), h("button", {type: "button", class: "lk", onmousedown: ev => ev.preventDefault(), onclick: ev => editSave(ev.target.closest(".cdkedit").querySelector("input").value)}, "Save"));
+    const opt = (k, n) => s.edit === n ? h("li", {class: "cdkrow editing", "data-n": String(n)}, ed(k, "Rename " + k)) :
+      h("li", {class: "cdkrow" + (n === s.hi ? " hi" : ""), role: "option", id: lid + "o" + n, "data-n": String(n), "aria-selected": String(k === cur), onmousemove: () => { if (s.hi !== n) { s.hi = n; paint(); } }, onmousedown: ev => ev.preventDefault(), onclick: ev => { if (ev.target.closest(".cdkact")) return; choose(k); }},
+        h("span", {class: "t"}, k), h("span", {class: "cdkact"}, h("button", {type: "button", class: "lk", tabindex: "-1", onclick: () => editStart(n)}, "Rename"), h("button", {type: "button", class: "lk", tabindex: "-1", onclick: () => remove(n)}, "Remove")));
+    const list = h("ul", {class: "cdklist", role: "listbox", id: lid, "aria-label": "Kinds of agreement"}, ...L.map(opt),
+      s.edit === "new" ? h("li", {class: "cdkrow editing", "data-n": String(L.length)}, ed("", "A new kind of agreement")) : null,
+      h("li", {class: "cdkfoot" + (s.hi === L.length && s.edit !== "new" ? " hi" : ""), role: "option", id: lid + "o" + L.length, "data-n": String(L.length), "aria-selected": "false", onmousemove: () => { if (s.hi !== L.length) { s.hi = L.length; paint(); } }, onmousedown: ev => ev.preventDefault(), onclick: () => editStart("new")}, "+ Add a kind of agreement"));
+    wrap.append(list); const o = L.length >= s.hi ? lid + "o" + s.hi : null; if (o) btn.setAttribute("aria-activedescendant", o);
+    setTimeout(() => { const off = e => { const w = document.querySelector("#view .cdopen .cdkdd"); if (!w || w.contains(e.target)) return; document.removeEventListener("pointerdown", off, true); if (st()) { cdDD = null; draw(); } }; document.addEventListener("pointerdown", off, true); }, 0); }
+  return h("div", {class: "f cdf cdkf"}, h("label", {}, "Kind of agreement"), wrap); }
 function cdDiagram() { const ags = cdAgs(), dv = (S.decl.entries.deliverable || "").trim() || "The Deliverable";
   return h("div", {class: "cdd"}, h("div", {class: "cdleft"}, h("div", {class: "cdframe"}, h("div", {class: "cdhead"}, "The Deployment"), h("div", {class: "cddv", role: "img", "aria-label": "The Deliverable, " + dv}, h("span", {class: "k"}, "The Deliverable"), h("span", {class: "nm"}, dv))), h("div", {class: "cdpanels"}, refPanel(), noticePanel())),
     h("div", {class: "cdcol"}, ...ags.map((a, i) => cdSel === i ? cdOpenBox(a, i) : cdBox(a, i)), lock() ? null : h("div", {class: "cdaddrow"}, h("button", {type: "button", class: "cdadd", "aria-label": "Add an agreement", onclick: cdAdd}, h("span", {class: "cdplus", "aria-hidden": "true"}), h("span", {class: "cdat"}, "Add an agreement"))))); }
@@ -3827,9 +3874,9 @@ function cdGlide(act, focus) { const still = cdStill(), snap = new Map(); if (!s
     else if (Math.abs(dy) > .5) e.animate([{transform: "translateY(" + dy + "px)"}, {transform: "none"}], {duration: 350, easing: "cubic-bezier(.2,.7,.2,1)"}); });
   const tick = () => { cdArrows(); if (performance.now() - t0 < 380) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 const cdDropEmpty = () => { const ags = cdAgs(); if (cdSel != null && ags[cdSel] && prune(ags[cdSel]) === undefined) { ags.splice(cdSel, 1); remember(); return true; } return false; };
-function cdPick(i) { if (cdSel === i) return; cdOther = null; cdLibEdit = false; cdGlide(() => { const was = cdSel; if (cdDropEmpty() && was < i) i--; cdSel = i; }, () => { const c = document.querySelector("#view .cdopen .cdohead .cmclose"); if (c) c.focus({preventScroll: true}); }); }
+function cdPick(i) { if (cdSel === i) return; cdDD = null; cdGlide(() => { const was = cdSel; if (cdDropEmpty() && was < i) i--; cdSel = i; }, () => { const c = document.querySelector("#view .cdopen .cdohead .cmclose"); if (c) c.focus({preventScroll: true}); }); }
 function cdClose() { const i = cdSel; cdGlide(() => { cdDropEmpty(); cdSel = null; }, () => { const b = document.querySelector('#view .cdbox[data-i="' + i + '"]'); if (b) b.focus({preventScroll: true}); }); }
-function cdAdd() { cdGlide(() => { cdDropEmpty(); cdAgs().push({}); cdSel = cdAgs().length - 1; }, () => { const k = document.querySelector("#view .cdopen select.cdkind") || document.querySelector("#view .cdopen .cd-form"); if (k) { k.focus({preventScroll: true}); k.scrollIntoView({block: "nearest"}); } }); }
+function cdAdd() { cdGlide(() => { cdDropEmpty(); cdAgs().push({}); cdSel = cdAgs().length - 1; }, () => { const k = document.querySelector("#view .cdopen button.cdkind") || document.querySelector("#view .cdopen .cd-form"); if (k) { k.focus({preventScroll: true}); k.scrollIntoView({block: "nearest"}); } }); }
 function cdRemove(i) { cdGlide(() => { cdAgs().splice(i, 1); if (!cdAgs().length) delete S.deployment.supply_agreements; cdSel = null; remember(); }); }
 let cdRO = null;
 function cdWatch() { const d = document.querySelector("#view .cdd"); if (!d) return; cdArrows(); if (cdRO) cdRO.disconnect(); if (window.ResizeObserver) { cdRO = new ResizeObserver(() => cdArrows()); cdRO.observe(d); } if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => cdArrows()); }

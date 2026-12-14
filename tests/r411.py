@@ -25,7 +25,7 @@ async def main():
       t = await E("[...document.querySelectorAll('#view button')].filter(b=>b.textContent.trim()==='+ Add an agreement').length"); chk("%d - no button reads + Add an agreement" % w, t, t == 0)
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/411 - built, two agreements, %d.png" % w)
       await pg.locator("#view .cdadd .cdplus").click(force=True); await pg.wait_for_timeout(900)
-      g = await E(GEO); t = await E("[cdSel, !!document.querySelector('#view .cdcol>[data-i=\"2\"].cdopen select.cdkind')]")
+      g = await E(GEO); t = await E("[cdSel, !!document.querySelector('#view .cdcol>[data-i=\"2\"].cdopen button.cdkind')]")
       chk("%d - pressing the +: three solid branches, the third box open with Kind of agreement, the + under it" % w, [g["n"], g["heads"], g["dash"], g["below"], t], g["n"] == 3 and g["heads"] == 3 and g["dash"] == 1 and g["below"] and t == [2, True])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/411 - built, the third opened, %d.png" % w)
       await E("cdSel=null; delete S.deployment.supply_agreements; remember(); draw()"); await pg.wait_for_timeout(700)
