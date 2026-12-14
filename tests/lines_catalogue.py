@@ -54,6 +54,7 @@ STEPS = [
   ("pubpage", "Licence Page", [("foot", ["The URL is still needed. You can go on and come back."], "the URL is empty"), ("foot", [OK], "the URL is given")]),
   ("map", "Component Map", counted() + [
     ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
+    ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a Supplier's Matrix while Sync is on and its Licence Page could not be read; red"),
     ("bar", ["the step's segment amber"], "no AI Capability on the map")]),
   ("agree", "Agreements with Recipients", counted() + [
     ("question", ["Does this agreement allow the Recipient to build the Deliverable into their own products or services?"], "in each agreement's open box, while the Deliverable is an AI Capability and Building on the Deliverable is answered yes; an open item until answered"),
@@ -63,6 +64,7 @@ STEPS = [
     ("question", ["Does this agreement regulate the uptake of the Deliverable consistent with the commitments of the Access Profile?"], "in each agreement's open box while Access is held; a yes marks the agreement as the free access terms")]),
   ("dnop", "Downstream Operators", counted() + [
     ("note", ["Pre-existing: a Requirement of Downstream Operators cannot be set until this agreement is renewed or varied with its term (UT.7.4)."], "a ticked agreement is Pre-existing"),
+    ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a named Operator's Matrix while Sync is on and its Licence Page could not be read; red"),
     ("note", ["No Operator named; the agreement stands for them."], "a ticked agreement names no Operator")]),
   ("scope", "Deployment Scope", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("records", "Records (Reciprocity, Sustainability, Governance records, Licence Notes, Limits of law)", [("closed", [LATER], "on the band's clock and each of its segments")]),

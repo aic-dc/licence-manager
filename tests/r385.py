@@ -57,7 +57,7 @@ async def main():
       await pg.wait_for_timeout(3000); await E("window._off=window._real(); 0"); await pg.locator("#view .cmopen .cmsyncp.one .lk.red").click(); await pg.wait_for_timeout(200)
       await E("window._off = CARD_FX.t0 + 600; cardPaint(); 0"); await pg.screenshot(path=SHOT + "/385 - built, failed at 0.6 s.png", clip=await E(CLIP)); await E("window._off=null; 0"); await pg.wait_for_timeout(3000)
     await pg.wait_for_timeout(750)
-    t = await E(ST); chk("1.3 s: the frame stays black, the failure line shown", t, t["frame"] == "rgb(24, 24, 22)" and t["round"] == 0 and t["line"] == "The Licence Page could not be read; filled in manually until it can be.")
+    t = await E(ST); chk("1.3 s: the frame stays black, the failure line shown", t, t["frame"] == "rgb(24, 24, 22)" and t["round"] == 0 and t["line"] == "The Licence Page could not be read; keep it up to date manually until it can be.")
     await pg.close()
     pg = await page(True); E = pg.evaluate
     await pg.locator("#view .cmopen .cmsyncp.one .lk.red").click(); await pg.wait_for_timeout(250)

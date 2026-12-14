@@ -80,7 +80,7 @@ async def main():
     MOCK["fail"] = {"anthropic.example"}; MOCK["delay"] = {"anthropic.example": .3}
     rec = await sync(pg, 2500, "#view .cmopen .cmsyncp.one"); r0 = first(rec, "card")
     chk("a failed reading in the card - no red frame, grey dots", [r0, max(r["cg"] for r in rec)], r0 is None and max(r["cg"] for r in rec) > 0)
-    t = await E(LINE); chk("the failure line, in red", t, t == ["The Licence Page could not be read; filled in manually until it can be.", "rgb(211, 25, 10)"])
+    t = await E(LINE); chk("the failure line, in red", t, t == ["The Licence Page could not be read; keep it up to date manually until it can be.", "rgb(211, 25, 10)"])
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, failed, 1440.png")
     MOCK["fail"] = set()
     await E("delete capsOf()[1].supplier.watch_page; remember(); draw()"); await pg.wait_for_timeout(400)
