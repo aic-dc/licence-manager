@@ -1543,8 +1543,6 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdbox.cdacc{border:1.5px dashed #C9851A;background:#FFFBF3;cursor:default}.cdbox.cdacc::before{display:none}.cdbox.cdacc .dl{color:#4B5563}
 .cdbox .accacts{display:flex;gap:1.2rem;margin-top:10px}.cdbox .accacts .lk{font-size:14.5px;font-weight:600;text-decoration:none}.cdbox .accacts .lk:hover{text-decoration:underline}
 .cdbox .acclist{list-style:none;margin:8px 0 0;padding:6px 0 0;border-top:1px solid #EADBC2;width:100%}.cdbox .acclist li{margin:.25rem 0}
-.cdbox .acctick{display:flex;gap:.55rem;align-items:flex-start;margin-top:10px;font-size:14.5px;line-height:1.45;color:#181816;cursor:pointer}.cdbox .acctick input{margin:.2rem 0 0;flex:none;width:16px;height:16px}
-.cdopen .acctick{display:flex;gap:.55rem;align-items:flex-start;margin-top:.5rem;font-size:14.5px;line-height:1.45}.cdopen .acctick input{margin:.2rem 0 0;flex:none}
 .cdd>svg.cdlinks path.ln.acc{stroke:#C9851A;stroke-dasharray:5 4}.cdd>svg.cdlinks path.hd.acc{fill:#C9851A}
 
 .rqdot{position:absolute;z-index:3;display:block;pointer-events:none;line-height:1;color:#8A5300;font-family:var(--sans);font-size:12px}.rqdot::before{content:"\25CF";font-size:.6rem}
