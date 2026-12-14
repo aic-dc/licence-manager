@@ -594,7 +594,7 @@ const mapOpen = () => { const out = [], rpSeen = new Set(); if (S.aiAtWork !== t
     if (!nm) cap("its name", ".cmohead .cmhf.nm"); if (!partOf(c)) cap("its role", ".cmohead .cmhf.pt", "Its role in the Deployment");
     if (c.supplied === undefined) { cap("where it comes from", "input[type=radio]"); return; } if (c.supplied !== true) return;
     const sup = c.supplier || {}, sn = (sup.name || "").trim(); if (!sn) { cap("who supplies it", "select.cmwho"); return; }
-    const k = supKey(sup); if (!rpSeen.has(k)) { rpSeen.add(k); if (sup.related_party === undefined) out.push({k, t: sn + ": whether it is a Related Party", q: ".cmsoq button", s: "Whether " + sn + " is a Related Party"}); upReq().forEach(l => { if ((sup.ut74 || {})[l] === undefined) out.push({k, t: sn + ": whether your agreement makes holding " + NAMES[l] + " a term (UT.7.4)", q: '.cm74[data-l="' + l + '"] button', s: "Whether your agreement with " + sn + " makes holding " + NAMES[l] + " a term"}); }); }
+    const k = supKey(sup); if (!rpSeen.has(k)) { rpSeen.add(k); if (sup.related_party === undefined) out.push({k, t: sn + ": whether it is a Related Party", q: ".cmsoq button", s: "Whether " + sn + " is a Related Party"}); if (upReq().some(l => (sup.ut74 || {})[l] === undefined)) out.push({k, t: sn + ": what your agreement requires them to hold (UT.7.4)", q: ".cm74 .cm74tile", s: "What your agreement with " + sn + " requires them to hold"}); }
     if (sup.has_own_licence === undefined) cap("whether " + sn + " has issued an AIC-DC licence for it", ".cmlicq button");
     else if (sup.has_own_licence === true && !mxMarked(capMx(c))) cap("its Licence Matrix", ".cmmx button.mk, .cmmx button, .cmurl input"); });
   return out; };
@@ -1215,7 +1215,12 @@ function supOpenBox(k, is, span) { const caps = capsOf(), s0 = caps[is[0]].suppl
     h("div", {class: "cmsohead"}, h("span", {class: "k"}, "Upstream Supplier" + (rp ? " · Related" : "")), h("span", {class: "cmohr"}, cmMark("s:" + k), h("button", {type: "button", class: "lk cmclose", onclick: supClose}, "Close"))),
     name, h("p", {class: "cmsohelp"}, "Supplies " + andList(is.map(i => (caps[i].name || "").trim() || "an AI Capability not yet named")) + "."),
     h("div", {class: "cmq cmsoq"}, h("span", {class: "qt"}, "Is the Supplier a Related Party?", h("span", {class: "cl cmrpcl"}, RP_CL)), ynSeg(s0.related_party, x => { setAll(s => { if (x === undefined) delete s.related_party; else s.related_party = x; }); remember(); draw(); })),
-    ...upReq().map(l => h("div", {class: "cmq cm74", "data-l": l}, h("span", {class: "qt"}, "Does your agreement with " + (nm || "this Supplier") + " make holding " + NAMES[l] + " a term, ending the agreement if it is not held?", h("span", {class: "cl"}, "UT.7.1, UT.7.4")), ynSeg((s0.ut74 || {})[l], x => { setAll(s => { const t = {...(s.ut74 || {})}; if (x === undefined) delete t[l]; else t[l] = x; if (Object.keys(t).length) s.ut74 = t; else delete s.ut74; }); remember(); draw(); }, lock())))); }
+    upReq().length ? cm74Q(s0, nm, setAll) : null); }
+function cm74Q(s0, nm, setAll) { const req = upReq(), u = s0.ut74 || {}, who = nm || "this Supplier", dis = lock();
+  const put = f => { setAll(s => { const x = {...(s.ut74 || {})}; f(x); s.ut74 = x; }); remember(); draw(); };
+  return h("div", {class: "cmq cm74"}, h("span", {class: "qt"}, "Does your agreement with " + who + " require them to hold these Profiles?", h("span", {class: "cl"}, "UT.7.1, UT.7.4")),
+    h("div", {class: "cm74t", role: "group", "aria-label": "The Profiles your agreement with " + who + " requires them to hold"}, ...req.map(l => h("button", {type: "button", class: "cm74tile", "data-l": l, "aria-pressed": String(u[l] === true), "aria-label": NAMES[l] + ", required by your agreement with " + who, disabled: dis, onclick: () => put(x => { const on = x[l] === true; req.forEach(y => { if (x[y] === undefined) x[y] = false; }); x[l] = !on; })}, h("span", {class: "lt", "aria-hidden": "true"}, l), h("span", {class: "ln", "aria-hidden": "true"}, NAMES[l]))),
+      h("button", {type: "button", class: "lk cm74none", disabled: dis, onclick: () => put(x => req.forEach(y => { x[y] = false; }))}, "None of them"))); }
 const SYNC_LAB = "Sync this AIC-DC licence", RP_CL = "UT.2.15", SYNC_ONE = "Check and update the Licence Page each time the Licence Manager opens", SYNC_ALL = "Check and update all the Licence Pages each time the Licence Manager opens";
 const DELIV_LINE = "The Deliverable of this Deployment", OLD_DELIV_PART = "Supplied as the Deliverable", partOf = c => ((c && c.part) || "").trim();
 const supNm = sup => ((sup && sup.name) || "").trim() || "the Supplier", capNm = c => ((c && c.name) || "").trim() || "this AI Capability", licQ = (sup, c) => "Has " + supNm(sup) + " issued an AIC-DC licence for " + capNm(c) + "?";
@@ -1362,7 +1367,7 @@ const supHolds = (is, l) => is.every(i => { const m = capMx(capsOf()[i]); return
 const supTerm = (is, l) => ((capsOf()[is[0]].supplier || {}).ut74 || {})[l];
 const supLink = (k, nm, q) => h("button", {type: "button", class: "lk", onclick: ev => { ev.stopPropagation(); clClose(); mapGo({k, q: q || ".cmsohead .cmclose"}); }}, nm);
 const ut74Why = l => { if (S.mode === "issued") return null; const notHeld = [], notTerm = []; supGroups().forEach((is, k) => { const nm = supName(k) || "A supplier not yet named"; if (!supHolds(is, l)) notHeld.push([k, nm]); else if (supTerm(is, l) === false) notTerm.push([k, nm]); });
-  if (!notHeld.length && !notTerm.length) return null; const out = [], join = a => a.flatMap(([k, nm], n) => [n ? (n === a.length - 1 ? " and " : ", ") : "", supLink(k, nm, '.cm74[data-l="' + l + '"] button')]);
+  if (!notHeld.length && !notTerm.length) return null; const out = [], join = a => a.flatMap(([k, nm], n) => [n ? (n === a.length - 1 ? " and " : ", ") : "", supLink(k, nm, '.cm74 .cm74tile[data-l="' + l + '"]')]);
   if (notHeld.length) out.push(...join(notHeld), (notHeld.length === 1 ? " does" : " do") + " not hold this Profile.");
   if (notTerm.length) out.push(notHeld.length ? " " : "", ...join(notTerm), ": your agreement does not make this Profile a term.");
   out.push(" The Requirement of Upstream Suppliers cannot be set while you deal with " + (notHeld.length + notTerm.length === 1 ? "it" : "them") + " (UT.7.4).");

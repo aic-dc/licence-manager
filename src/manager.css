@@ -1474,3 +1474,17 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .clcard.todocard .todol{margin:0;padding:8px 16px 12px;list-style:none}
 .clcard.todocard .todol li{margin:.15rem 0}
 .clcard.todocard .todol .lk{font:inherit;font-size:13.5px;text-align:left;color:#185fa5;text-decoration:underline;text-underline-offset:2px;padding:0;background:none;border:0;cursor:pointer}
+
+@container (min-width: 952px){.cmd:not(.cm2)>.cmsup.cmsupopen{grid-column:1 / 4!important}.cmd.cm2>.cmsup.cmsupopen{width:calc(250px + 22px + 250px)}}
+.cmd .cmsupopen .cm74{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;margin-top:.75rem;padding:.75rem 0 0;border:0;border-top:1px solid #E5E7EB}
+.cmd .cmsupopen .cm74 .qt{font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--ink)}
+.cmd .cmsupopen .cm74 .qt .cl{margin-left:.35rem}
+.cmd .cm74t{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px}
+.cmd .cmsupopen button.cm74tile{display:flex;flex-direction:column;align-items:center;gap:4px;width:auto;min-width:44px;padding:0;margin:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;text-align:center}
+.cmd .cm74tile .lt{display:flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:8px;border:1.5px solid #CBD3DC;background:#fff;font-family:var(--mono);font-size:20px;line-height:1;color:#1F2937}
+.cmd .cm74tile[aria-pressed=true] .lt{background:#1F2937;border-color:#1F2937;color:#fff}
+.cmd .cm74tile:hover:not(:disabled) .lt{border-color:#8A97A8}.cmd .cm74tile[aria-pressed=true]:hover:not(:disabled) .lt{background:#111827}
+.cmd .cm74tile:focus-visible{outline:none}.cmd .cm74tile:focus-visible .lt{outline:2px solid rgba(24,95,165,.5);outline-offset:2px}
+.cmd .cm74tile .ln{font-family:var(--sans);font-size:11px;line-height:1.2;color:#6B7280}
+.cmd .cmsupopen .cm74 .cm74none{align-self:center;margin:0 0 14px 6px;font-family:var(--sans);font-size:13px;color:#4B5563;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+.cmd>.cmsup.cmsupopen{z-index:12}
