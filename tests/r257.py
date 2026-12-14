@@ -30,7 +30,7 @@ async def main():
     t = await E("[...document.querySelectorAll('#view .mxt tr[data-l]')].map(r=>r.querySelectorAll('.mxd:not(.shut):not([data-k=core])').length)"); print("both named:", t); ok &= t == [2, 2, 2, 2, 2, 2]
     await E("['R','S','G'].forEach(l=>ensureP(l).core=true); ensureP('S').upstream=true; ensureP('G').downstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E("steps().map(x=>x.id).join(' ')"); print("steps with R, S and G held:", s)
-    ok &= s == "ident deployer caps recip rev choose params pubpage map agree declare scan decl publish"
+    ok &= s == "ident deployer caps recip rev choose params pubpage map agree dnop declare scan decl publish"
     await E("goId('params')"); await pg.wait_for_timeout(300)
     t = await E("[[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), stepDone('params')]"); print("Parameters:", t); ok &= t == [["Reciprocity", "Sustainability", "Governance"], False]
     await E("const P=S.decl.entries.profiles; P.R.parameter_values={'the remittance rate':'5 per cent'}; PARAMS.modules.forEach(m=>{ if(['R','S'].includes(m.letter)) { P[m.letter].parameter_values={}; m.parameter_info.forEach(pi=>{ if(!pi.not_the_deployers_to_set) P[m.letter].parameter_values[pi.name]=pi.floor_text||'x'; }); } }); draw()")
