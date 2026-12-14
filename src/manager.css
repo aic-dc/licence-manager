@@ -1528,3 +1528,6 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdd .cdcol>.cdbox.dnbox:hover{border-color:#CBD3DC}
 .cdd .cdcol>.cdbox.dnbox.dnone::before{display:none}
 .cdd .cdcol>.cdbox.dnbox>.dnspine{flex:0 0 78px;width:78px;margin:-1px -1px -1px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #9AA7B4;border-radius:0 8px 8px 0;background:#F4F7FA}
+.app>.rail #steps li.stop .n,.app>.rail #steps li.stop.blocked .n,.app>.rail #steps li.stop button[aria-current=step] .n,.app>.rail #steps li.stop.blocked button[aria-current=step] .n{background:#C9851A!important}
+.app>.rail #steps li.stop button:hover .n{background:#B87816!important}
+.rail #steps li.stop button::after{border-color:#C9851A}
