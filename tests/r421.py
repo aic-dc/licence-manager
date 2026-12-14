@@ -17,6 +17,8 @@ LC_STATES = [("as set", "0"),
   ("the Deliverable not an AI Capability", "S.supplied=true; S.moneyRevenue=true; S.hasUp=true; S.delivIsAI=false; remember(); draw()"),
   ("a Commitment required", "S.delivIsAI=true; S.deployment.requirements_received=[{profile:'R', set_by:'Lunar Logistics', position:'downstream operator'}]; remember(); draw()"),
   ("a Pre-existing Agreement, no Operator", "Object.assign(S.deployment.supply_agreements[0], {pre_existing:true, downstream:true}); remember(); draw()"),
+  ("Access held, nothing marked", "ensureP('A').core=true; remember(); draw()"),
+  ("Access held, one agreement marked", "S.deployment.supply_agreements[0]._access={free:true}; remember(); draw()"),
   ("no AI Capability", "S.aiAtWork=false; remember(); draw()")]
 async def main():
   async with async_playwright() as p:
@@ -59,14 +61,17 @@ async def main():
       if t and t[0]: seen.append([i, t[0], LC.matches(i, t[0])])
     chk("every visible foot line is in the catalogue", [x for x in seen if not x[2]], all(x[2] for x in seen))
     # and every note, warning, band card, dot card and checklist note the walk can reach, in its states
-    met, unknown = set(), []
+    met, unknown, texts = set(), [], set()
     for nm, js in LC_STATES:
       await E(js); await pg.wait_for_timeout(300)
       for w, t in await E(LC.GATHER):
         met.add(w.split(" ")[1] if " " in w and not w.startswith(("band", "checklist")) else w)
+        texts.add(t)
         if not LC.known(t): unknown.append([nm, w, t])
     chk("the kinds of text met", sorted(met), {"foot", "note", "warning", "dot", "band card", "checklist note"} <= met)
     chk("every text met is in the catalogue", unknown, not unknown)
+    want = ["Not yet pointed at an agreement", "No Operator named; the agreement stands for them.", "Reciprocity · Commitment: required by a Requirement received (UT.7.5)"]
+    chk("among them the Access box, a note on Downstream Operators, a checklist note", [x for x in want if x not in texts], all(x in texts for x in want))
     print("errors:", errs); ok &= not errs
     print("r421", "PASS" if ok else "FAIL")
 if __name__ == "__main__": asyncio.run(main())

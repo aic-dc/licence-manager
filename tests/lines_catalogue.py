@@ -55,8 +55,9 @@ STEPS = [
     ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
     ("bar", ["the step's segment amber"], "no AI Capability on the map")]),
   ("agree", "Agreements with Recipients", counted() + [
-    ("bar", ["the step's segment amber"], "an Access answer stops the way to a licence"),
-    ("band card", ["As answered in Agreements with Recipients, this cannot lead to a licence."], "on the warning before the Value Chain band's name, while an Access answer stops it")]),
+    ("note", ["Not yet pointed at an agreement"], "the name in the reserved Access box, while Access is held and no agreement is marked as its free access terms"),
+    ("note", ["The terms under which people take up the Deliverable free, within the Open Envelope (A.2.6)."], "under it, in the same box"),
+    ("note", ["Its terms are the same as every other Recipient's, apart from payment, and limit nothing Access commits (A.2.6, A.2.7)."], "the tick on each agreement marked as free access terms, while Access is held; an open item until ticked")]),
   ("dnop", "Downstream Operators", counted() + [
     ("note", ["Pre-existing: a Requirement of Downstream Operators cannot be set until this agreement is renewed or varied with its term (UT.7.4)."], "a ticked agreement is Pre-existing"),
     ("note", ["No Operator named; the agreement stands for them."], "a ticked agreement names no Operator")]),
@@ -98,7 +99,7 @@ def known(text, steps=None):
 GATHER = """async () => { const out = [], add = (w, t) => { t = (t || '').replace(/\\s+/g, ' ').trim(); if (t) out.push([w, t]); }, wait = ms => new Promise(r => setTimeout(r, ms)), at0 = S.at;
   for (const id of steps().map(x => x.id)) { S.at = id; draw(); await wait(120);
     const d = document.querySelector('#view .nav.dock .dst'); if (d) d.querySelectorAll('p').forEach(p => add(id + ' foot', p.textContent));
-    document.querySelectorAll('#view .dnpre, #view .dnnone').forEach(p => add(id + ' note', p.textContent));
+    document.querySelectorAll('#view .dnpre, #view .dnnone, #view .cdacc .nm, #view .cdacc .dl, #view .acctick').forEach(p => add(id + ' note', p.textContent));
     document.querySelectorAll('#view p').forEach(p => { if (!p.closest('.nav') && /--warn/.test(p.getAttribute('style') || '')) add(id + ' warning', p.textContent); });
     if (id === 'choose') document.querySelectorAll('#view button.mxd').forEach(b => { const tr = b.closest('tr'), l = tr && tr.dataset.l, k = b.dataset.k; if (!l || !k) return; mxCard(b, l, k, true, b.classList.contains('amber')); const c = document.querySelector('.clcard.mxcard'); if (c) c.querySelectorAll('.clb p').forEach(p => add('choose dot card ' + l + '/' + k, p.textContent)); clClose(); }); }
   document.querySelectorAll('.lockcard').forEach(c => add('band card', c.textContent));

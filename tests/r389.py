@@ -13,8 +13,7 @@ AGR = "[{form:'Terms of service', dealing:'To consumers, on the website', refers
 PREP = "ensureP('A').core=true; S.supplied=true; S.decl.entries.published_at={domain:'flowers.example', page:'https://flowers.example/aic-dc/flowers'}; S.deployment.supply_agreements=" + AGR + "; remember(); goId('agree')"
 ITEMS = "[...document.querySelectorAll('#view .item')].filter(x=>x.querySelector('.accq')||/agreement|Terms of service/.test(x.textContent))"
 QS = "(()=>{const was=cdSel, out=[]; (S.deployment.supply_agreements||[]).forEach((a,i)=>{cdSel=i; draw(); const q=document.querySelector('#view .cdopen .accq'); out.push(q ? [...q.querySelectorAll('.f.yn label')].map(l=>l.childNodes[0].textContent.trim()) : null)}); cdSel=was; draw(); return out})()"
-Q1 = "Does a Person take the Deliverable up under it free, within the Open Envelope?"
-Q2 = "Do its terms narrow nothing Access commits, and are they the terms common to every Recipient, save the one requiring payment?"
+Q1 = "Free access terms under Access"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -43,20 +42,18 @@ async def main():
       t = await E("document.querySelector('#view .mxck') ? document.querySelector('#view .mxck').textContent : null"); await E("goId('choose')"); await pg.wait_for_timeout(300)
       t = await E("document.querySelector('#view .mxck') && document.querySelector('#view .mxck').textContent"); chk("%d - the Matrix's code reads Licence Code" % w, t, t == "Licence Code")
       await E("goId('agree')"); await pg.wait_for_timeout(400)
-      t = await E(QS); chk("%d - Access: each of the three documents asks the first question only" % w, t, t == [[Q1], [Q1], [Q1]])
+      t = await E(QS); chk("%d - Access: each open agreement asks only whether it holds the free access terms" % w, t, t == [[Q1], [Q1], [Q1]])
       t = await E("document.querySelectorAll('#view .ftcard, #view select').length"); chk("%d - the single-agreement card is gone" % w, t, t == 0)
-      t = await E("[stepDone('agree'), allMissing().filter(x=>x[0]==='agree'&&/^Access/.test(x[1])).length]"); chk("%d - unanswered: the step not done, three items to answer" % w, t, t == [False, 3])
-      async def ans(i, q, yes):
-        await E("(()=>{cdSel=%d; draw(); const it=document.querySelector('#view .cdopen'); const f=it.querySelectorAll('.accq .f.yn')[%d]; [...f.querySelectorAll('.seg button')].find(b=>b.textContent.trim()==='%s').click()})()" % (i, q, "yes" if yes else "no")); await pg.wait_for_timeout(250)
-      await ans(0, 0, True)
-      t = await E(QS); chk("%d - yes to the first: the second appears on that document alone" % w, t, t == [[Q1, Q2], [Q1], [Q1]])
-      await ans(0, 1, False)
-      t = await E("[stepBlocked('agree'), !!document.querySelector('#steps li.blocked button[data-step=agree]'), (document.querySelector('#view .cdopen .accbad')||{}).textContent]")
-      chk("%d - no to the second: the step blocked, its line with the citations" % w, t, t[0] and t[1] and t[2] and "A.2.6, A.2.7" in t[2])
-      if SHOT: await pg.locator("#view .cdopen").first.screenshot(path=SHOT + "/389 - built, Access blocked, %d.png" % w)
-      await ans(0, 1, True); await ans(1, 0, False); await ans(2, 0, True); await ans(2, 1, True)
-      t = await E("[stepBlocked('agree'), stepDone('agree'), allMissing().filter(x=>x[0]==='agree').length, !!document.querySelector('#view .accbad')]")
-      chk("%d - all answered, every yes conforming: not blocked, done, nothing missing" % w, t, t == [False, True, 0, False])
+      t = await E("[stepDone('agree'), allMissing().filter(x=>x[0]==='agree'&&/^Access/.test(x[1])).map(x=>x[1])]"); chk("%d - none marked: the step not done, one item, the reserved branch" % w, t, t == [False, ["Access: the free access terms - not yet pointed at an agreement (A.2.6)"]])
+      async def ans(i, yes):
+        await E("(()=>{cdSel=%d; draw(); const f=document.querySelector('#view .cdopen .accq .f.yn'); [...f.querySelectorAll('.seg button')].find(b=>b.textContent.trim()==='%s').click()})()" % (i, "yes" if yes else "no")); await pg.wait_for_timeout(250)
+      await ans(0, True)
+      t = await E("[(document.querySelector('#view .cdopen .acctick')||{}).textContent, allMissing().filter(x=>/^Access: .*A\\.2\\.6/.test(x[1])).length, stepBlocked('agree')]")
+      chk("%d - yes: the tick on that agreement, one item until ticked, nothing blocked" % w, t, t[0] and "(A.2.6, A.2.7)" in t[0] and t[1] == 1 and t[2] is False)
+      await E("document.querySelector('#view .cdopen .acctick input').click()"); await pg.wait_for_timeout(250)
+      await ans(1, False); await ans(2, True); await E("document.querySelector('#view .cdopen .acctick input').click()"); await pg.wait_for_timeout(250)
+      t = await E("[stepBlocked('agree'), stepDone('agree'), allMissing().filter(x=>x[0]==='agree').length]")
+      chk("%d - two marked and ticked, one not: not blocked, done, nothing missing" % w, t, t == [False, True, 0])
       if SHOT: await pg.locator("#view .cdopen").first.screenshot(path=SHOT + "/389 - built, Access answered, %d.png" % w)
       t = await E("[JSON.stringify(record()).includes('_access'), (record().deployment||record()).supply_agreements ? true : JSON.stringify(record()).includes('Terms of service'), S.deployment.supply_agreements.map(a=>a._access)]")
       chk("%d - the published record carries none of these answers; the tool keeps them" % w, t, t[0] is False and t[1] and t[2] == [{"free": True, "terms": True}, {"free": False}, {"free": True, "terms": True}])
