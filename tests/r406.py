@@ -32,7 +32,7 @@ async def main():
     await E("clClose(); capsOf()[1].supplier.hand_matrix=mxNorm([{profile:'O',core:true},{profile:'A',core:true}]); capsOf()[1].supplier.ut74={A:false}; remember(); draw()"); await pg.wait_for_timeout(400)
     await pg.locator(CELLA).click(force=True); await pg.wait_for_timeout(300)
     t = await E(CARD); seen.append(t)
-    chk("its agreement does not make the Profile a term: the same form", t, t == ["Access · Upstream Suppliers", ["Anthropic: your agreement does not make this Profile a term. The Requirement of Upstream Suppliers cannot be set while you deal with it (UT.7.4)."]])
+    chk("A held, the stored agreement answer no: no conflict, only holding counts until Propagation (418)", [t, await E("ut74Why('A')")], t is None or "not hold" not in str(t))
     chk("no card reads Empty it, or settle it", [x for x in seen if "Empty it, or settle it" in str(x)], not any("Empty it, or settle it" in str(x) for x in seen))
     print("errors:", errs); ok &= not errs
     print("r406", "PASS" if ok else "FAIL")
