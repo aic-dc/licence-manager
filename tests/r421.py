@@ -70,7 +70,7 @@ async def main():
         if not LC.known(t): unknown.append([nm, w, t])
     chk("the kinds of text met", sorted(met), {"foot", "note", "warning", "dot", "band card", "checklist note"} <= met)
     chk("every text met is in the catalogue", unknown, not unknown)
-    want = ["Not yet pointed at an agreement", "No Operator named; the agreement stands for them.", "Reciprocity · Commitment: required by a Requirement received (UT.7.5)"]
+    want = ["Which agreement regulates the uptake of the Deliverable consistent with the commitments of the Access Profile?", "No Operator named; the agreement stands for them.", "Reciprocity · Commitment: required by a Requirement received (UT.7.5)"]
     chk("among them the Access box, a note on Downstream Operators, a checklist note", [x for x in want if x not in texts], all(x in texts for x in want))
     print("errors:", errs); ok &= not errs
     print("r421", "PASS" if ok else "FAIL")

@@ -58,8 +58,8 @@ STEPS = [
   ("agree", "Agreements with Recipients", counted() + [
     ("question", ["Does this agreement allow the Recipient to build the Deliverable into their own products or services?"], "in each agreement's open box, while the Deliverable is an AI Capability and Building on the Deliverable is answered yes; an open item until answered"),
     ("panel help", ["Put the Recipient's name in place of [Recipient].", "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page."], "on the notice to each party to a Pre-existing Agreement (UT.0.5), while one is listed; the second while no address is given"),
-    ("note", ["Not yet pointed at an agreement"], "the name in the reserved Access box, while Access is held and no agreement is marked as its free access terms"),
-    ("note", ["The terms under which people take up the Deliverable free, within the Open Envelope (A.2.6)."], "under it, in the same box"),
+    ("note", ["Open Envelope"], "the name in the reserved Access box (kind line Access Commitment · Uptake of the Deliverable), while Access is held and no agreement is answered yes"),
+    ("note", ["Which agreement regulates the uptake of the Deliverable consistent with the commitments of the Access Profile?"], "under it, in the same box, with Select a listed agreement and + Add an agreement"),
     ("question", ["Does this agreement regulate the uptake of the Deliverable consistent with the commitments of the Access Profile?"], "in each agreement's open box while Access is held; a yes marks the agreement as the free access terms")]),
   ("dnop", "Downstream Operators", counted() + [
     ("note", ["Pre-existing: a Requirement of Downstream Operators cannot be set until this agreement is renewed or varied with its term (UT.7.4)."], "a ticked agreement is Pre-existing"),
