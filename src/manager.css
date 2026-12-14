@@ -1550,3 +1550,7 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdd>svg.cdlinks .atile rect{fill:#1F2937}.cdd>svg.cdlinks .atile text{fill:#fff;font-family:var(--mono);font-size:13px;font-weight:700}
 
 .rqdot{position:absolute;z-index:3;display:block;pointer-events:none;line-height:1;color:#8A5300;font-family:var(--sans);font-size:12px}.rqdot::before{content:"\25CF";font-size:.6rem}
+
+.cdopen .cdpt{text-decoration:underline solid #C8102E 1px;text-underline-offset:3px;cursor:default;border-radius:2px}.cdopen .cdpt:hover,.cdopen .cdpt:focus,.cdopen .cdpt.on{color:#C8102E;outline:none}
+.cdref.cdlit{box-shadow:inset 0 0 0 1px #C8102E,0 0 0 1px #C8102E,0 0 0 7px rgba(200,16,46,.12);border-color:#C8102E}
+.cdd>svg.cdlinks .pl{fill:none;stroke:#C8102E;stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round}.cdd>svg.cdlinks .pd{fill:#C8102E;stroke:none}
