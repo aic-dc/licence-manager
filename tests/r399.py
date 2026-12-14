@@ -41,7 +41,7 @@ async def main():
       await E("ags => { S.deployment.supply_agreements = ags.map(a=>({...a})); remember(); goId('agree'); }", AGS); await pg.wait_for_timeout(900)
       t = await E("[...document.querySelectorAll('#view .cdcol>[data-i] > .k')].map(k=>k.innerText)"); chk("%d - the kind lines" % w, t, t == ["CARRYING AGREEMENT", "PRE-EXISTING AGREEMENT", "PRE-EXISTING AGREEMENT"])
       t = await E("[document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent, document.querySelector('#view .cdadd').textContent]")
-      chk("%d - the step's names" % w, t, t == ["Agreements with Recipients", "Agreements under which the Deliverable is supplied to the Recipients.", "Add an agreement"])
+      chk("%d - the step's names" % w, t, t == ["Agreements with Recipients", "Agreements under which the Deliverable is supplied to the Recipients.", "+ Add an agreement"])
       t = await E("(()=>{const p=document.querySelector('#view .cdnotp'); return p ? [p.querySelector('.t').textContent, p.querySelector('.hd .cl').textContent, p.querySelector('.help').textContent, p.querySelector('.reftxt').textContent] : null})()")
       want = "To [Recipient]: Flowers B.V. has issued an AIC-DC licence for Moon Box, published at https://flowers.example/aic-dc/. Under that licence you are a Recipient, given or offered the rights it confers on Recipients, and when your agreement with Flowers B.V. is next renewed or varied, Flowers B.V. is obliged to reference the licence in it."
       chk("%d - the notice panel, filled" % w, t, t == ["The notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the Recipient's name in place of [Recipient].", want])
