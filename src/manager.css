@@ -970,7 +970,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 #view .term .termcard .tn{color:var(--warn)}
 #view .term .termcard .ts{margin-top:6px;color:#5a5a58;font-size:12px}
 
-#view .f.wide.aiq>.help{max-width:64ch}
+#view .f.wide.aiq>.help{max-width:90ch}
 #view .f.wide.aiq>.stopbox p{font-size:14px;line-height:1.45;margin:2.2rem 0 0}
 #view details.sec.stop:has(.aiq .stopbox)>.body{padding-bottom:1rem}
 #view .f.wide.aiq:has(.stopbox){margin-bottom:0}
@@ -985,7 +985,7 @@ p.conseq .lk,p.conseq button.lk{font-style:normal;font-family:var(--sans)}
 #view details.sec.na .body{color:#8a8a86}
 #view details.sec.na .body .f>label{color:#6B6B66}
 
-#view details.sec .body .f .help{max-width:64ch}
+#view details.sec .body .f .help{max-width:90ch}
 #view details.sec .body p.conseq{font-size:14px;line-height:1.45;margin:2.2rem 0 0}
 
 .app>#lichead:has(details[open]){z-index:20}
