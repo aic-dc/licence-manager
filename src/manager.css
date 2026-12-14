@@ -1464,3 +1464,13 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .rail #steps li.inq .n::after{border-color:#fff}
 .rail #steps li.grp.ginq::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#C9851A;margin-right:6px;vertical-align:1px}
 .rail #steps li.inq button::after{border-color:#C9851A}
+
+.cmd .cmhf:placeholder-shown:not(:disabled){border:1px solid #CBD3DC!important;border-radius:4px!important;padding:4px 6px!important}
+.cmd .cmhf:placeholder-shown:not(:disabled):focus{border-color:#185fa5!important}
+.cmd .cmhf::placeholder{color:#9AA4B1;opacity:1}
+.cmd .cmst.missing[role=button]{cursor:pointer}
+.cmd .cmst.missing[role=button]:focus-visible{outline:2px solid rgba(24,95,165,.45);outline-offset:2px}
+.clcard.todocard{width:auto;min-width:200px;max-width:min(340px,calc(100vw - 16px))}
+.clcard.todocard .todol{margin:0;padding:8px 16px 12px;list-style:none}
+.clcard.todocard .todol li{margin:.15rem 0}
+.clcard.todocard .todol .lk{font:inherit;font-size:13.5px;text-align:left;color:#185fa5;text-decoration:underline;text-underline-offset:2px;padding:0;background:none;border:0;cursor:pointer}

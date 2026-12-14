@@ -590,11 +590,11 @@ const stepStarted = id => { const e = S.decl.entries, d = S.deployment || {}; if
 
 const mxMarked = m => !!m && LETTERS.some(l => MX_ORDER.some(k => (m[l] || {})[k]));
 const mapOpen = () => { const out = [], rpSeen = new Set(); if (S.aiAtWork !== true) return out;
-  capsOf().forEach((c, i) => { const nm = (c.name || "").trim(), who = nm || "AI Capability " + (i + 1), cap = (t, q) => out.push({i, t: who + ": " + t, q});
-    if (!nm) cap("its name", ".cmohead .cmhf.nm"); if (!partOf(c)) cap("its role", ".cmohead .cmhf.pt");
+  capsOf().forEach((c, i) => { const nm = (c.name || "").trim(), who = nm || "AI Capability " + (i + 1), cap = (t, q, s) => out.push({i, t: who + ": " + t, q, s: s || t[0].toUpperCase() + t.slice(1)});
+    if (!nm) cap("its name", ".cmohead .cmhf.nm"); if (!partOf(c)) cap("its role", ".cmohead .cmhf.pt", "Its role in the Deployment");
     if (c.supplied === undefined) { cap("where it comes from", "input[type=radio]"); return; } if (c.supplied !== true) return;
     const sup = c.supplier || {}, sn = (sup.name || "").trim(); if (!sn) { cap("who supplies it", "select.cmwho"); return; }
-    const k = supKey(sup); if (!rpSeen.has(k)) { rpSeen.add(k); if (sup.related_party === undefined) out.push({k, t: sn + ": whether it is a Related Party", q: ".cmsoq button"}); upReq().forEach(l => { if ((sup.ut74 || {})[l] === undefined) out.push({k, t: sn + ": whether your agreement makes holding " + NAMES[l] + " a term (UT.7.4)", q: '.cm74[data-l="' + l + '"] button'}); }); }
+    const k = supKey(sup); if (!rpSeen.has(k)) { rpSeen.add(k); if (sup.related_party === undefined) out.push({k, t: sn + ": whether it is a Related Party", q: ".cmsoq button", s: "Whether " + sn + " is a Related Party"}); upReq().forEach(l => { if ((sup.ut74 || {})[l] === undefined) out.push({k, t: sn + ": whether your agreement makes holding " + NAMES[l] + " a term (UT.7.4)", q: '.cm74[data-l="' + l + '"] button', s: "Whether your agreement with " + sn + " makes holding " + NAMES[l] + " a term"}); }); }
     if (sup.has_own_licence === undefined) cap("whether " + sn + " has issued an AIC-DC licence for it", ".cmlicq button");
     else if (sup.has_own_licence === true && !mxMarked(capMx(c))) cap("its Licence Matrix", ".cmmx button.mk, .cmmx button, .cmurl input"); });
   return out; };
@@ -603,8 +603,23 @@ function mapGo(x) { if (S.at !== "map") { S.at = "map"; draw(); } if (x.k != nul
 const cmFoot = () => { const n = mapOpen().length; return n ? h("p", {class: "small cmfoot", style: "color:var(--warn)"}, n + (n === 1 ? " entry is" : " entries are") + " still needed here. You can go on and come back.") : h("p", {class: "okline cmfoot"}, "This step looks complete."); };
 const cmMark = key => h("span", {class: "st cmst", "data-mk": key});
 function cmMarks() { if (!S || HOME || S.at !== "map") return; const OB = cmOpenBy(), caps = capsOf(), todo = x => { const [t, v] = [x.slice(0, 1), x.slice(2)]; if (t === "c") return OB.caps.has(+v); if (t === "s") return OB.sups.has(v); if (t === "n") return true; if (t === "f") return v.split(",").some(i => OB.caps.has(+i)); return false; };
-  document.querySelectorAll("#view .cmst[data-mk]").forEach(e => { const t = todo(e.dataset.mk); e.className = "st cmst " + (t ? "missing" : "filled"); e.textContent = t ? "To do" : "Done"; });
+  todoHide(); document.querySelectorAll("#view .cmst[data-mk]").forEach(e => { const t = todo(e.dataset.mk); e.className = "st cmst " + (t ? "missing" : "filled"); e.textContent = t ? "To do" : "Done"; if (t && S.mode !== "issued") { const it = cmItems(e.dataset.mk); e.tabIndex = 0; e.setAttribute("role", "button"); e.setAttribute("aria-label", "To do: " + (it.length ? it.map(x => x.s).join("; ") : "an entry")); } else { e.removeAttribute("tabindex"); e.removeAttribute("role"); e.removeAttribute("aria-label"); } });
   const f = document.querySelector("#view .nav.dock .dst .cmfoot"); if (f && S.mode !== "issued") f.replaceWith(cmFoot()); }
+const cmItems = mk => { const t = mk.slice(0, 1), v = mk.slice(2), mm = mapOpen(); if (t === "s") return mm.filter(x => x.k === v); if (t === "c" || t === "n") return mm.filter(x => x.k == null && x.i === +v); if (t === "f") { const is = v.split(",").map(Number); return mm.filter(x => x.k == null && is.includes(x.i)).map(x => ({...x, s: x.t})); } return []; };
+let todoCard = null, todoT = 0;
+function todoHide() { clearTimeout(todoT); if (todoCard) { todoCard.remove(); todoCard = null; } }
+function todoShow(m, pin) { const it = cmItems(m.dataset.mk); if (!it.length) return; if (todoCard && todoCard._m === m) { if (pin) todoCard._pin = true; return; } todoHide();
+  const c = h("div", {class: "clcard todocard", role: "dialog", "aria-label": "To do", onmouseenter: () => clearTimeout(todoT), onmouseleave: () => { if (!c._pin) todoSoon(); }}, h("div", {class: "clh"}, h("div", {class: "clt"}, "To do")), h("ul", {class: "clb todol"}, it.map(x => h("li", {}, h("button", {type: "button", class: "lk", onclick: ev => { ev.stopPropagation(); todoHide(); mapGo(x); }}, x.s)))));
+  c._m = m; c._pin = !!pin; document.body.append(c); todoCard = c; const r = m.getBoundingClientRect(), w = c.offsetWidth; c.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px"; c.style.top = Math.round(r.bottom + 6) + "px"; }
+const todoSoon = () => { clearTimeout(todoT); todoT = setTimeout(todoHide, 220); };
+const todoMark = ev => ev.target && ev.target.closest && ev.target.closest("#view .cmst.missing[role=button]");
+document.addEventListener("mouseover", ev => { const m = todoMark(ev); if (m) { clearTimeout(todoT); todoShow(m); } });
+document.addEventListener("mouseout", ev => { const m = todoMark(ev); if (m && todoCard && !todoCard._pin && !(ev.relatedTarget && todoCard.contains(ev.relatedTarget))) todoSoon(); });
+document.addEventListener("focusin", ev => { const m = todoMark(ev); if (m) todoShow(m); else if (todoCard && !todoCard.contains(ev.target) && !todoCard._pin) todoHide(); });
+let todoTouch = false; document.addEventListener("pointerdown", ev => { todoTouch = ev.pointerType === "touch"; if (todoCard && !todoCard.contains(ev.target) && !todoMark(ev)) todoHide(); }, true);
+document.addEventListener("click", ev => { const m = todoMark(ev); if (!m) return; ev.stopPropagation(); ev.preventDefault(); const narrow = window.matchMedia && matchMedia("(max-width:60rem)").matches;
+  if ((todoTouch || narrow) && !(todoCard && todoCard._m === m && todoCard._pin)) { todoShow(m, true); if (todoCard) todoCard._pin = true; return; } const it = cmItems(m.dataset.mk); todoHide(); if (it[0]) mapGo(it[0]); }, true);
+document.addEventListener("keydown", ev => { const m = todoMark(ev); if (!m || (ev.key !== "Enter" && ev.key !== " ")) { if (ev.key === "Escape" && todoCard) todoHide(); return; } ev.preventDefault(); ev.stopPropagation(); const it = cmItems(m.dataset.mk); todoHide(); if (it[0]) mapGo(it[0]); }, true);
 let cmMarkT = 0; const cmMarksSoon = () => { cancelAnimationFrame(cmMarkT); cmMarkT = requestAnimationFrame(cmMarks); };
 const MAP_SHOW = 6;
 const mapOpenLine = mm => { const shown = mm.length > MAP_SHOW ? mm.slice(0, MAP_SHOW - 1) : mm, more = mm.length - shown.length, a = x => h("a", {href: "#", onclick: ev => { ev.preventDefault(); mapGo(x); }}, x.t), kids = [];
