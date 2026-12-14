@@ -7,7 +7,7 @@ STOP = "Something here no longer fits your answer in another step."
 NONE = "1 entry is still needed here. You can go on and come back."
 REV_V = "Closed by your answer under Revenue: the Deployment does not realize Deployment Revenue. The Deployment can commit to this Profile once it realizes Deployment Revenue (V.2.1)."
 NOT_AI = "Closed by your answer under The Deliverable as an AI Capability: the Deliverable is not an AI Capability, so there can be no Downstream Operators in the Standard's sense (UT.2.17)."
-LAST = "This position no longer fits your earlier answers; empty it."
+LAST = "As long as your answer in another step holds, you need to empty this position."
 SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R304'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=true; S.hasUp=false; S.supplied=true; S.supplyTo='external'; S.buildOn=true; S.moneyRevenue=true; remember(); gateMoved(); goId('choose');}"""
 VAL, GDN, SUS = "Value: a Commitment", "Governance: a Requirement of Downstream Operators", "Sustainability: a Commitment"
 async def page(b, **kw):

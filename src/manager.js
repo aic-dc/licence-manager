@@ -1374,8 +1374,7 @@ const supHolds = (is, l) => is.every(i => { const m = capMx(capsOf()[i]); return
 const supLink = (k, nm, q) => h("button", {type: "button", class: "lk", onclick: ev => { ev.stopPropagation(); clClose(); mapGo({k, q: q || ".cmsohead .cmclose"}); }}, nm);
 const ut74Why = l => { if (S.mode === "issued") return null; const notHeld = []; supGroups().forEach((is, k) => { const nm = supName(k) || "A supplier not yet named"; if (!supHolds(is, l)) notHeld.push([k, nm]); });
   if (!notHeld.length) return null; const out = [], join = a => a.flatMap(([k, nm], n) => [n ? (n === a.length - 1 ? " and " : ", ") : "", supLink(k, nm)]);
-  if (notHeld.length) out.push(...join(notHeld), (notHeld.length === 1 ? " does" : " do") + " not hold this Profile.");
-  out.push(" The Requirement of Upstream Suppliers cannot be set while you deal with " + (notHeld.length === 1 ? "it" : "them") + " (UT.7.4).");
+  out.push("Closed by your answer under ", goBox("Component Map", "map", "x"), ": ", ...join(notHeld), (notHeld.length === 1 ? " does" : " do") + " not hold this Profile. The Deployment can set a Profile as a requirement at this position only when all its existing Upstream Suppliers already hold that Profile (UT.7.4).");
   out._ut74 = true; return out; };
 const mxWhy = (l, k) => (S.decl.entries.profiles[l] || {})[k] ? null : mxGround(l, k);
 const mxBad = () => LETTERS.some(l => MX_POS.some(k => (S.decl.entries.profiles[l] || {})[k] && mxGround(l, k, true)));
@@ -1403,7 +1402,7 @@ const ambLine = () => { const s = ambSrc(); if (!s.length) return null; const st
   return h("p", {class: "small ambline", style: "color:var(--warn)"}, steps.size > 1 ? "Something here no longer fits your answers in other steps." : ans.size > 1 ? "Something here no longer fits your answers in another step." : "Something here no longer fits your answer in another step."); };
 const MX_HEAD = ["Upstream Suppliers", "Commitment", "Downstream Operators"], MX_SAY = {upstream: "a Requirement of Upstream Suppliers", core: "a Commitment", downstream: "a Requirement of Downstream Operators"};
 function mxCard(btn, l, k, pinned, amber) { clClose(); const why = amber ? (mxGround(l, k) || needWhy(l, k)) : mxWhy(l, k); if (!why) return; const t = NAMES[l] + " · " + MX_HEAD[MX_POS.indexOf(k)];
-  const c = h("div", {class: "clcard mxcard", role: "dialog", "aria-label": t}, h("div", {class: "clh"}, h("div", {class: "clt"}, t), h("div", {class: "cls"}, "Licence Matrix")), h("div", {class: "clb"}, h("p", {}, ...why), amber && !why._ut74 && !why._need ? h("p", {}, "This position no longer fits your earlier answers; empty it.") : null));
+  const c = h("div", {class: "clcard mxcard", role: "dialog", "aria-label": t}, h("div", {class: "clh"}, h("div", {class: "clt"}, t), h("div", {class: "cls"}, "Licence Matrix")), h("div", {class: "clb"}, h("p", {}, ...why), amber && !why._need && (S.decl.entries.profiles[l] || {})[k] ? h("p", {}, "As long as your answer in another step holds, you need to empty this position.") : null));
   c._a = btn; c._pinned = pinned !== false; document.body.append(c); clCard = c; btn.classList.add("here");
   const r = btn.getBoundingClientRect(), w = c.offsetWidth, hh = c.offsetHeight, vw = window.innerWidth, vh = window.innerHeight, below = vh - r.bottom - 8, above = r.top - 8;
   let top = hh <= below || below >= above ? r.bottom + 6 : r.top - 6 - hh; top = Math.max(8, Math.min(top, vh - hh - 8)); c.style.top = top + "px"; c.style.left = Math.max(8, Math.min(r.left + r.width / 2 - 48, vw - w - 8)) + "px";
@@ -1540,7 +1539,7 @@ const dn74Why = l => { if (S.mode === "issued" || !dnOn()) return null; const pr
   dnTicked().forEach(([a, i]) => { if (dnPre(a)) pre.push([i, cdName(a, i)]); dnOps(a).forEach(o => { if (!dnHolds(o, l)) not.push([i, o.name.trim()]); }); });
   if (!pre.length && !not.length) return null; const out = [];
   if (pre.length) out.push(...join(pre), (pre.length === 1 ? " is a Pre-existing Agreement" : " are Pre-existing Agreements") + ": the Requirement of Downstream Operators cannot be set until " + (pre.length === 1 ? "it is" : "they are") + " renewed or varied with its term" + (not.length ? "." : " (UT.7.4)."));
-  if (not.length) out.push(pre.length ? " " : "", ...join(not), (not.length === 1 ? " does" : " do") + " not hold this Profile. The Requirement of Downstream Operators cannot be set while you deal with " + (not.length === 1 ? "it" : "them") + " (UT.7.4).");
+  if (not.length) out.push(...(pre.length ? [" "] : ["Closed by your answer under ", goBox("Downstream Operators", "dnop", "x"), ": "]), ...join(not), (not.length === 1 ? " does" : " do") + " not hold this Profile. The Deployment can set a Profile as a requirement at this position only when all its existing Downstream Operators already hold that Profile (UT.7.4).");
   out._ut74 = true; return out; };
 let dnSel = null;
 const dnSt = o => !S.syncLast || o.has_own_licence !== true ? null : !pageNorm(o.its_licence_page) ? {k: "nourl", t: "no URL"} : (() => { const r = partyMx(o); return !r ? null : r.found ? {k: "chg", t: "changed · review"} : r.failed && r.failed_at ? {k: "fail", t: "not read " + hhmm(r.failed_at)} : null; })();

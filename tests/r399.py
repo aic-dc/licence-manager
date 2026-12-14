@@ -26,7 +26,7 @@ async def main():
       t = await E(CELL); chk("%d - OpenAI without R: the Upstream cell for Reciprocity barred" % w, t, t["shut"] and t["on"] == "false")
       await pg.locator('#view tr[data-l="R"] button.mxd[data-k="upstream"]').click(force=True); await pg.wait_for_timeout(300)
       t = await E("[!!(S.decl.entries.profiles.R||{}).upstream, (document.querySelector('.clcard.mxcard')||{}).textContent||'']")
-      chk("%d - turning it on is refused, the card names OpenAI" % w, t, t[0] is False and "OpenAI does not hold this Profile. The Requirement of Upstream Suppliers cannot be set while you deal with it (UT.7.4)." in t[1])
+      chk("%d - turning it on is refused, the card names OpenAI" % w, t, t[0] is False and "Closed by your answer under Component Map: OpenAI does not hold this Profile. The Deployment can set a Profile as a requirement at this position only when all its existing Upstream Suppliers already hold that Profile (UT.7.4)." in t[1])
       if SHOT: await pg.screenshot(path=SHOT + "/399 - built, Reciprocity barred upstream, %d.png" % w)
       await E("clClose(); capsOf()[1].supplier.hand_matrix = mxNorm([{profile:'O', core:true}, {profile:'R', core:true}]); remember(); draw()"); await pg.wait_for_timeout(300)
       t = await E(CELL); chk("%d - OpenAI holding R, not yet answered: the cell can be set" % w, t, not t["shut"])

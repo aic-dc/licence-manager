@@ -47,7 +47,7 @@ async def main():
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/415 - built, Lunar Logistics named, %d.png" % w)
       await E("S.deployment.supply_agreements.forEach(a=>{if(a.form==='Reseller agreement 2024') a.downstream=false}); remember(); draw()"); await pg.wait_for_timeout(500)
       t = await E("(()=>{const w=mxGround('R','downstream'); return w ? w.map(x=>typeof x==='string'?x:x.textContent).join('') : null})()")
-      chk("%d - unticked: Lunar Logistics lacks R, so the cell stays in conflict, naming it" % w, t, t is not None and "Lunar Logistics does not hold this Profile." in t and "Reseller" not in t)
+      chk("%d - unticked: Lunar Logistics lacks R, so the cell stays in conflict, naming it" % w, t, t is not None and "Lunar Logistics does not hold this Profile." in t and t.startswith("Closed by your answer under Downstream Operators: ") and "Reseller" not in t)
       await E("const o=S.deployment.supply_agreements[1].operators[0]; S.partyMx[partyKey(o)].matrix.R.core=true; remember(); draw()"); await pg.wait_for_timeout(300)
       t = await E("[mxGround('R','downstream'), allMissing().some(x=>x[0]==='choose' && /Downstream Operators/.test(x[1]))]"); chk("%d - and with R held by Lunar Logistics, the cell is free" % w, t, t == [None, False])
       await E("S.at='recip'; draw()"); await pg.wait_for_timeout(300)

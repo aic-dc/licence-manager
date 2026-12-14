@@ -25,7 +25,7 @@ async def main():
     chk("R required upstream, OpenAI holding R, its stored tile no: the cell settable, nothing counted, the tile kept", t, t == ['{"R":false}', None, None, 0])
     await E("capsOf()[1].supplier.hand_matrix=mxNorm(['S','O'].map(l=>({profile:l, core:true}))); remember(); draw()"); await pg.wait_for_timeout(300)
     t = await E("(()=>{const w=ut74Why('R'); return w ? w.map(x=>typeof x==='string'?x:x.textContent).join('') : null})()")
-    chk("OpenAI not holding R: the card names only the holding, not an agreement", t, t == "OpenAI does not hold this Profile. The Requirement of Upstream Suppliers cannot be set while you deal with it (UT.7.4).")
+    chk("OpenAI not holding R: the card names only the holding, not an agreement", t, t == "Closed by your answer under Component Map: OpenAI does not hold this Profile. The Deployment can set a Profile as a requirement at this position only when all its existing Upstream Suppliers already hold that Profile (UT.7.4).")
     await E("supClose(); goId('pubpage')"); await pg.wait_for_timeout(400)
     t = await E("(()=>{const h=[...document.querySelectorAll('#view .f > .help')].find(h=>h.offsetParent), lh=parseFloat(getComputedStyle(h).lineHeight); return [Math.round(h.getBoundingClientRect().height/lh), getComputedStyle(h).maxWidth]})()")
     chk("1440 - the Licence Page help on one line, the cap 100ch", t, t[0] == 1)
