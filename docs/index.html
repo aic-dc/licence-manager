@@ -3633,7 +3633,7 @@ const mxSrc = (l, k) => { const P = S.decl.entries.profiles[l] || {};
   if (k === "upstream") { if (hasUp() === false) return [["caps", "upstream"]]; const o = []; supGroups().forEach((is, key) => { if (!supHolds(is, l)) o.push(["map", "sup:" + key]); }); return o; }
   if (S.delivIsAI === false) return [["caps", "asai"]]; if (S.supplied === false) return [["recip", "supply"]]; if (S.buildOn === false) return [["recip", "buildon"]];
   const o = []; dnTicked().forEach(([a, i]) => { if (dnPre(a)) o.push(["dnop", "pre:" + i]); dnOps(a).forEach(op => { if (!dnHolds(op, l)) o.push(["dnop", "op:" + i + ":" + op.name.trim()]); }); }); return o; };
-const ambSrc = () => S.mode === "issued" ? [] : LETTERS.flatMap(l => barred(l) ? [] : MX_POS.flatMap(k => mxSrc(l, k)));
+const ambSrc = () => S.mode === "issued" ? [] : LETTERS.flatMap(l => MX_POS.flatMap(k => mxSrc(l, k)));
 const ambLine = () => { const s = ambSrc(); if (!s.length) return null; const steps = new Set(s.map(x => x[0])), ans = new Set(s.map(x => x[0] + "|" + x[1]));
   return h("p", {class: "small ambline", style: "color:var(--warn)"}, steps.size > 1 ? "Something here no longer fits your answers in other steps." : ans.size > 1 ? "Something here no longer fits your answers in another step." : "Something here no longer fits your answer in another step."); };
 const MX_HEAD = ["Upstream Suppliers", "Commitment", "Downstream Operators"], MX_SAY = {upstream: "a Requirement of Upstream Suppliers", core: "a Commitment", downstream: "a Requirement of Downstream Operators"};
