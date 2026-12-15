@@ -20,7 +20,7 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(700)
       VC = await E("groupOf('agree')")
       t = await E("(()=>{const ids=steps().map(x=>x.id), i=ids.indexOf('agree'); return [ids[i+1], groupOf('dnop'), S.at, document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent, !!document.querySelector('#view .lead .term[data-term=Deliverable]')]})()")
-      chk("%d - Downstream Operators after Agreements with Recipients, in the Value Chain band, its lead" % w, t, t[0] == "dnop" and t[1] == VC and t[2] == "dnop" and t[3] == "Downstream Operators" and t[4] == "The agreements under which Recipients build the Deliverable into their own products or services." and t[5])
+      chk("%d - Downstream Operators after Agreements with Recipients, in the Value Chain band, its lead" % w, t, t[0] == "dnop" and t[1] == VC and t[2] == "dnop" and t[3] == "Downstream Operators" and t[4] == "Contracted parties that build the Deliverable into their own products or services supplied onward." and t[5])
       t = await E("[document.querySelectorAll('#view .dnpick, #view .dnck').length, document.querySelectorAll('#view .cdcol>.dnbox').length, stepDone('dnop')]")
       chk("%d - no tick panel; no agreement answered yes, no box; nothing open here" % w, t, t == [0, 0, True])
       t = await E("document.querySelector('#view .cdd').innerText"); chk("%d - no Related Party question in the step" % w, "Related Party" not in t, "Related Party" not in t)

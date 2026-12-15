@@ -23,7 +23,7 @@ async def main():
       t = await E(PANEL); chk("%d - the help line and the notice, character for character; [Recipient] marked" % w, t, t[0] == HELP and t[1] == NOTICE and t[2] == [["[Recipient]", "Put the Recipient's name here"]])
       t = await E("document.getElementById('cdnotp').textContent"); chk("%d - no [Party], no [the agreement], no Licence Code" % w, t, "[Party]" not in t and "[the agreement]" not in t and "Licence Code" not in t)
       if SHOT: await pg.locator("#cdnotp").screenshot(path=SHOT + "/427 - built, the notice, %d.png" % w)
-      await pg.locator("#cdnotp .refcopy").click(); await pg.wait_for_timeout(300)
+      await E("cdPanSet('cdnotp')"); await pg.wait_for_timeout(200); await pg.locator("#cdnotp .refcopy").click(); await pg.wait_for_timeout(300)
       t = await E("navigator.clipboard.readText()"); chk("%d - Copy copies the notice, [Recipient] as written" % w, t, t == NOTICE)
       await pg.close(); await ctx.close()
       pg = await b.new_page(viewport={"width": w, "height": 1300}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate

@@ -12,8 +12,8 @@ SHOT = os.environ.get("SHOT389")
 AGR = "[{form:'Terms of service', dealing:'To consumers, on the website', refers_to_licence:true}, {form:'Enterprise agreement', dealing:'To businesses', refers_to_licence:true}, {form:'Reseller agreement', dealing:'To resellers', refers_to_licence:true}]"
 PREP = "ensureP('A').core=true; S.supplied=true; S.decl.entries.published_at={domain:'flowers.example', page:'https://flowers.example/aic-dc/flowers'}; S.deployment.supply_agreements=" + AGR + "; remember(); goId('agree')"
 ITEMS = "[...document.querySelectorAll('#view .item')].filter(x=>x.querySelector('.accq')||/agreement|Terms of service/.test(x.textContent))"
-QS = "(()=>{const was=cdSel, out=[]; (S.deployment.supply_agreements||[]).forEach((a,i)=>{cdSel=i; draw(); const q=document.querySelector('#view .cdopen .accq'); out.push(q ? [...q.querySelectorAll('.f.yn label')].map(l=>l.childNodes[0].textContent.trim()) : null)}); cdSel=was; draw(); return out})()"
-Q1 = "Does this agreement regulate the uptake of the Deliverable consistent with the commitments of the Access Profile?"
+QS = "(()=>{const was=cdSel, out=[]; (S.deployment.supply_agreements||[]).forEach((a,i)=>{cdSel=i; draw(); const q=document.querySelector('#view .cdopen .accq'); out.push(q ? [...q.querySelectorAll('.f.yn label')].map(l=>[...l.childNodes].filter(n=>!(n.classList&&n.classList.contains('cl'))).map(n=>n.classList&&n.classList.contains('term')?n.firstChild.textContent:n.textContent).join('').trim()) : null)}); cdSel=was; draw(); return out})()"
+Q1 = "Does this agreement set the terms of uptake within the Open Envelope?"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -26,10 +26,10 @@ async def main():
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(600); E = pg.evaluate
       await E(PREP); await pg.wait_for_timeout(500)
       code = await E("stateOf(S).code")
-      want = "This agreement incorporates by reference the AIC-DC licence issued by Orbit Works for its Deployment Moon Box, with its current Licence Matrix, in its current version, published at https://flowers.example/aic-dc/flowers. The [Recipient] takes up the Deliverable as a Recipient under that licence and accepts the rights it confers on Recipients."
+      want = "This agreement incorporates by reference the AIC-DC licence issued by Orbit Works for its Deployment Moon Box, with its Licence Matrix, both as they stand from time to time, published at https://flowers.example/aic-dc/flowers. The [Recipient] takes up Moon Box as a Recipient under that licence and accepts the rights it confers on Recipients."
       t = await E("[document.querySelector('#view .cdrefp .reftxt').textContent, document.querySelectorAll('#view .cdrefp .refph').length]")
       chk("%d - the reference card: the agreed clause, filled; [Recipient] marked" % w, t, t[0] == want and t[1] == 1)
-      await E("navigator.clipboard.writeText=async x=>{window._copied=x}; 0"); await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(100)
+      await E("navigator.clipboard.writeText=async x=>{window._copied=x}; 0"); await E("cdPanSet('cdrefp')"); await pg.wait_for_timeout(200); await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(100)
       t = await E("window._copied"); chk("%d - Copy copies it" % w, t == want, t == want)
       await E("ensureP('R').downstream=true; remember(); draw()"); await pg.wait_for_timeout(400)
       t = await E("[document.querySelector('#view .cdrefp .reftxt').textContent, document.querySelectorAll('#view .cdrefp .refph').length]")
@@ -42,13 +42,13 @@ async def main():
       t = await E("document.querySelector('#view .mxck') ? document.querySelector('#view .mxck').textContent : null"); await E("goId('choose')"); await pg.wait_for_timeout(300)
       t = await E("document.querySelector('#view .mxck') && document.querySelector('#view .mxck').textContent"); chk("%d - the Matrix's code reads Licence Code" % w, t, t == "Licence Code")
       await E("goId('agree')"); await pg.wait_for_timeout(400)
-      t = await E(QS); chk("%d - Access: each open agreement asks only whether it holds the free access terms" % w, t, t == [[Q1], [Q1], [Q1]])
+      t = await E(QS); chk("%d - Access: each open agreement asks only whether it sets the terms of uptake within the Open Envelope" % w, t, t == [[Q1], [Q1], [Q1]])
       t = await E("document.querySelectorAll('#view .ftcard, #view select').length"); chk("%d - the single-agreement card is gone" % w, t, t == 0)
-      t = await E("[stepDone('agree'), allMissing().filter(x=>x[0]==='agree'&&/^Access/.test(x[1])).map(x=>x[1])]"); chk("%d - none marked: the step not done, one item, the reserved branch" % w, t, t == [False, ["Access: the free access terms - not yet pointed at an agreement (A.2.6)"]])
+      t = await E("[stepDone('agree'), allMissing().filter(x=>x[0]==='agree'&&/^Access/.test(x[1])).map(x=>x[1])]"); chk("%d - none marked: the step not done, one item, the reserved branch" % w, t, t == [False, ["Access: uptake within the Open Envelope - to do"]])
       async def ans(i, yes):
         await E("(()=>{cdSel=%d; draw(); const f=document.querySelector('#view .cdopen .accq .f.yn'); [...f.querySelectorAll('.seg button')].find(b=>b.textContent.trim()==='%s').click()})()" % (i, "yes" if yes else "no")); await pg.wait_for_timeout(250)
       await ans(0, True)
-      t = await E("[(document.querySelector('#view .cdopen .acctick')||{}).textContent, allMissing().filter(x=>/^Access: .*A\\.2\\.6/.test(x[1])).length, stepBlocked('agree')]")
+      t = await E("[(document.querySelector('#view .cdopen .acctick')||{}).textContent, allMissing().filter(x=>/^Access: uptake/.test(x[1])).length, stepBlocked('agree')]")
       chk("%d - yes: no tick, no Access item left, nothing blocked" % w, t, t[0] is None and t[1] == 0 and t[2] is False)
       await ans(1, False); await ans(2, True)
       t = await E("[stepBlocked('agree'), stepDone('agree'), allMissing().filter(x=>x[0]==='agree').length]")

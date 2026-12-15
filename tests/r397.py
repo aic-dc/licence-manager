@@ -22,7 +22,7 @@ async def main():
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false")
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(500)
-      await pg.evaluate("ags => { S.supplied = true; S.deployment.supply_agreements = ags; remember(); goId('agree'); }", AGS); await pg.wait_for_timeout(900)
+      await pg.evaluate("ags => { S.supplied = true; S.deployment.supply_agreements = ags; remember(); goId('agree'); }", AGS); await pg.wait_for_timeout(900); await pg.evaluate("cdPanSet(null)"); await pg.wait_for_timeout(600)
       return pg
     pg = await page(1440); E = pg.evaluate
     t = await E("[...document.querySelector('#view .cdframe').children].map(e=>e.className)"); chk("the frame holds the Deliverable only", t, t == ["cdhead", "cddv"])
@@ -51,6 +51,7 @@ async def main():
     t = await E("record().deployment.supply_agreements")
     chk("the record: no tool fields; which are pre-existing, and when notice was given", t, all(not ({"kind", "carriage", "notified_on", "gap_from", "gap_closed", "refers_to_licence", "reason_if_not"} & set(a)) for a in t) and "pre_existing" not in t[0] and [t[2].get("pre_existing"), t[2].get("notice_given_on")] == [True, "2026-12-16"] and t[3].get("pre_existing") is True and t[3].get("notice_given_on"))
     # the kinds of agreement
+    await E("cdPanSet(null)"); await pg.wait_for_timeout(200)
     await pg.locator("#view .cdadd").click(); await pg.wait_for_timeout(600)
     t = await E("[document.querySelectorAll('#view .cdcol>[data-i]').length, !!document.querySelector('#view .cdopen button.cdkind'), document.activeElement && document.activeElement.matches('button.cdkind'), document.querySelector('#view .cdopen button.cdkind').textContent]")
     chk("+ Add an agreement opens a new box, its kind to choose, focused", t, t[0] == 5 and t[1] and t[2] and t[3] == "Choose…")

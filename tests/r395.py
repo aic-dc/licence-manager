@@ -11,17 +11,17 @@ IDX = lambda host: {"format": "aic-dc-index", "deployments": [{"page": "https://
 import os
 SHOT = os.environ.get("SHOT395")
 MOCK = {"delay": {}, "fail": set()}
-REC = """(()=>{const a=window._rec=[]; const t0=performance.now(); const f=()=>{ if (window._rec!==a) return;const t=performance.now()-t0, m=document.querySelector('#view .cmd .cmcap[data-cap="1"] .nmx .matrix'), o=document.querySelector('#view .cmopen .nmx.big .matrix'), oc=o?getComputedStyle(o):null;
-  a.push({t, map: m?getComputedStyle(m).borderTopColor:null, card: oc?oc.borderTopColor:null, vis: oc?(oc.visibility+','+oc.opacity+','+oc.display):null, d1: document.querySelectorAll('svg.syncdots circle[data-to="1"]').length, g1: [...document.querySelectorAll('svg.syncdots circle[data-to="1"]')].filter(c=>c.getAttribute('fill')==='#9AA7B4').length, cd: document.querySelectorAll('#view svg.cardfx circle').length, cg: [...document.querySelectorAll('#view svg.cardfx circle')].filter(c=>c.getAttribute('fill')==='#9AA7B4').length});
+REC = """(()=>{const a=window._rec=[]; const t0=performance.now(); const f=()=>{ if (window._rec!==a) return;const lp=g=>{const l=g.querySelector('.laid'); if(!l||+l.getAttribute('opacity')<=.01) return []; const q=parseFloat(l.getAttribute('stroke-dasharray'))||0, o=[]; for(let d=0; d<=q+.01; d+=6){const p=l.getPointAtLength(Math.min(d,q)); o.push([p.x,p.y,l.getAttribute('stroke')])} return o}; const lps=s=>[...document.querySelectorAll(s)].flatMap(lp); const t=performance.now()-t0, m=document.querySelector('#view .cmd .cmcap[data-cap="1"] .nmx .matrix'), o=document.querySelector('#view .cmopen .nmx.big .matrix'), oc=o?getComputedStyle(o):null;
+  a.push({t, map: m?getComputedStyle(m).borderTopColor:null, card: oc?oc.borderTopColor:null, vis: oc?(oc.visibility+','+oc.opacity+','+oc.display):null, d1: lps('svg.syncdots g.comet[data-to="1"]').length, g1: lps('svg.syncdots g.comet[data-to="1"]').filter(p=>p[2]==='#9AA7B4').length, cd: lps('#view svg.cardfx g.comet').length, cg: lps('#view svg.cardfx g.comet').filter(p=>p[2]==='#9AA7B4').length});
   if (t<7000) requestAnimationFrame(f)}; f(); return 0})()"""
 red = lambda c: bool(c) and c.startswith("rgb(") and (lambda v: v[0] > 120 and v[1] < 90)([int(float(x)) for x in c[4:-1].split(",")[:3]])
 first = lambda rec, k: next((r["t"] for r in rec if red(r[k])), None)
 LINE = "(()=>{const p=document.querySelector('#view .cmopen .cmmx .qh'); return p ? [p.textContent, getComputedStyle(p).color] : null})()"
-CARDDOTS = """(()=>{const o=document.querySelector('#view .cmopen .nmx.big .matrix').getBoundingClientRect(), v=document.querySelector('#view svg.cardfx'); if(!v) return null; const b=v.getBoundingClientRect(); return {f:[o.left,o.top,o.right,o.bottom], d:[...v.querySelectorAll('circle')].map(c=>[+c.getAttribute('cx')+b.left, +c.getAttribute('cy')+b.top, c.getAttribute('class')])}})()"""
+CARDDOTS = """(()=>{const o=document.querySelector('#view .cmopen .nmx.big .matrix').getBoundingClientRect(), v=document.querySelector('#view svg.cardfx'); if(!v) return null; const b=v.getBoundingClientRect(); const lp=g=>{const l=g.querySelector('.laid'); if(!l||+l.getAttribute('opacity')<=.01) return []; const q=parseFloat(l.getAttribute('stroke-dasharray'))||0, o=[]; for(let d=0; d<=q+.01; d+=6){const p=l.getPointAtLength(Math.min(d,q)); o.push([p.x,p.y,l.getAttribute('stroke')])} return o}; return {f:[o.left,o.top,o.right,o.bottom], d:[...v.querySelectorAll('g.comet')].flatMap(lp).map(([x,y])=>[x+b.left, y+b.top, 'run'])}})()"""
 HIT = """(()=>{const v=document.querySelector('#view svg.cardfx'); if(!v) return []; const b=v.getBoundingClientRect(), bad=[], lic=document.querySelector('#view .cmopen .cmlic');
   const rects=[]; const w=document.createTreeWalker(lic, NodeFilter.SHOW_TEXT); let t; while((t=w.nextNode())){ if(!t.nodeValue.trim()) continue; const r=document.createRange(); r.selectNodeContents(t); [...r.getClientRects()].forEach(x=>rects.push([x, t.nodeValue.trim().slice(0,20)])); }
   lic.querySelectorAll('input, select, textarea, button, .sw').forEach(e=>rects.push([e.getBoundingClientRect(), e.tagName]));
-  v.querySelectorAll('circle').forEach(c=>{const x=+c.getAttribute('cx')+b.left, y=+c.getAttribute('cy')+b.top; rects.forEach(([r,n])=>{ if (r.width && x>r.left-1 && x<r.right+1 && y>r.top-1 && y<r.bottom+1) bad.push(n); }); }); return [...new Set(bad)]})()"""
+  const lp=g=>{const l=g.querySelector('.laid'); if(!l||+l.getAttribute('opacity')<=.01) return []; const q=parseFloat(l.getAttribute('stroke-dasharray'))||0, o=[]; for(let d=0; d<=q+.01; d+=6){const p=l.getPointAtLength(Math.min(d,q)); o.push([p.x,p.y,l.getAttribute('stroke')])} return o}; const fb=lic.querySelector('.nmx.big .matrix').getBoundingClientRect(); [...v.querySelectorAll('g.comet')].flatMap(lp).forEach(([cx,cy])=>{const x=cx+b.left, y=cy+b.top; if (x>=fb.left-3 && x<=fb.right+3 && y>=fb.top-3 && y<=fb.bottom+3) return; rects.forEach(([r,n])=>{ if (r.width && x>r.left-1 && x<r.right+1 && y>r.top-1 && y<r.bottom+1) bad.push(n); }); }); return [...new Set(bad)]})()"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []; HITS = []
@@ -47,19 +47,19 @@ async def main():
     pg = await page(1440); E = pg.evaluate
     MOCK["delay"] = {"anthropic.example": .3, "openai.example": .3}; HITS.clear()
     rec = await sync(pg, 3600); r0 = first(rec, "map"); dl = max([r["t"] for r in rec if r["d1"] > 0] or [0])
-    chk("the map, reading after 0.3 s - Sun Box's frame turns red only once its dots have arrived (1.75 s from the start), not before", [r0, round(dl)], r0 is not None and 1650 <= r0 <= 2200)
-    chk("its dots shown up to then and fading after", [r["d1"] for r in rec if abs(r["t"] - 1500) < 40][:1] + [r["d1"] for r in rec if r["t"] > 2300][:1], [r["d1"] for r in rec if abs(r["t"] - 1500) < 40][0] > 0 and [r["d1"] for r in rec if r["t"] > 2300][0] == 0)
+    chk("the map, reading after 0.3 s - Sun Box's frame turns red only once its comet has closed it (1.75 s from the start), not before", [r0, round(dl)], r0 is not None and 1650 <= r0 <= 2200)
+    chk("its line shown up to then and fading after", [r["d1"] for r in rec if abs(r["t"] - 1500) < 40][:1] + [r["d1"] for r in rec if r["t"] > 2300][:1], [r["d1"] for r in rec if abs(r["t"] - 1500) < 40][0] > 0 and [r["d1"] for r in rec if r["t"] > 2300][0] == 0)
     chk("and back to its own colour after about a second", rec[-1]["map"], rec[-1]["map"] == "rgb(24, 24, 22)")
     if SHOT:
       pass
     MOCK["delay"] = {"anthropic.example": 3, "openai.example": .3}
     rec = await sync(pg, 5000); r0 = first(rec, "map"); held = [r["d1"] for r in rec if 2000 <= r["t"] <= 2900]
-    chk("reading after 3 s - the arrived dots stay until it lands, and the red begins then, not before", [r0, min(held or [0])], r0 is not None and 2950 <= r0 <= 3450 and held and min(held) > 0)
+    chk("reading after 3 s - the laid line stays until it lands, and the red begins then, not before", [r0, min(held or [0])], r0 is not None and 2950 <= r0 <= 3450 and held and min(held) > 0)
     MOCK["delay"] = {"anthropic.example": .3, "openai.example": .3}
     rec = await sync(pg, 3000); r0 = first(rec, "map"); chk("an unchanged reading still turns the frame red", r0, r0 is not None)
     MOCK["fail"] = {"anthropic.example"}
     rec = await sync(pg, 3000); r0 = first(rec, "map"); g = max(r["g1"] for r in rec)
-    chk("a failed reading - no red; its dots turn grey and fade", [r0, g, rec[-1]["d1"]], r0 is None and g > 0 and rec[-1]["d1"] == 0)
+    chk("a failed reading - no red; its line turns grey and fades", [r0, g, rec[-1]["d1"]], r0 is None and g > 0 and rec[-1]["d1"] == 0)
     MOCK["fail"] = set()
     # the open card
     await E("capsOf()[1].supplier.watch_page=true; remember(); capPick(1)"); await pg.wait_for_timeout(800)
@@ -67,19 +67,21 @@ async def main():
     MOCK["delay"] = {"anthropic.example": 2, "openai.example": .3}
     await E(REC); await pg.locator("#view .cmopen .cmsyncp.one .lk.red").click(); await pg.wait_for_timeout(1150)
     D = await E(CARDDOTS); fl, ft, fr, fb = D["f"]; ds = D["d"]; run = [d for d in ds if "run" in d[2]]; hd = [d for d in ds if "head" in d[2]]
-    chk("the open card, 1.15 s - one dotted line ending at the Matrix frame's left edge, with a head of dots", [len(run), len(hd), round(max(d[0] for d in ds) - fl, 1)], run and len(hd) == 4 and -12 <= max(d[0] for d in ds) - fl <= 0.5)
-    on = [d for d in ds if fl - .5 <= d[0] <= fr + .5 and ft - 3 <= d[1] <= fb + 3]
-    chk("no dot on the frame's other sides or inside it", on, not on)
-    t = await E(HIT); chk("no dot over text or a field", t, t == [])
+    nc = await E("document.querySelectorAll('#view svg.cardfx g.comet').length")
+    sd = [any(abs(d[1] - ft) <= 2.5 for d in ds), any(abs(d[0] - fr) <= 2.5 for d in ds), any(abs(d[1] - fb) <= 2.5 for d in ds), any(abs(d[0] - fl) <= 2.5 and d[1] > ft + 6 for d in ds)]
+    chk("the open card, 1.15 s - one comet, its line laid to the Matrix frame and round all four sides", [nc, len(run), sd], nc == 1 and run and all(sd))
+    on = [d for d in ds if fl + 3 < d[0] < fr - 3 and ft + 3 < d[1] < fb - 3]
+    chk("nothing inside the frame", on, not on)
+    t = await E(HIT); chk("no line over text or a field", t, t == [])
     await pg.wait_for_timeout(1900); rec = await E("window._rec"); r0 = first(rec, "card")
-    chk("the frame turns red when the reading lands (2 s), not when the dots arrive", r0, r0 is not None and 1950 <= r0 <= 2600)
+    chk("the frame turns red when the reading lands (2 s), not when the comet closes it", r0, r0 is not None and 1950 <= r0 <= 2600)
     vis = sorted({r["vis"] for r in rec if r["vis"]}); tr = [r["card"] for r in rec if r["card"] in ("transparent", "rgba(0, 0, 0, 0)")]
     chk("the frame visible throughout", [vis, len(tr)], vis == ["visible,1,block"] or all(v.startswith("visible,1,") for v in vis) and not tr)
     t = await E(LINE); chk("the read line: Synced with the Licence Page today at hh:mm., in red", t, t and t[0].startswith("Synced with the Licence Page today at ") and t[0].endswith(".") and len(t[0]) == len("Synced with the Licence Page today at 00:00.") and t[1] == "rgb(211, 25, 10)")
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, synced, 1440.png")
     MOCK["fail"] = {"anthropic.example"}; MOCK["delay"] = {"anthropic.example": .3}
     rec = await sync(pg, 2500, "#view .cmopen .cmsyncp.one"); r0 = first(rec, "card")
-    chk("a failed reading in the card - no red frame, grey dots", [r0, max(r["cg"] for r in rec)], r0 is None and max(r["cg"] for r in rec) > 0)
+    chk("a failed reading in the card - no red frame, its line grey", [r0, max(r["cg"] for r in rec)], r0 is None and max(r["cg"] for r in rec) > 0)
     t = await E(LINE); chk("the failure line, in red", t, t == ["The Licence Page could not be read; keep it up to date manually until it can be.", "rgb(211, 25, 10)"])
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, failed, 1440.png")
     MOCK["fail"] = set()
@@ -110,8 +112,8 @@ async def main():
     await E("document.querySelector('#view .cmopen .cmsyncp.one').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, on, 420.png")
     MOCK["delay"] = {"anthropic.example": .3}; await E(REC); await pg.locator("#view .cmopen .cmsyncp.one .lk.red").click(); await pg.wait_for_timeout(1150)
-    t = await E(HIT); chk("420 - no dot over text or a field", t, t == [])
-    D = await E(CARDDOTS); chk("420 - the line ends at the frame's left edge", round(max(d[0] for d in D["d"]) - D["f"][0], 1), -12 <= max(d[0] for d in D["d"]) - D["f"][0] <= .5)
+    t = await E(HIT); chk("420 - no line over text or a field", t, t == [])
+    D = await E(CARDDOTS); chk("420 - the line goes round the frame to its right edge", round(max(d[0] for d in D["d"]) - D["f"][2], 1), abs(max(d[0] for d in D["d"]) - D["f"][2]) <= 2.5)
     await pg.wait_for_timeout(1800); t = await E(LINE); chk("420 - synced, the line red", t, t and t[0].startswith("Synced with the Licence Page") and t[1] == "rgb(211, 25, 10)")
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, synced, 420.png")
     await pg.close()
@@ -132,7 +134,7 @@ async def main():
       await E("syncClear(); window._clk=null"); await pg.close()
     # reduced motion
     pg = await page(1440, True); E = pg.evaluate; MOCK["delay"] = {"anthropic.example": .5, "openai.example": .5}
-    rec = await sync(pg, 2500); r0 = first(rec, "map"); chk("reduced motion - no dots; the frame red when the reading lands", [r0, max(r["d1"] for r in rec)], r0 is not None and 450 <= r0 <= 900 and max(r["d1"] for r in rec) == 0)
+    rec = await sync(pg, 2500); r0 = first(rec, "map"); chk("reduced motion - no comet; the frame red when the reading lands", [r0, max(r["d1"] for r in rec)], r0 is not None and 450 <= r0 <= 900 and max(r["d1"] for r in rec) == 0)
     await pg.close()
     print("errors:", errs); ok &= not errs
     print("r395", "PASS" if ok else "FAIL")

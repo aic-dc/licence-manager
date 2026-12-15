@@ -8,7 +8,7 @@ SETUP = """async(pg)=>{const root=await navigator.storage.getDirectory(); const 
   S.deployment.supply_agreements=[{form:'Reseller agreement 2024', dealing:'Moon Box to resellers', carriage:'to_notify', pre_existing:true}];
   if (pg) _e.published_at={page:pg}; remember(); gateMoved(); S.at='agree'; draw();}"""
 import r427
-REF = "This agreement incorporates by reference the AIC-DC licence issued by Ceres Ltd for its Deployment Moon Box, with its current Licence Matrix, in its current version, published at https://flowers.example/aic-dc/flowers. The [Recipient] takes up the Deliverable as a Recipient under that licence and accepts the rights it confers on Recipients."
+REF = "This agreement incorporates by reference the AIC-DC licence issued by Ceres Ltd for its Deployment Moon Box, with its Licence Matrix, both as they stand from time to time, published at https://flowers.example/aic-dc/flowers. The [Recipient] takes up Moon Box as a Recipient under that licence and accepts the rights it confers on Recipients."
 STY = """(id=>{const p=document.getElementById(id), t=p.querySelector('.reftxt'), c=getComputedStyle(t), ph=t.querySelector('.refph'), tm=t.querySelector('.term'), r=x=>x?getComputedStyle(x).fontSize:null;
   return {size:c.fontSize, lh:c.lineHeight, style:c.fontStyle, face:c.fontFamily.split(',')[0], ph:r(ph), term:r(tm), title:getComputedStyle(p.querySelector('.t')).fontSize, help:getComputedStyle(p.querySelector('.help')).fontSize, copy:getComputedStyle(p.querySelector('.refcopy')).fontSize}})"""
 async def main():
@@ -22,7 +22,7 @@ async def main():
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP, "https://flowers.example/aic-dc/flowers"); await pg.wait_for_timeout(800)
       for pid, want in (("cdrefp", REF), ("cdnotp", r427.NOTICE)):
-        t = await E(STY + "('%s')" % pid)
+        await E("cdPanSet('%s')" % pid); await pg.wait_for_timeout(200); t = await E(STY + "('%s')" % pid)
         chk("%d - %s: the text 12px on 17.4px, italic, the serif; [Recipient] and the term with it; title, help and Copy as they were" % (w, pid), t, t["size"] == "12px" and t["lh"] == "17.4px" and t["style"] == "italic" and "Serif" in t["face"] and t["ph"] == "12px" and t["term"] in ("12px", None) and t["title"] == "10.88px" and t["help"] == "13.76px" and t["copy"] == "14.08px")
         await pg.locator("#%s .refcopy" % pid).click(); await pg.wait_for_timeout(300)
         t = await E("navigator.clipboard.readText()"); chk("%d - %s: Copy yields the same text" % (w, pid), t, t == want)

@@ -1549,6 +1549,11 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 
 .cdopen .cdpt{text-decoration:underline solid #C8102E 1px;text-underline-offset:3px;cursor:default;border-radius:2px}.cdopen .cdpt:hover,.cdopen .cdpt:focus,.cdopen .cdpt.on{color:#C8102E;outline:none}
 .cdref.cdlit{box-shadow:inset 0 0 0 1px #C8102E,0 0 0 1px #C8102E,0 0 0 7px rgba(200,16,46,.12);border-color:#C8102E}
-.cdd>svg.cdlinks .pl{fill:none;stroke:#C8102E;stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round}.cdd>svg.cdlinks .pd{fill:#C8102E;stroke:none}
+.cdd>svg.cdptr .pl{fill:none;stroke:#D3190A;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.88}.cdd>svg.cdptr .pg{fill:none;stroke:none}.cdd>svg.cdptr .pd{fill:#C8102E;stroke:none}
 .cdd>svg.cdlinks text.blab{fill:#4B5563;font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
 .app>.rail #steps li button[aria-current=step] .n{background:#E3E3DE!important}.app>.rail #steps li.done button[aria-current=step] .n{background:var(--az)!important}.app>.rail #steps li.inq button[aria-current=step] .n,.app>.rail #steps li.stop button[aria-current=step] .n{background:#C9851A!important}
+
+.cdd>svg.cdptr{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;overflow:visible;z-index:7}
+.cdw>.cdveil{z-index:5}.cdw:has(>.cdveil)>.cdd>.cdleft,.cdw:has(>.cdveil)>.cdd>.cdcol{z-index:auto}.cdw:has(>.cdveil)>.cdd>svg.cdlinks{z-index:0}.cdw:has(>.cdveil) .cdbox.cdopen,.cdw:has(>.cdveil) .cdbox.cdraise{z-index:6}.cdw:has(>.cdveil) .cdref.cdlit{position:relative;z-index:6;background:#fff}
+.cdref .hd{cursor:pointer;justify-content:flex-start}.cdref .hd .t{flex:1 1 auto}.cdref .hd .pm{flex:0 0 .8rem;font-family:var(--sans);font-size:1rem;line-height:1;color:var(--faint);letter-spacing:0}.cdref .hd .pm::before{content:"+"}.cdref.on .hd .pm::before{content:"\2013"}.cdref .hd:focus-visible{outline:2px solid #185fa5;outline-offset:3px;border-radius:3px}.cdref.shut>:not(.hd){display:none}
+.cdw>.cdveil.clear{background:none;cursor:default}.cdw:has(>.cdveil) .cdpanels:has(>.cdref.on)>.cdref{position:relative;z-index:6}.cdw:has(>.cdveil:not(.clear)) .cdpanels:has(>.cdref.on)>.cdref{background:#fff}

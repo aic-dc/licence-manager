@@ -9,9 +9,9 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   _e.published_at={page:'https://flowers.example/aic-dc/flowers'}; remember(); gateMoved(); S.at='agree'; draw();}"""
 COL = "[...document.querySelectorAll('#view .cdcol>.cdbox')].map(b=>[b.matches('[data-acc]') ? 'ACCESS' : b.querySelector('.nm').textContent, b.matches('[data-acc]')||b.classList.contains('cdaccm'), !!b.querySelector('.cdst')])"
 TILES = "[...document.querySelectorAll('#view svg.cdlinks text.blab')].filter(t=>/^access$/i.test(t.textContent)).map(t=>[t.textContent, Math.round(t.getBoundingClientRect().top)])"
-OPEN = "allMissing().filter(x=>/^Access: .*A\\.2\\.6/.test(x[1])).map(x=>x[1])"
-NQ = "Does this agreement regulate the uptake of the Deliverable consistent with the commitments of the Access Profile?"
-Q = "(()=>{const q=document.querySelector('#view .cdopen .accq'); if(!q) return null; const l=q.querySelector('label'); return [l.childNodes[0].textContent, (l.querySelector('.cl')||{}).textContent, q.parentNode.querySelectorAll('.acctick, input[type=checkbox]').length]})()"
+OPEN = "allMissing().filter(x=>/^Access: uptake/.test(x[1])).map(x=>x[1])"
+NQ = "Does this agreement set the terms of uptake within the Open Envelope?"
+Q = "(()=>{const q=document.querySelector('#view .cdopen .accq'); if(!q) return null; const l=q.querySelector('label'); return [[...l.childNodes].filter(n=>!(n.classList&&n.classList.contains('cl'))).map(n=>n.classList&&n.classList.contains('term')?n.firstChild.textContent:n.textContent).join(''), (l.querySelector('.cl')||{}).textContent, q.parentNode.querySelectorAll('.acctick, input[type=checkbox]').length]})()"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -23,7 +23,7 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(900)
       await E("cdPick(1)"); await pg.wait_for_timeout(700)
       t = await E(Q); chk("%d - the question, character for character, cited A.2.6, A.2.7, no tick under it" % w, t, t == [NQ, "A.2.6, A.2.7", 0])
-      t = await E(OPEN); chk("%d - unanswered: the reserved branch's item" % w, t, t == ["Access: the free access terms - not yet pointed at an agreement (A.2.6)"])
+      t = await E(OPEN); chk("%d - unanswered: the reserved branch's item" % w, t, t == ["Access: uptake within the Open Envelope - to do"])
       if SHOT: await E("document.querySelector('#view .cdopen').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/433 - built, the question, %d.png" % w)
       await pg.locator("#view .cdopen .accq .seg button", has_text="yes").click(); await pg.wait_for_timeout(500)
       t = await E("[" + OPEN + ", allMissing().filter(x=>x[0]==='agree'&&/^Access/.test(x[1])).length, (" + Q + ")[2]]"); chk("%d - yes: no Access item at all, still no tick" % w, t, t == [[], 0, 0])
@@ -32,7 +32,7 @@ async def main():
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/433 - built, answered yes, %d.png" % w)
       await E("cdPick(1)"); await pg.wait_for_timeout(700)
       await pg.locator("#view .cdopen .accq .seg button", has_text="no").click(); await pg.wait_for_timeout(500)
-      t = await E(OPEN); chk("%d - answered no: the reserved branch's item back" % w, t, t == ["Access: the free access terms - not yet pointed at an agreement (A.2.6)"])
+      t = await E(OPEN); chk("%d - answered no: the reserved branch's item back" % w, t, t == ["Access: uptake within the Open Envelope - to do"])
       await E("S.deployment.supply_agreements[0]._access={free:true, terms:false}; S.deployment.supply_agreements[1]._access={free:false, terms:true}; remember(); cdSel=null; draw()"); await pg.wait_for_timeout(300)
       await pg.wait_for_timeout(1200); await E("(async()=>{await openLicence(S.id); S.at='agree'; cdSel=null; draw()})()"); await pg.wait_for_timeout(900)
       t = [True, await E("S.deployment.supply_agreements.map(a=>a._access||null)")]

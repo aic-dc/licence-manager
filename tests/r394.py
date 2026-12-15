@@ -12,7 +12,8 @@ import os
 SHOT = os.environ.get("SHOT394")
 CLOCK = "window._clk=null; const _pn=performance.now.bind(performance); performance.now=()=>window._clk==null?_pn():window._clk; 0"
 AT = lambda ms: "(()=>{window._clk=window._t0+%d; syncPaint(); return 0})()" % ms
-DOTS = """(()=>{const cs=[...document.querySelectorAll('svg.syncdots circle')].map(c=>[+c.getAttribute('cx'), +c.getAttribute('cy'), c.dataset.to]); return cs})()"""
+DOTS = """(()=>{const lp=g=>{const l=g.querySelector('.laid'); if(!l||+l.getAttribute('opacity')<=.01) return []; const q=parseFloat(l.getAttribute('stroke-dasharray'))||0, o=[]; for(let d=0; d<=q+.01; d+=6){const p=l.getPointAtLength(Math.min(d,q)); o.push([p.x,p.y,l.getAttribute('stroke')])} return o}; const cs=[]; document.querySelectorAll('svg.syncdots g.comet').forEach(g=>lp(g).forEach(([x,y])=>cs.push([x, y, g.dataset.to]))); return cs})()"""
+NC = "document.querySelectorAll('svg.syncdots g.comet').length"
 GEO = """(()=>{const sx=scrollX, sy=scrollY, R=e=>{const r=e.getBoundingClientRect(); return [r.left+sx, r.top+sy, r.right+sx, r.bottom+sy]}, P=document.querySelector('#view .cmd>.cmsyncp'), F=document.querySelector('#view .cmd>.cmframe'), cards={}; document.querySelectorAll('#view .cmd .cmcap[data-cap]').forEach(c=>cards[c.dataset.cap]=R(c)); return {P:R(P), F:R(F), cards}})()"""
 LINES = """(()=>{const v=document.querySelector('#view .cmd>svg.cmlinks'), o=v.getBoundingClientRect(), pts=[]; v.querySelectorAll('path.ln').forEach(p=>{const L=p.getTotalLength(); for(let d=0; d<=L; d+=3){const q=p.getPointAtLength(d); pts.push([q.x+o.left+scrollX, q.y+o.top+scrollY])}}); return {pts, look:[...v.querySelectorAll('path.ln, path.hd')].map(p=>{const c=getComputedStyle(p); return c.stroke+'|'+c.fill+'|'+c.visibility+'|'+c.display+'|'+c.opacity})}})()"""
 FR = """(()=>[1,5].map(i=>{const m=document.querySelector('#view .cmd .cmcap[data-cap="'+i+'"] .nmx .matrix'); return m?getComputedStyle(m).borderTopColor:null}))()"""
@@ -38,12 +39,12 @@ async def main():
       f0 = await E(FR); L0 = await E(LINES)
       HITS.clear(); await pg.locator("#view .cmd>.cmsyncp .lk.red").click()
       if rm:
-        await pg.wait_for_timeout(200); t = [await E("document.querySelectorAll('svg.syncdots circle').length"), await E(FR)]
+        await pg.wait_for_timeout(200); t = [await E(NC), await E(FR)]
         rd = lambda c: (lambda v: v[0] > 120 and v[1] < 90)([int(x) for x in c[4:-1].split(",")[:3]])
-        chk(W + " - no dots; the two Matrix frames red as the readings are written", t, t[0] == 0 and all(rd(c) for c in t[1]))
-        await pg.wait_for_timeout(1300); t = [await E("document.querySelectorAll('svg.syncdots circle').length"), await E(FR)]
+        chk(W + " - no comet; the two Matrix frames red as the readings are written", t, t[0] == 0 and all(rd(c) for c in t[1]))
+        await pg.wait_for_timeout(1300); t = [await E(NC), await E(FR)]
         chk(W + " - back after about a second", t, t[0] == 0 and t[1] == f0); await pg.close(); continue
-      await pg.wait_for_timeout(400); t = await E("document.querySelectorAll('svg.syncdots circle').length"); chk(W + " - a real Sync now: dots under way", t, t > 0)
+      await pg.wait_for_timeout(400); t = await E(NC); chk(W + " - a real Sync now: a comet under way to each card", t, t == 2)
       await pg.wait_for_timeout(3200); t = [await E("document.querySelectorAll('svg.syncdots').length"), await E(FR)]
       chk(W + " - and by 3.6 s gone, the frames their own colour", t, t == [0, f0])
       chk(W + " - both pages read", sorted(set(HITS)), sorted(set(HITS)) == ["anthropic.example", "openai.example"])
@@ -60,21 +61,21 @@ async def main():
         await E(AT(ms)); d = await E(DOTS); looks.append((await E(LINES))["look"])
         if ms == 100 and width == 420:
           lane = (Fr[0] + C["1"][0]) / 2
-          chk(W + " - 0.1 s: the dots leave the red panel's top edge, up the frame's left margin", [round(P[1]), sorted({round(x[1]) for x in d})[-1], round(lane), sorted({round(x[0]) for x in d})], d and abs(max(x[1] for x in d) - P[1]) <= 3 and all(abs(x[0] - lane) <= 2 for x in d))
+          chk(W + " - 0.1 s: the line leaves the red panel's top edge, up the frame's left margin", [round(P[1]), sorted({round(x[1]) for x in d})[-1], round(lane), sorted({round(x[0]) for x in d})], d and abs(max(x[1] for x in d) - P[1]) <= 3 and all(abs(x[0] - lane) <= 2 for x in d))
         if ms == 400:
           lane = (Fr[0] + C["1"][0]) / 2; L = (await E(LINES))["pts"]
           first = [x for x in d if (width == 1440 and P[2] - 1 <= x[0] <= lane + 1) or (width == 420 and abs(x[0] - lane) <= 2)]
           oncon = [x for x in d if any(abs(x[0] - q[0]) <= 1.5 and abs(x[1] - q[1]) <= 1.5 for q in L)]
           along = [1 for a in oncon for b2 in oncon if a is not b2 and abs(a[0] - b2[0]) + abs(a[1] - b2[1]) <= 8]
-          chk(W + " - 0.4 s: dots between the panel's edge and the lane, none running along a connector (a crossing is one dot)", [len(d), len(first), len(oncon), len(along)], d and first and not along)
-          if width == 1440: chk(W + " - the dots start at the panel's right edge, level with its title", [round(P[2]), round(min(x[0] for x in d)), round(P[1]), round(min(x[1] for x in d if x[0] < lane - 2))], abs(min(x[0] for x in d) - P[2]) <= 1.5 and P[1] + 6 <= min(x[1] for x in d if x[0] < lane - 2) <= P[1] + 30)
+          chk(W + " - 0.4 s: the line between the panel's edge and the lane, none of it running along a connector (a crossing is one point)", [len(d), len(first), len(oncon), len(along)], d and first and not along)
+          if width == 1440: chk(W + " - the line starts at the panel's right edge, level with its title", [round(P[2]), round(min(x[0] for x in d)), round(P[1]), round(min(x[1] for x in d if x[0] < lane - 2))], abs(min(x[0] for x in d) - P[2]) <= 1.5 and P[1] + 6 <= min(x[1] for x in d if x[0] < lane - 2) <= P[1] + 30)
         if ms == 1750:
-          chk(W + " - 1.75 s: dots along all four sides of Sun Box and Chat GPT, none on any other card", [sides(d, C["1"], "1"), sides(d, C["5"], "5"), sorted({x[2] for x in d})],
+          chk(W + " - 1.75 s: the line laid along all four sides of Sun Box and Chat GPT, none on any other card", [sides(d, C["1"], "1"), sides(d, C["5"], "5"), sorted({x[2] for x in d})],
               all(sides(d, C["1"], "1")) and all(sides(d, C["5"], "5")) and not [x for x in d if any(k not in ("1", "5") and r[0] + 3 < x[0] < r[2] - 3 and r[1] + 3 < x[1] < r[3] - 3 for k, r in C.items())])
         if ms == 2200:
-          f = await E(FR); chk(W + " - 2.2 s: no dots left on Sun Box's loop; its Matrix frame red", [len([x for x in d if x[2] == "1"]), f[0]], not [x for x in d if x[2] == "1"] and f[0] == "rgb(211, 25, 10)")
+          f = await E(FR); chk(W + " - 2.2 s: nothing left on Sun Box's loop; its Matrix frame red", [len([x for x in d if x[2] == "1"]), f[0]], not [x for x in d if x[2] == "1"] and f[0] == "rgb(211, 25, 10)")
         if ms == 3400:
-          f = await E(FR); chk(W + " - 3.4 s: no dot; both frames their own colour", [len(d), f, f0], not d and f == f0)
+          f = await E(FR); chk(W + " - 3.4 s: no line; both frames their own colour", [len(d), f, f0], not d and f == f0)
         if SHOT and width == 1440 and ms in (400, 800, 1200, 1700, 2000, 2400):
           await pg.locator("#view .cmw").screenshot(path=SHOT + "/394 - built, syncing at %.1f s.png" % (ms / 1000), animations="disabled")
       chk(W + " - no connector's colour or visibility changed at any time", len(set(map(tuple, looks + [L0["look"]]))), len(set(map(tuple, looks + [L0["look"]]))) == 1)

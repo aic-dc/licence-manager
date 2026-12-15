@@ -30,7 +30,7 @@ async def main():
     for w in (1440, 420):
       pg = await page(w); E = pg.evaluate
       t = await E(PANEL)
-      chk("%d - the panel: title, line, field, Copy" % w, {k: t[k] for k in ("kids", "title", "cite", "line", "copy")}, t["kids"] == ["hd", "help", "reftxt", "lk red refcopy"] and t["title"] == "The reference to copy into each agreement" and t["cite"] == "UT.0.4" and t["line"] == "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page." and t["copy"] == "Copy")
+      chk("%d - the panel: title, line, field, Copy" % w, {k: t[k] for k in ("kids", "title", "cite", "line", "copy")}, t["kids"] == ["hd", "help", "reftxt", "lk red refcopy"] and t["title"] == "Suggested reference to copy into each agreement" and t["cite"] == "UT.0.4" and t["line"] == "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page." and t["copy"] == "Copy")
       chk("%d - in the sync panel's style; the field white, outlined, italic" % w, [t["border"], t["radius"], t["fill"], t["field"]], t["border"] in ("1.2px rgb(211, 25, 10)", "1.25px rgb(211, 25, 10)", "1px rgb(211, 25, 10)") and t["radius"] == "10px" and t["fill"] == "rgba(0, 0, 0, 0)" and t["field"] == ["rgb(255, 255, 255)", "1px rgb(203, 211, 220)", "6px", "italic"])
       if w == 1440: chk("1440 - bottom-left under the frame", [t["underFrame"], t["leftHalf"]], t["underFrame"] and t["leftHalf"])
       else: chk("420 - under the documents", t["underDocs"], t["underDocs"])

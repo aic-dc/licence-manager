@@ -9,9 +9,9 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   _e.published_at={page:'https://flowers.example/aic-dc/flowers'}; remember(); gateMoved(); S.at='agree'; draw();}"""
 COL = "[...document.querySelectorAll('#view .cdcol>.cdbox')].map(b=>[b.matches('[data-acc]') ? 'ACCESS' : b.querySelector('.nm').textContent, b.matches('[data-acc]')||b.classList.contains('cdaccm'), !!b.querySelector('.cdst')])"
 TILES = "[...document.querySelectorAll('#view svg.cdlinks text.blab')].filter(t=>/^access$/i.test(t.textContent)).map(t=>[t.textContent, Math.round(t.getBoundingClientRect().top)])"
-OPEN = "allMissing().filter(x=>/^Access: .*A\\.2\\.6/.test(x[1])).map(x=>x[1])"
-DL = "Which agreement regulates the uptake of the Deliverable consistent with the commitments of the Access Profile?"
-BOX = "(()=>{const b=document.querySelector('#view .cdacc'); if(!b) return null; return [b.querySelector('.k').textContent, b.querySelector('.nm').textContent, b.querySelector('.dl').textContent, [...b.querySelectorAll('.accacts .lk')].map(x=>x.textContent), b.getAttribute('aria-label'), !!b.querySelector('.nm .term[data-term=\\'Open Envelope\\']'), !!b.querySelector('.dl .term[data-term=Deliverable]'), !!b.querySelector('.cdst'), getComputedStyle(b.querySelector('.k')).textTransform]})()"
+OPEN = "allMissing().filter(x=>/^Access: uptake/.test(x[1])).map(x=>x[1])"
+DL = "Which agreements set the terms of uptake within the Open Envelope?"
+BOX = "(()=>{const b=document.querySelector('#view .cdacc'); if(!b) return null; return [b.querySelector('.k').textContent, b.querySelector('.nm').textContent, b.querySelector('.dl').textContent, [...b.querySelectorAll('.accacts .lk')].map(x=>x.textContent), b.getAttribute('aria-label'), !!b.querySelector('.dl .term[data-term=\\'Open Envelope\\']'), !b.querySelector('.term[data-term=Deliverable]'), !!b.querySelector('.cdst'), getComputedStyle(b.querySelector('.k')).textTransform]})()"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -22,11 +22,11 @@ async def main():
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(900)
       await E("S.deployment.supply_agreements=S.deployment.supply_agreements.slice(1,2); cdSel=null; remember(); draw()"); await pg.wait_for_timeout(500)
-      t = await E(BOX); chk("%d - the four texts, character for character; Open Envelope and Deliverable terms; To do; the aria-label" % w, t, t and t[:5] == ["Access Commitment · Uptake of the Deliverable", "Open Envelope", DL, ["Select a listed agreement", "+ Add an agreement"], "Access Commitment, uptake of the Deliverable: Open Envelope"] and t[5] and t[6] and t[7] and t[8] == "uppercase")
-      t = await E("document.querySelector('#view .cdacc .k').innerText"); chk("%d - the kind line reads in capitals" % w, t, t == "ACCESS COMMITMENT · UPTAKE OF THE DELIVERABLE")
-      t = await E(OPEN); chk("%d - the open item stays" % w, t, t == ["Access: the free access terms - not yet pointed at an agreement (A.2.6)"])
+      t = await E(BOX); chk("%d - the four texts, character for character; Open Envelope a term in the line under the name; To do; the aria-label" % w, t, t and t[:5] == ["Access · Uptake within the Open Envelope", "No agreement yet", DL, ["Select a listed agreement", "+ Add an agreement"], "Access, uptake within the Open Envelope: no agreement yet"] and t[5] and t[6] and t[7] and t[8] == "uppercase")
+      t = await E("document.querySelector('#view .cdacc .k').innerText"); chk("%d - the kind line reads in capitals" % w, t, t == "ACCESS · UPTAKE WITHIN THE OPEN ENVELOPE")
+      t = await E(OPEN); chk("%d - the open item stays" % w, t, t == ["Access: uptake within the Open Envelope - to do"])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/435 - built, the reserved box, %d.png" % w)
-      await pg.get_by_role("button", name="Select a listed agreement").click(); await pg.wait_for_timeout(300)
+      await E("cdPanSet(null)"); await pg.wait_for_timeout(200); await pg.get_by_role("button", name="Select a listed agreement").click(); await pg.wait_for_timeout(300)
       t = await E("[...document.querySelectorAll('#view .cdacc .acclist button')].map(x=>x.textContent)"); chk("%d - Select a listed agreement opens the list" % w, t, t == ["General terms of sale"])
       await pg.locator("#view .cdacc .acclist button", has_text="General terms of sale").click(); await pg.wait_for_timeout(500)
       t = [await E("!!document.querySelector('#view .cdacc')"), await E(TILES), await E("S.deployment.supply_agreements[0]._access"), await E(OPEN)]

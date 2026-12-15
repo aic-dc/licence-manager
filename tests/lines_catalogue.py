@@ -59,9 +59,9 @@ STEPS = [
   ("agree", "Agreements with Recipients", counted() + [
     ("question", ["Does this agreement allow the Recipient to build the Deliverable into their own products or services?"], "in each agreement's open box, while the Deliverable is an AI Capability and Building on the Deliverable is answered yes; an open item until answered"),
     ("panel help", ["Put the Recipient's name in place of [Recipient].", "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page."], "on the notice to each party to a Pre-existing Agreement (UT.0.5), while one is listed; the second while no address is given"),
-    ("note", ["Open Envelope"], "the name in the reserved Access box (kind line Access Commitment · Uptake of the Deliverable), while Access is held and no agreement is answered yes"),
-    ("note", ["Which agreement regulates the uptake of the Deliverable consistent with the commitments of the Access Profile?"], "under it, in the same box, with Select a listed agreement and + Add an agreement"),
-    ("question", ["Does this agreement regulate the uptake of the Deliverable consistent with the commitments of the Access Profile?"], "in each agreement's open box while Access is held; a yes marks the agreement as the free access terms")]),
+    ("note", ["No agreement yet"], "the name in the reserved Access box (kind line Access · Uptake within the Open Envelope), while Access is held and no agreement is answered yes; its To do item reads Access: uptake within the Open Envelope - to do"),
+    ("note", ["Which agreements set the terms of uptake within the Open Envelope?"], "under it, in the same box, with Select a listed agreement and + Add an agreement"),
+    ("question", ["Does this agreement set the terms of uptake within the Open Envelope?"], "in each agreement's open box while Access is held; a yes marks the agreement as setting the terms of uptake within the Open Envelope")]),
   ("dnop", "Downstream Operators", counted() + [
     ("note", ["Pre-existing: a Requirement of Downstream Operators cannot be set until this agreement is renewed or varied with its term (UT.7.4)."], "a ticked agreement is Pre-existing"),
     ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a named Operator's Matrix while Sync is on and its Licence Page could not be read; red"),

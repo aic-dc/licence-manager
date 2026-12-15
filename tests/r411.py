@@ -24,7 +24,7 @@ async def main():
       chk("%d - the pale box: dashed #9DB8D6, the agreement boxes' width, + Add an agreement in azure 15 px semibold, one control" % w, g["box"], g["box"][0] == "dashed" and g["box"][1] == "rgb(157, 184, 214)" and g["box"][2] == "rgba(238, 244, 250, 0.6)" and g["box"][3] == "15px" and g["box"][4] == "600" and g["box"][5] == "+ Add an agreement" and g["box"][6] == "Add an agreement" and abs(g["box"][7] - g["bw"]) <= 1)
       t = await E("[...document.querySelectorAll('#view button')].filter(b=>b.textContent.trim()==='+ Add an agreement').map(b=>b.className)"); chk("%d - only the add box reads + Add an agreement" % w, t, t == ["cdadd"])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/411 - built, two agreements, %d.png" % w)
-      await pg.locator("#view .cdadd .cdplus").click(force=True); await pg.wait_for_timeout(900)
+      await E("cdPanSet(null)"); await pg.wait_for_timeout(200); await pg.locator("#view .cdadd .cdplus").click(force=True); await pg.wait_for_timeout(900)
       g = await E(GEO); t = await E("[cdSel, !!document.querySelector('#view .cdcol>[data-i=\"2\"].cdopen button.cdkind')]")
       chk("%d - pressing the +: three solid branches, the third box open with Kind of agreement, the + under it" % w, [g["n"], g["heads"], g["dash"], g["below"], t], g["n"] == 3 and g["heads"] == 3 and g["dash"] == 1 and g["below"] and t == [2, True])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/411 - built, the third opened, %d.png" % w)
@@ -48,4 +48,4 @@ async def main():
     chk("going on stays open (no gate at the end of the Licence band)", t[2], t[2][0] == "params" and t[2][1] is True)
     print("errors:", errs); ok &= not errs
     print("r411", "PASS" if ok else "FAIL")
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

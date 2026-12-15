@@ -26,7 +26,7 @@ async def main():
       t = await E(CELL); chk("%d - OpenAI without R: the Upstream cell for Reciprocity barred" % w, t, t["shut"] and t["on"] == "false")
       await pg.locator('#view tr[data-l="R"] button.mxd[data-k="upstream"]').click(force=True); await pg.wait_for_timeout(300)
       t = await E("[!!(S.decl.entries.profiles.R||{}).upstream, (document.querySelector('.clcard.mxcard')||{}).textContent||'']")
-      chk("%d - turning it on is refused, the card names OpenAI" % w, t, t[0] is False and "Closed by your answer under Component Map: OpenAI does not hold this Profile. The Deployment can set a Profile as a requirement at this position only when all its existing Upstream Suppliers already hold that Profile (UT.7.4)." in t[1])
+      chk("%d - turning it on is refused, the card names OpenAI" % w, t, t[0] is False and "Closed by your answer under Component Map: OpenAI's Chat GPT does not hold this Profile. The Deployment can set a Profile as a requirement at this position only when all its existing Upstream Suppliers already hold that Profile (UT.7.4)." in t[1])
       if SHOT: await pg.screenshot(path=SHOT + "/399 - built, Reciprocity barred upstream, %d.png" % w)
       await E("clClose(); capsOf()[1].supplier.hand_matrix = mxNorm([{profile:'O', core:true}, {profile:'R', core:true}]); remember(); draw()"); await pg.wait_for_timeout(300)
       t = await E(CELL); chk("%d - OpenAI holding R, not yet answered: the cell can be set" % w, t, not t["shut"])
@@ -44,7 +44,7 @@ async def main():
       chk("%d - the step's names" % w, t, t == ["Agreements with Recipients", "Agreements under which the Deliverable is supplied to the Recipients.", "+ Add an agreement"])
       t = await E("(()=>{const p=document.querySelector('#view .cdnotp'); return p ? [p.querySelector('.t').textContent, p.querySelector('.hd .cl').textContent, p.querySelector('.help').textContent, p.querySelector('.reftxt').textContent] : null})()")
       want = "To [Recipient]: Flowers B.V. has issued an AIC-DC licence for Moon Box, published at https://flowers.example/aic-dc/. Under that licence you are a Recipient, given or offered the rights it confers on Recipients, and when your agreement with Flowers B.V. is next renewed or varied, Flowers B.V. is obliged to reference the licence in it."
-      chk("%d - the notice panel, filled" % w, t, t == ["The notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the Recipient's name in place of [Recipient].", want])
+      chk("%d - the notice panel, filled" % w, t, t == ["Suggested notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the Recipient's name in place of [Recipient].", want])
       t = await E("(()=>{const r=document.querySelector('#view .cdrefp').getBoundingClientRect(), n=document.querySelector('#view .cdnotp').getBoundingClientRect(); return n.top >= r.bottom - 1 && Math.abs(n.left - r.left) <= 1})()"); chk("%d - under the reference panel" % w, t, t)
       if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/399 - built, Agreements with Recipients, %d.png" % w, full_page=True)
       seen = []

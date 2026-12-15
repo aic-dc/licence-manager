@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 _T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _T)
 import r421
 SHOT = os.environ.get("SHOTCOMET")
-HL = "(()=>{const s=document.querySelector('.app>svg.hereline'), c=s&&s.querySelector('.comet'), hd=c&&c.querySelectorAll('circle')[1]; return [!!s, s?s.querySelectorAll('.comet').length:0, c?c.querySelectorAll('path').length:0, s?[...s.querySelectorAll('circle')].filter(x=>!x.closest('.comet')).length:0, hd?[+hd.getAttribute('cx'),+hd.getAttribute('cy')]:null, c?c.querySelector('path').getAttribute('stroke'):null]})()"
+HL = "(()=>{const s=document.querySelector('.app>svg.hereline'), c=s&&s.querySelector('.comet'), hd=c&&c.querySelectorAll('circle')[1]; return [!!s, s?s.querySelectorAll('.comet').length:0, c?c.querySelectorAll('path.tl').length:0, s?[...s.querySelectorAll('circle')].filter(x=>!x.closest('.comet')).length:0, hd?[+hd.getAttribute('cx'),+hd.getAttribute('cy')]:null, c?c.querySelector('path').getAttribute('stroke'):null]})()"
 REST = "(()=>{const s=document.querySelector('.app>svg.hereline'), b=document.querySelector('#steps button[aria-current=step]'); return [s.querySelectorAll('.comet').length, s.querySelectorAll('circle').length, +getComputedStyle(s.querySelector('.ln')).opacity, +getComputedStyle(s.querySelector('.hd')).opacity, getComputedStyle(s.querySelector('.ln')).stroke, getComputedStyle(s.querySelector('.hd')).fill, getComputedStyle(b.querySelector('.t')).color, getComputedStyle(document.querySelector('#view > .kicker')).color, getComputedStyle(document.querySelector('.appbar .brand')).color]})()"
 FT = "(()=>{const s=document.querySelector('.app>svg.footdots'); return [S.at, s?s.querySelectorAll('.comet').length:0, s?[...s.querySelectorAll('circle')].filter(x=>!x.closest('.comet')).length:0, s&&s.querySelector('.comet path')?s.querySelector('.comet path').getAttribute('stroke'):null]})()"
 async def main():
@@ -18,7 +18,7 @@ async def main():
       await E("S.at='rev'; draw()"); await pg.wait_for_timeout(1500)
       await E("goId('choose')"); await pg.wait_for_timeout(250); a = await E(HL)
       if rm == "no-preference":
-        chk(rm + " - 250 ms after arriving at Profiles: the here-line, one vermilion comet of seven tapering strokes, no dots", a, a[0] and a[1] == 1 and a[2] == 7 and a[3] == 0 and a[5] == "#D3190A")
+        chk(rm + " - 250 ms after arriving at Profiles: the here-line, one vermilion comet of seven tapering strokes laying its line, no dots", a, a[0] and a[1] == 1 and a[2] == 7 and a[3] == 0 and a[5] == "#D3190A")
         if SHOT: await pg.screenshot(path=SHOT + "/comet - built, here-line under way, 1360.png", clip={"x": 0, "y": 200, "width": 1360, "height": 300})
         await pg.wait_for_timeout(200); a2 = await E(HL); chk(rm + " - 200 ms later its head has moved on", [a[4], a2[4]], a2[4] and a[4] and a2[4] != a[4])
       else:
