@@ -12,7 +12,7 @@ async def main():
     await pg.wait_for_timeout(700); ok = True
     E = pg.evaluate
     g = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>g.firstChild.textContent.trim())"); print("groups:", g); ok &= g == ["Deployment", "Licence", "Value Chain", "Deployment Scope", "Records", "Issue"]
-    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose pubpage map agree declare scan decl publish"
+    s = await E("steps().map(x=>x.id).join(' ')"); print("steps before any Profile:", s); ok &= s == "ident deployer caps recip rev choose pubpage agree map declare scan decl publish"
     await E("goId('recip')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
     await pg.locator(".f.yn", has_text="supplied to anyone yet").get_by_role("button", name="no").click(); await pg.wait_for_timeout(250)
     await E("goId('rev')"); await pg.wait_for_timeout(300); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)")
@@ -30,7 +30,7 @@ async def main():
     t = await E("[...document.querySelectorAll('#view .mxt tr[data-l]')].map(r=>r.querySelectorAll('.mxd:not(.shut):not([data-k=core])').length)"); print("both named:", t); ok &= t == [2, 2, 2, 2, 2, 2]
     await E("['R','S','G'].forEach(l=>ensureP(l).core=true); ensureP('S').upstream=true; ensureP('G').downstream=true; draw()"); await pg.wait_for_timeout(200)
     s = await E("steps().map(x=>x.id).join(' ')"); print("steps with R, S and G held:", s)
-    ok &= s == "ident deployer caps recip rev choose params pubpage map agree dnop declare scan decl publish"
+    ok &= s == "ident deployer caps recip rev choose params pubpage agree map dnop declare scan decl publish"
     await E("goId('params')"); await pg.wait_for_timeout(300)
     t = await E("[[...document.querySelectorAll('#view details.sec .ti')].map(x=>x.textContent), stepDone('params')]"); print("Parameters:", t); ok &= t == [["Reciprocity", "Sustainability", "Governance"], False]
     await E("const P=S.decl.entries.profiles; P.R.parameter_values={'the remittance rate':'5 per cent'}; PARAMS.modules.forEach(m=>{ if(['R','S'].includes(m.letter)) { P[m.letter].parameter_values={}; m.parameter_info.forEach(pi=>{ if(!pi.not_the_deployers_to_set) P[m.letter].parameter_values[pi.name]=pi.floor_text||'x'; }); } }); draw()")
@@ -54,7 +54,7 @@ async def main():
     await pg.locator("#view .cmed button.mk[aria-label^='Openness: ']").nth(2).click(); await pg.wait_for_timeout(300)
     r = await E("[S.deployment.requirements_received === undefined, !!(S.decl.entries.profiles.O||{}).core]"); print("taken out - record empty, Openness held:", r); ok &= r == [True, False]
     await E("S.deployment.supply_agreements=[{form:'Integration agreement',dealing:'the API',refers_to_licence:true}]; goId('agree')"); await pg.wait_for_timeout(300)
-    c = await E("[!!document.querySelector('#view .rrcard'), S.at]"); print("the Downstream Operators card is out of Agreements with Recipients:", c); ok &= c == [False, "agree"]
+    c = await E("[!!document.querySelector('#view .rrcard'), S.at]"); print("the Downstream Operators card is out of Carrying the Licence:", c); ok &= c == [False, "agree"]
     await E("ensureP('O').core=true; tidyP('O')"); a = await E("[atOf('identify'), atOf('choose-profiles'), atOf('require-of-others'), atOf('governance'), atOf('scope-layers'), stepSlug('caps')]"); print("addresses:", a)
     ok &= a == ["ident", "choose", "agree", None, None, "ai-capabilities"]
     print("errors:", errs); print("r257", "PASS" if ok and not errs else "FAIL")

@@ -12,7 +12,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
     pg = await b.new_page(viewport={"width": 1440, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
     await pg.route("https://lunar.example/.well-known/aic-dc", lambda r: r.fulfill(body=json.dumps(WK), content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}))
@@ -32,14 +32,14 @@ async def main():
     await E("S.at='map'; draw()"); await pg.wait_for_timeout(500)
     t = await E("[...document.querySelectorAll('#view .cmsyncp:not(.one)')].length"); chk("the map's sync panel is there", t, t == 1)
     await pg.locator("#view .cmsyncp:not(.one) .lk.red", has_text="Sync now").click(); await pg.wait_for_timeout(3500)
-    t = await E("(()=>{const m=mxOf(S.deployment.supply_agreements[0].operators[0]); return !!m && m.O.core && m.S.core && !m.R.core})()"); chk("Sync now reads the named Operator's Licence Page with the Suppliers'", t, t is True)
+    t = await E("(()=>{const m=mxOf(S.deployment.downstream_operators[0]); return !!m && m.O.core && m.S.core && !m.R.core})()"); chk("Sync now reads the named Operator's Licence Page with the Suppliers'", t, t is True)
     WK["deployments"][0]["record"]["matrix"].append({"profile": "G", "core": True})
     await pg.locator("#view .cmsyncp:not(.one) .lk.red", has_text="Sync now").click(); await pg.wait_for_timeout(3500)
-    t = await E("(()=>{const o=S.deployment.supply_agreements[0].operators[0], m=mxOf(o), L=document.querySelector('#view .cmsyncp:not(.one) .cmslast'); return [!!m && m.O.core && m.S.core && !m.R.core, L ? L.innerText : null, [...(L||document).querySelectorAll('.dnname')].map(b=>b.textContent)]})()")
+    t = await E("(()=>{const o=S.deployment.downstream_operators[0], m=mxOf(o), L=document.querySelector('#view .cmsyncp:not(.one) .cmslast'); return [!!m && m.O.core && m.S.core && !m.R.core, L ? L.innerText : null, [...(L||document).querySelectorAll('.dnname')].map(b=>b.textContent)]})()")
     chk("its page changed, synced again: the panel's lines name it, linking to its box", t, t[1] and "Lunar Logistics" in t[1] and t[2] == ["Lunar Logistics"])
     await E("document.querySelector('#view .cmsyncp:not(.one) .dnname').click()"); await pg.wait_for_timeout(600)
-    t = await E("[S.at, !!document.querySelector('#view .dnopen'), (document.querySelector('#view .dnopen .dnname')||{}).value, (document.querySelector('#view .dnbox .cmscap')||{}).textContent||null]")
-    chk("its name goes to its box in Downstream Operators, open, with its caption", t, t[0] == "dnop" and t[1] and t[2] == "Lunar Logistics" and t[3] == "changed · review")
+    t = await E("[S.at, !!document.querySelector('#view .dnopen'), (document.querySelector('#view .dnopen .dnname')||{}).value, (dnClose(), (document.querySelector('#view .dnbox .cmscap')||{}).textContent||null)]")
+    chk("its name opens its box in Downstream Operators; closed, the box carries its caption", t, t[0] == "dnop" and t[1] and t[2] == "Lunar Logistics" and t[3] == "changed · review")
     print("errors:", errs); ok &= not errs
     print("r418", "PASS" if ok else "FAIL")
 asyncio.run(main())

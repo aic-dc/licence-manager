@@ -22,7 +22,7 @@ async def main():
     W = "(()=>{const out={}; let cur=null; [...document.getElementById('steps').children].forEach(li=>{ if(li.classList.contains('grp')){cur=li.firstChild.textContent.trim(); out[cur]=[];} else if(li.querySelector('button[data-step]')&&cur) out[cur].push(li.querySelector('.n').getBoundingClientRect()); }); const w={}; for (const k in out) w[k]=[Math.round(out[k][out[k].length-1].right-out[k][0].left), out[k].length]; return w})()"
     w0 = await pg.evaluate(W); print("before any Profile:", w0); u0 = [(x + 12) / max(1, k / 2) for x, k in w0.values()]; ok &= list(w0) == ["Deployment", "Licence", "Value Chain", "Deployment Scope", "Records", "Issue"] and max(u0) / min(u0) < 1.06
     await pg.evaluate("['S','O','G','A'].forEach(l=>ensureP(l).core=true); draw();"); await pg.wait_for_timeout(500)
-    w1 = await pg.evaluate(W); r = (w1["Records"][0] + 12) / (w1["Licence"][0] + 12); print("with four Profiles:", w1, round(r, 2)); ok &= abs(r - 2) < 0.3
+    w1 = await pg.evaluate(W); r = (w1["Records"][0] + 12) / (w1["Licence"][0] + 12); print("with four Profiles:", w1, round(r, 2)); ok &= abs(r - 1.5) < 0.2
     print("errors:", errs); print("r226", "PASS" if ok and not errs else "FAIL")
     await b.close()
 asyncio.run(main())

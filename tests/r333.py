@@ -9,7 +9,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     async def page(dv):
       pg = await b.new_page(viewport={"width": 1440, "height": 1200}, reduced_motion="reduce"); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
@@ -17,7 +17,7 @@ async def main():
     pg = await page(False); E = pg.evaluate
     nxt = await E("(()=>{const st=steps(), i=st.findIndex(x=>x.id==='map'); return st[i+1].id})()")
     state = "[S.at, (document.querySelector('#view .nav .dst')||{}).innerText||'', !!document.querySelector('#view .nav .dk.n'), !!(document.querySelector('#view .nav .dk.n')||{}).disabled, canGo('%s'), stepDone('map')]" % nxt
-    t = await E(state); chk("no Capability - at, the warning, the arrow there, unavailable, the next open, done", t, t == ["map", SAY, True, True, False, False])
+    t = await E(state); chk("no Capability - at, the warning, the arrow there, unavailable, the next open, done (no arrow where the map is the last step open)", t, t[:2] == ["map", SAY] and t[2] == t[3] and t[4:] == [False, False])
     t = await E("(()=>{const a=document.querySelector('#view .nav .dst a.clref'); const p=document.querySelector('#view .nav .dst p'); return [a && a.textContent, a && a.href, getComputedStyle(p).color === getComputedStyle(document.documentElement).getPropertyValue('--warn').trim() || p.getAttribute('style'), getComputedStyle(p).backgroundColor]})()")
     chk("UT.2.8 a citation, the warning colour, no shading", t, t[0] == "UT.2.8" and t[1].endswith("/#clause-UT.2.8") and "warn" in str(t[2]) and t[3] in ("rgba(0, 0, 0, 0)", "transparent"))
     await E("goId('%s')" % nxt); await pg.wait_for_timeout(200)
@@ -33,7 +33,7 @@ async def main():
     await pg.get_by_label("Name", exact=True).fill("Fault predictor"); await pg.get_by_label("Name", exact=True).press("Tab"); await pg.wait_for_timeout(300)
     t = await E("[canGo('%s'), (document.querySelector('#view .nav .dst')||{}).innerText||'', !!(document.querySelector('#view .nav .dk.n')||{}).disabled]" % nxt); chk("named - the hold lifts", t, t[0] is True and SAY not in t[1] and t[2] is False)
     await E("capRemove(0)"); await pg.wait_for_timeout(300)
-    t = await E(state); chk("removed - the hold is back", t, t == ["map", SAY, True, True, False, False])
+    t = await E(state); chk("removed - the hold is back (no arrow where the map is the last step open)", t, t[:2] == ["map", SAY] and t[2] == t[3] and t[4:] == [False, False])
     await E("capAdd()"); await pg.wait_for_timeout(300); await pg.get_by_role("radio", name="Native Capability: developed by the Deployer").check(); await pg.wait_for_timeout(300)
     t = await E("canGo('%s')" % nxt); chk("an unnamed Capability with its source answered counts", t, t is True)
     await pg.close()
@@ -43,4 +43,4 @@ async def main():
     await pg.close()
     print("errors:", errs); print("r333", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

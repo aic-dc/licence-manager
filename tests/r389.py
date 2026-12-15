@@ -38,7 +38,7 @@ async def main():
       seen = []
       for st in ("choose", "agree", "map", "publish", "declare"):
         await E("goId('%s')" % st); await pg.wait_for_timeout(300); seen.append(await E("/Deployment Code/.test(document.body.innerText)"))
-      chk("%d - no visible Deployment Code on the Profiles, Agreements with Recipients, map, declaring and publishing steps" % w, seen, not any(seen))
+      chk("%d - no visible Deployment Code on the Profiles, Carrying the Licence, map, declaring and publishing steps" % w, seen, not any(seen))
       t = await E("document.querySelector('#view .mxck') ? document.querySelector('#view .mxck').textContent : null"); await E("goId('choose')"); await pg.wait_for_timeout(300)
       t = await E("document.querySelector('#view .mxck') && document.querySelector('#view .mxck').textContent"); chk("%d - the Matrix's code reads Licence Code" % w, t, t == "Licence Code")
       await E("goId('agree')"); await pg.wait_for_timeout(400)

@@ -13,7 +13,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     pg = await b.new_page(viewport={"width": 1440, "height": 1300}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=r421.PAGE, content_type="text/html"))
     await pg.route("https://**", lambda r: r.abort())
@@ -22,7 +22,7 @@ async def main():
     await E("S.at='map'; capSel=1; draw()"); await pg.wait_for_timeout(900)
     t = await E(LINE + "('#view .cmopen .cmmx .qh')"); chk("the Supplier's box: the line, character for character, in red", t, t == [LINE_TXT, "rgb(211, 25, 10)"])
     if SHOT: await E("document.querySelector('#view .cmopen').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300); await pg.screenshot(path=SHOT + "/438 - built, the read line, 1440.png")
-    await E("capSel=null; S.at='dnop'; dnSel=[0,0]; draw()"); await pg.wait_for_timeout(900)
+    await E("capSel=null; S.at='dnop'; dnSel=0; draw()"); await pg.wait_for_timeout(900)
     t = await E(LINE + "('#view .dnopen .cmmx .qh')"); chk("the Operator's box: the line, character for character, in red", t, t == [LINE_TXT, "rgb(211, 25, 10)"])
     t = await E("document.body.innerText.includes('filled in manually until it can be')"); chk("the old wording nowhere", t, t is False)
     await pg.close()

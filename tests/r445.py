@@ -16,12 +16,12 @@ async def main():
       pg = await b.new_page(viewport={"width": w, "height": 1100}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r, q=None: r.fulfill(path=r425.PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(r425.SETUP, True); await pg.wait_for_timeout(900); await E("cdPanSet(null)"); await pg.wait_for_timeout(200)
-      # Agreements with Recipients
-      W = "%d - Agreements with Recipients" % w
+      # Carrying the Licence
+      W = "%d - Carrying the Licence" % w
       under = ["#view .cdframe", "#cdrefp", "#cdnotp", '#view .cdbox[data-i="0"]', "#view .cdaddrow .cdadd"]; above = ["#view .lead", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
       t = await E(HIT, under + above + ["#view .cdopen"])
       chk(W + ": one box open - the diagram and both panels under the veil, the lead, the bar and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
-      if SHOT: await E("document.querySelector('#view .cdopen').scrollIntoView({block:'center'})"); await pg.screenshot(path=SHOT + "/445 - built, Agreements with Recipients, %d.png" % w)
+      if SHOT: await E("document.querySelector('#view .cdopen').scrollIntoView({block:'center'})"); await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, %d.png" % w)
       for what, xy in (("on the veil over the frame", PT % "'#view .cdframe'"), ("on an empty spot", GAP), ("on another branch's box", PT % "'#view .cdbox[data-i=\"0\"]'")):
         await E("cdPick(1)"); await pg.wait_for_timeout(500); x, y = await E(xy); await pg.mouse.click(x, y); await pg.wait_for_timeout(500)
         t = await E("[cdSel, document.querySelectorAll('#view .cdopen').length, !!document.querySelector('#view .cdw>.cdveil'), S.at]")
@@ -34,27 +34,27 @@ async def main():
       await E("cdPick(1)"); await pg.wait_for_timeout(500); await pg.locator("#view .cdopen .cdpt", has_text="reference").hover(); await pg.wait_for_timeout(700)
       t = [[x, await E("(id=>{const p=document.getElementById(id); return getComputedStyle(p).zIndex + (p.classList.contains('cdlit') ? ' lit' : '')})('%s')" % x)] for x in ("cdrefp", "cdnotp")] + [await E("!!document.querySelector('#view svg.cdptr .pl')")]
       chk(W + ": hovering reference lifts its panel above the veil, the line drawn above it; the other panel stays under", t, t[0][1] == "6 lit" and t[1][1] in ("auto", "2") and t[2])
-      if SHOT: await pg.screenshot(path=SHOT + "/445 - built, Agreements with Recipients, reference hovered, %d.png" % w)
+      if SHOT: await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, reference hovered, %d.png" % w)
       await pg.mouse.move(2, 2); await pg.wait_for_timeout(200); t = await E(HIT, ["#cdrefp"]); chk(W + ": the hover ended, the panel back under", t, t[0][1] == "veil")
       await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
       # Downstream Operators
       W = "%d - Downstream Operators" % w
-      await E("S.buildOn=true; const g=S.deployment.supply_agreements; g[0].downstream=true; g[0].operators=[{name:'Lunar Logistics', has_own_licence:false}]; g[1].downstream=true; remember(); gateMoved(); cdSel=null; goId('dnop')"); await pg.wait_for_timeout(700)
-      t = await E("[S.at, !!document.querySelector('#view .cdw>.cdveil'), document.querySelectorAll('#view .dnbox').length]"); chk(W + ": two agreements, nothing open, no veil", t, t == ["dnop", False, 2])
-      await pg.locator("#view .dnbox button.dnop", has_text="Lunar Logistics").click(); await pg.wait_for_timeout(400)
-      t = await E(HIT, ["#view .cdframe", '#view .dnbox[data-i="1"]', "#view .lead", "#view .nav"] + ["#view .dnopen .dnname"])
-      chk(W + ": an Operator open - the frame and the other agreement under the veil, the lead and the foot not, the open Operator above it", t, [x[1] for x in t] == ["veil", "veil", "self", "self", "open"])
+      await E("cdPanSet(null); S.buildOn=true; const g=cdAgs(); S.deployment.downstream_operators=[{name:'Lunar Logistics', has_own_licence:false, deals:[{agreement:agId(g[0]), signed_on:'2025-03-03'}]}, {name:'Orbit Apps', has_own_licence:false, deals:[{agreement:agId(g[0]), signed_on:'2025-04-01'}]}]; remember(); gateMoved(); cdSel=null; goId('dnop')"); await pg.wait_for_timeout(700)
+      t = await E("[S.at, !!document.querySelector('#view .cdw>.cdveil'), document.querySelectorAll('#view .dnbox').length]"); chk(W + ": two Operators, nothing open, no veil", t, t == ["dnop", False, 2])
+      await pg.locator('#view .dnbox[data-k="0"]').click(); await pg.wait_for_timeout(400)
+      t = await E(HIT, ["#view .cdframe", '#view .dnbox[data-k="1"]', "#view .lead", "#view .nav"] + ["#view .dnopen .dnname"])
+      chk(W + ": an Operator open - the frame and the other Operator under the veil, the lead and the foot not, the open Operator above it", t, [x[1] for x in t] == ["veil", "veil", "self", "self", "open"])
       if SHOT: await E("document.querySelector('#view .dnopen').scrollIntoView({block:'center'})"); await pg.screenshot(path=SHOT + "/445 - built, Downstream Operators, %d.png" % w)
-      await pg.locator("#view .dnopen .dnname").fill("Lunar Logistics GmbH"); x, y = await E(PT % "'#view .dnbox[data-i=\"1\"]'"); await pg.mouse.click(x, y); await pg.wait_for_timeout(400)
-      t = await E("[dnSel, document.querySelectorAll('#view .dnopen').length, !!document.querySelector('#view .cdw>.cdveil'), S.deployment.supply_agreements[0].operators[0].name, S.deployment.supply_agreements[1].operators]")
-      chk(W + ": a click on the other agreement closes it, opens nothing, keeps the name typed", t, t == [None, 0, False, "Lunar Logistics GmbH", None])
-      await pg.locator("#view .dnbox button.dnop").first.click(); await pg.wait_for_timeout(400); x, y = await E(GAP); await pg.mouse.click(x, y); await pg.wait_for_timeout(400)
+      await pg.locator("#view .dnopen .dnname").fill("Lunar Logistics GmbH"); x, y = await E(PT % "'#view .dnbox[data-k=\"1\"]'"); await pg.mouse.click(x, y); await pg.wait_for_timeout(400)
+      t = await E("[dnSel, document.querySelectorAll('#view .dnopen').length, !!document.querySelector('#view .cdw>.cdveil'), dnList()[0].name]")
+      chk(W + ": a click on the other Operator closes it, opens nothing, keeps the name typed", t, t == [None, 0, False, "Lunar Logistics GmbH"])
+      await pg.locator('#view .dnbox[data-k="0"]').click(); await pg.wait_for_timeout(400); x, y = await E(GAP); await pg.mouse.click(x, y); await pg.wait_for_timeout(400)
       t = await E("[dnSel, !!document.querySelector('#view .cdw>.cdveil')]"); chk(W + ": a click on an empty spot closes it", t, t == [None, False])
-      await pg.locator("#view .dnbox button.dnop").first.click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
-      t = await E("[dnSel, !!document.querySelector('#view .cdw>.cdveil'), document.activeElement.matches('button.dnop') && document.activeElement.textContent]")
-      chk(W + ": Escape closes it, focus back on the Operator", t, t[0] is None and t[1] is False and t[2] and t[2].startswith("Lunar Logistics GmbH"))
-      await pg.locator("#view .dnbox[data-i='1'] .dnadd").click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
-      t = await E("[dnSel, S.deployment.supply_agreements[1].operators]"); chk(W + ": a new Operator left unnamed goes on closing", t, t == [None, None])
+      await pg.locator('#view .dnbox[data-k="0"]').click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
+      t = await E("[dnSel, !!document.querySelector('#view .cdw>.cdveil'), document.activeElement.matches('.dnbox[data-k=\"0\"]')]")
+      chk(W + ": Escape closes it, focus back on the Operator's box", t, t == [None, False, True])
+      await pg.locator("#view .dnaddrow .cdadd").click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
+      t = await E("[dnSel, dnList().length]"); chk(W + ": a new Operator left unnamed goes on closing", t, t == [None, 2])
       await pg.close()
     print("errors:", errs); ok &= not errs
     print("r445", "PASS" if ok else "FAIL")

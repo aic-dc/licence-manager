@@ -5,13 +5,13 @@ import lines_catalogue as LC
 import r419, r421
 PAGE = os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
 SHOT = os.environ.get("SHOT422")
-NOTE = "No Operator named; the agreement stands for them."
+NOTE = "No agreement yet"
 FOOT = r421.FOOT
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", str(got)[:700]); ok &= bool(cond)
     async def page(path, setup):
       pg = await b.new_page(viewport={"width": 1440, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=path, content_type="text/html"))
@@ -61,15 +61,15 @@ async def main():
     chk("Tab on from Remove: the list closes, the focus on the next control, nothing removed", t, t[:3] == [False, True, False] and t[3] == [] )
     await pg.close()
     # 4. the catalogue check: fails on a copy whose note's words changed, passes on the build
-    src = open(PAGE, encoding="utf-8").read(); assert src.count(NOTE) == 1
-    fd, cp = tempfile.mkstemp(suffix=".html"); os.close(fd); open(cp, "w", encoding="utf-8").write(src.replace(NOTE, "No Operator named; the agreement stands for each of them."))
-    PRE = "Object.assign(S.deployment.supply_agreements[0], {pre_existing:true, downstream:true}); remember(); draw()"
+    src = open(PAGE, encoding="utf-8").read(); assert src.count('"' + NOTE + '"') == 1
+    fd, cp = tempfile.mkstemp(suffix=".html"); os.close(fd); open(cp, "w", encoding="utf-8").write(src.replace('"' + NOTE + '"', '"No agreement as yet"'))
+    PRE = "ensureP('A').core=true; remember(); draw()"
     res = []
     for path in (cp, PAGE):
       pg = await page(path, r421.SETUP); await pg.evaluate(PRE); await pg.wait_for_timeout(300)
       got = await pg.evaluate(LC.GATHER); res.append([x for x in got if not LC.known(x[1])]); await pg.close()
     os.remove(cp)
-    chk("on a copy with the note's words changed, the check fails on it", res[0], [x[1] for x in res[0]] == ["No Operator named; the agreement stands for each of them."])
+    chk("on a copy with the note's words changed, the check fails on it", res[0], [x[1] for x in res[0]] == ["No agreement as yet"])
     chk("on the build it passes", res[1], res[1] == [])
     print("errors:", errs); ok &= not errs
     print("r422", "PASS" if ok else "FAIL")

@@ -8,7 +8,7 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   S.deployment.supply_agreements=[{form:'Reseller agreement 2024', dealing:'Moon Box to resellers', carriage:'to_notify', pre_existing:true}, {form:'General terms of sale', dealing:'Moon Box to consumers', carriage:'referenced'}, {form:'API terms', dealing:'Moon Box to developers', carriage:'referenced'}];
   _e.published_at={page:'https://flowers.example/aic-dc/flowers'}; remember(); gateMoved(); S.at='agree'; draw();}"""
 COL = "[...document.querySelectorAll('#view .cdcol>.cdbox')].map(b=>[b.matches('[data-acc]') ? 'ACCESS' : b.querySelector('.nm').textContent, b.matches('[data-acc]')||b.classList.contains('cdaccm'), !!b.querySelector('.cdst')])"
-TILES = "[...document.querySelectorAll('#view svg.cdlinks text.blab')].filter(t=>/^access$/i.test(t.textContent)).map(t=>[t.textContent, Math.round(t.getBoundingClientRect().top)])"
+TILES = "[...document.querySelectorAll('#view svg.cdlinks g.atile')].map(t=>[t.getAttribute('aria-label').toUpperCase(), Math.round(t.getBoundingClientRect().top)])"
 OPEN = "allMissing().filter(x=>/^Access: uptake/.test(x[1])).map(x=>x[1])"
 DL = "Which agreements set the terms of uptake within the Open Envelope?"
 BOX = "(()=>{const b=document.querySelector('#view .cdacc'); if(!b) return null; return [b.querySelector('.k').textContent, b.querySelector('.nm').textContent, b.querySelector('.dl').textContent, [...b.querySelectorAll('.accacts .lk')].map(x=>x.textContent), b.getAttribute('aria-label'), !!b.querySelector('.dl .term[data-term=\\'Open Envelope\\']'), !b.querySelector('.term[data-term=Deliverable]'), !!b.querySelector('.cdst'), getComputedStyle(b.querySelector('.k')).textTransform]})()"
@@ -16,7 +16,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     for w in (1440, 420):
       pg = await b.new_page(viewport={"width": w, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))

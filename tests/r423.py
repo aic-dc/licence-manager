@@ -8,13 +8,13 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   S.deployment.supply_agreements=[{form:'Reseller agreement 2024', dealing:'Moon Box to resellers', carriage:'to_notify', pre_existing:true}, {form:'General terms of sale', dealing:'Moon Box to consumers', carriage:'referenced'}, {form:'API terms', dealing:'Moon Box to developers', carriage:'referenced'}];
   _e.published_at={page:'https://flowers.example/aic-dc/flowers'}; remember(); gateMoved(); S.at='agree'; draw();}"""
 COL = "[...document.querySelectorAll('#view .cdcol>.cdbox')].map(b=>[b.matches('[data-acc]') ? 'ACCESS' : b.querySelector('.nm').textContent, b.matches('[data-acc]')||b.classList.contains('cdaccm'), !!b.querySelector('.cdst')])"
-TILES = "[...document.querySelectorAll('#view svg.cdlinks text.blab')].filter(t=>/^access$/i.test(t.textContent)).map(t=>[t.textContent, Math.round(t.getBoundingClientRect().top)])"
+TILES = "[...document.querySelectorAll('#view svg.cdlinks g.atile')].map(t=>[t.getAttribute('aria-label').toUpperCase(), Math.round(t.getBoundingClientRect().top)])"
 OPEN = "allMissing().filter(x=>/^Access: uptake/.test(x[1])).map(x=>x[1])"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     for w in (1440, 420):
       pg = await b.new_page(viewport={"width": w, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
@@ -45,7 +45,7 @@ async def main():
       await E("S.deployment.supply_agreements.forEach(a=>accPut(a,'free',false)); remember(); draw()"); await pg.wait_for_timeout(400)
       t = await E(COL); chk("%d - unmarking the last brings the reserved box back" % w, t[0], t[0][0] == "ACCESS")
       await E("S.deployment.supply_agreements[1]._access={free:true, terms:true}; delete S.decl.entries.profiles.A.core; tidyP('A'); remember(); draw()"); await pg.wait_for_timeout(500)
-      t = await E("[document.querySelectorAll('#view .cdacc, #view .cdaccm, #view .acctick, #view .accq, #view svg.cdlinks text.blab').length, S.deployment.supply_agreements[1]._access, " + OPEN + "]")
+      t = await E("[document.querySelectorAll('#view .cdacc, #view .cdaccm, #view .acctick, #view .accq, #view svg.cdlinks text.blab, #view svg.cdlinks g.atile').length, S.deployment.supply_agreements[1]._access, " + OPEN + "]")
       chk("%d - Access not held: no A anywhere, the marks kept" % w, t, t == [0, {"free": True, "terms": True}, []])
       t = await E("/Does a Person take/.test(document.body.innerText + document.documentElement.outerHTML)"); chk("%d - no text reads Does a Person take" % w, t, t is False)
       await pg.close()

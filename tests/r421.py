@@ -24,7 +24,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     pg = await b.new_page(viewport={"width": 1440, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
     await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(700)
@@ -70,8 +70,8 @@ async def main():
         if not LC.known(t): unknown.append([nm, w, t])
     chk("the kinds of text met", sorted(met), {"foot", "note", "warning", "dot", "band card", "checklist note"} <= met)
     chk("every text met is in the catalogue", unknown, not unknown)
-    want = ["Which agreements set the terms of uptake within the Open Envelope?", "No Operator named; the agreement stands for them.", "Reciprocity · Commitment: required by a Requirement received (UT.7.5)"]
-    chk("among them the Access box, a note on Downstream Operators, a checklist note", [x for x in want if x not in texts], all(x in texts for x in want))
+    want = ["Which agreements set the terms of uptake within the Open Envelope?", "Reciprocity · Commitment: required by a Requirement received (UT.7.5)"]
+    chk("among them the Access box and a checklist note", [x for x in want if x not in texts], all(x in texts for x in want))
     print("errors:", errs); ok &= not errs
     print("r421", "PASS" if ok else "FAIL")
 if __name__ == "__main__": asyncio.run(main())

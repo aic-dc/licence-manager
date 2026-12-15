@@ -41,12 +41,12 @@ async def main():
       await E("ags => { S.deployment.supply_agreements = ags.map(a=>({...a})); remember(); goId('agree'); }", AGS); await pg.wait_for_timeout(900)
       t = await E("[...document.querySelectorAll('#view .cdcol>[data-i] > .k')].map(k=>k.innerText)"); chk("%d - the kind lines" % w, t, t == ["CARRYING AGREEMENT", "PRE-EXISTING AGREEMENT", "PRE-EXISTING AGREEMENT"])
       t = await E("[document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent, document.querySelector('#view .cdadd').textContent]")
-      chk("%d - the step's names" % w, t, t == ["Agreements with Recipients", "Agreements under which the Deliverable is supplied to the Recipients.", "+ Add an agreement"])
+      chk("%d - the step's names" % w, t, t == ["Carrying the Licence", "Carrying and Pre-existing Agreements under which the Deliverable is supplied to the Recipients.", "+ Add an agreement"])
       t = await E("(()=>{const p=document.querySelector('#view .cdnotp'); return p ? [p.querySelector('.t').textContent, p.querySelector('.hd .cl').textContent, p.querySelector('.help').textContent, p.querySelector('.reftxt').textContent] : null})()")
       want = "To [Recipient]: Flowers B.V. has issued an AIC-DC licence for Moon Box, published at https://flowers.example/aic-dc/. Under that licence you are a Recipient, given or offered the rights it confers on Recipients, and when your agreement with Flowers B.V. is next renewed or varied, Flowers B.V. is obliged to reference the licence in it."
       chk("%d - the notice panel, filled" % w, t, t == ["Suggested notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the Recipient's name in place of [Recipient].", want])
       t = await E("(()=>{const r=document.querySelector('#view .cdrefp').getBoundingClientRect(), n=document.querySelector('#view .cdnotp').getBoundingClientRect(); return n.top >= r.bottom - 1 && Math.abs(n.left - r.left) <= 1})()"); chk("%d - under the reference panel" % w, t, t)
-      if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/399 - built, Agreements with Recipients, %d.png" % w, full_page=True)
+      if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/399 - built, Carrying the Licence, %d.png" % w, full_page=True)
       seen = []
       for st in ("ident", "deployer", "caps", "recip", "rev", "choose", "params", "pubpage", "map", "agree", "declare", "publish"):
         await E("goId('%s')" % st); await pg.wait_for_timeout(250); seen.append([st, await E("/Carrying Document|Deployment Code|Deployment Matrix|running at issue/i.test(document.body.innerText)")])

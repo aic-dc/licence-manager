@@ -52,20 +52,25 @@ STEPS = [
     ("checklist note", ["These do not hold up issue."], "under the heading Notes in What is still to do")]),
   ("params", "Parameters", counted()),
   ("pubpage", "Licence Page", [("foot", ["The URL is still needed. You can go on and come back."], "the URL is empty"), ("foot", [OK], "the URL is given")]),
-  ("map", "Component Map", counted() + [
-    ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
-    ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a Supplier's Matrix while Sync is on and its Licence Page could not be read; red"),
-    ("bar", ["the step's segment amber"], "no AI Capability on the map")]),
-  ("agree", "Agreements with Recipients", counted() + [
-    ("question", ["Does this agreement allow the Recipient to build the Deliverable into their own products or services?"], "in each agreement's open box, while the Deliverable is an AI Capability and Building on the Deliverable is answered yes; an open item until answered"),
+  ("agree", "Carrying the Licence", counted() + [
+    ("drop line", ["or drop a spreadsheet of {agreements|Downstream Operators} here (.xlsx or .csv)"], "under + Add in the add box"),
+    ("link", ["Download {the agreements|the Downstream Operators} as a spreadsheet (.xlsx)"], "under the diagram"),
+    ("toast", ["{n} added, {m} updated from {file}.", "Nothing to change from {file}.", "This file has no column headed {Agreement|Operator}."], "after a spreadsheet is dropped; the map's other file messages as they stand"),
     ("panel help", ["Put the Recipient's name in place of [Recipient].", "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page."], "on the notice to each party to a Pre-existing Agreement (UT.0.5), while one is listed; the second while no address is given"),
     ("note", ["No agreement yet"], "the name in the reserved Access box (kind line Access · Uptake within the Open Envelope), while Access is held and no agreement is answered yes; its To do item reads Access: uptake within the Open Envelope - to do"),
     ("note", ["Which agreements set the terms of uptake within the Open Envelope?"], "under it, in the same box, with Select a listed agreement and + Add an agreement"),
     ("question", ["Does this agreement set the terms of uptake within the Open Envelope?"], "in each agreement's open box while Access is held; a yes marks the agreement as setting the terms of uptake within the Open Envelope")]),
+  ("map", "Component Map", counted() + [
+    ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
+    ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a Supplier's Matrix while Sync is on and its Licence Page could not be read; red"),
+    ("bar", ["the step's segment amber"], "no AI Capability on the map")]),
   ("dnop", "Downstream Operators", counted() + [
-    ("note", ["Pre-existing: a Requirement of Downstream Operators cannot be set until this agreement is renewed or varied with its term (UT.7.4)."], "a ticked agreement is Pre-existing"),
+    ("question", ["Is the Operator identified?"], "first in each Operator's open box; Identified / Unidentified"),
+    ("item", ["A Downstream Operator: whether it is identified", "{Operator}: the agreement it deals under", "{Operator}: the date of signing under {agreement}", "{Operator}: whether it has issued an AIC-DC licence", "Unidentified Operators: the agreement they deal under"], "in the step's To do, for each open question of an Operator"),
+    ("link", ["+ Another agreement", "Remove this Operator", "Remove these Operators"], "in an Operator's open box; the last for Unidentified Operators"),
+    ("deal line", ["Under {agreement} · Pre-existing · signed {date}"], "in a closed Operator's box, one per agreement; Pre-existing and the date as they stand"),
     ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a named Operator's Matrix while Sync is on and its Licence Page could not be read; red"),
-    ("note", ["No Operator named; the agreement stands for them."], "a ticked agreement names no Operator")]),
+    ("drop line", ["or drop a spreadsheet of Downstream Operators here (.xlsx or .csv)"], "under + Add a Downstream Operator, as in Carrying the Licence")]),
   ("scope", "Deployment Scope", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("records", "Records (Reciprocity, Sustainability, Governance records, Licence Notes, Limits of law)", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("declare", "Declaration", [("foot", [], "no foot line"),
@@ -104,7 +109,7 @@ def known(text, steps=None):
 GATHER = """async () => { const out = [], add = (w, t) => { t = (t || '').replace(/\\s+/g, ' ').trim(); if (t) out.push([w, t]); }, wait = ms => new Promise(r => setTimeout(r, ms)), at0 = S.at;
   for (const id of steps().map(x => x.id)) { S.at = id; draw(); await wait(120);
     const d = document.querySelector('#view .nav.dock .dst'); if (d) d.querySelectorAll('p').forEach(p => add(id + ' foot', p.textContent));
-    document.querySelectorAll('#view .dnpre, #view .dnnone, #view .cdacc .nm, #view .cdacc .dl').forEach(p => add(id + ' note', p.textContent));
+    document.querySelectorAll('#view .cdacc .nm, #view .cdacc .dl').forEach(p => add(id + ' note', p.textContent));
     document.querySelectorAll('#view p').forEach(p => { if (!p.closest('.nav') && /--warn/.test(p.getAttribute('style') || '')) add(id + ' warning', p.textContent); });
     if (id === 'choose') document.querySelectorAll('#view button.mxd').forEach(b => { const tr = b.closest('tr'), l = tr && tr.dataset.l, k = b.dataset.k; if (!l || !k) return; mxCard(b, l, k, true, b.classList.contains('amber')); const c = document.querySelector('.clcard.mxcard'); if (c) c.querySelectorAll('.clb p').forEach(p => add('choose dot card ' + l + '/' + k, p.textContent)); clClose(); }); }
   document.querySelectorAll('.lockcard').forEach(c => add('band card', c.textContent));

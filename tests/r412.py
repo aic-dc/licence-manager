@@ -18,7 +18,7 @@ async def main():
     await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(600)
     await E("for (const l of LETTERS) delete S.decl.entries.profiles[l]; remember(); S.at='choose'; draw()"); await pg.wait_for_timeout(600)
     s = await E(ST); print("rail classes of Profiles:", s["cls"], s["seg"])
-    chk("no dot in the Matrix: the Component Map and Agreements with Recipients open", [s["map"], s["agree"], s["params"]], s["map"] and s["agree"] and s["params"])
+    chk("no dot in the Matrix: the Component Map and Carrying the Licence open", [s["map"], s["agree"], s["params"]], s["map"] and s["agree"] and s["params"])
     chk("Profiles to do: not done, not in question", s["cls"], s["cls"] is not None and "done" not in s["cls"].split() and "inq" not in s["cls"].split())
     chk("its foot reads the standard line", s["foot"], s["foot"].strip() == "1 entry is still needed here. You can go on and come back.")
     chk("issue lists the missing Commitment", s["todo"], "At least one Commitment or Requirement" in s["todo"])

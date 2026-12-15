@@ -18,7 +18,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
     async def page(width):
       pg = await b.new_page(viewport={"width": width, "height": 1500}); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
@@ -38,11 +38,11 @@ async def main():
       await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(200)
       c = await E("navigator.clipboard.readText()"); chk("%d - Copy copies the field's text" % w, c == t["text"], c == t["text"])
       t = await E("[...document.querySelectorAll('#view *')].some(e=>e.children.length===0 && /Requirements with your Downstream Operators/.test(e.textContent)) || /Requirements with your Downstream Operators/.test(document.querySelector('#view').innerText)")
-      chk("%d - no Requirements with your Downstream Operators in Agreements with Recipients" % w, t, t is False)
+      chk("%d - no Requirements with your Downstream Operators in Carrying the Licence" % w, t, t is False)
       if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/398 - built, no address yet, %d.png" % w, full_page=False)
       await pg.locator("#view .cdrefp a.refad").click(); await pg.wait_for_timeout(500)
       t = await E("[S.at, document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent]"); chk("%d - the marked place leads to Licence Page" % w, t, t == ["pubpage", "Licence Page", "Where the licence will be published."])
-      t = await E("steps().filter(x=>groupOf(x.id)==='Licence').map(x=>x.t)"); chk("%d - the Licence band: Licence Page third" % w, t, t == ["Profiles", "Parameters", "Licence Page"])
+      t = await E("steps().filter(x=>groupOf(x.id)==='Licence').map(x=>x.t)"); chk("%d - the Licence band: Licence Page third" % w, t, t == ["Profiles", "Parameters", "Licence Page", "Carrying the Licence"])
       await pg.fill("#pub-page", "https://flowers.example/aic-dc/"); await pg.wait_for_timeout(200)
       t = await E("[document.getElementById('pub-page').value, S.decl.entries.published_at]"); chk("%d - the address given, its domain taken from it" % w, t, t == ["https://flowers.example/aic-dc/", {"domain": "flowers.example", "page": "https://flowers.example/aic-dc/"}])
       if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/398 - built, Licence Page, %d.png" % w, full_page=False)
