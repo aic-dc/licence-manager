@@ -1551,3 +1551,4 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 .cdref.cdlit{box-shadow:inset 0 0 0 1px #C8102E,0 0 0 1px #C8102E,0 0 0 7px rgba(200,16,46,.12);border-color:#C8102E}
 .cdd>svg.cdlinks .pl{fill:none;stroke:#C8102E;stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round}.cdd>svg.cdlinks .pd{fill:#C8102E;stroke:none}
 .cdd>svg.cdlinks text.blab{fill:#4B5563;font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.app>.rail #steps li button[aria-current=step] .n{background:#E3E3DE!important}.app>.rail #steps li.done button[aria-current=step] .n{background:var(--az)!important}.app>.rail #steps li.inq button[aria-current=step] .n,.app>.rail #steps li.stop button[aria-current=step] .n{background:#C9851A!important}
