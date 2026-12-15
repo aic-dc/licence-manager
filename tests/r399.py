@@ -16,7 +16,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
     for w in (1440, 420):
       pg = await b.new_page(viewport={"width": w, "height": 1500}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
@@ -41,7 +41,7 @@ async def main():
       await E("ags => { S.deployment.supply_agreements = ags.map(a=>({...a})); remember(); goId('agree'); }", AGS); await pg.wait_for_timeout(900)
       t = await E("[...document.querySelectorAll('#view .cdcol>[data-i] > .k')].map(k=>k.innerText)"); chk("%d - the kind lines" % w, t, t == ["CARRYING AGREEMENT", "PRE-EXISTING AGREEMENT", "PRE-EXISTING AGREEMENT"])
       t = await E("[document.querySelector('#view .kicker').textContent, document.querySelector('#view .lead').textContent, document.querySelector('#view .cdadd').textContent]")
-      chk("%d - the step's names" % w, t, t == ["Carrying the Licence", "Carrying and Pre-existing Agreements under which the Deliverable is supplied to the Recipients.", "+ Add an agreement"])
+      chk("%d - the step's names" % w, t, t[:2] == ["Carrying the Licence", "Carrying and Pre-existing Agreements under which the Deliverable is supplied to the Recipients."] and t[2].startswith("+ Add an agreement"))
       t = await E("(()=>{const p=document.querySelector('#view .cdnotp'); return p ? [p.querySelector('.t').textContent, p.querySelector('.hd .cl').textContent, p.querySelector('.help').textContent, p.querySelector('.reftxt').textContent] : null})()")
       want = "To [Recipient]: Flowers B.V. has issued an AIC-DC licence for Moon Box, published at https://flowers.example/aic-dc/. Under that licence you are a Recipient, given or offered the rights it confers on Recipients, and when your agreement with Flowers B.V. is next renewed or varied, Flowers B.V. is obliged to reference the licence in it."
       chk("%d - the notice panel, filled" % w, t, t == ["Suggested notice to each party to a Pre-existing Agreement", "UT.0.5", "Put the Recipient's name in place of [Recipient].", want])

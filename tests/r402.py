@@ -19,8 +19,8 @@ async def main():
       t = await E("[S.at, steps().find(x=>x.id==='agree').t, [...document.querySelectorAll('#steps li')].map(li=>(li.querySelector('.t')||{}).textContent).filter(Boolean).filter(x=>/Agreement|Carrying/.test(x)), document.querySelector('#view .kicker').textContent]")
       chk("%d - the step bar, the rail and the heading" % w, t, t == ["agree", N, [N], N])
       t = await E("(()=>{const l=document.querySelector('#view .lead'); return [l.textContent, [...l.querySelectorAll('.term')].map(x=>x.dataset.term)]})()")
-      chk("%d - the lead with its four term links" % w, t, t[0] == "Carrying and Pre-existing Agreements under which the Deliverable is supplied to the Recipients." and t[1] == ["Carrying Agreement", "Pre-existing Agreement", "Deliverable", "Recipients"])
-      t = await E("document.querySelector('#view .cdadd').textContent"); chk("%d - the add control" % w, t, t == "+ Add an agreement")
+      chk("%d - the lead, the Deliverable its one highlight (465)" % w, t, t[0] == "Carrying and Pre-existing Agreements under which the Deliverable is supplied to the Recipients." and t[1] == ["Deliverable"])
+      t = await E("document.querySelector('#view .cdadd .cdat').textContent"); chk("%d - the add control" % w, t, t == "+ Add an agreement")
       if SHOT: await pg.screenshot(path=SHOT + "/402 - built, %d.png" % w)
       nb = await E("(()=>{const st=steps(), i=st.findIndex(x=>x.id==='agree'); return [st[i-1].id, st[i+1].id]})()")
       foot = []

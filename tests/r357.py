@@ -48,7 +48,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []; reqs = []; tmp = tempfile.mkdtemp()
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     async def page(width, cs):
       pg = await b.new_page(viewport={"width": width, "height": 1500}, reduced_motion="reduce", accept_downloads=True); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
@@ -80,7 +80,7 @@ async def main():
     ed += [["Vector Store", "Finds the documents", "Upstream Supplier's", "Pinecone", "no", "yes", "https://pinecone.example/l"], ["Route Planner", "", "native", "", "", "", ""], ["", "", "", "", "", "", ""], ["Scheduler", "Books the slots", "Upstream Supplier's", "", "", "", ""], ["Route Planner", "Plans twice", "Native Capability", "", "", "", ""]]
     before = await E(stored)
     over = await drop(pg, write_xlsx(ed), "AI Capabilities - edited.xlsx", XT)
-    chk("dragged over - solid azure border, rgb(230, 240, 250), Drop to see what it adds above the file's name", over, over == [True, "solid", "rgb(24, 95, 165)", "rgb(230, 240, 250)", ["Drop to see what it adds", "AI Capabilities - edited.xlsx"]])
+    chk("dragged over - solid #1D4F91 frame, fill #E6EDF6 (462), Drop to see what it adds above the file's name", over, over == [True, "solid", "rgb(29, 79, 145)", "rgb(230, 237, 246)", ["Drop to see what it adds", "AI Capabilities - edited.xlsx"]])
     pv = await E(PREVIEW); RED = "rgb(180, 35, 24)"
     chk("the preview - the file's name, the heading", [pv["file"], pv["head"]], pv["file"] == "From AI Capabilities - edited.xlsx" and pv["head"] == "10 rows: 3 to add, 1 to update; 1 has a gap")
     st = {r[0] + ("#2" if i == 9 else ""): r[1] for i, r in enumerate(pv["rows"])}

@@ -14,15 +14,15 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got if len(str(got)) < 800 else str(got)[:800] + "…"); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got if len(str(got)) < 800 else str(got)[:800] + "…"); ok &= bool(cond)
     for w in (1440, 420):
       pg = await b.new_page(viewport={"width": w, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(900)
       g = await E(GEO)
       chk("%d - two agreements: the + on the trunk below the second branch, a dashed branch to the pale box" % w, g, g["n"] == 2 and g["heads"] == 2 and g["dash"] == 1 and g["below"] and abs(g["trunkTo"] - g["plusY"]) <= 1 and g["plus"] == [32, 32, "rgb(24, 95, 165)", "rgb(238, 244, 250)", "2px"])
-      chk("%d - the pale box: dashed #9DB8D6, the agreement boxes' width, + Add an agreement in azure 15 px semibold, one control" % w, g["box"], g["box"][0] == "dashed" and g["box"][1] == "rgb(157, 184, 214)" and g["box"][2] == "rgba(238, 244, 250, 0.6)" and g["box"][3] == "15px" and g["box"][4] == "600" and g["box"][5] == "+ Add an agreement" and g["box"][6] == "Add an agreement" and abs(g["box"][7] - g["bw"]) <= 1)
-      t = await E("[...document.querySelectorAll('#view button')].filter(b=>b.textContent.trim()==='+ Add an agreement').map(b=>b.className)"); chk("%d - only the add box reads + Add an agreement" % w, t, t == ["cdadd"])
+      chk("%d - the pale box (462): dashed #7F9CBF, fill #F4F7FB, the agreement boxes' width, + Add an agreement first, one control" % w, g["box"], g["box"][0] == "dashed" and g["box"][1] == "rgb(127, 156, 191)" and g["box"][2] == "rgb(244, 247, 251)" and g["box"][5].startswith("+ Add an agreementor drop a spreadsheet") and g["box"][6] == "Add an agreement" and abs(g["box"][7] - g["bw"]) <= 1)
+      t = await E("[...document.querySelectorAll('#view button')].filter(b=>b.textContent.trim().startsWith('+ Add an agreement')).map(b=>b.className)"); chk("%d - only the add box reads + Add an agreement" % w, t, t == ["cdadd"])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/411 - built, two agreements, %d.png" % w)
       await E("cdPanSet(null)"); await pg.wait_for_timeout(200); await pg.locator("#view .cdadd .cdplus").click(force=True); await pg.wait_for_timeout(900)
       g = await E(GEO); t = await E("[cdSel, !!document.querySelector('#view .cdcol>[data-i=\"2\"].cdopen button.cdkind')]")

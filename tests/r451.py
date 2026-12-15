@@ -14,7 +14,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got if len(str(got)) < 700 else str(got)[:700] + "…"); ok &= bool(cond)
     for w in (1440, 420):
       pg = await b.new_page(viewport={"width": w, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
@@ -27,7 +27,7 @@ async def main():
       await pg.locator("#view .dnopen .dnidq .seg button", has_text="Identified").first.click(); await pg.wait_for_timeout(300)
       await pg.locator("#view .dnopen .dnname").fill("Lunar Logistics"); await pg.locator("#view .dnopen .dnname").press("Tab"); await pg.wait_for_timeout(300)
       t = await E("[...document.querySelectorAll('#view .dnopen select.dnag option')].map(o=>o.textContent)")
-      chk("%d - the dropdown offers every agreement, a Pre-existing one marked" % w, t, t == ["Choose an agreement…", "API terms", "Reseller agreement 2024 · Pre-existing"])
+      chk("%d - the dropdown offers every agreement, a Pre-existing one marked" % w, t, t == ["Choose an agreement…", "API terms", "Reseller agreement 2024 · Pre-existing", "+ Add an agreement"])
       await pg.locator("#view .dnopen select.dnag").select_option(label="API terms"); await pg.wait_for_timeout(300)
       t = await E("[...document.querySelectorAll('#view .dnopen .rqdot')].map(d=>d.previousElementSibling.className)")
       chk("%d - the date left empty: the amber dot at the date, and at the licence question" % w, t, any("dnsig" in x for x in t) and any("seg" in x for x in t))
@@ -36,19 +36,19 @@ async def main():
       u = pg.locator("#view .dnopen .cmurl input"); await u.fill("https://lunar.example/aic-dc/route"); await u.dispatch_event("change"); await pg.wait_for_timeout(300)
       await E("dnClose()"); await pg.wait_for_timeout(500)
       t = await E(BOX + "(0)")
-      chk("%d - Lunar Logistics closed: kind line, Done, name, AIC-DC LICENCE, Under API terms · signed 3 March 2025" % w, t, t and t["k"] == "Downstream Operator" and t["st"] == "Done" and t["nm"] == "Lunar Logistics" and t["lic"] == "AIC-DC Licence" and t["deals"] == ["Under API terms · signed 3 March 2025"])
+      chk("%d - Lunar Logistics closed: kind line, Done, name, AIC-DC LICENCE, Under API terms · from 3 March 2025" % w, t, t and t["k"] == "Downstream Operator" and t["st"] == "Done" and t["nm"] == "Lunar Logistics" and t["lic"] == "AIC-DC Licence" and t["deals"] == ["Under API terms · from 3 March 2025"])
       t = await E("!!document.querySelector('#view .dnd .cmsyncp')"); chk("%d - the red panel Sync all AIC-DC licences shown" % w, t, t)
       await pg.locator("#view .dnd .cmsyncp .lk.red").click(); await pg.wait_for_timeout(1800)
       t = await E("[JSON.stringify(mxOf(dnList()[0])), " + BOX + "(0).mx]")
       chk("%d - synced by the panel: the Matrix read, on the box's spine" % w, t, '"O"' in t[0] and t[1])
       if SHOT: await pg.screenshot(path=SHOT + "/451 - built, Lunar Logistics synced, %d.png" % w)
       await E("""(()=>{const L=S.deployment.downstream_operators; L.push({name:'Orbit Apps', has_own_licence:false, deals:[{agreement:agId(cdAgs()[0]), signed_on:'2025-04-01'},{agreement:agId(cdAgs()[1]), signed_on:'2024-06-12'}]}); remember(); draw()})()"""); await pg.wait_for_timeout(500)
-      t = await E(BOX + "(1)"); chk("%d - Orbit Apps under both agreements: two lines" % w, t, t and t["deals"] == ["Under API terms · signed 1 April 2025", "Under Reseller agreement 2024 · Pre-existing · signed 12 June 2024"] and t["st"] == "Done")
+      t = await E(BOX + "(1)"); chk("%d - Orbit Apps under both agreements: two lines" % w, t, t and t["deals"] == ["Under API terms · from 1 April 2025", "Under Reseller agreement 2024 · Pre-existing · from 12 June 2024"] and t["st"] == "Done")
       await E("delete dnList()[1].deals[1].signed_on; remember(); dnPick(1)"); await pg.wait_for_timeout(500)
       t = await E("[...document.querySelectorAll('#view .dnopen .rqdot')].map(d=>d.previousElementSibling.className)")
       chk("%d - a date left empty: the dot at that date" % w, t, len(t) == 1 and "dnsig" in t[0])
       await E("dnClose()"); await pg.wait_for_timeout(400); t = await E(BOX + "(1)"); chk("%d - the box To do" % w, t["st"], t["st"] == "To do")
-      t = await E("allMissing().filter(x=>x[0]==='dnop').map(x=>x[1])"); chk("%d - the item counted in the foot" % w, t, t == ["Orbit Apps: the date of signing under Reseller agreement 2024"])
+      t = await E("allMissing().filter(x=>x[0]==='dnop').map(x=>x[1])"); chk("%d - the item counted in the foot" % w, t, t == ["Orbit Apps: the date it took effect under Reseller agreement 2024"])
       if SHOT: await pg.screenshot(path=SHOT + "/451 - built, a date left empty, %d.png" % w)
       await E("ensureP('O').downstream=false; S.decl.entries.profiles.O.downstream=false; S.at='choose'; draw()"); await pg.wait_for_timeout(600)
       t = await E("(()=>{const w=dn74Why('O'); return w ? w.map(x=>typeof x==='string'?x:x.textContent).join('') : null})()")

@@ -24,7 +24,7 @@ async def main():
     await E("goId('recip')"); await pg.wait_for_timeout(500); await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.wait_for_timeout(200)
     n = await E("[...document.querySelectorAll('#view .term')].map(t=>t.dataset.term)"); print("words that carry a card:", n); ok &= "Deliverable" in n and "Deployer" in n
     t = pg.locator("#view .term[data-term=Deployer]:visible").first; await t.hover(); await pg.wait_for_timeout(300)
-    c = await E("(()=>{const c=[...document.querySelectorAll('#view .term[data-term=Deployer] .termcard')].find(x=>getComputedStyle(x).display!=='none'); return c ? [...c.children].map(x=>x.textContent) : null})()"); print("the Deployer's card:", c); ok &= c is not None and c[1] == "Ceres, sp. z o.o."
+    c = await E("(()=>{const c=[...document.querySelectorAll('#view .term[data-term=Deployer] .termcard')].find(x=>getComputedStyle(x).display!=='none'); return c ? [...c.children].map(x=>x.textContent) : null})()"); print("the Deployer's card:", c); ok &= c == ["The Deployer", "Ceres"]
     await pg.locator("#view .term[data-term=Deliverable]:visible").first.hover(); await pg.wait_for_timeout(300)
     c = await E("(()=>{const c=[...document.querySelectorAll('#view .term[data-term=Deliverable] .termcard')].find(x=>getComputedStyle(x).display!=='none'); return c ? c.children[1].textContent : null})()"); print("the Deliverable's card:", c); ok &= c == "Flowers in the Box"
     k = await E("document.querySelectorAll('#view .kicker .term, #view input .term, #view .cl .term').length"); print("none in the title or references:", k); ok &= k == 0

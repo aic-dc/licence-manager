@@ -35,6 +35,7 @@ async def main():
       if w == 1440: chk("1440 - bottom-left under the frame", [t["underFrame"], t["leftHalf"]], t["underFrame"] and t["leftHalf"])
       else: chk("420 - under the documents", t["underDocs"], t["underDocs"])
       chk("%d - no holds sentence, no B.V..; the address and [Recipient] marked, the address a link" % w, [t["text"], t["marks"]], "holds" not in t["text"] and "B.V.." not in t["text"] and t["text"].endswith("it confers on Recipients.") and t["marks"] == [["A", "[the address of the Licence Page]"], ["SPAN", "[Recipient]"]])
+      await E("cdPanSet('cdrefp')"); await pg.wait_for_timeout(300)
       await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(200)
       c = await E("navigator.clipboard.readText()"); chk("%d - Copy copies the field's text" % w, c == t["text"], c == t["text"])
       t = await E("[...document.querySelectorAll('#view *')].some(e=>e.children.length===0 && /Requirements with your Downstream Operators/.test(e.textContent)) || /Requirements with your Downstream Operators/.test(document.querySelector('#view').innerText)")

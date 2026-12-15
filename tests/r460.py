@@ -2,7 +2,7 @@ import asyncio, os, sys
 from playwright.async_api import async_playwright
 _T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _T)
 import r451
-LEADS = {"dnop": ("Who builds the Deliverable into their own products or services supplied onward.", [["Deliverable", "Deliverable"]]), "map": ("The map of AI Capabilities involved in producing or providing the Deliverable, and the Upstream Suppliers they come from.", [["Deliverable", "Deliverable"], ["Upstream Suppliers", "Upstream Supplier"]])}
+LEADS = {"dnop": ("Who builds the Deliverable into their own products or services supplied onward.", [["Deliverable", "Deliverable"]]), "map": ("The map of AI Capabilities involved in producing or providing the Deliverable, and the Upstream Suppliers they come from.", [["Deliverable", "Deliverable"]])}
 NAME = os.path.basename(__file__)[:-3]
 async def main():
   async with async_playwright() as p:
@@ -17,8 +17,7 @@ async def main():
     t = await E("(()=>{const l=document.querySelector('#view .lead'); return [S.at, [...l.childNodes].map(n=>n.nodeType===3 ? n.nodeValue : n.firstChild.nodeValue).join(''), [...l.querySelectorAll('.term')].map(x=>[x.firstChild.nodeValue, x.dataset.term])]})()")
     chk("the lead of %s, character for character, with its term cards" % st, t, t == [st, lead, terms])
     if st == "map":
-      await pg.locator("#view .lead .term[data-term='Upstream Supplier']").hover(); await pg.wait_for_timeout(300)
-      t = await E("document.querySelector('#view .lead .term[data-term=\"Upstream Supplier\"] .termcard').textContent"); chk("the Upstream Supplier card", t, t.startswith("An Upstream Supplier") and "UT.2.16" in t)
+      t = await E("[...document.querySelectorAll('#view .lead .term')].map(x=>x.dataset.term)"); chk("the lead's only highlight is the Deliverable: no definition card for Upstream Supplier (465)", t, t == ["Deliverable"])
     print("errors:", errs); ok &= not errs
     print(NAME, "PASS" if ok else "FAIL")
 if __name__ == "__main__": asyncio.run(main())

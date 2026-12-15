@@ -4,7 +4,7 @@ _T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _T)
 import r451
 SHOT = os.environ.get("SHOT454")
 AG = ["Agreement", "Kind", "The dealing it covers", "Pre-existing", "Carries the reference", "Date of the notice", "Access", "Still open"]
-DN = ["Operator", "Agreement", "Date of signing", "AIC-DC licence", "Licence Page URL", "Licence Matrix", "Still open"]
+DN = ["Operator", "Agreement", "Date it took effect", "AIC-DC licence", "Licence Page URL", "Licence Matrix", "Still open"]
 OPS = "(()=>{const g=cdAgs(); S.deployment.downstream_operators=[{name:'Lunar Logistics', has_own_licence:true, its_licence_page:'https://lunar.example/aic-dc/route', deals:[{agreement:agId(g[0]), signed_on:'2025-03-03'}]}, {name:'Orbit Apps', deals:[{agreement:agId(g[1])}]}]; remember(); draw()})()"
 FILE = "(async([b64, name])=>{const u=Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); await stDrop(S.at, new File([u], name)); await new Promise(r=>setTimeout(r,300)); return document.getElementById('toast').textContent})"
 COLS = "(async b64=>{const u=Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); const sh=await xlsxSheets(u); return sh[0].rows()[0]})"

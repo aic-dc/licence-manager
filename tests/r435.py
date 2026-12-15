@@ -22,7 +22,7 @@ async def main():
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(900)
       await E("S.deployment.supply_agreements=S.deployment.supply_agreements.slice(1,2); cdSel=null; remember(); draw()"); await pg.wait_for_timeout(500)
-      t = await E(BOX); chk("%d - the four texts, character for character; Open Envelope a term in the line under the name; To do; the aria-label" % w, t, t and t[:5] == ["Access · Uptake within the Open Envelope", "No agreement yet", DL, ["Select a listed agreement", "+ Add an agreement"], "Access, uptake within the Open Envelope: no agreement yet"] and t[5] and t[6] and t[7] and t[8] == "uppercase")
+      t = await E(BOX); chk("%d - the four texts, character for character; Open Envelope plain text in the line under the name (465); To do; the aria-label" % w, t, t and t[:5] == ["Access · Uptake within the Open Envelope", "No agreement yet", DL, ["Select a listed agreement", "+ Add an agreement"], "Access, uptake within the Open Envelope: no agreement yet"] and not t[5] and t[6] and t[7] and t[8] == "uppercase")
       t = await E("document.querySelector('#view .cdacc .k').innerText"); chk("%d - the kind line reads in capitals" % w, t, t == "ACCESS · UPTAKE WITHIN THE OPEN ENVELOPE")
       t = await E(OPEN); chk("%d - the open item stays" % w, t, t == ["Access: uptake within the Open Envelope - to do"])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/435 - built, the reserved box, %d.png" % w)

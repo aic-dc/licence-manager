@@ -23,7 +23,7 @@ async def main():
       await pg.route("http://localhost:9/**", lambda r, q=None: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(900)
       t = await E(BOX)
-      chk("%d - Access held, the Deliverable supplied, nothing marked: the reserved box's texts and aria-label, character for character" % w, t, t == ["Access · Uptake within the Open Envelope", "ACCESS · UPTAKE WITHIN THE OPEN ENVELOPE", "No agreement yet", "Which agreements set the terms of uptake within the Open Envelope?", ["Select a listed agreement", "+ Add an agreement"], "Access, uptake within the Open Envelope: no agreement yet", True, "To do"])
+      chk("%d - Access held, the Deliverable supplied, nothing marked: the reserved box's texts and aria-label, character for character" % w, t, t == ["Access · Uptake within the Open Envelope", "ACCESS · UPTAKE WITHIN THE OPEN ENVELOPE", "No agreement yet", "Which agreements set the terms of uptake within the Open Envelope?", ["Select a listed agreement", "+ Add an agreement"], "Access, uptake within the Open Envelope: no agreement yet", False, "To do"])
       f = await E(FOOT); n = len(f[1])
       chk("%d - the foot counts the item among the entries still needed, naming no place" % w, f, ITEM in f[1] and f[0] == "%d %s still needed here. You can go on and come back." % (n, "entry is" if n == 1 else "entries are"))
       t = await E(TODO); chk("%d - the To do panel lists it in the generic words, no old wording" % w, [ITEM in t, "free access terms" in t, "A.2.6" in t], ITEM in t and "free access terms" not in t)

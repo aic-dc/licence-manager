@@ -32,7 +32,7 @@ async def main():
       await E("S.deployment.downstream_operators=[]; goId('dnop')"); await pg.wait_for_timeout(600)
       await E("dnAdd()"); await pg.wait_for_timeout(300); await pg.locator("#view .dnopen .dnidq .seg button", has_text="Identified").first.click(); await pg.wait_for_timeout(300)
       t = await E("[...document.querySelectorAll('#view .dnopen select.dnag option')].map(o=>o.textContent)")
-      chk("%d - the dropdown lists every agreement" % w, t, t == ["Choose an agreement…", "General terms of sale", "API terms", "Reseller agreement 2024 · Pre-existing"])
+      chk("%d - the dropdown lists every agreement, then + Add an agreement (468)" % w, t, t == ["Choose an agreement…", "General terms of sale", "API terms", "Reseller agreement 2024 · Pre-existing", "+ Add an agreement"])
       await E("dnClose()"); await pg.wait_for_timeout(300)
       t = await E("[document.querySelectorAll('#view .dnnode').length, dn74Why('O')]"); chk("%d - no Operator: no node; the Pre-existing agreement leaves the Downstream position open" % w, t, t == [0, None])
       await E("S.deployment.downstream_operators=[{name:'Orbit Apps', has_own_licence:true, hand_matrix: mxNorm([{profile:'O',core:true}]), deals:[{agreement:agId(cdAgs()[2]), signed_on:'2024-06-12'}]}]; remember(); draw()"); await pg.wait_for_timeout(500)

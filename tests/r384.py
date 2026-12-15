@@ -28,7 +28,7 @@ async def main():
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(700); E = pg.evaluate
       t = await E("""(()=>{const a=document.querySelector('#view .cmaddrow .cmadd'), cs=getComputedStyle(a), t=getComputedStyle(a.querySelector('.cmat')), l=getComputedStyle(a.querySelector('.cmdrl')), r=a.getBoundingClientRect(), d=document.querySelector('#view .cmd').getBoundingClientRect();
         return {border: [cs.borderTopWidth, cs.borderTopStyle, cs.borderTopColor], bg: cs.backgroundColor, radius: cs.borderTopLeftRadius, h: Math.round(r.height), first: [t.fontSize, t.fontWeight, t.color], line: [l.fontSize, l.color], fits: r.left >= d.left && r.right <= d.right}})()""")
-      chk("%d - the add row: 2 px azure outline, pale azure fill, 18 px semibold azure, the line in grey" % width, t, t["border"] == ["2px", "solid", "rgb(24, 95, 165)"] and t["bg"] == "rgb(238, 244, 250)" and t["radius"] == "10px" and t["h"] >= 74 and t["first"] == ["18px", "600", "rgb(24, 95, 165)"] and t["line"] == ["12.5px", "rgb(75, 85, 99)"])
+      chk("%d - the add row (462): 1 px dashed #7F9CBF, fill #F4F7FB, radius 8px, 16 px semibold azure, the line in grey" % width, t, t["border"] == ["1px", "dashed", "rgb(127, 156, 191)"] and t["bg"] == "rgb(244, 247, 251)" and t["radius"] == "8px" and t["h"] >= 74 and t["first"] == ["16px", "600", "rgb(24, 95, 165)"] and t["line"] == ["12.5px", "rgb(75, 85, 99)"])
       chk("%d - it fits" % width, t["fits"], t["fits"])
       if SHOT: await pg.locator("#view .cmd").screenshot(path=SHOT + "/384 - built, %d.png" % width)
       n0 = await E("capsOf().length"); await pg.locator("#view .cmaddrow .cmadd").click(); await pg.wait_for_timeout(400)
@@ -36,7 +36,7 @@ async def main():
       await E("capClose && capClose()"); await pg.wait_for_timeout(300)
       dt = await pg.evaluate_handle(DT, [CSV, "AI Capabilities.csv", "text/csv"])
       await pg.dispatch_event("#view .cmaddrow .cmadd", "dragover", {"dataTransfer": dt}); await pg.wait_for_timeout(100)
-      t = await E("getComputedStyle(document.querySelector('#view .cmaddrow .cmadd')).borderTopWidth"); chk("%d - drag over: the outline stays 2 px" % width, t, t == "2px")
+      t = await E("getComputedStyle(document.querySelector('#view .cmaddrow .cmadd')).borderTopStyle"); chk("%d - drag over: the frame turns solid (462)" % width, t, t == "solid")
       await pg.dispatch_event("#view .cmaddrow .cmadd", "drop", {"dataTransfer": dt}); await pg.wait_for_timeout(600)
       t = await E("!!document.querySelector('#view .cmsheet')"); chk("%d - a drop opens the preview" % width, t, t)
       await pg.close()

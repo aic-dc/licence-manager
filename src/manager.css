@@ -1596,3 +1596,21 @@ input.sw.red:focus-visible{outline-color:var(--verm)}
 @container (max-width:951px){.cmw.stw>.stlpanel{left:0;width:100%}}
 .cdd .dnbox.cdopen .cmq{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .cdd .dnbox.cdopen .cmq .seg{flex-wrap:wrap}
+
+.cmd .cmaddrow button.cmadd,.cmaddrow button.cmadd,.cdaddrow .cdadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:12px 22px;box-sizing:border-box;border:1px dashed #7F9CBF;border-radius:8px;background:#F4F7FB;text-align:center}
+.cmd .cmaddrow button.cmadd:hover,.cmaddrow button.cmadd:hover,.cdaddrow .cdadd:hover{background:#EDF2F8}
+.cmd .cmadd .cmat,.cmadd .cmat,.cdadd .cdat{font-family:var(--sans);font-size:16px;font-weight:600;line-height:1.3;color:#185FA5}
+.cmadd .cmdrl,.cdadd .cdadl{margin:0;font-family:var(--sans);font-size:12.5px;font-weight:400;line-height:1.35;color:#4B5563}
+.cmd .cmaddrow button.cmadd.over,.cmaddrow button.cmadd.over,.cdaddrow.over .cdadd{border:1.5px solid #1D4F91;background:#E6EDF6}
+.cmaddrow .cmdownrow,.cdaddrow .stdown{display:flex;justify-content:flex-end;margin:8px 0 0;font-family:var(--sans)}
+.cmaddrow .cmdownrow .lk,.cdaddrow .stdown .lk{font-size:13px;color:#185FA5;text-decoration:underline}
+
+.cdpanels{transition:transform .32s ease}
+@media (prefers-reduced-motion: reduce){.cdpanels{transition:none}}
+.cdw:has(>.cdveil) .cdpanels.cdlevel>.cdref{position:relative;z-index:6}
+.cdw:has(>.cdveil:not(.clear)) .cdpanels.cdlevel>.cdref{background:#fff}
+.cdcol>.cdpanels.cdpin{margin:0 0 16px}
+.cdw:has(>.cdveil) .cdpanels.cdlevel{position:relative;z-index:6}
+.stladdrow{margin:14px 0 0}
+@media (min-width: 900px){.cmlist thead th,.cmlist tbody th,.cmlist td,.cmlist .mono{white-space:normal;overflow-wrap:anywhere}.cmlist tr>:first-child{min-width:7rem}.cmlist .cmlop,.cmlist td.cmlrole{min-width:6rem}}
+@media (min-width: 900px){.cmlist thead th{overflow-wrap:normal}}

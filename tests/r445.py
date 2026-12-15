@@ -11,16 +11,16 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
     def chk(name, got, cond):
-      nonlocal ok; print(name + ":", got); ok &= bool(cond)
+      nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     for w in (1440, 420):
       pg = await b.new_page(viewport={"width": w, "height": 1100}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r, q=None: r.fulfill(path=r425.PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(r425.SETUP, True); await pg.wait_for_timeout(900); await E("cdPanSet(null)"); await pg.wait_for_timeout(200)
       # Carrying the Licence
       W = "%d - Carrying the Licence" % w
-      under = ["#view .cdframe", "#cdrefp", "#cdnotp", '#view .cdbox[data-i="0"]', "#view .cdaddrow .cdadd"]; above = ["#view .lead", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
+      under = ["#view .cdframe", '#view .cdbox[data-i="0"]', "#view .cdaddrow .cdadd"]; above = ["#cdrefp", "#cdnotp", "#view .lead", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
       t = await E(HIT, under + above + ["#view .cdopen"])
-      chk(W + ": one box open - the diagram and both panels under the veil, the lead, the bar and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
+      chk(W + ": one box open - the diagram under the veil; both panels (464.1), the lead, the bar and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
       if SHOT: await E("document.querySelector('#view .cdopen').scrollIntoView({block:'center'})"); await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, %d.png" % w)
       for what, xy in (("on the veil over the frame", PT % "'#view .cdframe'"), ("on an empty spot", GAP), ("on another branch's box", PT % "'#view .cdbox[data-i=\"0\"]'")):
         await E("cdPick(1)"); await pg.wait_for_timeout(500); x, y = await E(xy); await pg.mouse.click(x, y); await pg.wait_for_timeout(500)
@@ -33,9 +33,9 @@ async def main():
       t = await E("[cdSel, S.deployment.supply_agreements[1].dealing]"); chk(W + ": what was typed before closing is kept", t, t == [None, "Moon Box to wholesalers"])
       await E("cdPick(1)"); await pg.wait_for_timeout(500); await pg.locator("#view .cdopen .cdpt", has_text="reference").hover(); await pg.wait_for_timeout(700)
       t = [[x, await E("(id=>{const p=document.getElementById(id); return getComputedStyle(p).zIndex + (p.classList.contains('cdlit') ? ' lit' : '')})('%s')" % x)] for x in ("cdrefp", "cdnotp")] + [await E("!!document.querySelector('#view svg.cdptr .pl')")]
-      chk(W + ": hovering reference lifts its panel above the veil, the line drawn above it; the other panel stays under", t, t[0][1] == "6 lit" and t[1][1] in ("auto", "2") and t[2])
+      chk(W + ": hovering reference opens and lifts its panel above the veil, the line drawn above it; the other panel collapsed beside it, above the veil as while any panel is open", t, t[0][1] == "6 lit" and t[1][1] == "6" and t[2])
       if SHOT: await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, reference hovered, %d.png" % w)
-      await pg.mouse.move(2, 2); await pg.wait_for_timeout(200); t = await E(HIT, ["#cdrefp"]); chk(W + ": the hover ended, the panel back under", t, t[0][1] == "veil")
+      await pg.mouse.move(2, 2); await pg.wait_for_timeout(200); t = await E(HIT, ["#cdrefp"]); chk(W + ": the hover ended, the panel stays open above the veil (461.2)", t, t[0][1] == "self")
       await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
       # Downstream Operators
       W = "%d - Downstream Operators" % w
