@@ -24,7 +24,7 @@ async def main():
       t = await E("[document.querySelectorAll('#view .cmsupopen .cm74tile, #view .cmsupopen .cm74').length, /require them to hold/.test(document.querySelector('#view .cmsupopen').innerText)]")
       chk("%d - no tiles and no question about the agreement in the box (418)" % w, t, t == [0, False])
       await E("capsOf().slice(1).forEach(c=>{c.supplier.ut74={R:false, A:true}}); remember()"); await E("async()=>{await saveNow(); await openLicence(S.id);}"); await pg.wait_for_timeout(800)
-      t = await E("JSON.stringify(capsOf()[1].supplier.ut74)"); chk("%d - answers stored before stay stored, untouched" % w, t, t == '{"R":false,"A":true}')
+      t = await E("[JSON.stringify(capsOf()[1].supplier.ut74), JSON.stringify((S.deployment.propagation || {})['s:' + supKey(capsOf()[1].supplier)])]"); chk("%d - answers stored before kept, moved into Propagation's answers (479)" % w, t, t[0] is None and t[1] == '{"R:up":false,"A:up":true}')
       await pg.close()
     print("errors:", errs); ok &= not errs
     print("r408", "PASS" if ok else "FAIL")

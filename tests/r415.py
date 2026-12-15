@@ -7,7 +7,7 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   S.deployment.ai_capabilities=[{name:'Moon Box', part:'The Deliverable of this Deployment', supplied:false}];
   S.deployment.supply_agreements=[{form:'General terms of sale', dealing:'Moon Box to consumers', carriage:'referenced'}, {form:'API terms', dealing:"Moon Box's interface to developers", carriage:'referenced'}, {form:'Reseller agreement 2024', dealing:'Moon Box to resellers, for resale', carriage:'to_notify'}, {form:'Enterprise agreement with the City', dealing:'Moon Box to the City', carriage:'notified', notified_on:'2026-11-02'}];
   _e.published_at={page:'https://flowers.example/aic-dc/8owers'}; remember(); gateMoved(); S.at='dnop'; draw();}"""
-WK = {"deployments": [{"page": "https://lunar.example/aic-dc/route", "record": {"matrix": [{"profile": "O", "core": True}, {"profile": "S", "core": True}]}}]}
+WK = {"deployments": [{"page": "https://lunar.example/aic-dc/route", "record": {"deliverable": "Route Planner", "matrix": [{"profile": "O", "core": True}, {"profile": "S", "core": True}], "deployment": {"ai_capabilities": [{"name": "Sorter", "supplier": {"name": "Flowers B.V.", "its_licence_page": "https://flowers.example/aic-dc/8owers"}}]}}}]}
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -23,11 +23,11 @@ async def main():
       t = await E("document.querySelector('#view .cdd').innerText"); chk("%d - no Related Party question in the step" % w, "Related Party" not in t, "Related Party" not in t)
       await E("ensureP('R').downstream=true; S.deployment.downstream_operators=[{name:'Lunar Logistics', has_own_licence:true, its_licence_page:'https://lunar.example/aic-dc/route', watch_page:true, deals:[{agreement:agId(cdAgs()[1]), signed_on:'2025-03-03'}]}]; remember(); draw()"); await pg.wait_for_timeout(300)
       await E("readParties(dnNamed().map(x=>x[0]))"); await pg.wait_for_timeout(2500)
-      t = await E("(()=>{const o=dnList()[0], m=mxOf(o); return [!!m && m.O.core && m.S.core && !m.R.core, stepDone('dnop')]})()"); chk("%d - Lunar Logistics: its Licence Page read, its Matrix; the step done" % w, t, t == [True, True])
+      t = await E("(()=>{const o=dnList()[0], m=(o.found||[])[0]&&o.found[0].matrix; return [!!m && m.O.core && m.S.core && !m.R.core, stepDone('dnop')]})()"); chk("%d - Lunar Logistics: its Licence Page read, its Deployment built on ours found with its Matrix (492); the step done" % w, t, t == [True, True])
       t = await E("(()=>{const w=mxGround('R','downstream'); return [w ? w.map(x=>typeof x==='string'?x:x.textContent).join('') : null, allMissing().some(x=>x[0]==='choose' && /Downstream Operators/.test(x[1]))]})()")
       chk("%d - R required downstream: Lunar Logistics lacks R, so the cell is in conflict, naming it" % w, t, t[0] is not None and t[0].startswith("Closed by your answer under Downstream Operators: ") and "Lunar Logistics does not hold this Profile." in t[0] and t[1])
       if SHOT: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/415 - built, Lunar Logistics named, %d.png" % w)
-      await E("const o=dnList()[0]; S.partyMx[partyKey(o)].matrix.R.core=true; remember(); draw()"); await pg.wait_for_timeout(300)
+      await E("const o=dnList()[0]; o.found[0].matrix.R.core=true; remember(); draw()"); await pg.wait_for_timeout(300)
       t = await E("[mxGround('R','downstream'), allMissing().some(x=>x[0]==='choose' && /Downstream Operators/.test(x[1]))]"); chk("%d - and with R held by Lunar Logistics, the cell is free" % w, t, t == [None, False])
       await E("S.at='recip'; draw()"); await pg.wait_for_timeout(300)
       await E("S.buildOn=false; remember(); draw()"); await pg.wait_for_timeout(300)

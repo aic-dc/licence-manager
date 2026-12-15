@@ -45,22 +45,7 @@ async def main():
       await pg.evaluate(REC); await pg.locator(where + " .lk.red").click(); await pg.wait_for_timeout(ms); return await pg.evaluate("window._rec")
     # the map
     pg = await page(1440); E = pg.evaluate
-    MOCK["delay"] = {"anthropic.example": .3, "openai.example": .3}; HITS.clear()
-    rec = await sync(pg, 3600); r0 = first(rec, "map"); dl = max([r["t"] for r in rec if r["d1"] > 0] or [0])
-    chk("the map, reading after 0.3 s - Sun Box's frame turns red only once its comet has closed it (1.75 s from the start), not before", [r0, round(dl)], r0 is not None and 1650 <= r0 <= 2200)
-    chk("its line shown up to then and fading after", [r["d1"] for r in rec if abs(r["t"] - 1500) < 40][:1] + [r["d1"] for r in rec if r["t"] > 2300][:1], [r["d1"] for r in rec if abs(r["t"] - 1500) < 40][0] > 0 and [r["d1"] for r in rec if r["t"] > 2300][0] == 0)
-    chk("and back to its own colour after about a second", rec[-1]["map"], rec[-1]["map"] == "rgb(24, 24, 22)")
-    if SHOT:
-      pass
-    MOCK["delay"] = {"anthropic.example": 3, "openai.example": .3}
-    rec = await sync(pg, 5000); r0 = first(rec, "map"); held = [r["d1"] for r in rec if 2000 <= r["t"] <= 2900]
-    chk("reading after 3 s - the laid line stays until it lands, and the red begins then, not before", [r0, min(held or [0])], r0 is not None and 2950 <= r0 <= 3450 and held and min(held) > 0)
-    MOCK["delay"] = {"anthropic.example": .3, "openai.example": .3}
-    rec = await sync(pg, 3000); r0 = first(rec, "map"); chk("an unchanged reading still turns the frame red", r0, r0 is not None)
-    MOCK["fail"] = {"anthropic.example"}
-    rec = await sync(pg, 3000); r0 = first(rec, "map"); g = max(r["g1"] for r in rec)
-    chk("a failed reading - no red; its line turns grey and fades", [r0, g, rec[-1]["d1"]], r0 is None and g > 0 and rec[-1]["d1"] == 0)
-    MOCK["fail"] = set()
+    # Sync all and its comets left the map for Propagation (484); r442 checks them there
     # the open card
     await E("capsOf()[1].supplier.watch_page=true; remember(); capPick(1)"); await pg.wait_for_timeout(800)
     await E("document.querySelector('#view .cmopen .cmsyncp.one').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
@@ -91,12 +76,12 @@ async def main():
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, off, 1440.png")
     # the labels
     t = await E("[...document.querySelectorAll('#view .cmsyncp .swrow')].map(r=>[r.closest('.one')?'card':'map', r.textContent])")
-    chk("the two switch rows", t, sorted(t) == sorted([["card", "Check and update the Licence Page each time the Licence Manager opens"], ["map", "Check and update all the Licence Pages each time the Licence Manager opens"]]))
+    chk("the card's switch row; no Sync all on the map (484)", t, t == [["card", "Check and update the Licence Page each time the Licence Manager opens"]])
     sw = pg.get_by_role("switch", name="Check and update the Licence Page each time the Licence Manager opens", exact=True)
     t = [await sw.count(), await sw.is_checked()]; await pg.locator("#view .cmopen .swrow .swl").click(); await pg.wait_for_timeout(500)
     sw = pg.get_by_role("switch", name="Check and update the Licence Page each time the Licence Manager opens", exact=True); t += [await sw.is_checked()]
     chk("the label is the switch's name, and a click on it toggles it", t, t == [1, False, True])
-    t = await pg.get_by_role("switch", name="Check and update all the Licence Pages each time the Licence Manager opens", exact=True).count(); chk("the map's switch by its label", t, t == 1)
+    t = await pg.get_by_role("switch", name="Check and update all the Licence Pages each time the Licence Manager opens", exact=True).count(); chk("no Sync all switch on the map (484)", t, t == 0)
     t = await E("/each time the map opens|each time this page opens|Set by hand|set by hand/.test(document.body.innerText)"); chk("no old wording visible", t, t is False)
     await E("capClose()"); await pg.wait_for_timeout(600)
     # read when the Licence Manager opens a licence
@@ -127,14 +112,11 @@ async def main():
         if ms == 1200: await E("CARD_FX.wAt = 1e6 + 1000; 0")
         await E("window._clk = 1e6 + %d; cardPaint(); 0" % ms); await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, card syncing at %.1f s, 1440.png" % (ms / 1000), animations="disabled")
       await E("CARD_FX=null; cardPaint(); capClose()"); await pg.wait_for_timeout(700)
-      await E("(()=>{window._clk=2e6; syncFx(capsOf().map(c=>c.supplier).filter(Boolean), ['https://anthropic.example/licence','https://openai.example/licence']); return 0})()")
-      for ms in (800, 1700, 2000, 2400, 3200):
-        if ms == 2000: await E("Object.keys(SYNC_FX.lines).forEach(i => { SYNC_FX.wAt[i] = 2e6 + 1750 + SYNC_FX.lines[i]; }); 0")
-        await E("window._clk = 2e6 + %d; syncPaint(); 0" % ms); await pg.locator("#view .cmw").screenshot(path=SHOT + "/395 - built, map syncing at %.1f s, 1440.png" % (ms / 1000), animations="disabled")
-      await E("syncClear(); window._clk=null"); await pg.close()
+      await pg.close()
     # reduced motion
     pg = await page(1440, True); E = pg.evaluate; MOCK["delay"] = {"anthropic.example": .5, "openai.example": .5}
-    rec = await sync(pg, 2500); r0 = first(rec, "map"); chk("reduced motion - no comet; the frame red when the reading lands", [r0, max(r["d1"] for r in rec)], r0 is not None and 450 <= r0 <= 900 and max(r["d1"] for r in rec) == 0)
+    await E("capsOf()[1].supplier.watch_page=true; remember(); capPick(1)"); await pg.wait_for_timeout(600)
+    rec = await sync(pg, 2500, "#view .cmopen .cmsyncp.one"); r0 = first(rec, "card"); chk("reduced motion - no comet; the open card's frame red when the reading lands", [r0, max(r["d1"] for r in rec)], r0 is not None and 450 <= r0 <= 900 and max(r["d1"] for r in rec) == 0)
     await pg.close()
     print("errors:", errs); ok &= not errs
     print("r395", "PASS" if ok else "FAIL")

@@ -7,7 +7,7 @@ SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=
   S.deployment.ai_capabilities=[{name:'Trash Sorter', part:'Sorts the waste', supplied:false}, {name:'Chat GPT', part:'Answers the public', supplied:true, supplier:{name:'OpenAI', related_party:false, has_own_licence:true, hand_matrix: all, ut74:{R:false}}}];
   S.deployment.supply_agreements=[{form:'API terms', dealing:"Trash Sorter's interface to developers", carriage:'referenced', downstream:true, operators:[{name:'Lunar Logistics', has_own_licence:true, its_licence_page:'https://lunar.example/aic-dc/route'}]}];
   ensureP('R').upstream=true; _e.published_at={page:'https://flowers.example/aic-dc/'}; remember(); gateMoved(); S.at='map'; draw();}"""
-WK = {"deployments": [{"page": "https://lunar.example/aic-dc/route", "record": {"matrix": [{"profile": "O", "core": True}, {"profile": "S", "core": True}]}}]}
+WK = {"deployments": [{"page": "https://lunar.example/aic-dc/route", "record": {"deliverable": "Route Planner", "matrix": [{"profile": "O", "core": True}, {"profile": "S", "core": True}], "deployment": {"ai_capabilities": [{"name": "Sorter", "supplier": {"name": "Flowers B.V.", "its_licence_page": "https://flowers.example/aic-dc/"}}]}}}]}
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -30,16 +30,19 @@ async def main():
     t = await E("(()=>{const h=[...document.querySelectorAll('#view .f > .help')].find(h=>h.offsetParent), lh=parseFloat(getComputedStyle(h).lineHeight); return [Math.round(h.getBoundingClientRect().height/lh), getComputedStyle(h).maxWidth]})()")
     chk("1440 - the Licence Page help on one line, the cap 100ch", t, t[0] == 1)
     await E("S.at='map'; draw()"); await pg.wait_for_timeout(500)
-    t = await E("[...document.querySelectorAll('#view .cmsyncp:not(.one)')].length"); chk("the map's sync panel is there", t, t == 1)
-    await pg.locator("#view .cmsyncp:not(.one) .lk.red", has_text="Sync now").click(); await pg.wait_for_timeout(3500)
-    t = await E("(()=>{const m=mxOf(S.deployment.downstream_operators[0]); return !!m && m.O.core && m.S.core && !m.R.core})()"); chk("Sync now reads the named Operator's Licence Page with the Suppliers'", t, t is True)
+    t = await E("document.querySelectorAll('#view .cmsyncp:not(.one)').length"); chk("no Sync all on the map (484)", t, t == 0)
+    await E("goId('prop')"); await pg.wait_for_timeout(600)
+    t = await E("document.querySelectorAll('#view .cdd.prd .cmsyncp:not(.one)').length"); chk("Propagation's Sync all is there", t, t == 1)
+    await pg.locator("#view .cdd.prd .cmsyncp:not(.one) .lk.red", has_text="Sync now").click(); await pg.wait_for_timeout(3500)
+    t = await E("(()=>{const f=S.deployment.downstream_operators[0].found||[], m=f[0]&&f[0].matrix; return [f.map(x=>x.deliverable), !!m && m.O.core && m.S.core && !m.R.core]})()")
+    chk("Sync now reads the named Operator's Licence Page with the Suppliers': its Deployment built on ours found, with its Matrix (492)", t, t == [["Route Planner"], True])
     WK["deployments"][0]["record"]["matrix"].append({"profile": "G", "core": True})
-    await pg.locator("#view .cmsyncp:not(.one) .lk.red", has_text="Sync now").click(); await pg.wait_for_timeout(3500)
-    t = await E("(()=>{const o=S.deployment.downstream_operators[0], m=mxOf(o), L=document.querySelector('#view .cmsyncp:not(.one) .cmslast'); return [!!m && m.O.core && m.S.core && !m.R.core, L ? L.innerText : null, [...(L||document).querySelectorAll('.dnname')].map(b=>b.textContent)]})()")
-    chk("its page changed, synced again: the panel's lines name it, linking to its box", t, t[1] and "Lunar Logistics" in t[1] and t[2] == ["Lunar Logistics"])
-    await E("document.querySelector('#view .cmsyncp:not(.one) .dnname').click()"); await pg.wait_for_timeout(600)
-    t = await E("[S.at, !!document.querySelector('#view .dnopen'), (document.querySelector('#view .dnopen .dnname')||{}).value, (dnClose(), (document.querySelector('#view .dnbox .cmscap')||{}).textContent||null)]")
-    chk("its name opens its box in Downstream Operators; closed, the box carries its caption", t, t[0] == "dnop" and t[1] and t[2] == "Lunar Logistics" and t[3] == "changed · review")
+    await pg.locator("#view .cdd.prd .cmsyncp:not(.one) .lk.red", has_text="Sync now").click(); await pg.wait_for_timeout(3500)
+    t = await E("(()=>{const m=S.deployment.downstream_operators[0].found[0].matrix; return [m.G.core, [...document.querySelectorAll('#view .prbox')].some(b=>/Route Planner/.test(b.textContent))]})()")
+    chk("synced again: the found Deployment's Matrix follows the page; it binds nothing upstream, so no box on Propagation (490)", t, t == [True, False])
+    await E("goId('dnop')"); await pg.wait_for_timeout(500)
+    t = await E("[...document.querySelectorAll('#view .dncard')].map(c=>c.innerText.replace(/\\s+/g,' '))")
+    chk("Downstream Operators: the card names the Deployment and its Operator (492)", t, len(t) == 1 and "Route Planner" in t[0] and "Lunar Logistics" in t[0])
     print("errors:", errs); ok &= not errs
     print("r418", "PASS" if ok else "FAIL")
 asyncio.run(main())

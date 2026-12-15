@@ -31,7 +31,7 @@ async def main():
     t = await E("[!!document.querySelector('#view .cmout, #view .cmdlv'), document.querySelector('#view .cmd').innerText.includes('Pump maintenance service')]"); chk("the Deliverable, not an AI Capability, not drawn", t, t == [False, False])
     t = await E("document.body.innerText.includes('Who brings it into being')"); chk("no Who brings it into being", t, t is False)
     chk("no read before the user's act", len(HITS), len(HITS) == 0)
-    await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(800)
+    await pg.evaluate("readParties(licSups(), true)"); await pg.wait_for_timeout(800)
     t = await E("[S.partyMx['https://nimbus.example/licence'].matrix.O, !!S.partyMx['https://nimbus.example/licence'].read_at, S.partyMx['https://nimbus.example/licence'].from, S.partyMx['https://silent.example/licence'].failed]")
     chk("the read from the answering host, the silent one failed", t, t[0] == {"upstream": False, "core": True, "downstream": True} and t[1] and t[2] == "https://nimbus.example/.well-known/aic-dc" and t[3] is True)
     t = await E("(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).map(x=>[x.profile,x.set_by])"); chk("a Requirement received from its downstream column", t, t == [["O", "Nimbus Cloud"]])
@@ -69,7 +69,7 @@ async def main():
     await E("capPick(0)"); await pg.wait_for_timeout(200)
     t = await E("[...document.querySelectorAll('#view .cmcap')].filter(c=>c.classList.contains('sel')).length"); chk("pressing the selected card closes it", t, t == 0)
     MX["O"] = [False, True, False]
-    await pg.get_by_role("button", name="Sync now", exact=True).click(); await pg.wait_for_timeout(800)
+    await pg.evaluate("readParties(licSups(), true)"); await pg.wait_for_timeout(800)
     t = await E("[(S.deployment.requirements_received||[]).filter(x=>x.position===RR_UP).length, !!S.partyMx['https://nimbus.example/licence'].found, document.querySelector('#view .cmcap[data-cap=\"1\"] .k').textContent, (document.querySelector('#view .cmcap[data-cap=\"1\"] .cmscap')||{}).textContent]"); chk("a changed Matrix read - nothing changes by itself, the card's caption says so", t, t == [1, True, "Upstream Supplier's", "changed · review"])
     await E("capPick(1)"); await pg.wait_for_timeout(300)
     t = await E("(()=>{const b=document.querySelector('#view .cmed .cmchg'); return b ? [b.querySelector('.cmchgh').textContent.startsWith('The Licence Page has changed. Checked today at '), b.querySelectorAll('.nmx').length, [...b.querySelectorAll('button')].map(x=>x.textContent)] : null})()"); chk("the change note: when, both Matrices, accept or sync now", t, t and t[0] and t[1] == 2 and t[2] == ["Accept the new Matrix", "Sync now"])

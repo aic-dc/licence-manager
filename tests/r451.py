@@ -8,8 +8,8 @@ SETUP = """async(old)=>{const root=await navigator.storage.getDirectory(); const
   S.deployment.supply_agreements=[{form:'API terms', dealing:'Moon Box to developers', carriage:'referenced'}, {form:'Reseller agreement 2024', dealing:'Moon Box to resellers', carriage:'to_notify'}];
   if (old) { S.deployment.supply_agreements[0].downstream=true; S.deployment.supply_agreements[1].downstream=true; S.deployment.supply_agreements[0].operators=[{name:'Lunar Logistics', has_own_licence:true, its_licence_page:'https://lunar.example/aic-dc/route'}, {name:'Orbit Apps', has_own_licence:false}]; S.deployment.supply_agreements[1].operators=[{name:'orbit apps'}]; }
   _e.published_at={page:'https://flowers.example/aic-dc/flowers'}; remember(); gateMoved(); S.at='dnop'; draw();}"""
-WK = {"deployments": [{"page": "https://lunar.example/aic-dc/route", "record": {"matrix": [{"profile": "O", "core": True}, {"profile": "S", "core": True}]}}]}
-BOX = "(k=>{const b=document.querySelector('#view .dnbox[data-k=\"'+k+'\"]'); if(!b) return null; return {k:b.querySelector('.dnmain>.k').textContent, st:(b.querySelector('.cdst')||{}).textContent||null, nm:b.querySelector('.dnmain>.nm') ? b.querySelector('.dnmain>.nm').firstChild.nodeValue : null, lic:(b.querySelector('.dnlic')||{}).textContent||null, deals:[...b.querySelectorAll('.dndl')].map(x=>x.textContent), mx:!!b.querySelector('.dnspine .mxmini, .dnspine svg, .dnspine table, .dnspine > *')}})"
+WK = {"deployments": [{"page": "https://lunar.example/aic-dc/route", "record": {"deliverable": "Route Planner", "matrix": [{"profile": "O", "core": True}, {"profile": "S", "core": True}], "deployment": {"ai_capabilities": [{"name": "Moon Box", "supplier": {"name": "Ceres Ltd", "its_licence_page": "https://flowers.example/aic-dc/flowers"}}]}}}]}
+BOX = "(k=>{const b=document.querySelector('#view .dnbox[data-k=\"'+k+'\"]'); if(!b) return null; return {k:b.querySelector('.dnmain>.k').textContent, st:(b.querySelector('.cdst')||{}).textContent||null, nm:b.querySelector('.dnmain>.nm') ? b.querySelector('.dnmain>.nm').firstChild.nodeValue : null, lic:(b.querySelector('.dnlic')||{}).textContent||null, lines:b.querySelectorAll('.dndl').length, deals:((dnList()[k]||{}).deals||[]).map(d=>{const g=dnAg(d.agreement); return 'Under '+(g?cdName(g[0], g[1]):'?')+(g&&dnPre(g[0])?' · Pre-existing':'')+(d.signed_on?' · from '+d.signed_on:'')}), mx:!!b.querySelector('.dnspine .mxmini, .dnspine svg, .dnspine table, .dnspine > *')}})"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -26,9 +26,10 @@ async def main():
       await pg.locator("#view .dnaddrow .cdadd").click(); await pg.wait_for_timeout(400)
       await pg.locator("#view .dnopen .dnidq .seg button", has_text="Identified").first.click(); await pg.wait_for_timeout(300)
       await pg.locator("#view .dnopen .dnname").fill("Lunar Logistics"); await pg.locator("#view .dnopen .dnname").press("Tab"); await pg.wait_for_timeout(300)
-      t = await E("[...document.querySelectorAll('#view .dnopen select.dnag option')].map(o=>o.textContent)")
-      chk("%d - the dropdown offers every agreement, a Pre-existing one marked" % w, t, t == ["Choose an agreement…", "API terms", "Reseller agreement 2024 · Pre-existing", "+ Add an agreement"])
-      await pg.locator("#view .dnopen select.dnag").select_option(label="API terms"); await pg.wait_for_timeout(300)
+      await pg.locator("#view .dnopen button.dnag").click(); await pg.wait_for_timeout(300)
+      t = await E("[...document.querySelectorAll('#view .dnopen .cdklist [role=option]')].map(x=>x.textContent)")
+      chk("%d - the Manager's dropdown (470) offers every agreement, a Pre-existing one marked, then + Add an agreement" % w, t, len(t) == 3 and t[0].startswith("API terms") and t[1].startswith("Reseller agreement 2024") and "Pre-existing" in t[1] and t[2] == "+ Add an agreement")
+      await pg.locator("#view .dnopen .cdklist [role=option]").first.click(); await pg.wait_for_timeout(300)
       t = await E("[...document.querySelectorAll('#view .dnopen .rqdot')].map(d=>d.previousElementSibling.className)")
       chk("%d - the date left empty: the amber dot at the date, and at the licence question" % w, t, any("dnsig" in x for x in t) and any("seg" in x for x in t))
       await pg.locator("#view .dnopen input.dnsig").fill("2025-03-03"); await pg.locator("#view .dnopen input.dnsig").dispatch_event("change"); await pg.wait_for_timeout(300)
@@ -36,14 +37,14 @@ async def main():
       u = pg.locator("#view .dnopen .cmurl input"); await u.fill("https://lunar.example/aic-dc/route"); await u.dispatch_event("change"); await pg.wait_for_timeout(300)
       await E("dnClose()"); await pg.wait_for_timeout(500)
       t = await E(BOX + "(0)")
-      chk("%d - Lunar Logistics closed: kind line, Done, name, AIC-DC LICENCE, Under API terms · from 3 March 2025" % w, t, t and t["k"] == "Downstream Operator" and t["st"] == "Done" and t["nm"] == "Lunar Logistics" and t["lic"] == "AIC-DC Licence" and t["deals"] == ["Under API terms · from 3 March 2025"])
-      t = await E("!!document.querySelector('#view .dnd .cmsyncp')"); chk("%d - the red panel Sync all AIC-DC licences shown" % w, t, t)
-      await pg.locator("#view .dnd .cmsyncp .lk.red").click(); await pg.wait_for_timeout(1800)
-      t = await E("[JSON.stringify(mxOf(dnList()[0])), " + BOX + "(0).mx]")
-      chk("%d - synced by the panel: the Matrix read, on the box's spine" % w, t, '"O"' in t[0] and t[1])
+      chk("%d - Lunar Logistics closed: kind line, Done, name; no licence label or deal lines on the closed box (488); under API terms from 3 March 2025" % w, t, t and t["k"] == "Downstream Operator" and t["st"] == "Done" and t["nm"] == "Lunar Logistics" and t["lic"] is None and t["lines"] == 0 and t["deals"] == ["Under API terms · from 2025-03-03"])
+      t = await E("!!document.querySelector('#view .dnd .cmsyncp:not(.one)')"); chk("%d - no Sync all here: it is on Propagation (484)" % w, t, t is False)
+      await E("readParties(licOps().map(x=>x[0]), true)"); await pg.wait_for_timeout(1800)
+      t = await E("[JSON.stringify((dnList()[0].found||[]).map(f=>f.deliverable)), [...document.querySelectorAll('#view .dncard')].filter(c=>/Route Planner/.test(c.textContent) && c.querySelector('.matrix')).length]")
+      chk("%d - synced: its Deployment built on ours found, a card with its Matrix (492)" % w, t, t[0] == '["Route Planner"]' and t[1] == 1)
       if SHOT: await pg.screenshot(path=SHOT + "/451 - built, Lunar Logistics synced, %d.png" % w)
       await E("""(()=>{const L=S.deployment.downstream_operators; L.push({name:'Orbit Apps', has_own_licence:false, deals:[{agreement:agId(cdAgs()[0]), signed_on:'2025-04-01'},{agreement:agId(cdAgs()[1]), signed_on:'2024-06-12'}]}); remember(); draw()})()"""); await pg.wait_for_timeout(500)
-      t = await E(BOX + "(1)"); chk("%d - Orbit Apps under both agreements: two lines" % w, t, t and t["deals"] == ["Under API terms · from 1 April 2025", "Under Reseller agreement 2024 · Pre-existing · from 12 June 2024"] and t["st"] == "Done")
+      t = await E(BOX + "(1)"); chk("%d - Orbit Apps under both agreements: two lines" % w, t, t and t["deals"] == ["Under API terms · from 2025-04-01", "Under Reseller agreement 2024 · Pre-existing · from 2024-06-12"] and t["st"] == "Done")
       await E("delete dnList()[1].deals[1].signed_on; remember(); dnPick(1)"); await pg.wait_for_timeout(500)
       t = await E("[...document.querySelectorAll('#view .dnopen .rqdot')].map(d=>d.previousElementSibling.className)")
       chk("%d - a date left empty: the dot at that date" % w, t, len(t) == 1 and "dnsig" in t[0])

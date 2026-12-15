@@ -6,7 +6,7 @@ SHOT = os.environ.get("SHOT445")
 # what a point at each element's middle hits: the veil, the open box, or the element itself
 HIT = """(arg)=>{const sels=arg.s||arg, still=!!arg.still; const v=document.querySelector('#view .cdw>.cdveil'); return sels.map(s=>{const e=document.querySelector(s); if(!e) return [s, null]; if (!still) e.scrollIntoView({block:'center'}); const r=e.getBoundingClientRect(), t=document.elementFromPoint(r.left+Math.min(r.width/2, 40), r.top+Math.min(r.height/2, 14)); return [s, !t ? null : t===v ? 'veil' : t.closest('.cdopen, .cdraise') ? 'open' : e.contains(t) || t.contains(e) ? 'self' : t.className]})}"""
 PT = "(sel=>{const e=document.querySelector(sel); e.scrollIntoView({block:'center'}); const r=e.getBoundingClientRect(); return [r.left+Math.min(r.width/2, 40), r.top+Math.min(r.height/2, 14)]})(%s)"
-GAP = "(()=>{const c=document.querySelector('#view .cdcol'), l=document.querySelector('#view .cdframe'), o=document.querySelector('#view .cdopen, #view .cdraise'); o.scrollIntoView({block:'center'}); const C=c.getBoundingClientRect(), L=l.getBoundingClientRect(), O=o.getBoundingClientRect(); return C.left > L.right + 20 ? [(L.right + C.left) / 2, O.top + 10] : [C.left - 18, O.top + 10]})()"
+GAP = "(()=>{const c=document.querySelector('#view .cdcol'), l=document.querySelector('#view .cdframe'), o=document.querySelector('#view .cdopen, #view .cdraise'); o.scrollIntoView({block:'center'}); const C=c.getBoundingClientRect(), L=l.getBoundingClientRect(), O=o.getBoundingClientRect(); if (C.left > L.right + 20 && O.left > L.right + 20) return [(L.right + Math.min(C.left, O.left)) / 2, O.top + 10]; const d=document.querySelector('#view .cdd'); d.scrollIntoView({block:'start'}); scrollBy(0, -120); const D=d.getBoundingClientRect(); return [D.left + 6, D.top + 6]})()"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -18,9 +18,9 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(r425.SETUP, True); await pg.wait_for_timeout(900); await E("cdPanSet(null)"); await pg.wait_for_timeout(200)
       # Carrying the Licence
       W = "%d - Carrying the Licence" % w
-      under = ["#view .cdframe", '#view .cdbox[data-i="0"]', "#view .cdaddrow .cdadd"]; above = ["#cdrefp", "#cdnotp", "#view .lead", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
+      under = ["#view .cdframe", '#view .cdbox[data-i="0"]', "#view .cdaddrow .cdadd", "#cdrefp", "#cdnotp"]; above = ["#view .lead", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
       t = await E(HIT, under + above + ["#view .cdopen"])
-      chk(W + ": one box open - the diagram under the veil; both panels (464.1), the lead, the bar and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
+      chk(W + ": one box open - the diagram and the collapsed panels under the veil (470); the lead, the bar and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
       if SHOT: await E("document.querySelector('#view .cdopen').scrollIntoView({block:'center'})"); await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, %d.png" % w)
       for what, xy in (("on the veil over the frame", PT % "'#view .cdframe'"), ("on an empty spot", GAP), ("on another branch's box", PT % "'#view .cdbox[data-i=\"0\"]'")):
         await E("cdPick(1)"); await pg.wait_for_timeout(500); x, y = await E(xy); await pg.mouse.click(x, y); await pg.wait_for_timeout(500)
@@ -33,7 +33,7 @@ async def main():
       t = await E("[cdSel, S.deployment.supply_agreements[1].dealing]"); chk(W + ": what was typed before closing is kept", t, t == [None, "Moon Box to wholesalers"])
       await E("cdPick(1)"); await pg.wait_for_timeout(500); await pg.locator("#view .cdopen .cdpt", has_text="reference").hover(); await pg.wait_for_timeout(700)
       t = [[x, await E("(id=>{const p=document.getElementById(id); return getComputedStyle(p).zIndex + (p.classList.contains('cdlit') ? ' lit' : '')})('%s')" % x)] for x in ("cdrefp", "cdnotp")] + [await E("!!document.querySelector('#view svg.cdptr .pl')")]
-      chk(W + ": hovering reference opens and lifts its panel above the veil, the line drawn above it; the other panel collapsed beside it, above the veil as while any panel is open", t, t[0][1] == "6 lit" and t[1][1] == "6" and t[2])
+      chk(W + ": hovering reference opens and lifts its panel above the veil, the line drawn above it; the other panel collapsed beside it, under the veil: only the open panel rises (470)", t, t[0][1] == "6 lit" and t[1][1] != "6" and t[2])
       if SHOT: await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, reference hovered, %d.png" % w)
       await pg.mouse.move(2, 2); await pg.wait_for_timeout(200); t = await E(HIT, ["#cdrefp"]); chk(W + ": the hover ended, the panel stays open above the veil (461.2)", t, t[0][1] == "self")
       await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)

@@ -9,9 +9,9 @@ AGS = [{"form": "General terms of sale", "dealing": "Moon Box to consumers", "ca
        {"form": "Reseller agreement 2024", "dealing": "Moon Box to resellers, for resale", "refers_to_licence": False, "reason_if_not": "Signed in 2024, renewed next year"},
        {"form": "Enterprise agreement with the City", "dealing": "Moon Box to the City of Utrecht", "carriage": "notified", "notified_on": "2026-12-16", "refers_to_licence": False},
        {"form": "Pilot agreement", "dealing": "Moon Box to a school"}]
-BOXES = """[...document.querySelectorAll('#view .cdcol>[data-i]')].map(b=>{const c=b.querySelector('.cdchip'); return {k: (b.querySelector(':scope>.k')||{}).textContent||null, nm: (b.querySelector('.nm')||{}).textContent, chip: c ? [c.textContent, getComputedStyle(c).backgroundColor, getComputedStyle(c).color] : null, todo: !!b.querySelector('.cdst'), open: b.classList.contains('cdopen')}})"""
+BOXES = """[...document.querySelectorAll('#view .cdcol>[data-i]')].map(b=>{const c=b.querySelector('.cdchip'); return {k: (b.querySelector(':scope>.k')||{}).textContent||null, nm: (b.querySelector('.nm')||{}).textContent, chip: c ? [c.textContent, getComputedStyle(c).backgroundColor, getComputedStyle(c).color] : null, todo: !!b.querySelector('.cdst.missing'), open: b.classList.contains('cdopen')}})"""
 HEADS = """(()=>{const v=document.querySelector('#view .cdd>svg.cdlinks'), o=v.getBoundingClientRect(), bx=[...document.querySelectorAll('#view .cdcol>[data-i]')].map(b=>b.getBoundingClientRect()); return {n: v.querySelectorAll('path.hd').length, dash: [...v.querySelectorAll('path')].filter(p=>{const d=getComputedStyle(p).strokeDasharray; return d && d!=='none'}).length,
-  touch: [...v.querySelectorAll('path.hd')].map(p=>{const b=p.getBBox(), tx=o.left+b.x+b.width, ty=o.top+b.y+b.height/2; return bx.findIndex(r=>Math.abs(tx-r.left)<=1.6 && ty>r.top && ty<r.bottom)})}})()"""
+  touch: [...v.querySelectorAll('path.hd')].map(p=>{const b=p.getBBox(), tx=o.left+b.x+b.width/2, ty=o.top+b.y+b.height; return bx.findIndex(r=>Math.abs(ty-r.top)<=1.6 && Math.abs(tx-(r.left+r.right)/2)<=2)})}})()"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -29,10 +29,10 @@ async def main():
     t = await E("(document.querySelector('#view .cddv .nm')||{}).textContent"); chk("the Deliverable named", t, t == "Moon Box")
     t = await E(BOXES)
     chk("four boxes, their kind lines", [x["k"] for x in t], [x["k"] for x in t] == ["Carrying Agreement", "Pre-existing Agreement", "Pre-existing Agreement", "Carrying Agreement"])
-    chk("the three chips in their colours, none on the fourth", [x["chip"] for x in t], [x["chip"] for x in t] == [["✓The licence is referenced", "rgb(234, 241, 249)", "rgb(31, 95, 168)"], ["◷To be notified", "rgb(252, 239, 220)", "rgb(138, 75, 0)"], ["✉Notified on 16 December 2026", "rgb(229, 242, 233)", "rgb(43, 110, 63)"], None])
+    chk("the three chips in their colours, none on the fourth", [x["chip"] for x in t], [x["chip"] for x in t] == [["✓The licence is referenced", "rgb(234, 241, 249)", "rgb(31, 95, 168)"], ["◷To be notified", "rgb(252, 239, 220)", "rgb(138, 75, 0)"], ["✉Notified", "rgb(229, 242, 233)", "rgb(43, 110, 63)"], None])
     chk("To do on the fourth only", [x["todo"] for x in t], [x["todo"] for x in t] == [False, False, False, True])
-    t = await E("/recorded as a gap|Why not yet\\?|within three days/i.test(document.body.innerText)"); chk("no gap, no Why not yet?, no teaching line", t, t is False)
-    t = await E(HEADS); chk("four arrowheads, each touching a box's left edge, solid; the one dashed line the branch to Add an agreement", t, t["n"] == 4 and sorted(t["touch"]) == [0, 1, 2, 3] and t["dash"] == 1)
+    t = await E("(m => m && m[0])(document.body.innerText.match(/.{0,60}(recorded as a gap|Why not yet\\?|within three days).{0,60}/i))"); chk("no gap, no Why not yet?, no teaching line", t, not t)
+    t = await E(HEADS); chk("four arrowheads, each on the middle of a page's top edge (491), solid; the one dashed line the branch to Add an agreement", t, t["n"] == 4 and sorted(t["touch"]) == [0, 1, 2, 3] and t["dash"] == 1)
     t = await E("(document.querySelector('#view .nav.dock .dst')||{}).textContent"); chk("the foot", t, t == "1 entry is still needed here. You can go on and come back.")
     if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/397 - built, four documents, 1440.png", full_page=False)
     before = await E("(()=>{const d=document.querySelector('#view .cdd').getBoundingClientRect().top; return [...document.querySelectorAll('#view .cdcol>[data-i]')].map(b=>Math.round(b.getBoundingClientRect().top-d))})()")
@@ -46,7 +46,7 @@ async def main():
     await pg.locator("#view .cdopen input.cd-date").fill("2026-12-16"); await pg.locator("#view .cdopen input.cd-date").dispatch_event("change"); await pg.wait_for_timeout(300)
     if SHOT: await pg.locator("#view .cdw").screenshot(path=SHOT + "/397 - built, a box open, 1440.png")
     await E("cdClose()"); await pg.wait_for_timeout(600)
-    t = (await E(BOXES))[3]; chk("answered no, yes, a date: a notified box", t, t["k"] == "Pre-existing Agreement" and t["chip"][0] == "✉Notified on 16 December 2026" and not t["todo"])
+    t = (await E(BOXES))[3]; chk("answered no, yes, a date: a notified box", t, t["k"] == "Pre-existing Agreement" and t["chip"][0] == "✉Notified" and not t["todo"])
     t = await E("(document.querySelector('#view .nav.dock .dst')||{}).textContent"); chk("the step looks complete", t, t == "This step looks complete.")
     t = await E("record().deployment.supply_agreements")
     chk("the record: no tool fields; which are pre-existing, and when notice was given", t, all(not ({"kind", "carriage", "notified_on", "gap_from", "gap_closed", "refers_to_licence", "reason_if_not"} & set(a)) for a in t) and "pre_existing" not in t[0] and [t[2].get("pre_existing"), t[2].get("notice_given_on")] == [True, "2026-12-16"] and t[3].get("pre_existing") is True and t[3].get("notice_given_on"))

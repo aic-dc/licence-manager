@@ -31,7 +31,7 @@ async def main():
     chk("side by side where each pane has 20 rem, else the licence panel under the questions (348.7)", t, (t[0] and t[1]) or (not t[0] and t[2]))
     t = await E("[...document.querySelectorAll('#view .cmopen .cmohead .cmhf')].map(e => [e.getAttribute('aria-label'), e.value, getComputedStyle(e).borderTopWidth, getComputedStyle(e).borderLeftWidth, getComputedStyle(e).backgroundColor])")
     chk("the name and role - text fields without a box", t, t == [["Name", "Translator", "0px", "0px", "rgba(0, 0, 0, 0)"], ["Its role in the Deployment", "Translates manuals", "0px", "0px", "rgba(0, 0, 0, 0)"]])
-    t = await E("(()=>{const m=document.querySelector('#view .cmopen .cmlic .matrix'); return m ? [m.querySelectorAll('tr').length, [...m.querySelectorAll('tr')].map(r=>r.cells[0].textContent).join(''), m.querySelector('.code').textContent, m.querySelectorAll('th, .mh, thead').length, !!m.closest('.cmmxbox')] : null})()")
+    t = await E("(()=>{const m=document.querySelector('#view .cmopen .cmlic .matrix'); return m ? [m.querySelectorAll('tr').length, [...m.querySelectorAll('tr')].map(r=>r.cells[0].textContent).join(''), (m.querySelector('.code') || m.parentElement.querySelector('.code')).textContent, m.querySelectorAll('th, .mh, thead').length, !!m.closest('.cmmxbox')] : null})()")
     chk("the Matrix in the panel - the notation .matrix, letters R to V, its Code, no headings", t, t == [6, "RSOGAV", "AIC-DC-RO", 0, True])
     mine = {"yn": await ctl("#view .cmopen .cmlicq .seg button:nth-of-type(2)"), "radio": await ctl("#view .cmopen .cmsrc input[type=radio]"), "select": await ctl("#view .cmopen select.cmwho"), "switch": await ctl("#view .cmopen input.sw"), "clear": await ctl("#view .cmopen .cmlicq .segclr")}
     await E("capClose()"); await pg.wait_for_timeout(200)
@@ -42,9 +42,11 @@ async def main():
     await E("capClose()"); await pg.wait_for_timeout(200)
     other = {}
     for step in ["ident", "deployer", "caps", "recip", "rev", "choose", "params", "agree", "declare"]:
+      if step == "declare": await E("LETTERS.forEach(l => { const p = ensureP(l); p.upstream = false; p.downstream = false; }); remember()")
       try: await E("goId(%s)" % json.dumps(step)); await pg.wait_for_timeout(250)
       except Exception: continue
       await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)")
+      if step == "agree": await E("cdAgs().length || cdAgs().push({kind:'Licence agreement', form:'Licence agreement', dealing:'Moon Box to integrators'}); cdPick(0)"); await pg.wait_for_timeout(300)
       for k, q in [("yn", "#view .f.yn .seg button:nth-of-type(2)"), ("radio", "#view .opts input[type=radio]"), ("select", "#view .f select"), ("switch", "#view input.sw"), ("clear", "#view .f.yn .seg .segclr")]:
         if k not in other:
           v = await ctl(q)

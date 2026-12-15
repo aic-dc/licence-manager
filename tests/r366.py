@@ -18,9 +18,9 @@ CONNECT = r"""(()=>{const svg=document.querySelector('#view svg.cmlinks:not(.cmt
 DL = "The Deliverable of this Deployment"
 VIS = r"""(()=>{const c=%s('Moon Box'), dh=c.querySelector('.cmdhalf'), all=[...document.querySelectorAll('#view .cmd *')].filter(e=>e.children.length===0 && !e.closest('.cmvh') && e.offsetParent!==null && e.textContent.trim()==='%s'); return {half: dh ? dh.innerText.trim() : null, under: [...c.querySelectorAll('.cmtx>.pt')].map(x=>x.textContent), copies: all.length}})()""" % (CARD, "The Deliverable of this Deployment")
 GEO = r"""(()=>{const c=%s('Moon Box'), B=c.getBoundingClientRect(), hf=c.querySelector('.cmhalf'), dh=c.querySelector('.cmdhalf'), sty=e=>getComputedStyle(e);
-  if (!dh) { const s=sty(c), sp=getComputedStyle(c,'::before'); return {one: true, bg: s.backgroundColor, border: [s.borderTopWidth, s.borderTopColor, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth, s.boxShadow], spine: sp.width+' '+sp.backgroundColor}; }
+  if (!dh) { const s=sty(c), sp=getComputedStyle(c,'::before'); return {one: true, bg: s.backgroundColor, border: [s.borderTopWidth, s.borderTopColor, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth, s.boxShadow], spine: sp.content}; }
   const D=dh.getBoundingClientRect(), H=hf.getBoundingClientRect(), d=sty(dh), h=sty(hf), sp=getComputedStyle(dh,'::after');
-  return {one: false, bg: d.backgroundColor, yellow: [d.borderTopWidth, d.borderTopColor, d.borderRightWidth, d.borderBottomWidth, d.borderLeftWidth, d.boxShadow], edges: [D.top-B.top, B.right-D.right, B.bottom-D.bottom], spine: sp.width+' '+sp.backgroundColor, half: [h.borderTopColor, h.borderLeftColor, h.borderBottomColor, h.borderTopWidth], stacked: D.top >= H.bottom-1, box: [sty(c).borderTopWidth, sty(c).backgroundColor]};})()""" % CARD
+  return {one: false, bg: d.backgroundColor, yellow: [d.borderTopWidth, d.borderTopColor, d.borderRightWidth, d.borderBottomWidth, d.borderLeftWidth, d.boxShadow], edges: [D.top-B.top, B.right-D.right, B.bottom-D.bottom], spine: sp.content, half: [h.borderTopColor, h.borderLeftColor, h.borderBottomColor, h.borderTopWidth], stacked: D.top >= H.bottom-1, box: [sty(c).borderTopWidth, sty(c).backgroundColor]};})()""" % CARD
 Y = "rgb(212, 167, 44)"; G = "rgb(203, 211, 220)"; SH = Y + " 0px 0px 0px 0.4px inset"
 async def main():
   async with async_playwright() as p:
@@ -36,13 +36,13 @@ async def main():
     for w in (1440, 420):
       pg = await page(w, caps()); t = await pg.evaluate(GEO)
       wide = w == 1440
-      chk("%d, a supplied Deliverable - the yellow half white, a 1.4 px yellow outline (1 px border and a 0.4 px inset) on every side but where the halves meet, flush with the box's outer edges, a 7 px spine; the supplied half framed in grey; no box border of its own" % w, t,
-          not t["one"] and t["bg"] == "rgb(255, 255, 255)" and (t["yellow"][:5] == ["1px", Y, "1px", "1px", "0px"] if wide else t["yellow"][:5] == ["0px", "rgb(24, 24, 22)", "1px", "1px", "1px"]) and all(abs(x) <= 1 for x in (t["edges"] if wide else t["edges"][1:])) and t["spine"] == "7px " + Y
+      chk("%d, a supplied Deliverable - the yellow half white, a 1.4 px yellow outline (1 px border and a 0.4 px inset) on every side but where the halves meet, flush with the box's outer edges, its gold band on top, no side spine (485); the supplied half framed in grey; no box border of its own" % w, t,
+          not t["one"] and t["bg"] == "rgb(255, 255, 255)" and (t["yellow"][:5] == ["5px", "rgb(201, 162, 39)", "1px", "1px", "0px"] if wide else t["yellow"][:5] == ["5px", "rgb(201, 162, 39)", "1px", "1px", "1px"]) and all(abs(x) <= 1 for x in (t["edges"] if wide else t["edges"][1:])) and t["spine"] == "none"
           and t["half"][:2] == [G, G] and t["half"][3] == "1px" and (t["half"][2] == G if wide else True) and t["box"][0] == "0px" and t["stacked"] == (not wide))
       await pg.close()
       pg = await page(w, [dict(caps()[0], supplied=False, supplier=None)] + caps()[1:]); await pg.evaluate("capsOf()[0].supplied=false; delete capsOf()[0].supplier; draw()"); await pg.wait_for_timeout(400)
       t = await pg.evaluate(GEO)
-      chk("%d, a Native Deliverable - one white piece, the yellow outline and spine" % w, t, t["one"] and t["bg"] == "rgb(255, 255, 255)" and t["border"] == ["1px", Y, "1px", "1px", "1px", SH] and t["spine"] == "7px " + Y)
+      chk("%d, a Native Deliverable - one white piece, the yellow outline, the gold band on top (485)" % w, t, t["one"] and t["bg"] == "rgb(255, 255, 255)" and t["border"][:5] == ["5px", "rgb(201, 162, 39)", "1px", "1px", "1px"] and t["spine"] == "none")
       await pg.close()
     print("errors:", errs); ok &= not errs
     print("r366", "PASS" if ok else "FAIL")

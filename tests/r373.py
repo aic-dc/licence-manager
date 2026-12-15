@@ -34,10 +34,12 @@ async def main():
     TS = "(()=>{const t=document.getElementById('toast'); return [t.textContent, t.classList.contains('on')]})()"
     STAND = "/internet address/.test(document.querySelector('#view').innerText)"
     t = await E(STAND); chk("no standing line on the map", t, t is False)
-    await E(CLR); await pg.locator("#view .cmsyncp input.sw").check(); await pg.wait_for_timeout(150); t = await E(TS)
-    chk("the map's switch on - the notice, plural", t, t == [PL, True])
-    await pg.wait_for_timeout(1000); await E(CLR); await pg.locator("#view .cmd>.cmsyncp").get_by_role("button", name="Sync now").click(); await pg.wait_for_timeout(150); t = await E(TS)
-    chk("the map's Sync now - plural", t, t == [PL, True])
+    await E("goId('prop')"); await pg.wait_for_timeout(600)
+    await E(CLR); await pg.locator("#view .cdd.prd .cmsyncp:not(.one) input.sw").check(); await pg.wait_for_timeout(150); t = await E(TS)
+    chk("Sync all's switch on (on Propagation, 484) - the notice, plural", t, t == [PL, True])
+    await pg.wait_for_timeout(1000); await E(CLR); await pg.locator("#view .cdd.prd .cmsyncp:not(.one)").get_by_role("button", name="Sync now").click(); await pg.wait_for_timeout(150); t = await E(TS)
+    chk("Sync all's Sync now - plural", t, t == [PL, True])
+    await pg.wait_for_timeout(1000); await E("goId('map')"); await pg.wait_for_timeout(600)
     await pg.wait_for_timeout(1000)
     await E("capPick(1)"); await pg.wait_for_timeout(400); await pg.locator("#view .cmopen .cmsyncp input.sw").uncheck(); await pg.wait_for_timeout(300)
     t = await E(STAND); chk("no standing line in the open card", t, t is False)

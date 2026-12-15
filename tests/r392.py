@@ -41,23 +41,23 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false")
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(700); E = pg.evaluate
       await E("document.querySelector('#view .cmcap.dsup').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(300)
-      g = await E("(()=>{const c=document.querySelector('#view .cmcap.dsup'), hf=c.querySelector('.cmhalf').getBoundingClientRect(), dh=c.querySelector('.cmdhalf'), r=dh.getBoundingClientRect(), cs=getComputedStyle(dh), bs=getComputedStyle(dh,'::before'); return {hf:[hf.left,hf.top,hf.right,hf.bottom], dh:[r.left,r.top,r.right,r.bottom], bl:cs.borderLeftWidth, bt:cs.borderTopWidth, bw:bs.width, bh:bs.height, bg:bs.backgroundImage}})()")
+      g = await E("(()=>{const c=document.querySelector('#view .cmcap.dsup'), hf=c.querySelector('.cmhalf').getBoundingClientRect(), dh=c.querySelector('.cmdhalf'), r=dh.getBoundingClientRect(), cs=getComputedStyle(dh), bs=getComputedStyle(dh,'::before'); return {hf:[hf.left,hf.top,hf.right,hf.bottom], dh:[r.left,r.top,r.right,r.bottom], bl:cs.borderLeftWidth, bt:cs.borderTopWidth, bw:bs.width, bh:bs.height, bg:bs.backgroundImage, bc:bs.content, btc:cs.borderTopColor}})()")
       img = png(await pg.screenshot())
       if w == 1440:
         x0, y0, y1 = round(g["dh"][0]), round(g["hf"][1]), round(g["hf"][3]) - 1
         cols = [img[(y0 + y1) // 2][x] for x in range(x0 - 2, x0 + 6)]
         wide = sum(1 for x in range(x0 - 2, x0 + 6) if not close(img[(y0 + y1) // 2][x], "#FFFFFF", 30) and not close(img[(y0 + y1) // 2][x], "#F3F6F9", 12))
         top, bot = img[y0][x0 + 1], img[y1][x0 + 1]
-        chk("1440 - the edge between the halves: 3 px, blue at the top, yellow at the bottom", [g["bw"], g["bl"], top, bot, wide], g["bw"] == "3px" and g["bl"] == "0px" and close(top, BLUE, 20) and close(bot, YEL, 20) and wide == 3)
+        chk("1440 - no edge between the halves (485): the Deliverable half has no side edge, its gold band on top", [g["bc"], g["bl"], g["bt"], g["btc"]], g["bc"] == "none" and g["bl"] == "0px" and g["bt"] == "5px" and g["btc"] == "rgb(201, 162, 39)")
         nxt = [img[(y0 + y1) // 2][x] for x in range(x0 + 3, x0 + 12)]
         chk("1440 - the yellow half shows no other line on that side", nxt, all(close(c, "#FFFFFF", 6) for c in nxt))
       else:
         y, x0, x1 = round(g["dh"][1]), round(g["dh"][0]) - 1, round(g["dh"][2])
         left, right = img[y + 1][x0 + 1], img[y + 1][x1 - 9]
         hi = sum(1 for yy in range(y - 2, y + 6) if not close(img[yy][(x0 + x1) // 2], "#FFFFFF", 30))
-        chk("420 - stacked: the edge runs blue at the left to yellow at the right, 3 px", [g["bh"], g["bt"], left, right, hi], g["bh"] == "3px" and g["bt"] == "0px" and close(left, BLUE, 25) and close(right, YEL, 25) and hi == 3)
-      ends = await E("[...document.querySelectorAll('#view .cmcap:not(.dsup):not(.dyel):not(.cmopencard)')].map(c=>{const b=getComputedStyle(c,'::before'); return [c.classList.contains('k-native')?'native':'upstream', b.width, b.backgroundColor, b.display]})")
-      chk("%d - Native and other upstream pieces keep their 3 px blue end" % w, ends, ends and {e[0] for e in ends} == {"native", "upstream"} and all(e[1] == "3px" and e[2] == "rgb(31, 95, 168)" and e[3] != "none" for e in ends))
+        chk("420 - stacked: no edge between the halves, the Deliverable half's gold band on top (485)", [g["bc"], g["bt"], g["btc"]], g["bc"] == "none" and g["bt"] == "5px" and g["btc"] == "rgb(201, 162, 39)")
+      ends = await E("[...document.querySelectorAll('#view .cmcap:not(.dsup):not(.dyel):not(.cmopencard)')].map(c=>{const b=getComputedStyle(c); return [c.classList.contains('k-native')?'native':'upstream', b.borderLeftWidth, b.borderLeftColor]})")
+      chk("%d - Native and other upstream pieces: the 4 px blue edge on their outer, left side (485)" % w, ends, ends and {e[0] for e in ends} == {"native", "upstream"} and all(e[1] == "4px" and e[2] == "rgb(31, 95, 168)" for e in ends))
       if SHOT: await pg.locator("#view .cmcap.dsup").screenshot(path=SHOT + "/392 - built, %d.png" % w)
       await pg.close()
     print("errors:", errs); ok &= not errs

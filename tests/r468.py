@@ -14,11 +14,10 @@ async def main():
       nonlocal ok; print(("" if cond else "XX ") + name + ":", got); ok &= bool(cond)
     pg = await b.new_page(viewport={"width": 1440, "height": 1100}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
     await open_op(pg, E)
-    t = await E("(()=>{const s=document.querySelector('#view .dnopen select.dnag'), k=[...s.children]; return [k.map(x=>x.tagName), k.at(-1).textContent, k.at(-1).value, k.at(-2).tagName]})()")
-    chk("the dropdown ends with + Add an agreement after the agreements, a line between", t, t[1] == "+ Add an agreement" and t[3] == "HR" and t[0].count("OPTION") == 4)
-    t = await E("(()=>{const o=[...document.querySelectorAll('#view .dnopen select.dnag option')].at(-1); return [o.disabled, o.parentElement.tagName, o.index === o.parentElement.options.length - 1]})()")
-    chk("it is an ordinary option of the same select, so the arrow keys and Enter reach it as they reach the agreements", t, t == [False, "SELECT", True])
-    await pg.locator("#view .dnopen select.dnag").select_option("+"); await pg.wait_for_timeout(500)
+    await pg.locator("#view .dnopen button.dnag").click(); await pg.wait_for_timeout(300)
+    t = await E("[...document.querySelectorAll('#view .dnopen .cdklist [role=option]')].map(x=>x.textContent)")
+    chk("the Manager's own dropdown (470) ends with + Add an agreement after the agreements", t, t and t[-1] == "+ Add an agreement" and len(t) == 3)
+    await pg.locator("#view .dnopen .cdklist [role=option]").last.click(); await pg.wait_for_timeout(500)
     t = await E("[!!document.querySelector('#view .dnopen .dnagnew'), S.at, dnSel, cdAgs().length]")
     chk("choosing it does not leave the step (469 in place of 468.2): a name field opens in the Operator's box", t, t[0] and t[1] == "dnop" and t[2] == 0 and t[3] == 2)
     print("errors:", errs); ok &= not errs
