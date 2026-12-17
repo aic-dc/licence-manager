@@ -59,8 +59,12 @@ async def main():
         t = await E("(()=>{const a=document.querySelector('#view .cmaddrow').getBoundingClientRect(), c=document.querySelector('#view .cmd').getBoundingClientRect(); return Math.round(a.width)})()"); chk("+ Add an AI Capability spans both columns", t, t >= 520)
         await E("capsOf()[7].supplied=false; draw()"); await pg.wait_for_timeout(400); g = await E(GEO); u = [c for c in g["cards"] if c["i"] == 7][0]
         chk("answered Native - it takes the right column", [u["left"], g["colR"]], abs(u["left"] - g["colR"]) <= 1)
-        await E("capsOf()[7].supplied=true; capsOf()[7].supplier={name:'Lexa Routing', has_own_licence:false}; draw()"); await pg.wait_for_timeout(400); g = await E(GEO); u = [c for c in g["cards"] if c["i"] == 7][0]
-        chk("answered supplied - the left column, under its Supplier", [u["left"], g["colL"]], abs(u["left"] - g["colL"]) <= 1)
+        await E("capsOf()[7].supplied=true; capsOf()[7].supplier={name:'Lexa Routing', has_own_licence:false}; draw()"); await pg.wait_for_timeout(400); g = await E(GEO); u = [c for c in g["cards"] if c["i"] == 7]
+        if u: chk("answered supplied - the left column, under its Supplier", [u[0]["left"], g["colL"]], abs(u[0]["left"] - g["colL"]) <= 1)
+        else:
+          t = await E("(()=>{const b=document.querySelector('#view .lbox[data-lb=map]'); if (!b) return null; const L=b.getBoundingClientRect(); return [Math.round(L.left), [...b.querySelectorAll('.lbbody>*')].map(e=>e.classList.contains('lbh') ? 'H:'+e.querySelector('.lbht').textContent : e.dataset.id)]})()")
+          chk("answered supplied, the sixth: the column becomes the list, its line under its Supplier (506)", t, t and abs(t[0] - g["colL"]) <= 1 and "H:Lexa Routing" in t[1] and t[1][t[1].index("H:Lexa Routing") + 1] == "c7")
+          await E("capsOf()[7].supplied=false; delete capsOf()[7].supplier; draw()"); await pg.wait_for_timeout(400)
         await E("capPick(1)"); await pg.wait_for_timeout(400)
         t = await E("(()=>{const o=document.querySelector('#view .cmopencard').getBoundingClientRect(), s=document.querySelector('#view .cmd>.cmsup').getBoundingClientRect(), f=document.querySelector('#view .cmd>.cmframe').getBoundingClientRect(); return [Math.abs(o.left-s.right-78)<1, Math.abs(o.right-f.right+22)<1, !!document.querySelector('#view .cmveil')]})()")
         chk("348 - opening in place spans the two Capability columns, with the veil", t, t == [True, True, True])

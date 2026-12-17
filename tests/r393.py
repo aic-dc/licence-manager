@@ -58,7 +58,7 @@ async def main():
       t = [await E(FOOT), await E("[...document.querySelectorAll('#view .cmd .cmst')].every(e=>e.textContent==='Done')")]
       chk("%d - all answered: This step looks complete, every box Done" % w, t, t == ["This step looks complete.", True])
       await E("const c=capsOf(); for (let n=0;n<3;n++) c.push({name:'Star '+(n+1), part:'', supplied:true, supplier:{name:'Anthropic', related_party:false, has_own_licence:false}}); remember(); draw()"); await pg.wait_for_timeout(500)
-      t = await E("(()=>{const f=document.querySelector('#view .cmfold'); return f ? [f.dataset.sup, f.querySelector('.cmst').textContent] : null})()"); chk("%d - a folded group shows To do while any card in it is" % w, t, t == ["anthropic", "To do"])
+      t = await E("(()=>{const b=document.querySelector('#view .lbox[data-lb=\"map\"]'); if (!b) return null; const l=[...b.querySelectorAll('.lbl')].find(x=>x.textContent.includes('Star 1')); return [b.querySelector('.lbtodo') ? b.querySelector('.lbtodo').textContent : null, l ? l.querySelector('.cmst').textContent : null]})()"); chk("%d - six or more: the list shows To do on the lines that are and in its head" % w, t, t is not None and t[1] == "To do" and (t[0] or "").endswith("to do"))
       t = await E(OVER); chk("%d - the fold's mark clear of its text" % w, t, t == [])
       await pg.close()
     pg = await b.new_page(viewport={"width": 1440, "height": 1300}, reduced_motion="reduce"); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))

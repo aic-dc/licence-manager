@@ -16,6 +16,10 @@ AMBER = ["Something here no longer fits your answer in another step.",
          "Something here no longer fits your answers in other steps."]
 NOCAP = "Without an AI Capability this is not a Deployment under the Standard, and no licence can be issued for it (UT.2.8)."
 
+LIST = [("list", ["Nothing found."], "in a list box (six records or more) when the search matches no line (first draft)"),
+        ("list", ["{n} to do"], "at the right of a list box's head while any of its lines is to do; amber")]
+LIST_SYNC = [("sync line", ["{five names} and {n} more"], "under Last sync when more than five records share a state; opens the list searched for it (first draft)")]
+
 def counted(where="the step's open entries"):
   return [("foot", [COUNT1, COUNT], "some of " + where + " are still empty or not yet valid"), ("foot", [OK], "nothing is open in the step")]
 
@@ -59,10 +63,19 @@ STEPS = [
     ("panel help", ["Put the Recipient's name in place of [Recipient].", "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page."], "on the notice to each party to a Pre-existing Agreement (UT.0.5), while one is listed; the second while no address is given"),
     ("note", ["No agreement yet"], "the name in the reserved Access box (kind line Access · Uptake within the Open Envelope), while Access is held and no agreement is answered yes; its To do item reads Access: uptake within the Open Envelope - to do"),
     ("note", ["Which agreements set the terms of uptake within the Open Envelope?"], "under it, in the same box, with Select a listed agreement and + Add an agreement"),
+    ("list head", ["{n} Agreements", "1 Agreement", "Find an agreement"], "a list box's head and its search field, from six agreements on (first draft)"),
+    ("heading", ["Pre-existing Agreements", "Carrying Agreements"], "in the agreements' list box, each with its count"),
+    ("detail", ["Access · {what it deals with}"], "under an agreement's name in the list, when it sets the terms of uptake within the Open Envelope"),
+    ("search", ["Find a kind of agreement"], "in the kinds dropdown, from six kinds on (first draft)"),
+  ] + LIST + [
     ("question", ["Does this agreement set the terms of uptake within the Open Envelope?"], "in each agreement's open box while Access is held; a yes marks the agreement as setting the terms of uptake within the Open Envelope")]),
   ("map", "Component Map", counted() + [
     ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
     ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a Supplier's Matrix while Sync is on and its Licence Page could not be read; red"),
+    ("list head", ["{n} Upstream Suppliers'", "Find a Capability or a Supplier", "{n} Native Capabilities", "Find a Capability"], "the heads and search fields of the map's two list boxes, from six AI Capabilities in a column on (first draft)"),
+    ("heading", ["{Supplier}", "{Supplier} · Related", "Upstream Supplier not yet named", "Native Capabilities"], "in the map's list boxes; a Supplier's heading opens its box"),
+    ("search", ["Find a Supplier"], "in the dropdown of Who supplies it?, from six entries on (first draft)"),
+  ] + LIST + [
     ("bar", ["the step's segment amber"], "no AI Capability on the map")]),
   ("dnop", "Downstream Operators", counted() + [
     ("question", ["Operator"], "first in each Operator's open box; Identified / Unidentified"),
@@ -76,11 +89,19 @@ STEPS = [
     ("caption", ["not counted"], "under the empty Matrix of an Operator whose page names none (first draft)"),
     ("address line", ["Give the address in Licence Page."], "in an Operator's sync panel while this Deployment has no Licence Page address"),
     ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a named Operator's Matrix while Sync is on and its Licence Page could not be read; red"),
-    ("drop line", ["or drop a spreadsheet of Downstream Operators here (.xlsx or .csv)"], "under + Add a Downstream Operator, as in Carrying the Licence")]),
+    ("drop line", ["or drop a spreadsheet of Downstream Operators here (.xlsx or .csv)"], "under + Add a Downstream Operator, as in Carrying the Licence"),
+    ("list head", ["{n} Operators", "1 Operator", "Find an Operator"], "a list box's head and its search field, from six lines on (first draft)"),
+    ("heading", ["Under {agreement}", "No agreement yet"], "in the Operators' list box; an Operator under two agreements stands under both and counts once"),
+    ("detail", ["{Licence Code}", "No AIC-DC licence", "No Deployment on its Licence Page", "AIC-DC licence", "Licence not yet said", "Unidentified Operators"], "under a line's name in the Operators' list; No Deployment on its Licence Page amber (first drafts)"),
+    ("search", ["Find an agreement"], "in the dropdown of The agreement it deals under, from six entries on (first draft)"),
+  ] + LIST),
   ("prop", "Propagation", [
     ("foot", ["Something in the value chain is still open; resolve it before you can go on."], "a lane shows Mismatch or To do; the bands after the Value Chain are not reached"),
     ("foot", [OK], "every lane shows Match or ?"),
     ("lead", ["Commitments meeting Requirements along the value chain."], "under the step's name; ruled"),
+    ("list head", ["{n} Upstream Suppliers'", "{n} Operators", "Find a Capability or a Supplier", "Find an Operator"], "a side's list box, from six parties on that side (first draft)"),
+    ("heading", ["Mismatch", "To do", "Not known", "Match"], "in a side's list box, each with its count; Not known is a first draft"),
+  ] + LIST + LIST_SYNC + [
     ("mark", ["Match", "Mismatch", "To do", "?"], "on each lane and in a party's window; ? carries the title Matrix not known"),
     ("row", ["{Profile}, required of {party}: in your agreement with {party}", "{Profile}, required of {party}: they do not hold it", "{Profile}, required of you by {party}", "{Profile}, required of Operators under {agreement}: in these general terms"], "in a party's window, one per Requirement; a yes/no beside the first and the last; first drafts"),
     ("window", ["{kind} · and the Deliverable", "{party} and {Deliverable}", "Matrix not known: what passes between them is checked once {party}'s Licence Matrix is known.", "No Requirement passes between them."], "a party's window: its kind line, its name, and the lines when its Matrix is not known or nothing passes")]),
@@ -115,7 +136,7 @@ def forms(steps=None):
 
 def known(text, steps=None):
   text = re.sub(r"\s+", " ", text).strip()
-  return any(re.fullmatch(_rx(f), text) for f in forms(steps))
+  return any(re.fullmatch(_rx(f), text) for f in forms(steps) if not re.fullmatch(r"\{[^}]*\}", f))   # a value alone, such as {Supplier}, is no words to meet
 
 # Run in the page as an async function: visits every step in the bar, returns [where, text] for every
 # foot line, note, warning line, band card and closed line, the Profiles dots' cards, and the checklist's notes.

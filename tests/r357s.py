@@ -123,7 +123,7 @@ async def main():
       sp = await E("""[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard), #view .cmd .cmsup')].filter(c=>{const r=c.getBoundingClientRect(); return [...c.querySelectorAll('.nm, .pt')].some(e=>{const q=e.getBoundingClientRect(); return q.right>r.right+1||q.bottom>r.bottom+1||q.left<r.left-1;});}).length""")
       chk(fn + " - no text spills out of its box", sp, sp == 0)
       if n in ("14", "24"):
-        t = await E("""(()=>{const c=[...document.querySelectorAll('#view .cmd .cmcap .nm')]; const L=c.find(e=>e.textContent.startsWith('NNNN')), A=c.find(e=>e.textContent==='نموذج الرؤية'); return [L?[L.title.length, getComputedStyle(L).webkitLineClamp]:null, A?getComputedStyle(A).direction:null];})()""")
+        t = await E("""(()=>{const c=[...document.querySelectorAll('#view .cmd .cmcap .nm, #view .cmd .lbox .lbnm')]; const L=c.find(e=>e.textContent.startsWith('NNNN')), A=c.find(e=>e.textContent==='نموذج الرؤية'); return [L?[L.title.length, getComputedStyle(L).webkitLineClamp]:null, A?getComputedStyle(A).direction:null];})()""")
         chk(fn + " - long names on the cards whole, the full text on hover too; right-to-left names run right to left", t, (n != "14" or t[0] == [500, "none"]) and (n != "24" or t[1] == "rtl"))
     await reset(); await E("""(()=>{S.deployment.ai_capabilities.push({name:'=1+1',part:'+SUM(A1)',supplied:false},{name:'-2',supplied:false},{name:'@x',supplied:false},{name:'\\tTab',supplied:false},{name:'\\rCR',supplied:false}); draw();})()"""); await pg.wait_for_timeout(200)
     async with pg.expect_download() as dl: await pg.get_by_role("button", name="Download the map as a spreadsheet (.xlsx)").click()
