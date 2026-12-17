@@ -13,6 +13,6 @@ async def body(pg, E, chk, w):
   t = await E("(b => b && [getComputedStyle(b).borderLeftWidth, getComputedStyle(b).borderRightWidth])(document.querySelector('#view .cmd .cmopencard'))")
   chk("%d an open AI Capability keeps its edge on the left" % w, t, t and t[0] == "4px")
   await E("goId('prop')"); await pg.wait_for_timeout(600); await r479.opn(pg, E, "Tęczowe Krasnale")
-  t = await E("(b => b && [getComputedStyle(b).borderLeftWidth, getComputedStyle(b).borderRightWidth])(document.querySelector('#view .prwin'))")
-  chk("%d an Operator's window keeps its edge on the right" % w, t, t and t[1] == "4px")
+  t = await E("(b => b && [getComputedStyle(b).borderLeftWidth, getComputedStyle(b).borderRightWidth])(document.querySelector('#view .prdock .prhalf'))")
+  chk("%d an Operator's half of the domino keeps its edge on the right (509)" % w, t, t and t[1] == "4px")
 _prwalk.run("r485", body, (1440, 420))

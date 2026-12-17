@@ -10,7 +10,7 @@ SETUP = """(() => { const g = cdAgs(), L = S.deployment.downstream_operators, lu
   L.find(o => !o.name).deals = [{agreement: api}]; delete S.deployment.propagation; remember(); goId('prop'); })()"""
 ST = "Object.fromEntries(prParties().filter(P => P.side === 'down').map(P => [P.who, prSt(P)]))"
 ROW = """(() => { const r = document.querySelector('#view .prwin .prrow.ask'); if (!r) return null; const y = r.querySelector('.seg button[aria-pressed=true]');
-  return {q: r.querySelector('.prw').textContent, sub: (r.querySelector('.prsh') || {}).textContent || '', ans: y ? y.textContent : null, mark: document.querySelector('#view .prwin .obhead .st, #view .prwin .st').textContent}; })()"""
+  return {q: r.querySelector('.prw').textContent, sub: (r.querySelector('.prsh') || {}).textContent || '', ans: y ? y.textContent : null, mark: document.querySelector('#view .prdock .prseam .st').textContent}; })()"""
 PICK = "(who => prPick(prParties().find(P => P.who === who).id))"
 
 async def main():

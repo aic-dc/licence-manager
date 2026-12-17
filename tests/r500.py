@@ -2,7 +2,7 @@
 import os, sys
 _T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _T)
 import _prwalk
-STEPS = {"map": ("capPick(1)", "#view .cmopencard", "capSel"), "agree": ("cdPick(0)", "#view .cdcol>.cdopen", "cdSel"), "dnop": ("dnPick(0)", "#view .dnoprow .dnopen", "dnSel"), "prop": ("prPick(prParties()[0].id)", "#view .prwin", "prSel")}
+STEPS = {"map": ("capPick(1)", "#view .cmopencard", "capSel"), "agree": ("cdPick(0)", "#view .cdcol>.cdopen", "cdSel"), "dnop": ("dnPick(0)", "#view .dnoprow .dnopen", "dnSel"), "prop": ("prPick(prParties().find(P => P.side === 'down').id)", "#view .prd>.prdock", "prSel")}
 FIND = r"""(([sel, where]) => { const b = document.querySelector(sel).getBoundingClientRect(), pg = document.querySelector('#view .dnoprow .agpage'), P = pg && pg.getBoundingClientRect(), w = document.querySelector('#view .cmveil:not(.cmghost)').parentElement.getBoundingClientRect(), sec = document.querySelector('#view .sec.lone>.body');
   const ok = (x, y) => { if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false; const e = document.elementFromPoint(x, y); return e && !e.closest('a, button, input, select, textarea, label, [role=button], .cdpt') && !e.closest(sel); };
   const scan = (x0, x1, y0, y1, veil) => { for (let y = Math.max(8, y0); y < Math.min(innerHeight - 8, y1); y += 6) for (let x = Math.max(4, x0); x < Math.min(innerWidth - 4, x1); x += 6) if (ok(x, y) && (!veil || document.elementFromPoint(x, y).matches('.cmveil'))) return [x, y]; return null; };

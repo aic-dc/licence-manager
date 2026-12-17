@@ -1922,3 +1922,46 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 #view .prwin .prwc{display:flex;flex-direction:column;gap:6px;min-width:0}
 #view .prwin .prsh{font:12.5px/1.5 var(--sans);color:#6B7280}
 #view .prwin .prsh .prshl{font-size:12.5px;padding:0;text-align:left}
+#view .cdd.prd>.prmid.prgone>.prjk,#view .cdd.prd .sbox.prbox.prgone{visibility:hidden}
+#view .cdd.prd>.prdock{position:absolute;z-index:6;display:flex;flex-direction:column;gap:16px;box-sizing:border-box;margin:0}
+#view .prdock>.prdom{position:relative;height:250px;flex:none}
+#view .cdd.prd .prdock .prjk.prdvh{position:absolute;top:0;margin:0;width:250px;height:250px;z-index:1}
+#view .cdd.prd .prdock .sbox.prhalf{position:absolute;margin:0;min-height:0;box-shadow:0 1px 2px 0 rgba(16,24,40,.06);z-index:1;cursor:default}
+#view .cdd .prdock .sbox.prhalf>.sbp{flex:0 0 168px;width:168px;justify-content:flex-start;padding-top:10px}
+#view .cdd .prdock .sbox.prhalf>.sbtx>.nm{font-size:18px}
+#view .prdock.down .prdvh{border-top-right-radius:0;border-bottom-right-radius:0}
+#view .prdock.up .prdvh{border-top-left-radius:0;border-bottom-left-radius:0}
+#view .cdd .prdock.down .sbox.prhalf{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+#view .cdd .prdock.up .sbox.prhalf{border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+#view .prdock>.prdom>svg.prbands{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:visible;mix-blend-mode:multiply}
+#view .prdock svg.prbands path.prband{fill:none;stroke-width:20;stroke-linecap:round}
+#view .prdock svg.prbands path.prband.fit{stroke:#DDE1E7}
+#view .prdock svg.prbands path.prband.mis{stroke:#FBE3BD}
+#view .prdock>.prdom>.prseam{position:absolute;top:0;z-index:3;transform:translate(-50%,-50%);line-height:0}
+#view .prdock>.prdom>.prseam>.prmk{position:static}
+#view .prdock.prmoving svg.prbands,#view .prdock.prmoving .prseam,#view .prdock.prmoving>.prcard,#view .prdock.prlate>.prcard{visibility:hidden}
+#view .prdock>.prcard{background:#fff;border:1px solid #CBD3DC;border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.12);padding:6px 20px 14px;box-sizing:border-box;display:flex;flex-direction:column}
+#view .prcard>.prrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:14px 0;border-bottom:1px solid #E5E7EB}
+#view .prcard>.prrow.ask{grid-template-columns:minmax(0,1fr) 180px}
+#view .prcard>.prrow .seg{width:180px}
+#view .prcard .prq{display:flex;align-items:baseline;gap:8px;font-family:var(--sans);font-size:15px;line-height:1.4}
+#view .prcard .prwc{display:flex;flex-direction:column;gap:6px;min-width:0}
+#view .prcard .prsh{font:12.5px/1.5 var(--sans);color:#6B7280}
+#view .prcard .prsh .prshl{font-size:12.5px;padding:0;text-align:left}
+#view .prcard .prrm{justify-self:end}
+#view .prcard .prrm>.prmk{position:static}
+#view .prcard>.qh{margin:12px 0 0}
+#view .prcard>.oblic.prlic{margin:14px 0 0;padding:0!important}
+#view .prcard>.prfoot{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+#view .prcard>.prfoot>.lk{font-size:14px;padding:0}
+#view .prdock.narrow>.prdom{height:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#view .cdd.prd .prdock.narrow .prjk.prdvh,#view .cdd.prd .prdock.narrow .sbox.prhalf{position:static;width:auto;height:auto;aspect-ratio:auto}
+#view .cdd .prdock.narrow .sbox.prhalf{flex-direction:column}
+#view .cdd .prdock.narrow .sbox.prhalf>.sbtx{order:-1;justify-content:flex-start}
+#view .cdd .prdock.narrow .sbox.prhalf>.sbp{flex:1 1 auto;width:auto;border-left:0;border-right:0;padding-bottom:12px}
+#view .cdd .prdock.narrow .sbox.prhalf>.sbtx>.nm{font-size:16px}
+#view .cdd.prd .prdock.narrow .prjk.prdvh{justify-content:flex-start}
+#view .prdock.narrow>.prcard>.prrow.ask{grid-template-columns:minmax(0,1fr)}
+#view .prdock.narrow>.prcard>.prrow .seg{width:100%}
+#view .prcard .seg{display:grid;grid-template-columns:1fr 1fr}#view .prcard .seg>button{width:100%;justify-content:center;text-align:center}
+#view .cdd.prd .prhalf .dnspine.unk .matrix{opacity:.45}
