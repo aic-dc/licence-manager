@@ -2067,3 +2067,5 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 #view .prdock.narrow .prcard .pryn>.prhw{display:block;margin-bottom:6px}
 #view .prcard .prfoot .lk.red.prsyl{color:var(--verm)}
 #view .prcard .prw{white-space:nowrap}
+#view .prcard .prpart>.cdref{margin:16px 0 20px}
+#view .prcard .prpart>.prrow:has(+.cdref){border-bottom:0}

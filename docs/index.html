@@ -2268,6 +2268,8 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 #view .prdock.narrow .prcard .pryn>.prhw{display:block;margin-bottom:6px}
 #view .prcard .prfoot .lk.red.prsyl{color:var(--verm)}
 #view .prcard .prw{white-space:nowrap}
+#view .prcard .prpart>.cdref{margin:16px 0 20px}
+#view .prcard .prpart>.prrow:has(+.cdref){border-bottom:0}
 
 </style>
 </head>
@@ -4584,6 +4586,15 @@ const prWords = (P, r) => P.un ? NAMES[r.l] + ", required of " + P.who + ": " + 
 function prShare(P, r, agN) { if (!r.ag) return null; const al = prAlone(P, r), n = agN(r.ag), lk = (t, on) => h("button", {type: "button", class: "lk prshl", disabled: lock(), onclick: () => prAloneSet(P, r, on)}, t);
   if (al) return h("span", {class: "prsh"}, "For " + P.who + " alone.", h("br"), lk("Use the answer for " + r.agn, false));
   if (n < 2) return null; return prAns(P, r) === undefined ? h("span", {class: "prsh"}, "One answer for all " + n + " Operators under " + r.agn + ".") : h("span", {class: "prsh"}, "Counts for all " + n + " Operators under " + r.agn + ".", h("br"), lk("Answer for " + P.who + " alone", true)); }
+const oxList = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a[a.length - 1];
+function prTerm(P, b, n) { const f = refFill(), ls = [...new Set(b.rs.map(r => r.l))], one = ls.length === 1, nm = oxList(ls.map(l => NAMES[l])), al = !!b.k && b.rs.every(r => prAlone(P, r));
+  const hold = "holds the Profile" + (one ? " " : "s ") + nm + " as its own Commitment" + (one ? "" : "s"), fail = "Its failure to hold " + (one ? "it" : "any of them") + " is a breach that entitles " + f.dp + " to end this agreement.";
+  let title, txt;
+  if (P.side === "up") { const sk = supKey(P.p), cs = suppliedCaps().filter(([c]) => c && c.supplier && supKey(c.supplier) === sk).map(([c]) => (c.name || "").trim() || "[the AI Capability]"), sn = (P.p.name || "").trim() || "[the Supplier]";
+    title = "Suggested term for your agreement with " + sn; txt = "Throughout this agreement, " + sn + " " + hold + ", under " + (cs.length > 1 ? "AIC-DC licences issued for " : "an AIC-DC licence issued for ") + oxList(cs.length ? cs : ["[the AI Capability]"]) + ". " + fail; }
+  else { title = "Suggested term for " + (al ? "the contract with " + P.who : b.k ? b.agn : P.un ? "their agreement" : "your agreement with " + P.who);
+    txt = "Throughout this agreement, a Recipient that integrates " + f.dv + " into its own product or service supplied onward " + hold + ", under an AIC-DC licence issued for that product or service. " + fail; }
+  return copyPanel("prterm-" + P.id + "-" + n, title, "UT.7.1", "One term for everything you require of them. Put it into the agreement, then answer yes.", [txt], {}); }
 function prAsk(P) { const rs = prReqs(P), agC = new Map(), agN = ag => { if (!agC.has(ag)) agC.set(ag, prAgN(ag)); return agC.get(ag); }, out = [];
   if (P.nolic) out.push(h("p", {class: "qh prunk prask"}, P.who + " has issued no AIC-DC licence: it holds no Profile."));
   else if (!P.un && !P.mx) out.push(h("p", {class: "qh prunk prask"}, "Matrix not known: what passes between them is checked once " + P.who + "'s Licence Matrix is known."));
@@ -4598,7 +4609,7 @@ function prAsk(P) { const rs = prReqs(P), agC = new Map(), agN = ag => { if (!ag
   const mine = rs.filter(r => r.set), theirs = rs.filter(r => !r.set), noC = !!P.un;
   if (mine.length) { const blocks = []; mine.forEach(r => { const k = r.ag || ""; let b = blocks.find(x => x.k === k); if (!b) blocks.push(b = {k, agn: r.agn, rs: []}); b.rs.push(r); });
     const part = h("div", {class: "prpart prask mine"}); blocks.forEach((b, n) => { const al = b.k && b.rs.every(r => prAlone(P, r)), a = P.un ? (b.k && P.ags.length > 1 ? "In " + b.agn : "In these general terms") : b.k ? (al ? "In its own contract" : "In " + b.agn) : "In your agreement";
-      part.append(head(n ? "" : "Required of " + P.who, "Their Commitment", a, noC), ...b.rs.map(r => row(r, {head: a}, noC))); }); out.push(part); }
+      part.append(head(n ? "" : "Required of " + P.who, "Their Commitment", a, noC), ...b.rs.map(r => row(r, {head: a}, noC)), prTerm(P, b, n)); }); out.push(part); }
   if (theirs.length) out.push(h("div", {class: "prpart prask theirs"}, head("Required of you by " + P.who, "Your Commitment", null, false), ...theirs.map(r => row(r, null, false))));
   if (!rs.length) out.push(h("p", {class: "qh prask"}, "No Requirement passes between them."));
   return out; }
