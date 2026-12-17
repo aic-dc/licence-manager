@@ -54,7 +54,7 @@ async def main():
         await E("capClose()"); await pg.wait_for_timeout(400); g = await E(GEO)
         await pg.locator("#view .cmsec .body").screenshot(path=_os.path.join(SHOTS, "r338-unanswered-1440.png"))
         u = [c for c in g["cards"] if c["i"] == 7][0]
-        t = await E("(()=>{const u=document.querySelector('#view .cmcap[data-cap=\"7\"]').getBoundingClientRect(), a=document.querySelector('#view .cmadd').getBoundingClientRect(); return [...document.querySelectorAll('#view .cmcap:not([data-cap=\"7\"])')].every(c=>c.getBoundingClientRect().bottom<=u.top) && u.bottom<=a.top})()")
+        t = await E("(()=>{const u=document.querySelector('#view .cmcap[data-cap=\"7\"]').getBoundingClientRect(), a=document.querySelector('#view .stladdrow .cdadd').getBoundingClientRect(); return [...document.querySelectorAll('#view .cmcap:not([data-cap=\"7\"])')].every(c=>c.getBoundingClientRect().bottom<=u.top) && u.bottom<=a.top})()")
         chk("an unanswered Capability - across both columns at the foot, above Add", [u, g["colL"], g["frameR"], t], abs(u["left"] - g["colL"]) <= 1 and u["right"] > g["colR"] + 200 and t)
         t = await E("(()=>{const a=document.querySelector('#view .cmaddrow').getBoundingClientRect(), c=document.querySelector('#view .cmd').getBoundingClientRect(); return Math.round(a.width)})()"); chk("+ Add an AI Capability spans both columns", t, t >= 520)
         await E("capsOf()[7].supplied=false; draw()"); await pg.wait_for_timeout(400); g = await E(GEO); u = [c for c in g["cards"] if c["i"] == 7][0]

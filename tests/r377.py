@@ -40,7 +40,7 @@ async def main():
       chk("%d - a row reads its Capability" % w, r[1], r[1][:6] == ["OpenAI model 1", "Drafts replies", "Upstream Supplier", "OpenAI", "No", "Yes"] and r[1][6].startswith("AIC-DC-R"))
       chk("%d - the open items in the red column" % w, [r[4][7], r[0][7]], r[4][7] == "its role" and r[0][7] == "")
       t = await E("[getComputedStyle(document.querySelector('#view .cmlist tbody tr:nth-child(2) td.mono')).fontFamily, getComputedStyle(document.querySelector('#view .cmlist td.cmlop')).color]")
-      chk("%d - the code in the mono face, the open items in red" % w, t, "Mono" in t[0] and t[1] == "rgb(180, 35, 24)")
+      chk("%d - the code in the mono face, the open items in amber, nothing red (507)" % w, t, "Mono" in t[0] and t[1] == "rgb(138, 83, 0)")
       if SHOT: await E("document.querySelector('#view .cmw').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/377 - built, list, %d.png" % w)
       await pg.locator("#view .cmlist th button[data-c='sup']").click(); await pg.wait_for_timeout(400)
       sups = [x[3] for x in await E(ROWS)]; srt = sorted(sups, key=lambda x: x.lower())

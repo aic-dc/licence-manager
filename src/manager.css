@@ -1910,3 +1910,12 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 .cdkfind{padding:10px 12px;border-bottom:1px solid #E5E7EB;margin:0}
 .ddw{width:100%;justify-self:stretch;box-sizing:border-box}.cmq>.ddw{flex:0 1 16rem}#view .obox .cmq>.ddw,#view .obox .f>.ddw{flex:none;width:100%}
 @container (max-width: 951px){.cmd.cm2>.lbox,.cmd.cm2>.lbcol{width:auto;align-self:stretch}.cmd.cm2>.lbcol>.lbox,.cmd.cm2>.lbcol>.cmsup{width:auto}}
+#view:has(>.cdsec){max-width:1040px}#view:has(>.cdsec)>:not(.cdsec):not(.secline):not(.dock){max-width:960px}
+.cmlist .cmlop{color:#8A5300}
+.cmbar.stbar,.cmw>.cmbar.stbar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 10px;padding:0;background:none;border:0;border-radius:0;min-height:42px;font-family:var(--sans);font-size:13px}
+.cmbar.stbar .cmvw{margin-left:auto}.cmbar.stbar .cmbsp{display:none}
+.cmbar.stbar .cmfindw{flex:0 1 340px;min-width:0}.cmbar.stbar .cmfind{width:100%;box-sizing:border-box;height:38px}
+.cmsec>.body>.cmw{margin-top:calc(.6rem + 16px)}.cdsec>.body>.stbar{margin-top:25px}
+.cmbar.stbar .cmfind{padding:0 12px 0 34px;border:1px solid #CBD3DC;border-radius:4px;font:14px var(--sans);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.5' fill='none' stroke='%236B7280' stroke-width='1.4'/%3E%3Cpath d='M9.5 9.5L13 13' stroke='%236B7280' stroke-width='1.4'/%3E%3C/svg%3E") 12px 50%/14px no-repeat}
+@media (max-width:40rem){#view .cdsec>.body{padding-left:.2rem;padding-right:.2rem}.cmbar.stbar .cmvw{order:-1;margin-left:auto}.cmbar.stbar .cmfindw{flex:1 1 100%}}
+.stladdrow .cdadd .cmov{display:none}.stladdrow.over .cdadd>.cdat,.stladdrow.over .cdadd>.cdadl{display:none}.stladdrow.over .cdadd .cmov{display:flex;flex-direction:column;align-items:center;gap:3px}.stladdrow .cmfn{overflow-wrap:anywhere}

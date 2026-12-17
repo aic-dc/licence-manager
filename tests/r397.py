@@ -32,7 +32,7 @@ async def main():
     chk("the three chips in their colours, none on the fourth", [x["chip"] for x in t], [x["chip"] for x in t] == [["✓The licence is referenced", "rgb(234, 241, 249)", "rgb(31, 95, 168)"], ["◷To be notified", "rgb(252, 239, 220)", "rgb(138, 75, 0)"], ["✉Notified", "rgb(236, 238, 241)", "rgb(75, 85, 99)"], None])
     chk("To do on the fourth only", [x["todo"] for x in t], [x["todo"] for x in t] == [False, False, False, True])
     t = await E("(m => m && m[0])(document.body.innerText.match(/.{0,60}(recorded as a gap|Why not yet\\?|within three days).{0,60}/i))"); chk("no gap, no Why not yet?, no teaching line", t, not t)
-    t = await E(HEADS); chk("four arrowheads, each on the middle of a page's top edge (491), solid; the one dashed line the branch to Add an agreement", t, t["n"] == 4 and sorted(t["touch"]) == [0, 1, 2, 3] and t["dash"] == 1)
+    t = await E(HEADS); chk("four arrowheads, each on the middle of a page's top edge (491), solid; no dashed line, the add box under the diagram (507)", t, t["n"] == 4 and sorted(t["touch"]) == [0, 1, 2, 3] and t["dash"] == 0)
     t = await E("(document.querySelector('#view .nav.dock .dst')||{}).textContent"); chk("the foot", t, t == "1 entry is still needed here. You can go on and come back.")
     if SHOT: await E("document.querySelector('#view .kicker').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/397 - built, four documents, 1440.png", full_page=False)
     before = await E("(()=>{const d=document.querySelector('#view .cdd').getBoundingClientRect().top; return [...document.querySelectorAll('#view .cdcol>[data-i]')].map(b=>Math.round(b.getBoundingClientRect().top-d))})()")

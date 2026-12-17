@@ -10,10 +10,10 @@ AGS = [{"form": "General terms of sale", "dealing": "Moon Box to consumers", "ca
        {"form": "Enterprise agreement with the City", "dealing": "Moon Box to the City of Utrecht", "carriage": "notified", "notified_on": "2026-12-16", "refers_to_licence": False},
        {"form": "Pilot agreement", "dealing": "Moon Box to a school"}]
 RR = [{"profile": "R", "position": "downstream operator", "set_by": "Pilot School", "runs_from": "2026-12-01"}]
-PANEL = """(()=>{const p=document.querySelector('#view .cdd .cdrefp'); if(!p) return null; const r=p.getBoundingClientRect(), col=document.querySelector('#view .cdd .cdpanels').getBoundingClientRect(), f=document.querySelector('#view .cdframe').getBoundingClientRect(), a=document.querySelector('#view .cdadd').getBoundingClientRect(), last=[...document.querySelectorAll('#view .cdcol>[data-i]')].pop().getBoundingClientRect(), cs=getComputedStyle(p), fld=p.querySelector('.reftxt'), fs=getComputedStyle(fld);
+PANEL = """(()=>{const p=document.querySelector('#view .cdd .cdrefp'); if(!p) return null; const r=p.getBoundingClientRect(), col=document.querySelector('#view .cdd .cdpanels').getBoundingClientRect(), f=document.querySelector('#view .cdframe').getBoundingClientRect(), a=document.querySelector('#view .stladdrow .cdadd').getBoundingClientRect(), last=[...document.querySelectorAll('#view .cdcol>[data-i]')].pop().getBoundingClientRect(), cs=getComputedStyle(p), fld=p.querySelector('.reftxt'), fs=getComputedStyle(fld);
   return {kids: [...p.children].map(x=>x.className), title: p.querySelector('.t').textContent, cite: (p.querySelector('.hd .cl')||{}).textContent, line: p.querySelector('.help').textContent, copy: (p.querySelector('.refcopy')||{}).textContent,
     border: cs.borderTopWidth+' '+cs.borderTopColor, radius: cs.borderTopLeftRadius, fill: cs.backgroundColor, field: [fs.backgroundColor, fs.borderTopWidth+' '+fs.borderTopColor, fs.borderTopLeftRadius, fs.fontStyle],
-    underFrame: r.top >= f.bottom - 1 && Math.abs(r.left - f.left) <= 1, leftHalf: r.right < a.left, footGap: Math.abs(col.bottom - a.bottom), underDocs: r.top > last.bottom && r.top > a.bottom - 1, text: fld.textContent, marks: [...fld.querySelectorAll('.refph')].map(x=>[x.tagName, x.textContent])}})()"""
+    underFrame: r.top >= f.bottom - 1 && Math.abs(r.left - f.left) <= 1, leftHalf: r.right < f.left + f.width / 2 + 1, aboveAdd: r.bottom <= a.top + 1, footGap: Math.abs(col.bottom - a.bottom), underDocs: r.top > last.bottom && r.bottom <= a.top + 1, text: fld.textContent, marks: [...fld.querySelectorAll('.refph')].map(x=>[x.tagName, x.textContent])}})()"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -32,8 +32,8 @@ async def main():
       t = await E(PANEL)
       chk("%d - the panel: title, line, field, Copy" % w, {k: t[k] for k in ("kids", "title", "cite", "line", "copy")}, t["kids"] == ["hd", "help", "reftxt", "lk red refcopy"] and t["title"] == "Suggested reference to copy into each agreement" and t["cite"] == "UT.0.4" and t["line"] == "Put the Recipient's name in place of [Recipient]. Give the address in Licence Page." and t["copy"] == "Copy")
       chk("%d - in the sync panel's style; the field white, outlined, italic" % w, [t["border"], t["radius"], t["fill"], t["field"]], t["border"] in ("1.2px rgb(211, 25, 10)", "1.25px rgb(211, 25, 10)", "1px rgb(211, 25, 10)") and t["radius"] == "10px" and t["fill"] == "rgba(0, 0, 0, 0)" and t["field"] == ["rgb(255, 255, 255)", "1px rgb(203, 211, 220)", "6px", "italic"])
-      if w == 1440: chk("1440 - bottom-left under the frame", [t["underFrame"], t["leftHalf"]], t["underFrame"] and t["leftHalf"])
-      else: chk("420 - under the documents", t["underDocs"], t["underDocs"])
+      if w == 1440: chk("1440 - under the frame at its left edge, above the add box (507)", [t["underFrame"], t["aboveAdd"]], t["underFrame"] and t["aboveAdd"])
+      else: chk("420 - under the documents, above the add box (507)", t["underDocs"], t["underDocs"])
       chk("%d - no holds sentence, no B.V..; the address and [Recipient] marked, the address a link" % w, [t["text"], t["marks"]], "holds" not in t["text"] and "B.V.." not in t["text"] and t["text"].endswith("it confers on Recipients.") and t["marks"] == [["A", "[the address of the Licence Page]"], ["SPAN", "[Recipient]"]])
       await E("cdPanSet('cdrefp')"); await pg.wait_for_timeout(300)
       await pg.locator("#view .cdrefp .refcopy").click(); await pg.wait_for_timeout(200)

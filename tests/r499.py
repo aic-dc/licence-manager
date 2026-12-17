@@ -20,7 +20,7 @@ async def body(pg, E, chk, w):
   t = await E("[...document.querySelectorAll('#view .dnagopen .cdopen .cdqt')].map(q => [q.textContent, !!q.querySelector('.cdpt')])")
   chk("%d - reference and notice are plain words here" % w, t, t and all(not x[1] for x in t) and any("reference" in x[0] for x in t))
   if SHOT: await E("document.querySelector('#view .dnoprow').scrollIntoView({block: 'start'})"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/499 - built, the agreement open, %d.png" % w, full_page=True)
-  await pg.locator("#view .dnagopen .cd-dealing").click(); await pg.keyboard.press("End"); await pg.keyboard.type(" and resellers", delay=10); await pg.wait_for_timeout(300)
+  await pg.locator("#view .dnagopen .cd-dealing").click(); await E("(()=>{const e=document.querySelector('#view .dnagopen .cd-dealing'); e.setSelectionRange(e.value.length, e.value.length)})()"); await pg.keyboard.type(" and resellers", delay=10); await pg.wait_for_timeout(300)
   t = await E("[cdAgs()[0].dealing, document.querySelector('#view .dnagopen .cdohead .obsub').textContent]")
   await E("remember(); draw()"); await pg.wait_for_timeout(300); here = await E(BOX, "#view .dnagopen .cdopen")
   chk("%d - a dealing typed here is the record's" % w, t, t[0] == "Moon Box to integrators and resellers")

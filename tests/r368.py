@@ -33,7 +33,7 @@ async def main():
     t = await E(P); t and t.update(onMap=t0)
     chk("yes for Sun Box - the panel on Propagation a strip under the board (504; none on the map), the red outline, no fill, the title in that red; no address yet", t, t and t["onMap"] == 0 and all(t["under"]) and t["outline"] == "rgb(211, 25, 10)" and t["bg"] == "rgba(0, 0, 0, 0)" and t["title"] == "rgb(211, 25, 10)" and t["swOff"] and t["help"] == "Check and update all the Licence Pages each time the Licence Manager opens No Licence Page given yet.")
     await E("goId('map')"); await pg.wait_for_timeout(500)
-    t = await E("[!!document.querySelector('#view .cmread'), (()=>{const d=document.querySelector('#view .cmaddrow .cmdown').getBoundingClientRect(), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(); return [Math.round(d.right-a.right), d.top>=a.bottom]})()]")
+    t = await E("[!!document.querySelector('#view .cmread'), (()=>{const d=document.querySelector('#view .stladdrow .cmdown').getBoundingClientRect(), a=document.querySelector('#view .stladdrow .cdadd').getBoundingClientRect(); return [Math.round(d.right-a.right), d.top>=a.bottom]})()]")
     chk("no line under the map; the download under the add row, its right edge at the add row's", t, t[0] is False and abs(t[1][0]) <= 1 and t[1][1])
     await E("const c=capsOf(); c[1].supplier.its_licence_page='https://anthropic.example/licence'; c[5].supplier.has_own_licence=true; c[5].supplier.its_licence_page='https://openai.example/licence'; remember(); goId('prop')"); await pg.wait_for_timeout(600)
     HITS.clear(); await pg.locator("#view .cmsyncp:not(.one) input.sw").check(); await pg.wait_for_timeout(1200)

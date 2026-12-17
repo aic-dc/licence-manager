@@ -18,9 +18,9 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(r425.SETUP, True); await pg.wait_for_timeout(900); await E("cdPanSet(null)"); await pg.wait_for_timeout(200)
       # Carrying the Licence
       W = "%d - Carrying the Licence" % w
-      under = ["#view .cdframe", '#view .cdbox[data-i="0"]', "#view .cdaddrow .cdadd", "#cdrefp", "#cdnotp"]; above = ["#view .lead", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
+      under = ["#view .cdframe", '#view .cdbox[data-i="0"]', "#cdrefp", "#cdnotp"]; above = ["#view .lead", "#view .stladdrow .cdadd", "#view .nav .cdfoot"] + (["#steps button[aria-current=step]"] if w == 1440 else [])
       t = await E(HIT, under + above + ["#view .cdopen"])
-      chk(W + ": one box open - the diagram and the collapsed panels under the veil (470); the lead, the bar and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
+      chk(W + ": one box open - the diagram and the collapsed panels under the veil (470); the lead, the bar, the add box under the diagram (507) and the foot not, the open box above it", t, [x[1] for x in t] == ["veil"] * len(under) + ["self"] * len(above) + ["open"])
       if SHOT: await E("document.querySelector('#view .cdopen').scrollIntoView({block:'center'})"); await pg.screenshot(path=SHOT + "/445 - built, Carrying the Licence, %d.png" % w)
       for what, xy in (("on the veil over the frame", PT % "'#view .cdframe'"), ("on an empty spot", GAP), ("on another branch's box", PT % "'#view .cdbox[data-i=\"0\"]'")):
         await E("cdPick(1)"); await pg.wait_for_timeout(500); x, y = await E(xy); await pg.mouse.click(x, y); await pg.wait_for_timeout(500)
@@ -53,7 +53,7 @@ async def main():
       await pg.locator('#view .dnbox[data-k="0"]').click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
       t = await E("[dnSel, !!document.querySelector('#view .cdw>.cdveil'), document.activeElement.matches('.dnbox[data-k=\"0\"]')]")
       chk(W + ": Escape closes it, focus back on the Operator's box", t, t == [None, False, True])
-      await pg.locator("#view .dnaddrow .cdadd").click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
+      await pg.locator("#view .stladdrow .cdadd").click(); await pg.wait_for_timeout(400); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
       t = await E("[dnSel, dnList().length]"); chk(W + ": a new Operator left unnamed goes on closing", t, t == [None, 2])
       await pg.close()
     print("errors:", errs); ok &= not errs

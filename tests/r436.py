@@ -18,7 +18,7 @@ async def main():
     await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(800)
     for n in (0, 1, 3):
       await E("S.deployment.supply_agreements=[%s]; cdSel=null; remember(); draw()" % ", ".join(AG[:n])); await pg.wait_for_timeout(500)
-      t = await E(ADD); chk("%d agreement(s): the add box reads + Add an agreement, the drop line inside it (462); its aria-label and the round + stay" % n, t, t == ["+ Add an agreement", "+ Add an agreementor drop a spreadsheet of agreements here (.xlsx or .csv)", "Add an agreement", True])
+      t = await E(ADD); chk("%d agreement(s): the add box reads + Add an agreement, the drop line inside it (462); its aria-label stays, the round + went with the box in the diagram (507)" % n, t, t == ["+ Add an agreement", "+ Add an agreementor drop a spreadsheet of agreements here (.xlsx or .csv)", "Add an agreement", False])
       if SHOT and n == 1: await E("document.querySelector('#view .cdd').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/436 - built, the add box, 1440.png")
     await pg.close()
     print("errors:", errs); ok &= not errs

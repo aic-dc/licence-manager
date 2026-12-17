@@ -19,7 +19,7 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false")
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(700); return pg
     async def drop(pg, data, name, type):
-      dt = await pg.evaluate_handle(DT, [base64.b64encode(data).decode(), name, type]); sel = "#view .cmaddrow .cmadd"
+      dt = await pg.evaluate_handle(DT, [base64.b64encode(data).decode(), name, type]); sel = "#view .stladdrow .cdadd"
       await pg.dispatch_event(sel, "dragenter", {"dataTransfer": dt}); await pg.dispatch_event(sel, "dragover", {"dataTransfer": dt}); await pg.dispatch_event(sel, "drop", {"dataTransfer": dt}); await pg.wait_for_timeout(500)
     def csv(rows): return ("\r\n".join(",".join('"' + c.replace('"', '""') + '"' for c in r) for r in rows) + "\r\n").encode()
     pg = await page(1440); E = pg.evaluate

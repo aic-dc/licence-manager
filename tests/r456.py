@@ -12,7 +12,7 @@ async def main():
       pg = await b.new_page(viewport={"width": w, "height": 1400}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=r451.PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(r451.SETUP, False); await pg.wait_for_timeout(700)
-      await pg.locator("#view .dnaddrow .cdadd").click(); await pg.wait_for_timeout(400)
+      await pg.locator("#view .stladdrow .cdadd").click(); await pg.wait_for_timeout(400)
       t = await E("[document.querySelector('#view .dnopen .dnidq .qt').textContent, [...document.querySelectorAll('#view .dnopen .dnidq .seg button')].map(b=>b.textContent), !!document.querySelector('#view .dnopen .dnname')]")
       chk("%d - the add box asks Operator (475), Identified / Unidentified as one control without Clear (474), nothing else yet" % w, t, t == ["Operator", ["Identified", "Unidentified"], False])
       await pg.locator("#view .dnopen .dnidq .seg button", has_text="Unidentified").click(); await pg.wait_for_timeout(300)

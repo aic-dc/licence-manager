@@ -3,9 +3,9 @@ from playwright.async_api import async_playwright
 _T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _T)
 import r451
 SHOT = os.environ.get("SHOT462")
-STEPS = [("map", "Component Map", "#view .cmaddrow button.cmadd", ".cmdrl", "#view .cmaddrow .cmdownrow .lk"),
-         ("agree", "Carrying the Licence", "#view .cdaddrow .cdadd", ".cdadl", "#view .cdaddrow .stdown .lk"),
-         ("dnop", "Downstream Operators", "#view .dnaddrow .cdadd", ".cdadl", "#view .dnaddrow .stdown .lk")]
+STEPS = [("map", "Component Map", "#view .stladdrow .cdadd", ".cdadl", "#view .stladdrow .stdown .lk"),
+         ("agree", "Carrying the Licence", "#view .stladdrow .cdadd", ".cdadl", "#view .stladdrow .stdown .lk"),
+         ("dnop", "Downstream Operators", "#view .stladdrow .cdadd", ".cdadl", "#view .stladdrow .stdown .lk")]
 GEO = """(([box, drop, dl])=>{const b=document.querySelector(box), d=b.querySelector(drop), l=document.querySelector(dl), B=b.getBoundingClientRect(), D=d.getBoundingClientRect(), L=l.getBoundingClientRect(), c=getComputedStyle(b), t=getComputedStyle(b.querySelector('.cmat, .cdat')), dc=getComputedStyle(d), lc=getComputedStyle(l);
   return {border:[c.borderTopStyle, c.borderTopWidth, c.borderTopColor, c.backgroundColor, c.borderTopLeftRadius], title:[t.fontWeight, t.fontSize, t.color], drop:[dc.fontWeight, dc.fontSize, dc.color, D.left>=B.left && D.right<=B.right && D.top>=B.top && D.bottom<=B.bottom, d.textContent],
     dl:[Math.round(L.top-B.bottom), Math.round(L.right-B.right), lc.fontSize, lc.textDecorationLine, lc.color], dlCount: document.querySelectorAll('#view .stdown, #view .cmdownrow').length, outside: [...document.querySelectorAll('#view .cdadl, #view .cmdrl')].filter(x=>!x.closest('button')).length}})"""

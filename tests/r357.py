@@ -59,15 +59,15 @@ async def main():
     async def fetch(pg):
       async with pg.expect_download() as dl: await pg.get_by_role("button", name="Download the map as a spreadsheet (.xlsx)").click()
       d = await dl.value; path = _os.path.join(tmp, d.suggested_filename); await d.save_as(path); return d.suggested_filename, open(path, "rb").read()
-    async def drop(pg, data, name, type, sel="#view .cmaddrow .cmadd", end=True):
+    async def drop(pg, data, name, type, sel="#view .stladdrow .cdadd", end=True):
       dt = await pg.evaluate_handle(DT, [base64.b64encode(data).decode(), name, type])
       await pg.dispatch_event(sel, "dragenter", {"dataTransfer": dt}); await pg.dispatch_event(sel, "dragover", {"dataTransfer": dt})
-      over = await pg.evaluate("(()=>{const a=document.querySelector('#view .cmaddrow .cmadd'), s=getComputedStyle(a); return [a.classList.contains('over'), s.borderTopStyle, s.borderTopColor, s.backgroundColor, a.innerText.trim().split('\\n')]})()")
+      over = await pg.evaluate("(()=>{const a=document.querySelector('#view .stladdrow .cdadd'), s=getComputedStyle(a); return [a.closest('.stladdrow').classList.contains('over'), s.borderTopStyle, s.borderTopColor, s.backgroundColor, a.innerText.trim().split('\\n')]})()")
       if end: await pg.dispatch_event(sel, "drop", {"dataTransfer": dt}); await pg.wait_for_timeout(500)
       return over
     stored = "(async()=>{await new Promise(r=>setTimeout(r,900)); return [savePending, await (await store.read(S.id, WORK)).text()];})()"
     pg = await page(1440, CAPS); E = pg.evaluate
-    t = await E("(()=>{const a=document.querySelector('#view .cmaddrow .cmadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cmdrl')).color, [...document.querySelectorAll('#view .cmaddrow .cmdownrow > *')].map(e=>e.textContent)]})()")
+    t = await E("(()=>{const a=document.querySelector('#view .stladdrow .cdadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cdadl')).color, [...document.querySelectorAll('#view .stladdrow .stdown > *')].map(e=>e.textContent)]})()")
     chk("the add row - + Add an AI Capability, then the drop line in the help style; the download under it", t, t[0] == ["+ Add an AI Capability", "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"] and t[1] == "rgb(75, 85, 99)" and t[2] == ["Download the map as a spreadsheet (.xlsx)"])
     t = await pg.get_by_role("button", name="+ Add an AI Capability", exact=True).count(); chk("the add button keeps its accessible name", t, t == 1)
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
@@ -107,21 +107,23 @@ async def main():
     chk("every empty cell left its field as it was", [by2["Chat GPT"].get("part"), by2["Chat GPT"]["supplier"].get("name"), by2["Trash Sorter"].get("supplied")], by2["Chat GPT"].get("part") == "Answers the public" and by2["Chat GPT"]["supplier"].get("name") == "OpenAI" and by2["Trash Sorter"].get("supplied") is False and by2["Moon Box"]["supplier"] == A)
     chk("the new rows as the sheet gives them", [by2["Vector Store"], by2["Route Planner"], by2["Scheduler"]], by2["Vector Store"].get("supplied") is True and by2["Vector Store"]["supplier"] == {"name": "Pinecone", "related_party": False, "has_own_licence": True, "its_licence_page": "https://pinecone.example/l"} and by2["Route Planner"].get("supplied") is False and "part" not in by2["Route Planner"] and by2["Scheduler"].get("supplied") is True and not (by2["Scheduler"].get("supplier") or {}).get("name") and by2["Scheduler"].get("part") == "Books the slots")
     chk("with the switch off no page is read", reqs[n0:], reqs[n0:] == [])
-    t = await E("[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard) .cmtx>.nm')].map(e=>e.textContent)"); chk("the map redrawn with the new Capabilities", t, all(x in t for x in ["Vector Store", "Route Planner", "Scheduler"]) and not await E("!!document.querySelector('#view .cmveil')"))
+    t = await E("(()=>{const t=[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard) .cmtx>.nm')].map(e=>e.textContent), b=document.querySelector('#view .lbox[data-lb=map]'); if (b) { ['Vector Store', 'Route Planner', 'Scheduler'].forEach(n=>{ b.search(n); b.querySelectorAll('.lbl .lbnm').forEach(e=>{ if (e.textContent===n) t.push(n); }); }); b.search(''); } return t; })()"); chk("the map redrawn with the new Capabilities, as cards or, six or more, as lines (506)", t, all(x in t for x in ["Vector Store", "Route Planner", "Scheduler"]) and not await E("!!document.querySelector('#view .cmveil')"))
     await pg.wait_for_timeout(300); t = await E(CONNECT); chk("the connectors reach their cards", t, t == [])
-    t = await E("[...document.querySelectorAll('#view svg.cmlinks:not(.cmtop) path.ln')].map(l=>l.dataset.sup)"); chk("Pinecone has its line", t, "pinecone" in t)
+    t = await E("(()=>{const b=document.querySelector('#view .lbox[data-lb=map]'); if (!b) return [...document.querySelectorAll('#view svg.cmlinks:not(.cmtop) path.ln')].map(l=>l.dataset.sup); b.search('pinecone'); const h=[...b.querySelectorAll('.lbh .lbht')].map(e=>e.textContent.toLowerCase()); b.search(''); return h; })()"); chk("Pinecone has its line, or in the list its heading (506)", t, "pinecone" in t)
     ed2 = [HEADERS, ["Vector Store", "", "", "", "", "", "https://pinecone.example/m"]]
     await drop(pg, write_xlsx(ed2), "one.xlsx", XT); await pg.locator("#view .cmsheet input.sw").check(); n0 = len(reqs)
     await pg.locator("#view .cmsheet .cmshok").click(); await pg.wait_for_timeout(1200)
     chk("with the switch on the page the row brought is read", reqs[n0:], any("pinecone.example" in u for u in reqs[n0:]))
     await E("S.reissue={locked:true}; draw()"); await pg.wait_for_timeout(300); before = await E(stored)
-    over = await drop(pg, write_xlsx(ed), "AI Capabilities - edited.xlsx", XT)
-    await drop(pg, write_xlsx(ed), "AI Capabilities - edited.xlsx", XT, "#view .cmaddrow"); after = await E(stored)
-    t = await E("!!document.querySelector('#view .cmsheet')"); chk("locked - no drag-over look, no preview, nothing stored", [over[0], t, before == after], over[0] is False and t is False and before == after)
+    nobox = await E("!document.querySelector('#view .stladdrow .cdadd')")
+    dt = await pg.evaluate_handle(DT, [base64.b64encode(write_xlsx(ed)).decode(), "AI Capabilities - edited.xlsx", XT])
+    for ev in ("dragenter", "dragover", "drop"): await pg.dispatch_event("#view .stladdrow", ev, {"dataTransfer": dt})
+    await pg.wait_for_timeout(500); over = await E("document.querySelector('#view .stladdrow').classList.contains('over')"); after = await E(stored)
+    t = await E("!!document.querySelector('#view .cmsheet')"); chk("locked - no add box, only the download (507); no drag-over look, no preview, nothing stored", [nobox, over, t, before == after], nobox and over is False and t is False and before == after)
     await pg.close()
     pg = await page(1440, []); E = pg.evaluate
     await E("S.delivIsAI=false; S.deployment.ai_capabilities=[]; draw()"); await pg.wait_for_timeout(300)
-    t = await E("[[...document.querySelectorAll('#view .cmaddrow .cmdownrow > *')].map(e=>e.textContent), !!document.querySelector('#view .cmsyncp')]"); chk("no licence - the download under the add row, no sync panel", t, t == [["Download the map as a spreadsheet (.xlsx)"], False])
+    t = await E("[[...document.querySelectorAll('#view .stladdrow .stdown > *')].map(e=>e.textContent), !!document.querySelector('#view .cmsyncp')]"); chk("no licence - the download under the add row, no sync panel", t, t == [["Download the map as a spreadsheet (.xlsx)"], False])
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
     chk("an empty map's download - the header row only", rows, rows == [HEADERS])
     await pg.close()
