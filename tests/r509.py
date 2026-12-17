@@ -52,8 +52,8 @@ async def body(pg, E, chk, w):
   # the sync panel inside the card, closed by the same link
   await E("prPick", await E(PID, "Sun Box")); await pg.wait_for_timeout(250)
   await pg.locator("#view .prcard .prsyl").click(); await pg.wait_for_timeout(250); a = await E("!!document.querySelector('#view .prcard .cmsyncp.one')")
-  await pg.locator("#view .prcard .prsyl").click(); await pg.wait_for_timeout(250); c = await E("!!document.querySelector('#view .prcard .cmsyncp.one')")
-  chk("%d Sync this AIC-DC licence opens the panel inside the card, and closes it" % w, [a, c], a and not c)
+  await pg.locator("#view .prcard .pred").click(); await pg.wait_for_timeout(250); c = await E("!!document.querySelector('#view .prcard .cmsyncp.one')")
+  chk("%d Sync this AIC-DC licence opens the panel inside the card, in the party's record (510), and Edit folds it" % w, [a, c], a and not c)
   await E("prClose()"); await pg.wait_for_timeout(300)
   # motion: none under reduced motion, 420 ms otherwise
   await E("prPick", id); t = await E("[!!document.querySelector('#view .prdock.prmoving'), document.querySelector('#view .prdock .prhalf').style.width]"); await E("prClose()"); await pg.wait_for_timeout(300)

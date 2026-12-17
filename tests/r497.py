@@ -20,6 +20,9 @@ async def body(pg, E, chk, w):
     await E("goId('%s')" % st); await pg.wait_for_timeout(900)
     t = await E(INSIDE, BOXES[st])
     chk("%d %s - every closed box's Matrix wholly inside it, centred in its 110px panel (within 1px)" % (w, st), t, t and all(x["inside"] and abs(x["l"] - x["r"]) <= 1 and x["pw"] == 110 for x in t))
+    if st == "map" and w > 1000:
+      t = await E("[...document.querySelectorAll('#view .cmd>.cmsup')].map(b => Math.round(b.getBoundingClientRect().width))")
+      chk("%d map - the Suppliers' closed boxes 250px wide, as every other (510)" % w, t, len(t) > 0 and all(x == 250 for x in t))
     if st != "map":
       t = await E("[...document.querySelectorAll('%s .nm')].map(n => { const lh = parseFloat(getComputedStyle(n).lineHeight); return [n.textContent, Math.round(n.getBoundingClientRect().height / lh), n.scrollHeight <= n.clientHeight + 1]; }).filter(x => /Spółka/.test(x[0]))" % BOXES[st])
       if w > 700 and st == "dnop": chk("%d %s - a long name on two lines, shown whole" % (w, st), t, t and all(x[1] == 2 and x[2] for x in t))

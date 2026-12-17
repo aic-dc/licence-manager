@@ -63,7 +63,7 @@ async def main():
       t = await E(BOX, "#view .cmsupopen")
       if w == 1440:
         chk("1440 Supplier box: the same header, Supplies <Capabilities>; as wide as its column, clear of its cards (354)", [t["w"], t["pad"], t["kind"][0], t["name"], t["sub"]], t["w"] >= 200 and t["pad"] == "14px 20px 12px" and t["kind"][0] == "Upstream Supplier" and t["name"][0] == "Helios" and t["sub"] == "Supplies Sun Box.")
-        chk("its Related Party answer in the right column, beside its question", t["rows"], t["rows"] and t["rows"][0][0] <= 250 and abs(t["rows"][0][1]) <= 1 and t["rows"][0][2])
+        chk("its Related Party answer under its question, the box's full width, in a box under 480px (510)", t["rows"], t["rows"] and abs(t["rows"][0][1]) <= 1 and not t["rows"][0][2] and t["rows"][0][0] >= t["w"] - 60)
       if SHOT: await pg.screenshot(path=SHOT + "/475 - built, Supplier, %d.png" % w)
       await E("supClose()"); i = await E("capsOf().findIndex(c=>c.supplied===true)"); await E("capPick(%d)" % i); await pg.wait_for_timeout(700)
       cw = await E("(() => { const o = document.querySelector('#view .cmopencard'); return o && [Math.round(o.getBoundingClientRect().width), o.classList.contains('obox')]; })()")

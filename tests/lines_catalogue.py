@@ -107,7 +107,9 @@ STEPS = [
   ] + LIST + LIST_SYNC + [
     ("mark", ["Match", "Mismatch", "To do", "?"], "on each lane and in a party's window; ? carries the title Matrix not known"),
     ("row", ["{Profile}, required of {party}: in your agreement with {party}", "{Profile}, required of {party}: they do not hold it", "{Profile}, required of you by {party}", "{Profile}, required of Operators under {agreement}: in these general terms"], "in a party's window, one per Requirement; a yes/no beside the first and the last; first drafts"),
-    ("window", ["{kind} · and the Deliverable", "{party} and {Deliverable}", "Matrix not known: what passes between them is checked once {party}'s Licence Matrix is known.", "No Requirement passes between them."], "a party's window: its kind line, its name, and the lines when its Matrix is not known or nothing passes")]),
+    ("window", ["{kind} · and the Deliverable", "{party} and {Deliverable}", "Matrix not known: what passes between them is checked once {party}'s Licence Matrix is known.", "No Requirement passes between them."], "a party's window: its kind line, its name, and the lines when its Matrix is not known or nothing passes"),
+    ("link", ["Edit {party}", "Sync this AIC-DC licence", "Close"], "at the foot of the card under the domino, from the left; Edit unfolds the party's record from its own step, its triangle down, then up; the red link opens the record at its sync panel and is not there while the record is open; none for Unidentified Operators"),
+    ("box", ["{agreement's page}", "Upstream Supplier {Supplier}"], "beside the card while the record is open, joined to the field that names it: an Operator's agreements at the left, a Capability's Supplier at the right; a click opens it in the card")]),
   ("scope", "Deployment Scope", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("records", "Records (Reciprocity, Sustainability, Governance records, Licence Notes, Limits of law)", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("declare", "Declaration", [("foot", [], "no foot line"),
