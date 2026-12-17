@@ -80,7 +80,7 @@ STEPS = [
   ("prop", "Propagation", [
     ("foot", ["Something in the value chain is still open; resolve it before you can go on."], "a lane shows Mismatch or To do; the bands after the Value Chain are not reached"),
     ("foot", [OK], "every lane shows Match or ?"),
-    ("lead", ["The value chain around this Deployment: where the dots meet, and whether the agreements carry them."], "under the step's name; a first draft"),
+    ("lead", ["Commitments meeting Requirements along the value chain."], "under the step's name; ruled"),
     ("mark", ["Match", "Mismatch", "To do", "?"], "on each lane and in a party's window; ? carries the title Matrix not known"),
     ("row", ["{Profile}, required of {party}: in your agreement with {party}", "{Profile}, required of {party}: they do not hold it", "{Profile}, required of you by {party}", "{Profile}, required of Operators under {agreement}: in these general terms"], "in a party's window, one per Requirement; a yes/no beside the first and the last; first drafts"),
     ("window", ["{kind} · and the Deliverable", "{party} and {Deliverable}", "Matrix not known: what passes between them is checked once {party}'s Licence Matrix is known.", "No Requirement passes between them."], "a party's window: its kind line, its name, and the lines when its Matrix is not known or nothing passes")]),

@@ -16,7 +16,7 @@ async def main():
     t = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>[g.firstChild.textContent.trim(), !!g.querySelector('.gclock'), !!g.querySelector('.glock:not(.gclock)'), (g.querySelector('.glock .lockcard')||{}).textContent || ''])")
     print("group titles - name, clock, lock, card:", t)
     ok &= [x for x in t if x[1]] == [["Deployment Scope", True, False, SAY], ["Records", True, False, SAY]] and any(x[0] == "Issue" and x[2] and "first edition" in x[3] for x in t)
-    t = await E("[...document.querySelectorAll('#steps button[data-step]')].map(b=>[b.dataset.step, b.closest('li').className.includes('later'), b.title, getComputedStyle(b.querySelector('.n')).backgroundImage.includes('repeating-linear-gradient'), getComputedStyle(b.querySelector('.n')).backgroundImage.includes('url(')])")
+    t = await E("[...document.querySelectorAll('#steps button[data-step]')].map(b=>[b.dataset.step, b.closest('li').className.includes('later'), b.dataset.name, getComputedStyle(b.querySelector('.n')).backgroundImage.includes('repeating-linear-gradient'), getComputedStyle(b.querySelector('.n')).backgroundImage.includes('url(')])")
     seg = {x[0]: x for x in t}
     ok &= all(seg[i][1] and not seg[i][2].endswith(SAY) and seg[i][3] and not seg[i][4] for i in later); print("each later segment striped, no icon, the tip:", all(seg[i][1] and not seg[i][2].endswith(SAY) and seg[i][3] and not seg[i][4] for i in later))
     t = [seg[i][3] and not seg[i][4] for i in ("declare", "scan", "decl", "publish")]; print("Issue's segments striped, no icon:", t); ok &= all(t)

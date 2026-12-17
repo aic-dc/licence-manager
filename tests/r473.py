@@ -26,7 +26,7 @@ async def main():
     if SHOT: await pg.screenshot(path=SHOT + "/473 - built, the Operator's licence, 1440.png")
     await E("(()=>{const o=dnList()[0]; o.has_own_licence=false; delete o.its_licence_page; remember(); draw()})()"); await pg.wait_for_timeout(500)
     t = await E("(()=>{const m=document.querySelector('#view .dnbox .cdst'); const c=m&&getComputedStyle(m), b=m&&getComputedStyle(m,'::before'); return m && [m.textContent, c.backgroundColor, c.color, b.content]})()")
-    chk("a complete Operator's box: ✓ Done in green", t, t == ["Done", "rgb(230, 242, 234)", "rgb(31, 107, 58)", '"✓"'])
+    chk("a complete Operator's box: ✓ Done in grey", t, t == ["Done", "rgb(236, 238, 241)", "rgb(75, 85, 99)", '"✓"'])
     if SHOT: await pg.screenshot(path=SHOT + "/473 - built, Done, 1440.png")
     print("errors:", errs); ok &= not errs
     print("r473", "PASS" if ok else "FAIL")

@@ -25,7 +25,7 @@ async def main():
       at0 = await E("S.at"); t0 = await E("document.querySelector('#view .nav button.b').title"); await pg.locator("#view .nav button.b").click(); await E("(async a=>{for (let i=0;i<50&&S.at===a;i++) await new Promise(r=>setTimeout(r,100))})", at0); await pg.wait_for_timeout(300); t = [t0, await E("S.at")]; chk("%d - back from Component Map returns to it" % w, t, t == ["Carrying the Licence", "agree"])
       await E("S.deployment.downstream_operators=[{name:'Orbit Apps', has_own_licence:false, deals:[{agreement:agId(cdAgs()[1]), signed_on:'2024-06-12'}]}]; remember(); goId('dnop')"); await pg.wait_for_timeout(600)
       await E("dnPick(0)"); await pg.wait_for_timeout(600); await pg.locator("#view .dnoprow .agpage").first.click(); await pg.wait_for_timeout(800)
-      t = await E("[S.at, cdSel, (document.querySelector('#view .cdopen .cd-form')||{}).value]"); chk("%d - an agreement page beside the open Operator (492, in place of the node) still lands on its agreement" % w, t, t == ["agree", 1, "Reseller agreement 2024"])
+      t = await E("[S.at, dnAgSel, (document.querySelector('#view .dnagopen .cdopen .cd-form')||{}).value]"); chk("%d - an agreement page beside the open Operator (492) opens its agreement in place (499)" % w, t, t == ["dnop", 1, "Reseller agreement 2024"])
       await pg.close()
     print("errors:", errs); ok &= not errs
     print("r458", "PASS" if ok else "FAIL")

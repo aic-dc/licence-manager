@@ -33,7 +33,7 @@ async def main():
       t = await E(FOOT); chk("%d - the foot" % w, t, t == "5 entries are still needed here. You can go on and come back.")
       t = await E(MARKS); chk("%d - To do on Anthropic, Capgemini, OpenAI, Sun Box and Control Plane; Done on Moon Box, Chat GPT and Trash Sorter" % w, t, t == {"Anthropic": "To do", "Capgemini": "To do", "OpenAI": "To do", "Sun Box": "To do", "Control Plane": "To do", "Moon Box": "Done", "Chat GPT": "Done", "Trash Sorter": "Done"})
       t = await E("[...document.querySelectorAll('#view .cmd .cmst')].map(e=>[e.className, getComputedStyle(e).backgroundColor]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i)")
-      chk("%d - the Parameters pills" % w, t, sorted(t) == sorted([["st cmst missing", "rgb(251, 240, 222)"], ["st cmst filled", "rgb(230, 242, 234)"]]))
+      chk("%d - the Parameters pills" % w, t, sorted(t) == sorted([["st cmst missing", "rgb(251, 240, 222)"], ["st cmst filled", "rgb(236, 238, 241)"]]))
       t = await E("(()=>{const m=document.querySelector('#view .cmd .cmsup .cmst'), b=m.closest('.cmsup'); return Math.round(m.getBoundingClientRect().top - b.getBoundingClientRect().top)})()")
       chk("%d - 8 px from the box's top" % w, t, 7 <= t <= 9)
       t = await E(OVER); chk("%d - no mark overlaps text or a Matrix, each inside its box" % w, t, t == [])

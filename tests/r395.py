@@ -71,8 +71,8 @@ async def main():
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, failed, 1440.png")
     MOCK["fail"] = set()
     await E("delete capsOf()[1].supplier.watch_page; remember(); draw()"); await pg.wait_for_timeout(400)
-    t = await E(LINE); chk("switched off: Filled in manually., grey", t, t and t[0] == "Filled in manually." and t[1] != "rgb(211, 25, 10)")
-    t = await E("document.querySelector('#view .cmopen .nmx.big .matrix').getAttribute('aria-label')"); chk("the Matrix's name", t, t == "The Licence Matrix, filled in manually")
+    t = await E(LINE); chk("switched off: the line still says the last reading failed, red (501.1)", t, t and t[0] == "The Licence Page could not be read; keep it up to date manually until it can be." and t[1] == "rgb(211, 25, 10)")
+    t = await E("document.querySelector('#view .cmopen .nmx.big .matrix').getAttribute('aria-label')"); chk("the Matrix's name: not filled in manually, as the line does not say so (501.3)", t, t and t.startswith("The Licence Matrix: "))
     if SHOT: await pg.locator("#view .cmopen .cmlic").screenshot(path=SHOT + "/395 - built, off, 1440.png")
     # the labels
     t = await E("[...document.querySelectorAll('#view .cmsyncp .swrow')].map(r=>[r.closest('.one')?'card':'map', r.textContent])")

@@ -34,7 +34,7 @@ async def main():
       chk("%d - leads to it: the card open, the focus in the role field" % w, t, t[0] == 1 and "cmhf pt" in t[1])
       r = await E(ROLE)
       chk("%d - the empty role field: a faint outline around it (the field keeps its size) and the lighter placeholder" % w, r, r["bw"] == "1px" and r["br"] == "4px" and r["off"] == "3px" and r["pad"] == ["0px", "0px"] and r["ph"] == "rgb(154, 164, 177)" and (r["bc"] in ("rgb(203, 211, 220)", "rgb(24, 95, 165)")))
-      await pg.mouse.click(5, 5); await pg.wait_for_timeout(200); r = await E(ROLE); chk("%d - unfocused, the outline #CBD3DC" % w, r["bc"], r["bc"] == "rgb(203, 211, 220)")
+      await E("document.activeElement && document.activeElement.blur()"); await pg.wait_for_timeout(200); r = await E(ROLE); chk("%d - unfocused, the outline #CBD3DC" % w, r["bc"], r["bc"] == "rgb(203, 211, 220)")
       t = await E("(document.querySelector('#view .cmopen .cmohead .cmst')||{}).getAttribute?.call(document.querySelector('#view .cmopen .cmohead .cmst'),'aria-label')")
       chk("%d - the open card's head carries the same list" % w, t, t == "To do: Its role in the Deployment")
       if SHOT: await pg.screenshot(path=SHOT + "/407 - built, the empty role, %d.png" % w)

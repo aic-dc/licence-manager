@@ -15,7 +15,7 @@ async def main():
       async def served(r):
         await asyncio.sleep(.3); await r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body=json.dumps(IDX))
       await pg.route("https://openai.example/**", served)
-      t = await E("""(() => { const p = document.querySelector('#view .cdd.prd .prmid .cmsyncp:not(.one)'), j = document.querySelector('#view .prjk .nmx'); if (!p || !j) return null; return [p.querySelector('.ti, h3, b, .k') ? p.innerText.split('\\n')[0] : p.innerText.slice(0, 40), Math.round(p.getBoundingClientRect().top - j.getBoundingClientRect().bottom)]; })()""")
+      t = await E("""(() => { const p = document.querySelector('#view .cdd.prd>.cmsyncp.prstrip, #view .cdd.prd .prmid .cmsyncp:not(.one)'), j = document.querySelector('#view .prjk .nmx'); if (!p || !j) return null; return [p.querySelector('.ti, h3, b, .k') ? p.innerText.split('\\n')[0] : p.innerText.slice(0, 40), Math.round(p.getBoundingClientRect().top - j.getBoundingClientRect().bottom)]; })()""")
       chk("%d: Sync all AIC-DC licences under the jacket" % w, t, t and "sync all aic-dc licences" in t[0].lower() and t[1] >= 0)
       await E("const s = capsOf()[4].supplier; s.its_licence_page = 'https://openai.example/licence'; remember(); draw()"); await pg.wait_for_timeout(500)
       L = await r479.lanes(E); chk("%d: Lingo not read: ?" % w, L.get("Lingo"), L.get("Lingo", [None])[0] == "?")

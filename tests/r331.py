@@ -16,8 +16,8 @@ async def main():
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false"); await pg.evaluate(SETUP, ai); await pg.wait_for_timeout(500); return pg
     pg = await page(1440); E = pg.evaluate
     t = await E("[...document.querySelectorAll('#steps li.grp')].map(g=>[g.textContent.trim().slice(0,20), g.getAttribute('title')])"); chk("no band name carries a tip", t, t and all(x[1] is None for x in t))
-    t = await E("(()=>{const st=barSteps(); return [...document.querySelectorAll('#steps button[data-step]')].map(b=>{const x=st.find(y=>y.id===b.dataset.step); return [b.dataset.step, b.title, x.t||shortT(x)]}).filter(r=>r[1]!==r[2])})()"); chk("every segment's tip is its full name, nothing else", t, t == [])
-    t = await E("[...document.querySelectorAll('#steps button[data-step]')].map(b=>b.title).filter(s=>/^(Go to|Back to|Next|Opens once|Optional and private|Not yet included|Done:|Still open|That step)/.test(s))"); chk("no other wording in the tips", t, t == [])
+    t = await E("(()=>{const st=barSteps(); return [...document.querySelectorAll('#steps button[data-step]')].map(b=>{const x=st.find(y=>y.id===b.dataset.step); return [b.dataset.step, b.dataset.name, x.t||shortT(x)]}).filter(r=>r[1]!==r[2])})()"); chk("every segment's tip is its full name, nothing else", t, t == [])
+    t = await E("[...document.querySelectorAll('#steps button[data-step]')].map(b=>b.dataset.name).filter(s=>/^(Go to|Back to|Next|Opens once|Optional and private|Not yet included|Done:|Still open|That step)/.test(s))"); chk("no other wording in the tips", t, t == [])
     await E("goId('deployer')"); await pg.wait_for_timeout(300)
     t = await E("(()=>{const st=steps(), i=st.findIndex(x=>x.id===S.at), nm=x=>x.t||shortT(x); return [[...document.querySelectorAll('#view .nav .dk')].map(b=>b.title), [nm(st[i-1]), nm(st[i+1])]]})()"); chk("the foot's arrows: the neighbouring steps' names", t, t[0] == t[1])
     await pg.locator("#steps li.later button").first.click(force=True); await pg.wait_for_timeout(250)

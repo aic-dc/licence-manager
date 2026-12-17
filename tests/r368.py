@@ -11,7 +11,7 @@ LIT = r"""(()=>{const at=n=>{const c=[...document.querySelectorAll('#view .cmd .
 const top=[...document.querySelectorAll('#view svg.cmtop path.ln')].map(l=>l.dataset.sup), under=[...document.querySelectorAll('#view svg.cmlinks:not(.cmtop) path.ln')].map(l=>l.dataset.sup);
 return {cards: {cp: at('Control Plane'), ap: at('Astral Plane'), sun: at('Sun Box'), gpt: at('Chat GPT')}, top, under};})()"""
 IDX = lambda host: {"format": "aic-dc-index", "deployments": [{"page": "https://%s/licence" % host, "record": {"matrix": [{"profile": "R", "upstream": False, "core": True, "downstream": False}]}}]}
-P = "(()=>{const p=document.querySelector('#view .cdd.prd .cmsyncp:not(.one)'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), j=document.querySelector('#view .prjk .nmx').getBoundingClientRect(), m=document.querySelector('#view .prmid').getBoundingClientRect(); return {under: [r.top >= j.bottom - 1, r.left >= m.left - 1 && r.right <= m.right + 1], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: [...p.querySelectorAll('.swl, .help')].map(e=>e.textContent).join(' '), now: p.querySelector('.lk.red').textContent}})()"
+P = "(()=>{const p=document.querySelector('#view .cdd.prd .cmsyncp:not(.one)'); if(!p) return null; const r=p.getBoundingClientRect(), cs=getComputedStyle(p), j=document.querySelector('#view .prjk .nmx').getBoundingClientRect(), m=document.querySelector('#view .cdd.prd').getBoundingClientRect(); return {under: [r.top >= j.bottom - 1, r.left >= m.left - 1 && r.right <= m.right + 1], outline: cs.borderTopColor, bg: cs.backgroundColor, title: getComputedStyle(p.querySelector('.t')).color, sw: p.querySelector('input.sw').checked, swOff: p.querySelector('input.sw').disabled, help: [...p.querySelectorAll('.swl, .help')].map(e=>e.textContent).join(' '), now: p.querySelector('.lk.red').textContent}})()"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []; HITS = []
@@ -31,7 +31,7 @@ async def main():
     await E("capPick(1)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen .cmlicq").get_by_role("button", name="yes", exact=True).click(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(400)
     t0 = await E("document.querySelectorAll('#view .cmsyncp:not(.one)').length"); await E("goId('prop')"); await pg.wait_for_timeout(600)
     t = await E(P); t and t.update(onMap=t0)
-    chk("yes for Sun Box - the panel on Propagation under the jacket (484; none on the map), the red outline, no fill, the title in that red; no address yet", t, t and t["onMap"] == 0 and all(t["under"]) and t["outline"] == "rgb(211, 25, 10)" and t["bg"] == "rgba(0, 0, 0, 0)" and t["title"] == "rgb(211, 25, 10)" and t["swOff"] and t["help"] == "Check and update all the Licence Pages each time the Licence Manager opens No Licence Page given yet.")
+    chk("yes for Sun Box - the panel on Propagation a strip under the board (504; none on the map), the red outline, no fill, the title in that red; no address yet", t, t and t["onMap"] == 0 and all(t["under"]) and t["outline"] == "rgb(211, 25, 10)" and t["bg"] == "rgba(0, 0, 0, 0)" and t["title"] == "rgb(211, 25, 10)" and t["swOff"] and t["help"] == "Check and update all the Licence Pages each time the Licence Manager opens No Licence Page given yet.")
     await E("goId('map')"); await pg.wait_for_timeout(500)
     t = await E("[!!document.querySelector('#view .cmread'), (()=>{const d=document.querySelector('#view .cmaddrow .cmdown').getBoundingClientRect(), a=document.querySelector('#view .cmaddrow .cmadd').getBoundingClientRect(); return [Math.round(d.right-a.right), d.top>=a.bottom]})()]")
     chk("no line under the map; the download under the add row, its right edge at the add row's", t, t[0] is False and abs(t[1][0]) <= 1 and t[1][1])
@@ -49,7 +49,7 @@ async def main():
     pg = await page(420); E = pg.evaluate
     await E("capsOf()[1].supplier.has_own_licence=true; remember(); goId('prop')"); await pg.wait_for_timeout(600)
     t = await E(P); w = await E("innerWidth")
-    chk("at 420 - the panel under the jacket, inside the page", t, t and all(t["under"]))
+    chk("at 420 - the strip under the board, inside the page", t, t and all(t["under"]))
     await pg.close()
     print("errors:", errs); ok &= not errs
     print("r368", "PASS" if ok else "FAIL")

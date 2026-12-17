@@ -17,7 +17,7 @@ FILL = """(() => { S.deployment.ai_capabilities = %s; const D = %s; LETTERS.forE
   cdAgs().splice(0); cdAgs().push({kind:'Licence agreement', form:'Licence agreement', dealing:'Moon Box to integrators', carriage:'referenced'}, {kind:'Licence agreement', form:'API terms', dealing:'Moon Box to developers', carriage:'referenced'}, {kind:'Terms of service', form:'General terms of sale', dealing:'Moon Box to the public', carriage:'referenced'});
   S.deployment.downstream_operators = [{name:'Tęczowe Krasnale', has_own_licence:true, hand_matrix:%s, deals:[{agreement:agId(cdAgs()[0]), signed_on:'2026-12-01'}]}, {name:'Lunar Logistics', has_own_licence:true, hand_matrix:%s, deals:[{agreement:agId(cdAgs()[1]), signed_on:'2026-12-02'}]}, {unidentified:true, deals:[{agreement:agId(cdAgs()[2])}]}];
   delete S.deployment.propagation; remember(); goId('prop'); })()""" % (CAPS, DOTS, MX("{S:{c:1}, G:{c:1}, A:{u:1}}"), MX("{R:{c:1}, S:{c:1}, O:{c:1}, G:{c:1}, A:{c:1}}"))
-LANES = """(() => [...document.querySelectorAll('#view .prd>svg.cdlinks path.prln')].map(p => { const id = p.dataset.pr, b = document.querySelector('#view .prbox[data-pr="' + id + '"]'), m = document.querySelector('#view .prmarks>.prmk[data-pr="' + id + '"]'), s = getComputedStyle(p);
+LANES = """(() => [...document.querySelectorAll('#view .prd>svg.cdlinks path.prln[data-pr]')].map(p => { const id = p.dataset.pr, b = document.querySelector('#view .prbox[data-pr="' + id + '"]'), m = document.querySelector('#view .prmarks>.prmk[data-pr="' + id + '"]'), s = getComputedStyle(p);
   return [b && b.querySelector('.nm').textContent, m && m.textContent, s.stroke, s.strokeDasharray, m && m.title]; }))()"""
 async def page(b, w, setup=True):
   pg = await b.new_page(viewport={"width": w, "height": 1300}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
@@ -34,7 +34,7 @@ async def yes_all(pg, E):
   n = await E("document.querySelectorAll('#view .prwin .prrow .seg').length")
   for k in range(n):
     await pg.locator("#view .prwin .prrow .seg").nth(k).locator("button", has_text="yes").click(); await pg.wait_for_timeout(250)
-GREEN, AMBER, GREY = "rgb(31, 107, 58)", "rgb(183, 121, 31)", "rgb(154, 167, 180)"
+MATCH, AMBER, GREY = "rgb(107, 114, 128)", "rgb(183, 121, 31)", "rgb(154, 167, 180)"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; allerr = []
@@ -53,7 +53,7 @@ async def main():
       chk("no marks and no rings on the board's boxes", t, t == [0])
       L = await lanes(E)
       chk("each party its own lane, marked", L, len(L) == 7 and L["Sun Box"][0] == "To do" and L["Control Plane"][0] == "Mismatch" and L["Astral Plane"][0] == "Mismatch" and L["Lingo"][:3] == ["?", GREY, "4px, 4px"] and L["Lingo"][3] == "Matrix not known" and L["Tęczowe Krasnale"][0] == "Mismatch" and L["Lunar Logistics"][0] == "To do" and L["General terms of sale"][0] == "To do")
-      t = await E("[...document.querySelectorAll('#view .prd>svg.cdlinks path.prln')].map(p => p.getAttribute('d').match(/[MHV]/g).join(''))")
+      t = await E("[...document.querySelectorAll('#view .prd>svg.cdlinks path.prln[data-pr]')].map(p => p.getAttribute('d').match(/[MHV]/g).join(''))")
       chk("square lanes", t, all(set(x) <= set("MHV") for x in t) and len(t) == 7)
       if SHOT: await pg.screenshot(path=SHOT + "/479 - built, closed, %d.png" % w, full_page=True)
       await opn(pg, E, "Sun Box")
@@ -64,7 +64,7 @@ async def main():
       if SHOT: await pg.screenshot(path=SHOT + "/479 - built, Sun Box open, %d.png" % w, full_page=True)
       await yes_all(pg, E)
       L = await lanes(E)
-      chk("every one yes: Sun Box's lane Match", L["Sun Box"][:2], L["Sun Box"][:2] == ["Match", GREEN])
+      chk("every one yes: Sun Box's lane Match", L["Sun Box"][:2], L["Sun Box"][:2] == ["Match", MATCH])
       await E("document.querySelector('#view .prwin .cmclose').click()"); await pg.wait_for_timeout(400)
       await opn(pg, E, "Tęczowe Krasnale"); t = await E(ROWS)
       chk("an Operator lacking a required Profile: its row without a yes/no", t, ["Openness, required of Tęczowe Krasnale: they do not hold it", "Mismatch", False] in t)

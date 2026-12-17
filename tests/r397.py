@@ -29,7 +29,7 @@ async def main():
     t = await E("(document.querySelector('#view .cddv .nm')||{}).textContent"); chk("the Deliverable named", t, t == "Moon Box")
     t = await E(BOXES)
     chk("four boxes, their kind lines", [x["k"] for x in t], [x["k"] for x in t] == ["Carrying Agreement", "Pre-existing Agreement", "Pre-existing Agreement", "Carrying Agreement"])
-    chk("the three chips in their colours, none on the fourth", [x["chip"] for x in t], [x["chip"] for x in t] == [["✓The licence is referenced", "rgb(234, 241, 249)", "rgb(31, 95, 168)"], ["◷To be notified", "rgb(252, 239, 220)", "rgb(138, 75, 0)"], ["✉Notified", "rgb(229, 242, 233)", "rgb(43, 110, 63)"], None])
+    chk("the three chips in their colours, none on the fourth", [x["chip"] for x in t], [x["chip"] for x in t] == [["✓The licence is referenced", "rgb(234, 241, 249)", "rgb(31, 95, 168)"], ["◷To be notified", "rgb(252, 239, 220)", "rgb(138, 75, 0)"], ["✉Notified", "rgb(236, 238, 241)", "rgb(75, 85, 99)"], None])
     chk("To do on the fourth only", [x["todo"] for x in t], [x["todo"] for x in t] == [False, False, False, True])
     t = await E("(m => m && m[0])(document.body.innerText.match(/.{0,60}(recorded as a gap|Why not yet\\?|within three days).{0,60}/i))"); chk("no gap, no Why not yet?, no teaching line", t, not t)
     t = await E(HEADS); chk("four arrowheads, each on the middle of a page's top edge (491), solid; the one dashed line the branch to Add an agreement", t, t["n"] == 4 and sorted(t["touch"]) == [0, 1, 2, 3] and t["dash"] == 1)
