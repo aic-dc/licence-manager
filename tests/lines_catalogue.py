@@ -69,6 +69,8 @@ STEPS = [
     ("search", ["Find a kind of agreement"], "in the kinds dropdown, from six kinds on (first draft)"),
   ] + LIST + [
     ("question", ["Does this agreement set the terms of uptake within the Open Envelope?"], "in each agreement's open box while Access is held; a yes marks the agreement as setting the terms of uptake within the Open Envelope"),
+    ("question", ["Does it carry the term requiring {Profile}?"], "in an agreement's open box, one per Profile required Downstream, after the reference and the notice, before Access; UT.7.1; Propagation's shared answer for the agreement; shown while an Operator not answered alone deals under it; term opens the panel on Carrying the Licence only; never counts on the agreement; as ruled"),
+    ("panel", ["Suggested term for Downstream Operators", "It can stand in any agreement: it binds only Recipients who supply {Deliverable} onward in a product or service of their own."], "the third red panel, under the reference and the notice, folded, UT.7.1, while any Profile is required Downstream; its text is the Operator's suggested term of Propagation; as ruled"),
     ("status", ["Referenced", "To be notified", "Notified"], "at the left of a closed page's foot, To do or Done at its right, in the shape of Done; Referenced and Notified grey, To be notified amber"),
     ("pill", ["Access"], "once on the line of the row of agreements that set the terms of uptake within the Open Envelope, the first row, and once on each row they wrap to; on the reserved box's line while none is marked")]),
   ("map", "Component Map", counted() + [
