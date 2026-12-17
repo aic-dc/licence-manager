@@ -1,7 +1,7 @@
 # a Requirement received has no yes/no, only Match or Mismatch, and never makes To do
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _prwalk, r479
-REC = "(() => [...document.querySelectorAll('#view .prwin .prrow[data-dir=\"received\"]')].map(r => [r.querySelector('.prw').textContent, (r.querySelector('.prmk') || {}).textContent, !!r.querySelector('.seg, input')]))()"
+REC = "(() => [...document.querySelectorAll('#view .prwin .prrow[data-dir=\"received\"]')].map(r => [(r.querySelector('.seg') ? r.querySelector('.seg').getAttribute('aria-label') : (r.querySelector('.prmk').getAttribute('aria-label') || '').replace(/: (Match|Mismatch|Matrix not known)$/, '')), (r.querySelector('.prmk') || {}).textContent, !!r.querySelector('.seg, input')]))()"
 async def body(pg, E, chk, w):
   await r479.opn(pg, E, "Tęczowe Krasnale")
   t = await E(REC)

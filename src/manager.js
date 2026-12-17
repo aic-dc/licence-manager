@@ -1833,10 +1833,24 @@ const prWords = (P, r) => P.un ? NAMES[r.l] + ", required of " + P.who + ": " + 
 function prShare(P, r, agN) { if (!r.ag) return null; const al = prAlone(P, r), n = agN(r.ag), lk = (t, on) => h("button", {type: "button", class: "lk prshl", disabled: lock(), onclick: () => prAloneSet(P, r, on)}, t);
   if (al) return h("span", {class: "prsh"}, "For " + P.who + " alone.", h("br"), lk("Use the answer for " + r.agn, false));
   if (n < 2) return null; return prAns(P, r) === undefined ? h("span", {class: "prsh"}, "One answer for all " + n + " Operators under " + r.agn + ".") : h("span", {class: "prsh"}, "Counts for all " + n + " Operators under " + r.agn + ".", h("br"), lk("Answer for " + P.who + " alone", true)); }
-function prAsk(P) { const rs = prReqs(P), agC = new Map(), agN = ag => { if (!agC.has(ag)) agC.set(ag, prAgN(ag)); return agC.get(ag); };
-  const out = [P.nolic ? h("p", {class: "qh prunk prask"}, P.who + " has issued no AIC-DC licence: it holds no Profile.") : P.un || P.mx ? null : h("p", {class: "qh prunk prask"}, "Matrix not known: what passes between them is checked once " + P.who + "'s Licence Matrix is known."),
-    ...rs.map(r => { const rst = prRowSt(P, r), ask = r.set && r.fit !== false; return h("div", {class: "prrow prask" + (ask ? " ask" : ""), "data-l": r.l, "data-dir": r.set ? r.dir : "received"}, h("span", {class: "prq"}, h("span", {class: "prwc"}, h("span", {class: "prw"}, prWords(P, r)), ask ? prShare(P, r, agN) : null)), ask ? ynSeg(prAns(P, r), x => prSet(P, r, x)) : P.un || P.mx || P.nolic || !r.set ? h("span", {class: "prrm"}, prMark(rst)) : null); }),
-    rs.length ? null : h("p", {class: "qh prask"}, "No Requirement passes between them.")]; return out.filter(Boolean); }
+function prAsk(P) { const rs = prReqs(P), agC = new Map(), agN = ag => { if (!agC.has(ag)) agC.set(ag, prAgN(ag)); return agC.get(ag); }, out = [];
+  if (P.nolic) out.push(h("p", {class: "qh prunk prask"}, P.who + " has issued no AIC-DC licence: it holds no Profile."));
+  else if (!P.un && !P.mx) out.push(h("p", {class: "qh prunk prask"}, "Matrix not known: what passes between them is checked once " + P.who + "'s Licence Matrix is known."));
+  const fitMk = r => { const m = prMark(r.fit === true ? "ok" : r.fit === false ? "mis" : "unk"); m.setAttribute("aria-label", prWords(P, r) + ": " + (r.fit === true ? "Match" : r.fit === false ? "Mismatch" : "Matrix not known")); return m; };
+  const hw = t => h("span", {class: "prhw"}, t);
+  const row = (r, ask, noC) => { const a = ask ? prAns(P, r) : null, sg = ask ? ynSeg(a, x => prSet(P, r, x)) : null; if (sg) sg.setAttribute("aria-label", prWords(P, r));
+    return h("div", {class: "prrow" + (ask ? " ask" : "") + (noC ? " noc" : ""), "data-l": r.l, "data-dir": r.set ? r.dir : "received"},
+      h("span", {class: "prq"}, h("span", {class: "prwc"}, h("span", {class: "prw"}, NAMES[r.l], ask && a !== true ? h("span", {class: "prdot", title: a === false ? "Answered no" : "Still to answer", "aria-hidden": "true"}) : null), ask ? prShare(P, r, agN) : null)),
+      noC ? null : h("span", {class: "prrm"}, hw(r.set ? "Their Commitment" : "Your Commitment"), fitMk(r)),
+      ask ? h("span", {class: "pryn"}, hw(ask.head), sg) : null); };
+  const head = (title, c, a, noC) => h("div", {class: "prhead" + (noC ? " noc" : "")}, h("span", {class: "prti"}, title), noC ? null : h("span", {class: "prch"}, c || ""), a ? h("span", {class: "prch"}, a) : null);
+  const mine = rs.filter(r => r.set), theirs = rs.filter(r => !r.set), noC = !!P.un;
+  if (mine.length) { const blocks = []; mine.forEach(r => { const k = r.ag || ""; let b = blocks.find(x => x.k === k); if (!b) blocks.push(b = {k, agn: r.agn, rs: []}); b.rs.push(r); });
+    const part = h("div", {class: "prpart prask mine"}); blocks.forEach((b, n) => { const al = b.k && b.rs.every(r => prAlone(P, r)), a = P.un ? (b.k && P.ags.length > 1 ? "In " + b.agn : "In these general terms") : b.k ? (al ? "In its own contract" : "In " + b.agn) : "In your agreement";
+      part.append(head(n ? "" : "Required of " + P.who, "Their Commitment", a, noC), ...b.rs.map(r => row(r, {head: a}, noC))); }); out.push(part); }
+  if (theirs.length) out.push(h("div", {class: "prpart prask theirs"}, head("Required of you by " + P.who, "Your Commitment", null, false), ...theirs.map(r => row(r, null, false))));
+  if (!rs.length) out.push(h("p", {class: "qh prask"}, "No Requirement passes between them."));
+  return out; }
 function prCard(P) { const sub = Array.isArray(prEd) ? prEd : null, rec = prEd === "rec";
   if (sub) { let box = null; if (sub[0] === "ag") { const a = cdAgs()[sub[1]]; if (a) box = cdOpenBox(a, sub[1], "prop"); } else if (P.side === "up") { const c = capsOf()[P.i], k = c.supplied === true && c.supplier ? supKey(c.supplier) : "", is = k ? supGroups().get(k) : null; if (is && is.length) box = supOpenBox(k, is, "auto", prSubClose); }
     if (box) { box.removeAttribute("style"); return h("div", {class: "prcard prwin ed " + P.side}, ...prAsk(P), h("div", {class: "prsub"}, box)); } prEd = "rec"; return prCard(P); }

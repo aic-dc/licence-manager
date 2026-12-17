@@ -2039,3 +2039,31 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 @container (max-width: 700px){#view .cdd .cddv.dvt{width:min(250px,100%);height:auto;aspect-ratio:1;margin:0 auto}}
 #view .cmd .cmcap.dvt{border-left:1px solid #D4A72C!important;box-shadow:none!important}#view .cmd .cmcap.dvt::before,#view .cmd .cmcap.dvt::after{content:none!important;display:none!important}
 #view .cdd.prd .cddv.dvt{margin:0}
+/* Propagation's card: two parts by who requires, three columns */
+#view .prcard>.prpart{display:flex;flex-direction:column}
+#view .prcard>.prpart.theirs{margin:0 -20px;padding:4px 20px 0;border-top:1px solid #E6E9EE}
+#view .prcard>.prpart+.prfoot,#view .prcard>.prpart+.prsub{margin-top:0}
+#view .prcard .prhead,#view .prcard .prpart>.prrow{display:grid;grid-template-columns:minmax(0,1fr) 118px 180px;column-gap:16px;align-items:center}
+#view .prcard .prhead.noc,#view .prcard .prpart>.prrow.noc{grid-template-columns:minmax(0,1fr) 180px}
+#view .prcard .prhead{padding:14px 0 6px}
+#view .prcard .prhead>.prti{font:600 15px/1.4 var(--sans);color:var(--ink)}
+#view .prcard .prhead>.prch{font:13px/1.4 var(--sans);color:#6B7280}
+#view .prcard .prpart>.prrow{padding:12px 0;border-bottom:1px solid #EEF0F3}
+#view .prcard .prpart>.prrow:last-child{border-bottom:0}
+#view .prcard .prpart>.prrow .prrm{justify-self:start}
+#view .prcard .prpart>.prrow .prrm>.prmk{position:static}
+#view .prcard .prpart>.prrow .pryn{display:block;min-width:0}
+#view .prcard .prpart>.prrow .pryn>.seg{width:180px}
+#view .prcard .prpart>.prrow:has(.seg>button[aria-pressed=true]){padding-bottom:30px}
+#view .prcard .prhw{display:none}
+#view .prcard .prdot{display:inline-block;margin-left:8px;color:#8A5300;font-size:12px;line-height:1;vertical-align:middle}#view .prcard .prdot::before{content:"\25CF";font-size:.6rem}
+#view .prdock.narrow .prcard .prhead,#view .prdock.narrow .prcard .prhead.noc{grid-template-columns:minmax(0,1fr)}
+#view .prdock.narrow .prcard .prhead>.prch{display:none}
+#view .prdock.narrow .prcard .prpart>.prrow,#view .prdock.narrow .prcard .prpart>.prrow.noc{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+#view .prdock.narrow .prcard .prpart>.prrow .prrm{justify-self:end;display:flex;align-items:center;gap:8px}
+#view .prdock.narrow .prcard .prpart>.prrow .pryn{grid-column:1 / -1}
+#view .prdock.narrow .prcard .prpart>.prrow .pryn>.seg{width:100%}
+#view .prdock.narrow .prcard .prhw{display:inline;font:13px/1.4 var(--sans);color:#6B7280}
+#view .prdock.narrow .prcard .pryn>.prhw{display:block;margin-bottom:6px}
+#view .prcard .prfoot .lk.red.prsyl{color:var(--verm)}
+#view .prcard .prw{white-space:nowrap}

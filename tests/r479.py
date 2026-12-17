@@ -29,7 +29,7 @@ async def page(b, w, setup=True):
 async def lanes(E): return {x[0]: x[1:] for x in await E(LANES)}
 async def opn(pg, E, nm):
   await E("nm => [...document.querySelectorAll('#view .prbox')].find(b => b.querySelector('.nm').textContent === nm).click()", nm); await pg.wait_for_timeout(600)
-ROWS = "(() => [...document.querySelectorAll('#view .prwin .prrow')].map(r => [r.querySelector('.prw').textContent, (r.querySelector('.prmk') || {}).textContent || null, !!r.querySelector('.seg')]))()"
+ROWS = "(() => [...document.querySelectorAll('#view .prwin .prrow')].map(r => [(r.querySelector('.seg') ? r.querySelector('.seg').getAttribute('aria-label') : (r.querySelector('.prmk').getAttribute('aria-label') || '').replace(/: (Match|Mismatch|Matrix not known)$/, '')), (r.querySelector('.prmk') || {}).textContent || null, !!r.querySelector('.seg')]))()"
 async def yes_all(pg, E):
   n = await E("document.querySelectorAll('#view .prwin .prrow .seg').length")
   for k in range(n):
@@ -60,14 +60,14 @@ async def main():
       t = await E("(() => { const k = document.querySelector('#view .prd>.prdock'); return k && [k.getAttribute('aria-label'), k.querySelector('.prhalf .sbtx>.k').textContent, k.querySelector('.prhalf .sbtx>.nm').textContent, k.querySelectorAll('.prdom .nmx').length, k.querySelector('.prdom').firstElementChild.classList.contains('prhalf'), getComputedStyle(k).zIndex, !!document.querySelector('#view .cdw>.cdveil')]; })()")
       chk("Sun Box's domino (509): announced with its mark, its own box's kind and name, both Matrices, the party on its side, over the veil", t, t and t[0] == "Sun Box and Moon Box, To do" and t[1] == "Upstream Supplier's" and t[2] == "Sun Box" and t[3] == 2 and t[4] and t[6])
       t = await E(ROWS)
-      chk("a yes/no for each Requirement this Deployment sets", t, [x for x in t if x[2]] == [["Sustainability, required of Anthropic: in your agreement with Anthropic", None, True], ["Governance, required of Anthropic: in your agreement with Anthropic", None, True]])
+      chk("a yes/no for each Requirement this Deployment sets", t, [x for x in t if x[2]] == [["Sustainability, required of Anthropic: in your agreement with Anthropic", "Match", True], ["Governance, required of Anthropic: in your agreement with Anthropic", "Match", True]])
       if SHOT: await pg.screenshot(path=SHOT + "/479 - built, Sun Box open, %d.png" % w, full_page=True)
       await yes_all(pg, E)
       L = await lanes(E)
       chk("every one yes: Sun Box's lane Match", L["Sun Box"][:2], L["Sun Box"][:2] == ["Match", MATCH])
       await E("document.querySelector('#view .prcard .prclose').click()"); await pg.wait_for_timeout(400)
       await opn(pg, E, "Tęczowe Krasnale"); t = await E(ROWS)
-      chk("an Operator lacking a required Profile: its row without a yes/no", t, ["Openness, required of Tęczowe Krasnale: they do not hold it", "Mismatch", False] in t)
+      chk("an Operator lacking a required Profile: its row marked Mismatch, with the yes/no all the same (513)", t, ["Openness, required of Tęczowe Krasnale: they do not hold it", "Mismatch", True] in t)
       await E("prClose()"); await pg.wait_for_timeout(400)
       t = await E("[stepOK('declare'), document.querySelector('#view .prstop') && document.querySelector('#view .prstop').textContent, stepDone('prop')]")
       chk("while any lane is amber: the next band not reached, the stop line", t, t == [False, "Something in the value chain is still open; resolve it before you can go on.", False])

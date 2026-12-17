@@ -10,7 +10,7 @@ SETUP = """(() => { const g = cdAgs(), L = S.deployment.downstream_operators, lu
   L.find(o => !o.name).deals = [{agreement: api}]; delete S.deployment.propagation; remember(); goId('prop'); })()"""
 ST = "Object.fromEntries(prParties().filter(P => P.side === 'down').map(P => [P.who, prSt(P)]))"
 ROW = """(() => { const r = document.querySelector('#view .prwin .prrow.ask'); if (!r) return null; const y = r.querySelector('.seg button[aria-pressed=true]');
-  return {q: r.querySelector('.prw').textContent, sub: (r.querySelector('.prsh') || {}).textContent || '', ans: y ? y.textContent : null, mark: document.querySelector('#view .prdock .prseam .st').textContent}; })()"""
+  return {q: r.querySelector('.seg').getAttribute('aria-label'), sub: (r.querySelector('.prsh') || {}).textContent || '', ans: y ? y.textContent : null, mark: document.querySelector('#view .prdock .prseam .st').textContent}; })()"""
 PICK = "(who => prPick(prParties().find(P => P.who === who).id))"
 
 async def main():
@@ -45,7 +45,7 @@ async def main():
       # an Operator under two agreements
       await E("(() => { const o = S.deployment.downstream_operators.find(o => o.name === 'Orbit B'); o.deals.push({agreement: agId(cdAgs()[0]), signed_on: '2026-12-02'}); remember(); draw(); })()"); await pg.wait_for_timeout(400)
       await E(PICK + "('Orbit B')"); await pg.wait_for_timeout(500)
-      t = [await E("[...document.querySelectorAll('#view .prwin .prrow.ask .prw')].map(e => e.textContent)"), await E(ST)]
+      t = [await E("[...document.querySelectorAll('#view .prwin .prrow.ask .seg')].map(e => e.getAttribute('aria-label'))"), await E(ST)]
       chk("%d - under two agreements: a row for each, To do until both are yes" % w, t, t[0] == ["Openness, required of Orbit B: in API terms", "Openness, required of Orbit B: in Licence agreement"] and t[1]["Orbit B"] == "todo")
       await pg.locator("#view .prwin .prrow.ask").nth(1).locator(".seg button", has_text="yes").click(); await pg.wait_for_timeout(400)
       t = await E(ST); chk("%d - both yes: a Match" % w, t, t["Orbit B"] == "ok")
