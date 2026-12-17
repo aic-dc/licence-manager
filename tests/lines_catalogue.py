@@ -68,7 +68,9 @@ STEPS = [
     ("detail", ["Access · {what it deals with}"], "under an agreement's name in the list, when it sets the terms of uptake within the Open Envelope"),
     ("search", ["Find a kind of agreement"], "in the kinds dropdown, from six kinds on (first draft)"),
   ] + LIST + [
-    ("question", ["Does this agreement set the terms of uptake within the Open Envelope?"], "in each agreement's open box while Access is held; a yes marks the agreement as setting the terms of uptake within the Open Envelope")]),
+    ("question", ["Does this agreement set the terms of uptake within the Open Envelope?"], "in each agreement's open box while Access is held; a yes marks the agreement as setting the terms of uptake within the Open Envelope"),
+    ("status", ["Referenced", "To be notified", "Notified"], "at the left of a closed page's foot, To do or Done at its right, in the shape of Done; Referenced and Notified grey, To be notified amber"),
+    ("pill", ["Access"], "once on the line of the row of agreements that set the terms of uptake within the Open Envelope, the first row, and once on each row they wrap to; on the reserved box's line while none is marked")]),
   ("map", "Component Map", counted() + [
     ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
     ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a Supplier's Matrix while Sync is on and its Licence Page could not be read; red"),
