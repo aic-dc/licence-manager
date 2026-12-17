@@ -25,7 +25,7 @@ async def main():
       await pg.evaluate("ags => { S.supplied = true; S.deployment.supply_agreements = ags; remember(); goId('agree'); }", AGS); await pg.wait_for_timeout(900); await pg.evaluate("cdPanSet(null)"); await pg.wait_for_timeout(600)
       return pg
     pg = await page(1440); E = pg.evaluate
-    t = await E("[...document.querySelector('#view .cdframe').children].map(e=>e.className)"); chk("the frame holds the Deliverable only", t, t == ["cdhead", "cddv"])
+    t = await E("[...document.querySelector('#view .cdframe').children].map(e=>e.className)"); chk("the frame holds the Deliverable only", t, t == ["cdhead", "cddv dvt"])
     t = await E("(document.querySelector('#view .cddv .nm')||{}).textContent"); chk("the Deliverable named", t, t == "Moon Box")
     t = await E(BOXES)
     chk("four boxes, their kind lines", [x["k"] for x in t], [x["k"] for x in t] == ["Carrying Agreement", "Pre-existing Agreement", "Pre-existing Agreement", "Carrying Agreement"])

@@ -11,7 +11,7 @@ def caps(moon_part=None):
   if moon_part is not None: m["part"] = moon_part
   return [m, {"name": "Sun Box", "part": "Lights the yard", "supplied": True, "supplier": dict(A2)}, {"name": "Trash Sorter", "part": "Sorts the waste", "supplied": False},
           {"name": "Control Plane", "part": "Runs the fleet", "supplied": True, "supplier": dict(C)}, {"name": "Astral Plane", "part": "Plans the routes", "supplied": True, "supplier": dict(C2)}, {"name": "Chat GPT", "part": "Answers the public", "supplied": True, "supplier": dict(O)}]
-CARD = "(n=>[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard)')].find(x=>x.querySelector('.cmtx>.nm').textContent===n))"
+CARD = "(n=>[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard)')].find(x=>(x.querySelector('.cmtx>.nm')||x.querySelector('.nm')||{}).textContent===n))"
 PIECE = r"""(n=>{const c=%s(n), r=c.getBoundingClientRect(), tx=c.querySelector('.cmtx'), sp=c.querySelector('.cmspine'), T=tx.getBoundingClientRect(), cs=getComputedStyle(tx), b=getComputedStyle(c,'::before');
   return {align: [cs.alignItems, cs.textAlign], textLeft: Math.round(T.left-r.left)<=2, mx: !!sp, line: sp ? getComputedStyle(sp).borderLeftWidth+' '+getComputedStyle(sp).borderLeftColor : null, mxRightOfText: sp ? sp.getBoundingClientRect().left>=T.right-1 : null, mxByEdge: sp ? r.right-sp.getBoundingClientRect().right<=4 : null, edge: b.width+' '+b.backgroundColor, w: r.width};})""" % CARD
 CONNECT = r"""(()=>{const svg=document.querySelector('#view svg.cmlinks:not(.cmtop)'), o=svg.getBoundingClientRect(), bad=[]; svg.querySelectorAll('path.hd, path.dm').forEach(e=>{const t=e.dataset.to; if(t==='from'||t==='out') return; const c=document.querySelector('#view .cmcap[data-cap="'+t+'"]'); if(!c) return; const n=(e.getAttribute('d').match(/-?\d+(\.\d+)?/g)||[]).map(Number), tip=e.classList.contains('dm')?n[0]+5:n[2]; const narrow=getComputedStyle(document.querySelector('#view .cmd')).display!=='grid'; if(narrow){ if(e.classList.contains('hd')&&Math.abs(n[3]-(c.getBoundingClientRect().top-o.top))>1) bad.push(t); return; } if(Math.abs(tip-(c.getBoundingClientRect().left-o.left))>1) bad.push(t);}); return bad;})()"""
@@ -37,7 +37,7 @@ async def main():
     await E("capsOf()[0].supplier={name:'Anthropic',has_own_licence:false}; remember(); capClose()"); await pg.wait_for_timeout(400)
     t = await E(VIS); chk("supplied - the role on the yellow half, none under the name, no other copy visible", t, t == {"half": DL, "under": [], "copies": 1})
     await E("capPick(0)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen").get_by_text("Native Capability: developed by the Deployer").click(); await pg.wait_for_timeout(200); await E("capClose()"); await pg.wait_for_timeout(400)
-    t = await E(VIS); chk("Native - the role under the name, no other copy visible", t, t == {"half": None, "under": [DL], "copies": 1})
+    t = await E(VIS); chk("Native - the Deliverable's tile (512): no half, no role line", t, t == {"half": None, "under": [], "copies": 0})
     await E("capPick(0)"); await pg.wait_for_timeout(300); await pg.locator("#view .cmopen").get_by_text("Upstream Supplier's: supplied").click(); await pg.wait_for_timeout(200)
     await E("capsOf()[0].supplier={name:'Anthropic',has_own_licence:false}; remember(); draw()"); await pg.wait_for_timeout(300)
     f = pg.locator("#view .cmopen .cmohead .cmhf.pt"); await f.fill("Waters the plants"); await f.press("Tab"); await E("capClose()"); await pg.wait_for_timeout(400)

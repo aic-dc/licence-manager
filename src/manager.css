@@ -2023,3 +2023,19 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 .cdchip{display:inline-flex;align-items:center;gap:.3rem;margin:0;padding:.05rem .5rem;border-radius:1rem;font-size:12px;line-height:1.5;white-space:nowrap;letter-spacing:0;text-transform:none}
 .cdchip.ref,.cdchip.nt{background:var(--done-bg);color:var(--done)}.cdchip.tn{background:#FBF0DE;color:#8A5300}
 #view .cdd.cdag .cdcol>.cdbox:not(.cdopen):not(.cdacc)>.cdpfoot{flex-wrap:nowrap}
+/* the Deliverable: one tile on every step, Propagation's */
+#view .cddv.dvt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:250px;height:250px;box-sizing:border-box;padding:14px 16px 16px;margin:0 -14px 0 auto;background:#FFFCF4;border:1px solid #D4A72C;border-top:5px solid #C9A227;border-radius:9px;text-align:center;font-family:var(--sans);color:var(--ink)}
+#view .cddv.dvt>.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4B5563;line-height:1.4;margin:0}
+#view .cddv.dvt>.nm{font-size:17px;font-weight:600;color:#181816;margin:7px 0 0;line-height:1.3;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;flex:0 0 auto}
+#view .cddv.dvt>.nmx{margin-top:8px;flex:0 0 auto}
+#view .cddv.dvt.unk .matrix{opacity:.45}
+#view .cdd.cdag{grid-template-columns:292px 30px minmax(0,1fr)}
+@container (max-width: 700px){#view .cdd.cdag{grid-template-columns:1fr}}
+#view .cmd .cmmid.dvcell{display:flex;justify-content:flex-end;padding:0;background:none;border:0}
+#view .cmd .cmcap.dvt{width:250px!important;height:250px;min-height:0;margin:0;padding:14px 16px 16px;cursor:pointer;border:1px solid #D4A72C!important;border-top:5px solid #C9A227!important;border-radius:9px;background:#FFFCF4!important;box-shadow:none}
+#view .cmd .cmcap.dvt:focus-visible{outline:2px solid rgba(24,95,165,.45);outline-offset:2px}
+#view .cmd .cmcap.dvt>.cmst{position:absolute;top:8px;right:8px;margin:0}
+@container (max-width: 951px){#view .cmd .cmmid.dvcell{justify-content:center}}
+@container (max-width: 700px){#view .cdd .cddv.dvt{width:min(250px,100%);height:auto;aspect-ratio:1;margin:0 auto}}
+#view .cmd .cmcap.dvt{border-left:1px solid #D4A72C!important;box-shadow:none!important}#view .cmd .cmcap.dvt::before,#view .cmd .cmcap.dvt::after{content:none!important;display:none!important}
+#view .cdd.prd .cddv.dvt{margin:0}

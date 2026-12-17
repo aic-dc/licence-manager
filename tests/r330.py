@@ -95,8 +95,8 @@ async def main():
     for w in (1440, 1024):
       pg = await page(w, OLD); E = pg.evaluate; await E("S.capsAsked=false; S.delivIsAI=true; draw()"); await pg.wait_for_timeout(500)
       t = await E("""(()=>{const f=(document.querySelector('#view .cmframe').offsetParent ? document.querySelector('#view .cmframe') : document.querySelector('#view .cmd')).getBoundingClientRect(), c=document.querySelector('#view .cmcap.deliv').getBoundingClientRect(), a=document.querySelector('#view .cmdlv'); return [document.querySelector('#view .cmcap.deliv .k').textContent, a ? 'Deliverable' : null, c.right>f.right+1, !a, !a, document.querySelectorAll('#view svg.cmlinks path[data-to="0"]').length, document.querySelectorAll('#view .cmdlv .term').length]})()""")
-      if w == 1440: chk("the Deliverable at 1440 - heading, crosses the right edge, no arrow or label out of it, nothing from it inside", t, t[0] == "Native Capability" and t[1] is None and t[2] and t[3] and t[5] == 0 and t[6] == 0)
-      else: chk("the Deliverable at 1024 - stacked, no arrow or label out of it, nothing from it inside", t, t[0] == "Native Capability" and t[1] is None and t[5] == 0 and t[6] == 0)
+      if w == 1440: chk("the Deliverable at 1440 - heading, crosses the right edge, no arrow or label out of it, nothing from it inside", t, t[0] == "The Deliverable" and t[1] is None and t[2] and t[3] and t[5] == 0 and t[6] == 0)
+      else: chk("the Deliverable at 1024 - stacked, no arrow or label out of it, nothing from it inside", t, t[0] == "The Deliverable" and t[1] is None and t[5] == 0 and t[6] == 0)
       if w == 1024:
         t = await E("(()=>{const ms=[...document.querySelectorAll('#view .cmd > .cmmid')], d=document.querySelector('#view .cmmid.isdeliv').getBoundingClientRect(); return ms.every(m=>m.classList.contains('isdeliv') || m.getBoundingClientRect().top >= d.bottom)})()"); chk("its card first of all", t, t is True)
       await pg.close()

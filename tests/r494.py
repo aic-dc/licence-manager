@@ -34,7 +34,7 @@ async def main():
         if SHOT and w == 1440: await E("document.querySelector('#view .cdd').scrollIntoView({block:'start'})"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/494 - built, the first open, %s, 1440.png" % state)
       await pg.mouse.move(2, 2); await E("cdPanSet(null)"); await pg.wait_for_timeout(300)
       await E("cdPick(1)"); await pg.wait_for_timeout(900); t = await E(GEO)
-      chk("%d - the second agreement open, lower: the first panel level with its top (464)" % w, t, abs(t["dRef"]) <= 2 and t["clear"])
+      chk("%d - the second agreement open: the first panel level with its top (464), or, where its top is higher than that allows, 28px under the frame (494; 512 puts it in the first row)" % w, t, t["clear"] and (abs(t["dRef"]) <= 2 or abs(t["gap"] - 28) <= 2))
       await E("cdClose()"); await pg.wait_for_timeout(900); t = await E(GEO)
       chk("%d - closed: the panels back in their place" % w, [before["top"], t["top"]], abs(before["top"] - t["top"]) <= 2)
       await pg.close()

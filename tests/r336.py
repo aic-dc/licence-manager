@@ -30,7 +30,7 @@ async def main():
     async def answer(q, a): await pg.locator("#view .cmed .cmq").filter(has_text=q).get_by_role("button", name=a, exact=True).click(); await pg.wait_for_timeout(300)
     t = await E("[S.delivCap, S.deployment.ai_capabilities.length, S.deployment.ai_capabilities[0].name, 'supplied' in S.deployment.ai_capabilities[0]]")
     chk("the Deliverable's Capability starts unanswered", t, t == [True, 1, "Pump maintenance service", False])
-    t = await E(heads); chk("its heading - AI Capability", t, t == ["AI Capability"])
+    t = await E(heads); chk("its heading - The Deliverable, on its tile (512)", t, t == ["The Deliverable"])
     await pg.locator("#view .cmcap.deliv").click(); await pg.wait_for_timeout(300)
     t = [await pg.get_by_label("Name", exact=True).is_disabled(), await pg.locator("#view .cmed .cmrm").count(), await pg.locator("#view .cmed input[name=cmsrc]").count()]
     chk("its name disabled, no Remove, the source asked", t, t == [True, 0, 2])
@@ -54,7 +54,7 @@ async def main():
     t = await E("[S.deployment.ai_capabilities.length, 'supplied' in S.deployment.ai_capabilities[0]]"); chk("made again - unanswered again", t, t == [1, False])
     pg2 = await page(1440, [{"name": "Pump maintenance service", "part": "Supplied as the Deliverable", "supplied": False}])
     await pg2.evaluate("S.delivCap=true; draw()"); await pg2.wait_for_timeout(300)
-    t = await pg2.evaluate(heads); chk("a stored supplied:false - opens as Native", t, t == ["Native Capability"])
+    t = await pg2.evaluate(heads); chk("a stored supplied:false - the Deliverable's tile (512)", t, t == ["The Deliverable"])
     print("errors:", errs); print("r336", "PASS" if ok and not errs else "FAIL")
     if not (ok and not errs): raise SystemExit(1)
 asyncio.run(main())

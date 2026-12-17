@@ -11,7 +11,7 @@ def caps(moon_part=None):
   if moon_part is not None: m["part"] = moon_part
   return [m, {"name": "Sun Box", "part": "Lights the yard", "supplied": True, "supplier": dict(A2)}, {"name": "Trash Sorter", "part": "Sorts the waste", "supplied": False},
           {"name": "Control Plane", "part": "Runs the fleet", "supplied": True, "supplier": dict(C)}, {"name": "Astral Plane", "part": "Plans the routes", "supplied": True, "supplier": dict(C2)}, {"name": "Chat GPT", "part": "Answers the public", "supplied": True, "supplier": dict(O)}]
-CARD = "(n=>[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard)')].find(x=>x.querySelector('.cmtx>.nm').textContent===n))"
+CARD = "(n=>[...document.querySelectorAll('#view .cmd .cmcap:not(.cmopencard)')].find(x=>(x.querySelector('.cmtx>.nm')||x.querySelector('.nm')||{}).textContent===n))"
 PIECE = r"""(n=>{const c=%s(n), r=c.getBoundingClientRect(), tx=c.querySelector('.cmtx'), sp=c.querySelector('.cmspine'), T=tx.getBoundingClientRect(), cs=getComputedStyle(tx), b=getComputedStyle(c,'::before');
   return {align: [cs.alignItems, cs.textAlign], textLeft: Math.round(T.left-r.left)<=2, mx: !!sp, line: sp ? getComputedStyle(sp).borderLeftWidth+' '+getComputedStyle(sp).borderLeftColor : null, mxRightOfText: sp ? sp.getBoundingClientRect().left>=T.right-1 : null, mxByEdge: sp ? r.right-sp.getBoundingClientRect().right<=4 : null, edge: b.width+' '+b.backgroundColor, w: r.width};})""" % CARD
 CONNECT = r"""(()=>{const svg=document.querySelector('#view svg.cmlinks:not(.cmtop)'), o=svg.getBoundingClientRect(), bad=[]; svg.querySelectorAll('path.hd, path.dm').forEach(e=>{const t=e.dataset.to; if(t==='from'||t==='out') return; const c=document.querySelector('#view .cmcap[data-cap="'+t+'"]'); if(!c) return; const n=(e.getAttribute('d').match(/-?\d+(\.\d+)?/g)||[]).map(Number), tip=e.classList.contains('dm')?n[0]+5:n[2]; const narrow=getComputedStyle(document.querySelector('#view .cmd')).display!=='grid'; if(narrow){ if(e.classList.contains('hd')&&Math.abs(n[3]-(c.getBoundingClientRect().top-o.top))>1) bad.push(t); return; } if(Math.abs(tip-(c.getBoundingClientRect().left-o.left))>1) bad.push(t);}); return bad;})()"""
@@ -42,7 +42,7 @@ async def main():
       await pg.close()
       pg = await page(w, [dict(caps()[0], supplied=False, supplier=None)] + caps()[1:]); await pg.evaluate("capsOf()[0].supplied=false; delete capsOf()[0].supplier; draw()"); await pg.wait_for_timeout(400)
       t = await pg.evaluate(GEO)
-      chk("%d, a Native Deliverable - one white piece, the yellow outline, the gold band on top (485)" % w, t, t["one"] and t["bg"] == "rgb(255, 255, 255)" and t["border"][:5] == ["5px", "rgb(201, 162, 39)", "1px", "1px", "1px"] and t["spine"] == "none")
+      chk("%d, a Native Deliverable - one piece on the tile's ground (512), the yellow outline, the gold band on top (485)" % w, t, t["one"] and t["bg"] == "rgb(255, 252, 244)" and t["border"][:5] == ["5px", "rgb(201, 162, 39)", "1px", "1px", "1px"] and t["spine"] == "none")
       await pg.close()
     print("errors:", errs); ok &= not errs
     print("r366", "PASS" if ok else "FAIL")
