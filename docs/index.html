@@ -2120,6 +2120,9 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 .cmbar.stbar .cmfind{padding:0 12px 0 34px;border:1px solid #CBD3DC;border-radius:4px;font:14px var(--sans);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.5' fill='none' stroke='%236B7280' stroke-width='1.4'/%3E%3Cpath d='M9.5 9.5L13 13' stroke='%236B7280' stroke-width='1.4'/%3E%3C/svg%3E") 12px 50%/14px no-repeat}
 @media (max-width:40rem){#view .cdsec>.body{padding-left:.2rem;padding-right:.2rem}.cmbar.stbar .cmvw{order:-1;margin-left:auto}.cmbar.stbar .cmfindw{flex:1 1 100%}}
 .stladdrow .cdadd .cmov{display:none}.stladdrow.over .cdadd>.cdat,.stladdrow.over .cdadd>.cdadl{display:none}.stladdrow.over .cdadd .cmov{display:flex;flex-direction:column;align-items:center;gap:3px}.stladdrow .cmfn{overflow-wrap:anywhere}
+#view .prwin .prwc{display:flex;flex-direction:column;gap:6px;min-width:0}
+#view .prwin .prsh{font:12.5px/1.5 var(--sans);color:#6B7280}
+#view .prwin .prsh .prshl{font-size:12.5px;padding:0;text-align:left}
 
 </style>
 </head>
@@ -2967,7 +2970,7 @@ const upgrade = o => { if (o.mode === "issued") { o.mode = "preparing"; o._asIss
     (p.requirements_received || []).forEach(x => (d.requirements_received = d.requirements_received || []).push({profile: l, ...x})); delete p.requirements_received;
     if (l === "O") { (p.withholdings || []).forEach(x => (d.withheld = d.withheld || []).push({profile: "O", what: x.covers, command: x.command_of_law, why_required: x.why_required, reviews: x.reviews})); delete p.withholdings; } }
  if (d.founding_document && !d.founding_documents) { d.founding_documents = [d.founding_document]; } delete d.founding_document; return o; };
-async function openLicence(id) { capSel = null; supSel = null; cmNew = null; try { S = upgrade({...blank(), ...(await store.load(id))}); } catch (e) { return toast("That licence could not be opened."); } if (prTidy()) remember(); setScanURL(); HOME = false; S.at = await placeOf();   draw(); window.scrollTo(0, 0);
+async function openLicence(id) { capSel = null; supSel = null; cmNew = null; try { S = upgrade({...blank(), ...(await store.load(id))}); } catch (e) { return toast("That licence could not be opened."); } if (prTidy() | prAgTidy()) remember(); setScanURL(); HOME = false; S.at = await placeOf();   draw(); window.scrollTo(0, 0);
   if (S.mode !== "issued" && !S._asIssued) { const w = ((S.deployment || {}).ai_capabilities || []).map(c => c && c.supplied === true && c.supplier).concat(dnList()).filter(x => x && x.watch_page === true && x.has_own_licence === true && pageNorm(x.its_licence_page)); if (w.length) readParties(w); } }
 const placeKey = id => "at:" + (store.dir ? store.dir.name : "") + "/" + id, placeSeen = {};
 async function placeOf() { let r; try { r = await idb.get("kv", placeKey(S.id)); } catch (e) {} const ids = steps().map(x => x.id); placeSeen[S.id] = r; if (r && ids.includes(r) && canGo(r)) return r; if (S.mode === "issued" && ids.includes("due")) return "due"; const open = ids.filter(canGo); return open.find(x => !stepDone(x)) || open[open.length - 1] || ids[0]; }
@@ -4379,16 +4382,28 @@ function prParties() { const D = ourMx(), anyUp = LETTERS.some(l => D[l].upstrea
     const mx = prMxOf(s); if (!anyUp && !binds(mx, "downstream")) return;
     out.push({side: "up", id: "c" + i, i, key: "s:" + supKey(s), p: s, kind: "Upstream Supplier's", nm: (c.name || "").trim() || "An AI Capability not yet named", sub: [(s.name || "").trim() || "A Supplier not yet named", s.related_party === true ? "Related Party" : ""].filter(Boolean).join(" · "), who, mx, nolic: s.has_own_licence === false}); });
   if (dnOn()) dnList().forEach((o, k) => { if (!o) return; const id = dnIdent(o), ags = dnRows(o).map(d => dnAg(d.agreement)).filter(Boolean), agn = ags.map(g => cdName(g[0], g[1])).join(", ");
-    if (id === "u") { if (anyDn) out.push({side: "down", un: true, id: "o" + k, k, key: "u:" + (ags.map(g => agId(g[0])).join("+") || k), p: o, kind: "Unidentified Operators", nm: agn || "Unidentified Operators", sub: "", who: "Operators under " + (agn || "their agreement"), mx: null}); }
-    else if (id === "i" && (o.name || "").trim() && o.has_own_licence === true && Array.isArray(o.found) && o.found.length) o.found.forEach((fd, j) => { if (anyDn || binds(mxFull6(fd.matrix), "upstream")) out.push({side: "down", id: "o" + k + "_" + j, k, j, key: "o:" + o.name.trim().toLowerCase() + "|" + String(fd.deliverable || j).toLowerCase(), p: o, kind: "Downstream Operator's", nm: fd.deliverable, sub: o.name.trim(), who: fd.deliverable, mx: mxFull6(fd.matrix)}); });
-    else if (id === "i" && (o.name || "").trim() && (anyDn || binds(prMxOf(o), "upstream"))) out.push({side: "down", id: "o" + k, k, key: "o:" + o.name.trim().toLowerCase(), p: o, kind: "Downstream Operator", nm: o.name.trim(), sub: ags.map(g => "Under " + cdName(g[0], g[1])).join(" · "), who: o.name.trim(), mx: prMxOf(o), nolic: o.has_own_licence === false}); });
+    if (id === "u") { if (anyDn) out.push({side: "down", un: true, id: "o" + k, k, ags: ags.map(g => [agId(g[0]), cdName(g[0], g[1])]), key: "u:" + (ags.map(g => agId(g[0])).join("+") || k), p: o, kind: "Unidentified Operators", nm: agn || "Unidentified Operators", sub: "", who: "Operators under " + (agn || "their agreement"), mx: null}); }
+    else if (id === "i" && (o.name || "").trim() && o.has_own_licence === true && Array.isArray(o.found) && o.found.length) o.found.forEach((fd, j) => { if (anyDn || binds(mxFull6(fd.matrix), "upstream")) out.push({side: "down", id: "o" + k + "_" + j, k, j, ags: ags.map(g => [agId(g[0]), cdName(g[0], g[1])]), key: "o:" + o.name.trim().toLowerCase() + "|" + String(fd.deliverable || j).toLowerCase(), p: o, kind: "Downstream Operator's", nm: fd.deliverable, sub: o.name.trim(), who: fd.deliverable, mx: mxFull6(fd.matrix)}); });
+    else if (id === "i" && (o.name || "").trim() && (anyDn || binds(prMxOf(o), "upstream"))) out.push({side: "down", id: "o" + k, k, ags: ags.map(g => [agId(g[0]), cdName(g[0], g[1])]), key: "o:" + o.name.trim().toLowerCase(), p: o, kind: "Downstream Operator", nm: o.name.trim(), sub: ags.map(g => "Under " + cdName(g[0], g[1])).join(" · "), who: o.name.trim(), mx: prMxOf(o), nolic: o.has_own_licence === false}); });
   return out; }
 function prReqs(P) { const D = ourMx(), m = P.nolic ? mxNorm([]) : P.mx, out = [];
   LETTERS.forEach(l => { const set = P.side === "up" ? D[l].upstream : D[l].downstream, dir = P.side === "up" ? "up" : "down";
-    if (set) out.push({l, set: true, dir, fit: P.un || !m ? null : !!m[l].core, pc: "core", dc: P.side === "up" ? "upstream" : "downstream"});
+    if (set) { const r0 = {l, set: true, dir, fit: P.un || !m ? null : !!m[l].core, pc: "core", dc: P.side === "up" ? "upstream" : "downstream"}; if (P.side === "down" && P.ags && P.ags.length) P.ags.forEach(([ag, agn]) => out.push(Object.assign({}, r0, {ag, agn}))); else out.push(r0); }
     if (!P.un && m && (P.side === "up" ? m[l].downstream : m[l].upstream)) out.push({l, set: false, fit: D[l].core, pc: P.side === "up" ? "downstream" : "upstream", dc: "core"}); });
   return out; }
-const prAns = (P, r) => ((S.deployment.propagation || {})[P.key] || {})[r.l + ":" + r.dir];
+const prA = () => S.deployment.propagation || {}, prF = r => r.l + ":" + r.dir;
+const prAlone = (P, r) => !!r.ag && !!(prA()[P.key] || {})[prF(r) + "@" + r.ag + "!"];
+const prAns = (P, r) => !r.ag ? (prA()[P.key] || {})[prF(r)] : prAlone(P, r) ? (prA()[P.key] || {})[prF(r) + "@" + r.ag] : (prA()["a:" + r.ag] || {})[prF(r)];
+function prPut(key, f, v) { const D = S.deployment, A = (D.propagation = D.propagation || {}), a = (A[key] = A[key] || {}); if (v === undefined) delete a[f]; else a[f] = v; if (!Object.keys(a).length) delete A[key]; if (!Object.keys(A).length) delete D.propagation; }
+const prAgN = ag => prParties().filter(P => P.side === "down" && (P.ags || []).some(x => x[0] === ag)).length;
+function prAloneSet(P, r, on) { prPut(P.key, prF(r) + "@" + r.ag + "!", on ? true : undefined); if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); }
+function prAgTidy() { const D = S.deployment; if (!D || !D.propagation || typeof D.propagation !== "object") return false; const A = D.propagation, under = new Map();
+  dnList().forEach(o => { if (!o) return; const ids = dnRows(o).map(d => d && d.agreement).filter(id => id && dnAg(id)), nm = (o.name || "").trim().toLowerCase(); let keys;
+    if (dnIdent(o) === "u") keys = ["u:" + ids.join("+")]; else if (!nm) return; else if (o.has_own_licence === true && Array.isArray(o.found) && o.found.length) keys = o.found.map((fd, j) => "o:" + nm + "|" + String(fd.deliverable || j).toLowerCase()); else keys = ["o:" + nm];
+    ids.forEach(id => { if (!under.has(id)) under.set(id, new Set()); keys.forEach(x => under.get(id).add(x)); }); });
+  const old = k => Object.keys(A[k] || {}).filter(f => !f.includes("@")); let ch = false;
+  under.forEach((ks, id) => { const K = [...ks], fs = new Set(K.flatMap(old)); fs.forEach(f => { const vs = K.map(k => (A[k] || {})[f]); if (vs.every(v => v !== undefined && v === vs[0])) { if ((A["a:" + id] || {})[f] === undefined) prPut("a:" + id, f, vs[0]); } else K.forEach((k, n) => { if (vs[n] !== undefined) { prPut(k, f + "@" + id, vs[n]); prPut(k, f + "@" + id + "!", true); } }); ch = true; }); });
+  Object.keys(A).filter(k => /^[ou]:/.test(k)).forEach(k => old(k).forEach(f => { prPut(k, f, undefined); ch = true; })); return ch; }
 const prRowSt = (P, r) => r.fit === false ? "mis" : !r.set ? "ok" : prAns(P, r) === true ? "ok" : "todo";
 const prSt = P => { if (!P.un && !P.mx && !P.nolic) return "unk"; const rs = prReqs(P).map(r => prRowSt(P, r)); return rs.includes("mis") ? "mis" : rs.includes("todo") ? "todo" : "ok"; };
 const prOpen = () => prOn() ? prParties().filter(P => ["mis", "todo"].includes(prSt(P))) : [];
@@ -4397,11 +4412,14 @@ const prMark = st => h("span", {class: "st prmk pr-" + st + (st === "ok" ? " fil
 function prTidy() { const D = S.deployment; if (!D || typeof D !== "object") return false; let ch = false;
   capsOf().forEach(c => { const s = c && c.supplied === true && c.supplier; if (!s || !s.ut74 || typeof s.ut74 !== "object") return; const k = "s:" + supKey(s), P = (D.propagation = D.propagation || {}), a = (P[k] = P[k] || {}); Object.entries(s.ut74).forEach(([l, v]) => { if (LETTERS.includes(l) && typeof v === "boolean" && a[l + ":up"] === undefined) a[l + ":up"] = v; }); delete s.ut74; ch = true; });
   return ch; }
-function prSet(P, r, v) { const D = S.deployment, A = (D.propagation = D.propagation || {}), a = (A[P.key] = A[P.key] || {}); if (v === undefined) delete a[r.l + ":" + r.dir]; else a[r.l + ":" + r.dir] = v; if (!Object.keys(a).length) delete A[P.key]; if (!Object.keys(A).length) delete D.propagation; if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); }
+function prSet(P, r, v) { if (!r.ag) prPut(P.key, prF(r), v); else if (prAlone(P, r)) prPut(P.key, prF(r) + "@" + r.ag, v); else prPut("a:" + r.ag, prF(r), v); if (S.decl.confirmed) delete S.decl.confirmed; remember(); draw(); }
 function prPick(id) { prSel = prSel === id ? null : id; draw(); setTimeout(() => { const c = document.querySelector("#view .prwin .cmclose"); if (c) c.focus({preventScroll: true}); }, 30); }
 function prClose() { const was = prSel; prSel = null; draw(); setTimeout(() => { const b = document.querySelector('#view .prbox[data-pr="' + was + '"]'); if (b) b.focus({preventScroll: true}); }, 20); }
-const prWords = (P, r) => P.un ? NAMES[r.l] + ", required of " + P.who + ": in these general terms" : r.set ? NAMES[r.l] + ", required of " + P.who + (r.fit === false ? ": they do not hold it" : ": in your agreement with " + P.who) : NAMES[r.l] + ", required of you by " + P.who;
-function prWin(P) { const dv = (S.decl.entries.deliverable || "").trim() || "The Deliverable", st = prSt(P), rs = prReqs(P);
+const prWords = (P, r) => P.un ? NAMES[r.l] + ", required of " + P.who + ": " + (r.ag && P.ags.length > 1 ? "in " + r.agn : "in these general terms") : r.ag && r.fit !== false ? NAMES[r.l] + ", required of " + P.who + ": " + (prAlone(P, r) ? "in its own contract" : "in " + r.agn) : r.set ? NAMES[r.l] + ", required of " + P.who + (r.fit === false ? ": they do not hold it" : ": in your agreement with " + P.who) : NAMES[r.l] + ", required of you by " + P.who;
+function prShare(P, r, agN) { if (!r.ag) return null; const al = prAlone(P, r), n = agN(r.ag), lk = (t, on) => h("button", {type: "button", class: "lk prshl", disabled: lock(), onclick: () => prAloneSet(P, r, on)}, t);
+  if (al) return h("span", {class: "prsh"}, "For " + P.who + " alone.", h("br"), lk("Use the answer for " + r.agn, false));
+  if (n < 2) return null; return prAns(P, r) === undefined ? h("span", {class: "prsh"}, "One answer for all " + n + " Operators under " + r.agn + ".") : h("span", {class: "prsh"}, "Counts for all " + n + " Operators under " + r.agn + ".", h("br"), lk("Answer for " + P.who + " alone", true)); }
+function prWin(P) { const dv = (S.decl.entries.deliverable || "").trim() || "The Deliverable", st = prSt(P), rs = prReqs(P), agC = new Map(), agN = ag => { if (!agC.has(ag)) agC.set(ag, prAgN(ag)); return agC.get(ag); };
   const tp = {}, td = {}; rs.forEach(r => { if (r.fit == null) return; const c = r.fit ? "tg" : "ta"; tp[r.l + ":" + r.pc] = c; td[r.l + ":" + r.dc] = c; });
   const cell = (lab, m, t, unk) => h("div", {class: "prpm" + (unk ? " unk" : "")}, h("span", {class: "k"}, lab), mxMini(m || mxNorm([]), .62, (l, k) => t[l + ":" + k] || null));
   const mine = cell(dv, ourMx(), td), theirs = cell(P.nm, P.mx, tp, !P.mx); theirs.classList.add("theirs");
@@ -4411,7 +4429,7 @@ function prWin(P) { const dv = (S.decl.entries.deliverable || "").trim() || "The
     h("div", {class: "obbody"},
       P.un || P.nolic ? null : h("div", {class: "prpair"}, ...(P.side === "up" ? [theirs, mine] : [mine, theirs])),
       P.nolic ? h("p", {class: "qh prunk"}, P.who + " has issued no AIC-DC licence: it holds no Profile.") : P.un || P.mx ? null : h("p", {class: "qh prunk"}, "Matrix not known: what passes between them is checked once " + P.who + "'s Licence Matrix is known."),
-      ...rs.map(r => { const rst = prRowSt(P, r), ask = r.set && r.fit !== false; return h("div", {class: "prrow" + (ask ? " ask" : ""), "data-l": r.l, "data-dir": r.set ? r.dir : "received"}, h("span", {class: "prq"}, P.un || P.mx || P.nolic || !r.set ? prMark(rst) : null, h("span", {class: "prw"}, prWords(P, r))), ask ? ynSeg(prAns(P, r), x => prSet(P, r, x)) : null); }),
+      ...rs.map(r => { const rst = prRowSt(P, r), ask = r.set && r.fit !== false; return h("div", {class: "prrow" + (ask ? " ask" : ""), "data-l": r.l, "data-dir": r.set ? r.dir : "received"}, h("span", {class: "prq"}, P.un || P.mx || P.nolic || !r.set ? prMark(rst) : null, h("span", {class: "prwc"}, h("span", {class: "prw"}, prWords(P, r)), ask ? prShare(P, r, agN) : null)), ask ? ynSeg(prAns(P, r), x => prSet(P, r, x)) : null); }),
       rs.length ? null : h("p", {class: "qh"}, "No Requirement passes between them."),
       lic ? h("div", {class: "oblic prlic"}, lic) : null)); }
 const PR_HEADS = [["mis", "Mismatch"], ["todo", "To do"], ["unk", "Not known"], ["ok", "Match"]];
@@ -4421,7 +4439,7 @@ function prList(side, ps) { const sts = new Map(ps.map(P => [P.id, prSt(P)])), i
   el.dataset.pr = "L" + side; el.dataset.st = sum; return el; }
 function prBox(P) { const open = prSel === P.id, m = P.un || P.nolic ? null : P.mx || mxNorm([]), sp = P.nolic ? sbPanel(null, h("span", {class: "st prmk pr-nolic"}, "No licence"), "prnolic") : m ? sbPanel(m, P.un ? null : dnSay(P.p), P.mx ? "" : "unk") : null;
   return sideBox(P.side, Object.assign({class: "prbox" + (open ? " cdraise on" : ""), "data-pr": P.id, "aria-expanded": String(open), "aria-label": P.kind + ", " + P.nm}, sbKeys(() => prPick(P.id))), sp, null, P.kind, h("span", {class: "nm", title: P.nm}, P.nm), P.sub ? h("span", {class: "dndeals"}, P.sub) : null); }
-function drawProp(v) { if (prTidy()) remember(); const Ps = prParties(); if (prSel != null && !Ps.some(P => P.id === prSel)) prSel = null; const dv = (S.decl.entries.deliverable || "").trim() || "The Deliverable";
+function drawProp(v) { if (prTidy() | prAgTidy()) remember(); const Ps = prParties(); if (prSel != null && !Ps.some(P => P.id === prSel)) prSel = null; const dv = (S.decl.entries.deliverable || "").trim() || "The Deliverable";
   const ups = Ps.filter(P => P.side === "up"), dns = Ps.filter(P => P.side === "down"), sel = Ps.find(P => P.id === prSel), sp = syncPanel(1, "prop"); if (sp) { sp.removeAttribute("style"); sp.classList.add("prstrip"); }
   R(v, h("div", {class: "kicker"}, "Propagation"), h("p", {class: "lead"}, "Commitments meeting Requirements along the value chain."),
     h("details", {class: "sec lone cdsec prsec", open: true}, h("summary", {}, h("span", {class: "ti"}, "Propagation"), h("span", {class: "cl"}, "UT.7")), h("div", {class: "body"}, h("div", {class: "cdw prw"},

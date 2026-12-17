@@ -101,6 +101,9 @@ STEPS = [
     ("lead", ["Commitments meeting Requirements along the value chain."], "under the step's name; ruled"),
     ("list head", ["{n} Upstream Suppliers'", "{n} Operators", "Find a Capability or a Supplier", "Find an Operator"], "a side's list box, from six parties on that side (first draft)"),
     ("heading", ["Mismatch", "To do", "Not known", "Match"], "in a side's list box, each with its count; Not known is a first draft"),
+    ("row", ["{Profile}, required of {Operator}: in {agreement}", "{Profile}, required of {Operator}: in its own contract"], "in an Operator's window, one per agreement it deals under; approved as drawn"),
+    ("row line", ["One answer for all {n} Operators under {agreement}.", "Counts for all {n} Operators under {agreement}.", "For {Operator} alone."], "grey, under the question: not yet answered, answered, answered alone; none with one Operator under the agreement; approved as drawn"),
+    ("link", ["Answer for {Operator} alone", "Use the answer for {agreement}"], "under the row line; the own answer is set aside, not deleted; approved as drawn"),
   ] + LIST + LIST_SYNC + [
     ("mark", ["Match", "Mismatch", "To do", "?"], "on each lane and in a party's window; ? carries the title Matrix not known"),
     ("row", ["{Profile}, required of {party}: in your agreement with {party}", "{Profile}, required of {party}: they do not hold it", "{Profile}, required of you by {party}", "{Profile}, required of Operators under {agreement}: in these general terms"], "in a party's window, one per Requirement; a yes/no beside the first and the last; first drafts"),
