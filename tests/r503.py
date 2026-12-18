@@ -14,8 +14,8 @@ async def body(pg, E, chk, w):
     seen.append([st, c[1] if len(c) > 1 else None])
     if not (c[0] == 1 and c[1] == nm and c[2] >= 12 and c[3] >= 12 and c[4] <= 32 and c[5] == "none" and abs(top - bot - 9) <= 1.5 and dt < 100): bad.append([st, nm, c, round(dt), round(top - bot, 1)])
   chk("%d - every segment shows its full name at once, one card, 9px under it, inside the bar's frame by 12px, on one line, taking no pointer" % w, bad or len(seen), not bad and len(seen) == len(segs))
-  t = await E("[...document.querySelectorAll('#steps button[data-step]')].filter(b => b.hasAttribute('title')).length")
-  chk("%d - no segment has a title" % w, t, t == 0)
+  t = await E("[...document.querySelectorAll('#steps button[data-step]')].filter(b => b.hasAttribute('title') && !b.closest('li.later')).length")
+  chk("%d - no segment has a title but the striped ones, theirs the note (519)" % w, t, t == 0)
   if SHOT and w == 1440:
     for st, nm, x, y, bot, ti in segs:
       if st in ("ident", "dnop", "decl") or st == segs[-1][0]: await pg.mouse.move(x, y); await pg.wait_for_timeout(150); await pg.screenshot(path=SHOT + "/503 - built, %s, 1440.png" % nm, clip={"x": 0, "y": 0, "width": 1440, "height": 520})

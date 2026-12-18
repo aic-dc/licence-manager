@@ -23,14 +23,14 @@ async def main():
     t = await E("getComputedStyle(document.querySelector('.gclock')).color === getComputedStyle(document.querySelector('.glock:not(.gclock)')).color"); print("the clock in the lock's colour:", t); ok &= t is True
     toast = "document.getElementById('toast').textContent"
     await E("document.getElementById('toast').textContent=''"); await pg.locator("#steps li.later button").first.click(force=True); await pg.wait_for_timeout(200)
-    t = await E("[S.at, %s]" % toast); print("a click on the Scope's segment:", t); ok &= t == ["agree", ""]
+    t = await E("[S.at, %s]" % toast); print("a click on the Scope's segment: the closing screen (519), no notice:", t); ok &= t == ["vend", ""]; await E("goId('agree')")
     await E("document.getElementById('toast').textContent=''"); await pg.locator("#steps li.grp", has_text="Records").click(position={"x": 5, "y": 5}); await pg.wait_for_timeout(200)
-    t = await E("[S.at, %s]" % toast); print("a click on the Records title:", t); ok &= t == ["agree", ""]
+    t = await E("[S.at, %s]" % toast); print("a click on the Records title: the closing screen too (519):", t); ok &= t == ["vend", ""]; await E("goId('agree')")
     for i in ("layer-material", "prep-G", "notes", "law"):
       await E("document.getElementById('toast').textContent=''; goId('%s')" % i); await pg.wait_for_timeout(120)
       t = await E("[S.at, canGo('%s'), %s]" % (i, toast)); print("goId", i, t); ok &= t == ["agree", False, ""]
     await E("S.at=steps()[steps().findIndex(x=>x.id==='declare')-1].id; draw()"); await pg.wait_for_timeout(200)
-    t = await E("[document.querySelector('#view .nav .dk.n') ? 1 : 0, (document.querySelector('#view .nav .dk.n .nm')||{}).textContent || '']"); print("the last Value Chain step's foot - a next step:", t); ok &= t[0] == 0
+    t = await E("[document.querySelector('#view .nav .dk.n') ? 1 : 0, (document.querySelector('#view .nav .dk.n .nm')||{}).textContent || '']"); print("the last Value Chain step's foot - the closing screen next (519):", t); ok &= t in ([1, "End of this version"], [0, ""]) and (t[0] == 1) == await E("vEndOK()")
     await E("S.at='agree'; draw()"); await pg.wait_for_timeout(200)
     t = await E("allMissing().filter(x=>/^(scope|layer-|prep-|notes|law)/.test(x[0])).length"); print("still needed from those steps - counted:", t); ok &= t == 0
     t = await E("[...document.querySelectorAll('#todo li, .todo li')].map(x=>x.textContent).filter(x=>/record|Licence Notes|Limits/i.test(x)).length"); print("in the to-do list:", t); ok &= t == 0

@@ -72,7 +72,7 @@ STEPS = [
     ("question", ["Does it carry the term requiring {Profile}?"], "in an agreement's open box, one per Profile required Downstream, after the reference and the notice, before Access; UT.7.1; Propagation's shared answer for the agreement; shown while an Operator not answered alone deals under it; term opens the panel on Carrying the Licence only; never counts on the agreement; as ruled"),
     ("panel", ["Suggested term for Downstream Operators", "It can stand in any agreement: it binds only Recipients who supply {Deliverable} onward in a product or service of their own."], "the third red panel, under the reference and the notice, folded, UT.7.1, while any Profile is required Downstream; its text is the Operator's suggested term of Propagation; as ruled"),
     ("status", ["Referenced", "To be notified", "Notified"], "at the left of a closed page's foot, To do or Done at its right, in the shape of Done; Referenced and Notified grey, To be notified amber"),
-    ("pill", ["Access"], "once on the line of the row of agreements that set the terms of uptake within the Open Envelope, the first row, and once on each row they wrap to; on the reserved box's line while none is marked")]),
+    ("pill", ["Access"], "on the branch of each agreement that sets the terms of uptake within the Open Envelope; on the reserved box's line while none is marked")]),
   ("map", "Component Map", counted() + [
     ("foot", [NOCAP + " At least one AI Capability is needed before you can go on."], "no AI Capability on the map (UT.2.8 is a citation)"),
     ("read line", ["The Licence Page could not be read; keep it up to date manually until it can be."], "under a Supplier's Matrix while Sync is on and its Licence Page could not be read; red"),
@@ -122,6 +122,12 @@ STEPS = [
     ("window", ["{kind} · and the Deliverable", "{party} and {Deliverable}", "Matrix not known: what passes between them is checked once {party}'s Licence Matrix is known.", "No Requirement passes between them."], "a party's window: its kind line, its name, and the lines when its Matrix is not known or nothing passes"),
     ("link", ["Edit {party}", "Sync this AIC-DC licence", "Close"], "at the foot of the card under the domino, from the left; Edit unfolds the party's record from its own step, its triangle down, then up; the red link opens the record at its sync panel and is not there while the record is open; none for Unidentified Operators"),
     ("box", ["{agreement's page}", "Upstream Supplier {Supplier}"], "beside the card while the record is open, joined to the field that names it: an Operator's agreements at the left, a Capability's Supplier at the right; a click opens it in the card")]),
+  ("vend", "After the Value Chain: the closing screen, not a step", [
+    ("foot", ["End of this version"], "at the right of the last Value Chain step's foot, as a next step, once nothing there is open; also under the grey mark in the bar's gap and on the folded bar, on this screen only"),
+    ("heading", ["This version of the Licence Manager ends here."], "26px in the serif"),
+    ("line", ["AIC-DC licences can be issued once the first edition of the Standard is published. The steps that lead to issuing a licence, and to looking after it once issued, will come with it."], "under the heading"),
+    ("box", ["Your licence is saved on your drive as far as you have taken it. You can come back to any step and change it.", "Still to come, in later versions", "Deployment Scope: what the Deployment covers.", "Records: the records each Profile asks for.", "Issue: the Deployment Declaration, signing it and publishing the licence.", "After issue: keeping the licence up to date, its changes and its end."], "the first three names are the bar's"),
+    ("title", [LATER, "Opens with the first edition of the Standard."], "on the striped segments, the second on Issue's; a click on any of them, or on a striped band's name, opens this screen")]),
   ("scope", "Deployment Scope", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("records", "Records (Reciprocity, Sustainability, Governance records, Licence Notes, Limits of law)", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("declare", "Declaration", [("foot", [], "no foot line"),
