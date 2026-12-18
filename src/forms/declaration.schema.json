@@ -88,7 +88,7 @@
      ]
     },
     "deliverable": {
-     "title": "The product or service that the Deployment produces",
+     "title": "The product or service that the Deployment produces or provides",
      "description": "Schedule 1.",
      "x-clause": "UT.3.1(a), UT.2.9",
      "type": "string",
@@ -526,8 +526,8 @@
          "type": "object",
          "additionalProperties": false,
          "properties": {
-          "the per-person Allowance": {
-           "title": "the per-person Allowance",
+          "the Open Envelope": {
+           "title": "the Open Envelope",
            "description": "Write the value in words as it is to be signed.",
            "x-clause": "A.5.1",
            "type": "string",

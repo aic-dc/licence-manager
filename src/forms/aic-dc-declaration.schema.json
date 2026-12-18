@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-declaration.schema.json",
+ "$id": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-declaration.schema.json",
  "title": "AIC-DC Deployment Declaration as executed - its entries, machine-readable",
- "description": "UT.5.2(a), UT.3.1: the entries of the Deployment Declaration as executed. Published Form of the release v0.9.17. The signed document governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "description": "UT.5.2(a), UT.3.1: the entries of the Deployment Declaration as executed. Published Form of the release v0.9.18. The signed document governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -87,7 +87,7 @@
      }
     },
     "deliverable": {
-     "title": "The product or service that the Deployment produces",
+     "title": "The product or service that the Deployment produces or provides",
      "description": "Schedule 1.",
      "x-clause": "UT.3.1(a), UT.2.9",
      "type": "string",
@@ -416,7 +416,7 @@
          "title": "Version of the module",
          "description": "Printed on the form; not typed.",
          "x-clause": "UT.17.9",
-         "const": "v0.9.17"
+         "const": "v0.9.16"
         },
         "upstream": {
          "title": "Upstream",
@@ -443,8 +443,8 @@
          "type": "object",
          "additionalProperties": false,
          "properties": {
-          "the per-person Allowance": {
-           "title": "the per-person Allowance",
+          "the Open Envelope": {
+           "title": "the Open Envelope",
            "description": "Write the value in words as it is to be signed.",
            "x-clause": "A.5.1",
            "type": "string",

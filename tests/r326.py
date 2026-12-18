@@ -4,7 +4,7 @@ import os as _os, sys
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
 SHOT = sys.argv[1] if len(sys.argv) > 1 else None
-AL = "the per-person Allowance"
+AL = "the Open Envelope"
 SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R326'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.moneyRevenue=true; for (const l of ['R','G','A']) ensureP(l).core=true; remember(); gateMoved(); goId('params');}"""
 async def main():
   async with async_playwright() as p:

@@ -198,7 +198,7 @@
       "type": "string"
      },
      "part": {
-      "title": "Its part in the Deployment",
+      "title": "Its role in the Deployment",
       "description": "What it does here.",
       "x-clause": "UT.2.23",
       "type": "string"

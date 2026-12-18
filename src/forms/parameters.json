@@ -110,11 +110,11 @@
    "name": "Access",
    "clause": "A.5.1",
    "parameters": [
-    "the per-person Allowance"
+    "the Open Envelope"
    ],
    "parameter_info": [
     {
-     "name": "the per-person Allowance",
+     "name": "the Open Envelope",
      "floor": false,
      "floor_text": null,
      "not_the_deployers_to_set": false

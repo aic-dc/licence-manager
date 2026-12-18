@@ -14,7 +14,7 @@ async def main():
     print("66 unlimited/none:", await E("prepKeys('A').includes('volume_rules')"))
     await E("document.querySelectorAll('details.sec').forEach(d=>d.open=true)"); await pg.locator(".allow label", has_text="An allowance").first.click()
     a=pg.locator(".allowline"); await a.locator("textarea[aria-label=Allowance]").fill("50 queries"); await a.locator("textarea[aria-label=Period]").fill("day"); await pg.keyboard.press("Tab"); await pg.wait_for_timeout(100)
-    print("64:", await E("S.decl.entries.profiles.A.parameter_values['the per-person Allowance']"), await E("document.body.innerText.includes('ordinary personal use')"))
+    print("64:", await E("S.decl.entries.profiles.A.parameter_values['the Open Envelope']"), await E("document.body.innerText.includes('ordinary personal use')"))
     print("65 missing:", await E("allMissing().filter(x=>/basis/.test(x[1])).length"))
     print("66 with allowance:", await E("prepKeys('A').includes('volume_rules')"))
     print("67:", await E("allMissing().filter(x=>/free/.test(x[1])).map(x=>x[1])"))

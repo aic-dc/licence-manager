@@ -4,7 +4,7 @@ _T = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
 SETUP = """async()=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R404'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-14'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Moon Box'; _e.deployer.legal_name='Flowers B.V.'; _e.deployer.legal_form_and_registration='Company'; _e.published_at={page:'https://flowers.example/aic-dc/'}; S.aiAtWork=true; S.delivIsAI=true; S.hasUp=false; S.supplied=true; S.supplyTo='external'; S.buildOn=false; S.moneyRevenue=true; ['R','S','O','G','A','V'].forEach(l=>{ensureP(l).core=true;}); remember(); gateMoved(); goId('ident');}"""
 DOCX = """(async()=>{ const u=declDocx(prune(S.decl.entries)); const a=new Uint8Array(await new Blob([u]).arrayBuffer()); let s=''; for(let i=0;i<a.length;i+=8192) s+=String.fromCharCode(...a.subarray(i,i+8192)); return btoa(s)})()"""
-WANT = {"R": "v0.9.17", "S": "v0.9.12", "O": "v0.9.17", "G": "v0.9.17", "A": "v0.9.17", "V": "v0.9.13"}
+WANT = {"R": "v0.9.17", "S": "v0.9.12", "O": "v0.9.17", "G": "v0.9.17", "A": "v0.9.16", "V": "v0.9.13"}
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []
@@ -14,7 +14,7 @@ async def main():
     await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
     await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(500)
     t = await E("(()=>{const o=declOut(S.decl.entries).profiles; return Object.fromEntries(Object.keys(o).map(l=>[l,o[l].module_version]))})()")
-    chk("the Declaration of a licence holding all six: R, O, G and A at v0.9.17; S and V where they were", t, t == WANT)
+    chk("the Declaration of a licence holding all six: R, O and G at v0.9.17, A at v0.9.16; S and V where they were", t, t == WANT)
     t = await E("(()=>{const o=JSON.parse(JSON.stringify(S)); Object.values(o.decl.entries.profiles).forEach(q=>q.module_version='v0.9.16'); return Object.fromEntries(Object.entries(upgrade(o).decl.entries.profiles).map(([l,q])=>[l,q.module_version]))})()")
     chk("a licence prepared before: its unsigned Declaration brought to the same versions", t, t == WANT)
     x = await E(DOCX); doc = re.sub(r"<[^>]+>", "", zipfile.ZipFile(io.BytesIO(base64.b64decode(x))).read("word/document.xml").decode())

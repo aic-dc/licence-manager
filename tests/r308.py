@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-RATE, ALLOW = "the remuneration rate", "the per-person Allowance"
+RATE, ALLOW = "the remuneration rate", "the Open Envelope"
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce"); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
@@ -34,7 +34,7 @@ async def main():
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); a = row(ALLOW); await a.get_by_role("radio", name="Unlimited").click(); await pg.wait_for_timeout(300)
     t = await E(pv("A", ALLOW)); print("the Allowance Unlimited:", t); ok &= t == "unlimited"
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await clr(row(ALLOW)).click(); await pg.wait_for_timeout(300)
-    t = await E("[%s, %s.some(x=>/Allowance/.test(x)), document.querySelectorAll('#view .allow input[type=radio]:checked').length]" % (pv("A", ALLOW), miss)); print("cleared - the Allowance, still needed, radios checked:", t); ok &= t == [None, True, 0]
+    t = await E("[%s, %s.some(x=>/Open Envelope/.test(x)), document.querySelectorAll('#view .allow input[type=radio]:checked').length]" % (pv("A", ALLOW), miss)); print("cleared - the Allowance, still needed, radios checked:", t); ok &= t == [None, True, 0]
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await row(ALLOW).get_by_role("radio", name="An Allowance").click(); await pg.wait_for_timeout(300)
     await E("document.querySelectorAll('#view details.sec').forEach(d=>d.open=true)"); await pg.fill("#view .allow textarea[aria-label=Allowance]", "100 queries"); await pg.fill("#view .allow textarea[aria-label=Period]", "day"); await pg.keyboard.press("Tab"); await pg.wait_for_timeout(300)
     t = await E(pv("A", ALLOW)); print("an Allowance entered:", t); ok &= t == "100 queries per day"

@@ -69,7 +69,7 @@ async def main():
         SUB = lambda sc: sc["properties"]["deployment"]["properties"]["supply_agreements"]
         NEW = json.load(open(os.path.join(PF, "aic-dc-licence-record.schema.json"))); OLD = json.load(open(os.path.join(_T, "record-v0.9.16.schema.json")))
         V = lambda sc, x: [e.message[:120] for e in jsonschema.Draft202012Validator(SUB(sc), format_checker=jsonschema.FormatChecker()).iter_errors(x)]
-        er = V(NEW, sa); chk("the agreement lines validate under v0.9.17", [er, rec["schema"]], not er and rec["schema"].endswith("/v0.9.17/aic-dc-licence-record.schema.json") and NEW["$id"].endswith("/v0.9.17/aic-dc-licence-record.schema.json"))
+        er = V(NEW, sa); chk("the agreement lines validate under v0.9.18", [er, rec["schema"]], not er and rec["schema"].endswith("/v0.9.18/aic-dc-licence-record.schema.json") and NEW["$id"].endswith("/v0.9.18/aic-dc-licence-record.schema.json"))
         oldsa = [{"form": "General terms of sale", "dealing": "Moon Box to consumers", "refers_to_licence": True}, {"form": "Reseller agreement 2024", "dealing": "Moon Box to resellers", "refers_to_licence": False, "reason_if_not": "Signed in 2024"}]
         er = V(OLD, oldsa); chk("a record of v0.9.16 still validates under its own schema, at its own address", [er, OLD["$id"]], not er and OLD["$id"].endswith("/v0.9.16/aic-dc-licence-record.schema.json"))
         er = V(NEW, oldsa); chk("the new schema does not take the old line", len(er), len(er) > 0)

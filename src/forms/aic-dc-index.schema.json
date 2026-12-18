@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-index.schema.json",
+ "$id": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-index.schema.json",
  "title": "AIC-DC index - the document at /.well-known/aic-dc",
- "description": "UT.5.1(b): the Deployer's index of its Deployments and, for each, the entries of the Deployment Declaration as executed and the records the licence page carries, for crawling and comparison by any registry or party without prearrangement. One document per domain; a Deployer with several Deployments lists each. Published Form of the release v0.9.17. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "description": "UT.5.1(b): the Deployer's index of its Deployments and, for each, the entries of the Deployment Declaration as executed and the records the licence page carries, for crawling and comparison by any registry or party without prearrangement. One document per domain; a Deployer with several Deployments lists each. Published Form of the release v0.9.18. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -83,10 +83,10 @@
       "format": "uri"
      },
      "declaration": {
-      "$ref": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-declaration.schema.json"
+      "$ref": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-declaration.schema.json"
      },
      "record": {
-      "$ref": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-licence-record.schema.json"
+      "$ref": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-licence-record.schema.json"
      }
     }
    }

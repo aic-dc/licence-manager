@@ -1,14 +1,14 @@
 {
  "format": "aic-dc-index",
  "format_version": "1",
- "schema": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-index.schema.json",
+ "schema": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-index.schema.json",
  "deployer": "Example Flowers B.V.",
  "generated": "2026-12-05T13:04:48Z",
  "deployments": [
   {
    "deliverable": "Fresh cut flowers, grown and dispatched by an automated operation",
    "code": "AIC-DC-RV",
-   "universal_terms": "v0.9.17",
+   "universal_terms": "v0.9.18",
    "page": "https://flowers.example/aic-dc/flowers",
    "notation": "https://flowers.example/aic-dc/notation.html",
    "signed_declaration": "https://flowers.example/aic-dc/declaration-signed.pdf",
@@ -16,8 +16,8 @@
    "record_url": "https://flowers.example/aic-dc/licence-record.json",
    "declaration": {
     "form": "aic-dc-declaration",
-    "schema": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-declaration.schema.json",
-    "universal_terms": "v0.9.17",
+    "schema": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-declaration.schema.json",
+    "universal_terms": "v0.9.18",
     "entries": {
      "issue": {
       "kind": "first issue"
@@ -28,7 +28,7 @@
      },
      "profiles": {
       "R": {
-       "module_version": "v0.9.16",
+       "module_version": "v0.9.17",
        "upstream": false,
        "core": true,
        "downstream": false,
@@ -73,8 +73,8 @@
    },
    "record": {
     "format": "aic-dc-licence-record",
-    "schema": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-licence-record.schema.json",
-    "universal_terms": "v0.9.17",
+    "schema": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-licence-record.schema.json",
+    "universal_terms": "v0.9.18",
     "marks": {
      "independent_assurance_current": false,
      "suspended": []
@@ -132,7 +132,7 @@
       "core": true,
       "downstream": false,
       "in_words": "the core only",
-      "module_version": "v0.9.16",
+      "module_version": "v0.9.17",
       "parameter_values": {
        "the remuneration rate": "5 per cent"
       }

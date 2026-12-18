@@ -3,8 +3,8 @@ from playwright.async_api import async_playwright
 import os as _os
 _T = _os.path.dirname(_os.path.abspath(__file__))
 PAGE = _os.path.join(_T, "..", "build", "aic-dc-licence-manager.html")
-AL = "the per-person Allowance"
-SETUP = """async(v)=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R316'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.moneyRevenue=true; const p=ensureP('A'); p.core=true; if (v) p.parameter_values={'the per-person Allowance': v}; remember(); gateMoved(); goId('params');}"""
+AL = "the Open Envelope"
+SETUP = """async(v)=>{const root=await navigator.storage.getDirectory(); const d=await root.getDirectoryHandle('R316'+Math.random(),{create:true}); await store.useDir(d); store.me='T'; store.safety={by:'t',confirmed_on:'2026-12-12'}; await newLicence(); const _e=S.decl.entries; _e.deliverable='Transit'; _e.deployer.legal_name='City'; _e.deployer.legal_form_and_registration='Municipality'; S.aiAtWork=true; S.delivIsAI=false; S.hasUp=true; S.supplied=true; S.supplyTo='external'; S.moneyRevenue=true; const p=ensureP('A'); p.core=true; if (v) p.parameter_values={'the Open Envelope': v}; remember(); gateMoved(); goId('params');}"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce"); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
@@ -21,9 +21,9 @@ async def main():
     await pg.fill("#view .allow textarea[aria-label=Period]", "month"); await pg.wait_for_timeout(200)
     t = await E(val); print("back - the round trip:", t); ok &= t == "500 queries per month"
     await pg.fill("#view .allow textarea[aria-label=Period]", ""); await pg.wait_for_timeout(200)
-    t = await E("[%s, allMissing().some(x=>/Allowance/.test(x[1])), allMissing().some(x=>/basis/i.test(x[1]))]" % val); print("Period emptied - stored, needed, a basis asked:", t); ok &= t == [None, True, False]
+    t = await E("[%s, allMissing().some(x=>/The Open Envelope/.test(x[1])), allMissing().some(x=>/basis/i.test(x[1]))]" % val); print("Period emptied - stored, needed, a basis asked:", t); ok &= t == [None, True, False]
     await pg.fill("#view .allow textarea[aria-label=Period]", "week"); await pg.fill("#view .allow textarea[aria-label=Allowance]", "Ten hours of tutoring, per person and subject"); await pg.wait_for_timeout(200)
-    t = await E("[%s, allMissing().some(x=>/Allowance|basis/i.test(x[1]))]" % val); print("free text with its own per - stored, anything still needed:", t); ok &= t == ["Ten hours of tutoring, per person and subject per week", False]
+    t = await E("[%s, allMissing().some(x=>/The Open Envelope|[Bb]asis/.test(x[1]))]" % val); print("free text with its own per - stored, anything still needed:", t); ok &= t == ["Ten hours of tutoring, per person and subject per week", False]
     await E("delete S._allow; draw()"); await pg.wait_for_timeout(300); await E(opn)
     t = await E(st); print("opened again - split at the last per:", t); ok &= t[1] == [["Allowance", "Ten hours of tutoring, per person and subject", "Allowance", "Allowance"], ["Period", "week", "Period", "Period"]]
     pg2 = await b.new_page(viewport={"width": 1440, "height": 1000}); pg2.on("pageerror", lambda e: errs.append(str(e)[:300]))

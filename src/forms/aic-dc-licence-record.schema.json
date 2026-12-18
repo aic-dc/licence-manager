@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://aic-dc.net/published-forms/v0.9.17/aic-dc-licence-record.schema.json",
+ "$id": "https://aic-dc.net/published-forms/v0.9.18/aic-dc-licence-record.schema.json",
  "title": "AIC-DC - the machine-readable version of one licence page",
- "description": "UT.5.1(b), UT.5.2, UT.5.3: what the licence page of one Deployment carries, and nothing else. Published Form of the release v0.9.17. Where it and the Deployment Declaration as executed differ, the Declaration governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
+ "description": "UT.5.1(b), UT.5.2, UT.5.3: what the licence page of one Deployment carries, and nothing else. Published Form of the release v0.9.18. Where it and the Deployment Declaration as executed differ, the Declaration governs. The address under which this schema is published, and the name of its release, are proposals awaiting the decision of the Standard's editor.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -172,7 +172,7 @@
    ]
   },
   "deliverable": {
-   "title": "The product or service that the Deployment produces",
+   "title": "The product or service that the Deployment produces or provides",
    "description": "Schedule 1.",
    "x-clause": "UT.3.1(a), UT.2.9",
    "type": "string",
@@ -527,7 +527,7 @@
         "type": "string"
        },
        "part": {
-        "title": "Its part in the Deployment",
+        "title": "Its role in the Deployment",
         "description": "What it does here.",
         "x-clause": "UT.2.23",
         "type": "string"
