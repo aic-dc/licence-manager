@@ -15,8 +15,8 @@ P = "(()=>{const p=document.querySelector('#view .cdd.prd .cmsyncp:not(.one)'); 
 PL = "The sites that are being checked can see your internet address, as on any visit."
 SG = "The site that is being checked can see your internet address, as on any visit."
 HELP = "Check and update all the Licence Pages each time the Licence Manager opens"
-FOOT = """(()=>{const ad=document.querySelector('#view .stladdrow .cdadd').getBoundingClientRect(), dl=document.querySelector('#view .stladdrow .stdown .lk').getBoundingClientRect(), d=document.querySelector('#view .cmd');
-  return {gap: Math.round(dl.top - ad.bottom), right: Math.round(Math.abs(dl.right - ad.right)), sync: d && d.querySelector(':scope>.cmsyncp') ? 1 : null}})()"""
+FOOT = """(()=>{const ad=document.querySelector('#view .stladdrow .cdadd').getBoundingClientRect(), dl=document.querySelector('#view .stdown .lk').getBoundingClientRect(), d=document.querySelector('#view .cmd'), w=document.querySelector('#view .cmw').getBoundingClientRect();
+  return {gap: Math.round(dl.top - ad.bottom), right: Math.round(Math.abs(dl.right - w.right)), sync: d && d.querySelector(':scope>.cmsyncp') ? 1 : null}})()"""
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); ok = True; errs = []; HITS = []
@@ -31,9 +31,9 @@ async def main():
       for host in ("anthropic.example", "openai.example"): await pg.route("https://%s/**" % host, mk(host))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await pg.evaluate("PRE_RELEASE=false")
       await pg.evaluate(SETUP, CAPS); await pg.wait_for_timeout(700); E = pg.evaluate
-      t = await E(FOOT); chk("%d - no licence: the download link under the add box, at its right (507)" % width, t, 0 <= t["gap"] <= 20 and t["right"] <= 1)
+      t = await E(FOOT); chk("%d - no licence: the download link under the diagram, at its right (516)" % width, t, 0 <= t["gap"] <= 50 and t["right"] <= 1)
       await E("const c=capsOf(); c[1].supplier.has_own_licence=true; c[1].supplier.its_licence_page='https://anthropic.example/licence'; c[5].supplier.has_own_licence=true; c[5].supplier.its_licence_page='https://openai.example/licence'; remember(); draw()"); await pg.wait_for_timeout(400)
-      t = await E(FOOT); chk("%d - with licences: the same; Sync all is on Propagation, not on the map (484)" % width, t, 0 <= t["gap"] <= 20 and t["right"] <= 1 and t["sync"] is None)
+      t = await E(FOOT); chk("%d - with licences: the same; Sync all is on Propagation, not on the map (484)" % width, t, 0 <= t["gap"] <= 50 and t["right"] <= 1 and t["sync"] is None)
       await E("goId('prop')"); await pg.wait_for_timeout(600)
       t = await E("[document.querySelector('#view .cdd.prd .cmsyncp:not(.one) .swl').textContent, !document.querySelector('#view .cdd.prd .cmsyncp:not(.one) .help')]"); chk("%d - the panel's line, the switch's label" % width, t, t == [HELP, True])
       t = await E("/Reads the Licence Pages each time the map opens\./.test(document.body.innerText)"); chk("%d - the old line nowhere" % width, t, t is False)

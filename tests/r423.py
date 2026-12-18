@@ -39,7 +39,7 @@ async def main():
       await pg.locator("#view .cdopen .accq .seg button", has_text="yes").click(); await pg.wait_for_timeout(400)
       await E("cdSel=null; draw()"); await pg.wait_for_timeout(500)
       t = await E(COL); t2 = await E(TILES)
-      chk("%d - API terms too: two marked boxes first, in the list's order, one Access label a row (511): one row wide, two stacked" % w, [t, t2], [x[0] for x in t[:2]] == ["General terms of sale", "API terms"] and t[0][1] and t[1][1] and not t[2][1] and len(t2) == (1 if w > 700 else 2))
+      chk("%d - API terms too: two marked boxes first, in the list's order, one Access label on each (516)" % w, [t, t2], [x[0] for x in t[:2]] == ["General terms of sale", "API terms"] and t[0][1] and t[1][1] and not t[2][1] and len(t2) == 2)
       if SHOT: await pg.screenshot(path=SHOT + "/423 - built, two marked, %d.png" % w)
       # unmark both: the reserved box back
       await E("S.deployment.supply_agreements.forEach(a=>accPut(a,'free',false)); remember(); draw()"); await pg.wait_for_timeout(400)

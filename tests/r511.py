@@ -20,12 +20,12 @@ async def body(pg, E, chk, w):
     acc = [p for p in P if p["acc"]]; oth = [p for p in P if not p["acc"]]
     chk("%d %s: the marked stand above all others, no other in their row" % (w, say), [len(acc), len(oth)], len(acc) == max(n, 1 if n == 0 else 0) and (not oth or max(p["r"][3] for p in acc) < min(p["r"][1] for p in oth)))
     rows = sorted(set(round(p["r"][1]) for p in acc))
-    chk("%d %s: one Access pill a row" % (w, say), [len(g["pills"]), rows], len(g["pills"]) == len(rows))
+    chk("%d %s: one Access pill a page (516)" % (w, say), [len(g["pills"]), rows], len(g["pills"]) == len(acc))
     ok = []
     for pl in g["pills"]:
-      cx, cy = (pl[0] + pl[2]) / 2, (pl[1] + pl[3]) / 2; br = [b for b in g["branches"] if abs(b[1] - cy) <= .6]; first = min(br, key=lambda b: b[2]) if br else None
-      ok.append(bool(first) and abs(cx - (first[0] + first[2]) / 2) <= 1 and not any(hit(pl, p["r"]) for p in P) and not any(hit(pl, hd) for hd in g["heads"]))
-    chk("%d %s: each pill in the middle between the upright line and the first arrow, touching no page and no arrowhead" % (w, say), ok, ok and all(ok))
+      cx, cy = (pl[0] + pl[2]) / 2, (pl[1] + pl[3]) / 2; br = [b for b in g["branches"] if abs(b[1] - pl[3] + 2) <= .6 and abs(b[2] - cx) <= 1]; first = br[0] if br else None
+      ok.append(bool(first) and not any(hit(pl, p["r"]) for p in P) and not any(hit(pl, hd) for hd in g["heads"]))
+    chk("%d %s: each pill on its page's branch, 2px under the line (516), touching no page and no arrowhead" % (w, say), ok, ok and all(ok))
     heads = [any(abs((hd[0] + hd[2]) / 2 - (p["r"][0] + p["r"][2]) / 2) <= 1 and hd[3] <= p["r"][1] + .5 and hd[3] >= p["r"][1] - 3 for hd in g["heads"]) for p in P]
     chk("%d %s: every closed page has its arrowhead" % (w, say), heads, all(heads))
     if SHOT and n in (1, 4) and w != 1100:
@@ -44,7 +44,7 @@ async def body(pg, E, chk, w):
   chk("%d Referenced and Notified in the settled grey, To be notified in amber" % w, cols, cols.get("Referenced") == cols.get("Notified") and cols.get("To be notified") == "rgb(251, 240, 222)" and cols.get("Referenced") != cols.get("To be notified"))
   # marking moves the page to its row, with the pages' motion; none under reduced motion
   for red in (False, True):
-    await pg.emulate_media(reduced_motion="reduce" if red else "no-preference"); await E(SET, 1); await pg.wait_for_timeout(300); await E("cdPick(1)"); await pg.wait_for_timeout(500)
+    await pg.emulate_media(reduced_motion="reduce" if red else "no-preference"); await E(SET, 1); await pg.wait_for_timeout(300); await E("cdPick(4)"); await pg.wait_for_timeout(500)
     await pg.locator("#view .cdopen .accq .seg button", has_text="yes").click(); await pg.wait_for_timeout(40)
     t = await E("[document.querySelector('#view .cdcol').getAnimations({subtree: true}).length, (() => { const o = document.querySelector('#view .cdcol>.cdopen').getBoundingClientRect(), u = [...document.querySelectorAll('#view .cdcol>.cdbox:not(.cdopen)')].filter(b => !accMarked(cdAgs()[+b.dataset.i] || {})); return u.every(b => b.getBoundingClientRect().top > o.bottom); })()]")
     await pg.wait_for_timeout(500); t2 = await E("document.querySelector('#view .cdcol>.cdopen').getBoundingClientRect().top < Math.min(...[...document.querySelectorAll('#view .cdcol>.cdbox:not(.cdopen)')].filter(b => !accMarked(cdAgs()[+b.dataset.i] || {})).map(b => b.getBoundingClientRect().top))")

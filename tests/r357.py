@@ -67,7 +67,7 @@ async def main():
       return over
     stored = "(async()=>{await new Promise(r=>setTimeout(r,900)); return [savePending, await (await store.read(S.id, WORK)).text()];})()"
     pg = await page(1440, CAPS); E = pg.evaluate
-    t = await E("(()=>{const a=document.querySelector('#view .stladdrow .cdadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cdadl')).color, [...document.querySelectorAll('#view .stladdrow .stdown > *')].map(e=>e.textContent)]})()")
+    t = await E("(()=>{const a=document.querySelector('#view .stladdrow .cdadd'); return [a.innerText.trim().split('\\n'), getComputedStyle(a.querySelector('.cdadl')).color, [...document.querySelectorAll('#view .stdown > *')].map(e=>e.textContent)]})()")
     chk("the add row - + Add an AI Capability, then the drop line in the help style; the download under it", t, t[0] == ["+ Add an AI Capability", "or drop a spreadsheet of AI Capabilities here (.xlsx or .csv)"] and t[1] == "rgb(75, 85, 99)" and t[2] == ["Download the map as a spreadsheet (.xlsx)"])
     t = await pg.get_by_role("button", name="+ Add an AI Capability", exact=True).count(); chk("the add button keeps its accessible name", t, t == 1)
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
@@ -117,13 +117,13 @@ async def main():
     await E("S.reissue={locked:true}; draw()"); await pg.wait_for_timeout(300); before = await E(stored)
     nobox = await E("!document.querySelector('#view .stladdrow .cdadd')")
     dt = await pg.evaluate_handle(DT, [base64.b64encode(write_xlsx(ed)).decode(), "AI Capabilities - edited.xlsx", XT])
-    for ev in ("dragenter", "dragover", "drop"): await pg.dispatch_event("#view .stladdrow", ev, {"dataTransfer": dt})
-    await pg.wait_for_timeout(500); over = await E("document.querySelector('#view .stladdrow').classList.contains('over')"); after = await E(stored)
+    for ev in ("dragenter", "dragover", "drop"): await pg.dispatch_event("#view .stdownrow", ev, {"dataTransfer": dt})
+    await pg.wait_for_timeout(500); over = await E("!!document.querySelector('#view .over')"); after = await E(stored)
     t = await E("!!document.querySelector('#view .cmsheet')"); chk("locked - no add box, only the download (507); no drag-over look, no preview, nothing stored", [nobox, over, t, before == after], nobox and over is False and t is False and before == after)
     await pg.close()
     pg = await page(1440, []); E = pg.evaluate
     await E("S.delivIsAI=false; S.deployment.ai_capabilities=[]; draw()"); await pg.wait_for_timeout(300)
-    t = await E("[[...document.querySelectorAll('#view .stladdrow .stdown > *')].map(e=>e.textContent), !!document.querySelector('#view .cmsyncp')]"); chk("no licence - the download under the add row, no sync panel", t, t == [["Download the map as a spreadsheet (.xlsx)"], False])
+    t = await E("[[...document.querySelectorAll('#view .stdown > *')].map(e=>e.textContent), !!document.querySelector('#view .cmsyncp')]"); chk("no licence - the download under the add row, no sync panel", t, t == [["Download the map as a spreadsheet (.xlsx)"], False])
     fn, data = await fetch(pg); names, rows, bad = read_xlsx(data)
     chk("an empty map's download - the header row only", rows, rows == [HEADERS])
     await pg.close()

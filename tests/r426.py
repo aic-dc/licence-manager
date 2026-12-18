@@ -18,14 +18,14 @@ async def main():
       pg = await b.new_page(viewport={"width": w, "height": 1300}); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); E = pg.evaluate
       await pg.route("http://localhost:9/**", lambda r: r.fulfill(path=PAGE, content_type="text/html"))
       await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(300); await E("PRE_RELEASE=false"); await E(SETUP); await pg.wait_for_timeout(800)
-      t = await E(GEO); chk("%d - no agreement: no box, the add box under the diagram, no dashed branch (507)" % w, t, t["n"] == 0 and t["under"] and not t["dash"])
+      t = await E(GEO); chk("%d - no agreement: no box, the add box in the diagram on its dashed branch (516)" % w, t, t["n"] == 0 and not t["under"] and t["dash"])
       for n in (1, 2, 3):
         await E("S.deployment.supply_agreements=[%s]; cdSel=null; remember(); draw()" % ", ".join(AG[:n])); await pg.wait_for_timeout(500)
-        t = await E(GEO); chk("%d - %d agreement(s), both red panels, the add box under the diagram (507)" % (w, n), t, t["n"] == n and len(t["panels"]) == 2 and t["under"] and not t["dash"])
+        t = await E(GEO); chk("%d - %d agreement(s), both red panels, the add box ending the last row (516)" % (w, n), t, t["n"] == n and len(t["panels"]) == 2 and not t["under"] and t["dash"])
         if SHOT and n == 1: await pg.screenshot(path=SHOT + "/426 - built, one agreement, %d.png" % w)
       before = (await E(GEO))["addTop"]
       await E("cdPick(2)"); await pg.wait_for_timeout(900)
-      t = await E(GEO); chk("%d - opening the last agreement: the add box stays under the diagram" % w, [before, t], t["under"])
+      t = await E(GEO); chk("%d - opening the last agreement: the add box follows it down (516)" % w, [before, t], t["addTop"] > before + 100)
       if SHOT: await pg.screenshot(path=SHOT + "/426 - built, the last agreement open, %d.png" % w)
       await pg.close()
     print("errors:", errs); ok &= not errs

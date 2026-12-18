@@ -9,7 +9,7 @@ STEPS = ("map", "agree", "dnop")
 NAME = {"map": "Component Map", "agree": "Carrying the Licence", "dnop": "Downstream Operators"}
 FIND = {"map": "sun", "agree": "api", "dnop": "lunar"}
 PIECES = """(() => { const p = document.querySelector('#view details.sec').getBoundingClientRect(), R = s => { const e = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left - p.left), Math.round(r.top - p.top), Math.round(r.width), Math.round(r.height)]; };
-  return {panel: Math.round(p.width), sw: R('#view .stbar .cmvw'), cite: R('#view .mxref'), add: R('#view .stladdrow .cdadd'), down: R('#view .stladdrow .stdown .lk'), find: R('#view .stbar .cmfind'), flt: R('#view .stbar .cmflt')}; })()"""
+  return {panel: Math.round(p.width), sw: R('#view .stbar .cmvw'), cite: R('#view .mxref'), add: R('#view .stladdrow .cdadd'), down: R('#view .stdown .lk'), find: R('#view .stbar .cmfind'), flt: R('#view .stbar .cmflt')}; })()"""
 ROWS = "[...document.querySelectorAll('#view .cmlist tbody tr')].filter(r => !r.hidden).map(r => r.querySelector('th').textContent)"
 RED = """[...document.querySelectorAll('#view .cmlist, #view .cmlist *, #view .stbar, #view .stbar *')].filter(e => { const m = getComputedStyle(e).color.match(/\\d+/g).map(Number); return m[0] > 150 && m[1] < 90 && m[2] < 90; }).map(e => e.className || e.tagName)"""
 FILE = "(async([b64, name, step]) => { const u = Uint8Array.from(atob(b64), c => c.charCodeAt(0)), f = new File([u], name); if (step === 'map') { await shDrop(f); await new Promise(r => setTimeout(r, 300)); const p = cmSheet ? cmSheet.plan : null; return p ? (p.every(x => !x.ch.length) ? 'no change' : 'changes') : document.getElementById('toast').textContent; } await stDrop(step, f); await new Promise(r => setTimeout(r, 300)); return document.getElementById('toast').textContent; })"
@@ -32,7 +32,7 @@ async def main():
         l = await E(PIECES)
         same = lambda k, a, b: a[k] and b[k] and a[k][0] == b[k][0] and a[k][2:] == b[k][2:]
         chk("%d %s - the switch at one place in both views" % (w, st), [m["sw"], l["sw"]], m["sw"] == l["sw"])
-        chk("%d %s - the add box and the download at one place and size in both views, the download at the right" % (w, st), [m["add"], l["add"], m["down"], l["down"]], same("add", m, l) and same("down", m, l) and abs((l["down"][0] + l["down"][2]) - (l["add"][0] + l["add"][2])) <= 1)
+        chk("%d %s - the download at one place and size in both views, at the right; the add box in the diagram, a bar under the List (516)" % (w, st), [m["add"], l["add"], m["down"], l["down"]], m["add"] and m["add"][2] < l["add"][2] and same("down", m, l) and abs((l["down"][0] + l["down"][2]) - (l["add"][0] + l["add"][2])) <= 1)
         if m["cite"]: chk("%d %s - the cite clear of the switch" % (w, st), [m["cite"], m["sw"]], m["cite"][1] + m["cite"][3] <= m["sw"][1] or m["cite"][0] + m["cite"][2] <= m["sw"][0])
         seen[st] = (m, l)
         # the bar over the List: search, All n, Still open n; the filters work
@@ -50,7 +50,7 @@ async def main():
         await pg.locator("#view .stbar .cmflt button[data-f=all]").click(); await pg.wait_for_timeout(200)
         if SHOT: await E("document.querySelector('#view details.sec').scrollIntoView()"); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + "/507 - built, %s, %d.png" % (NAME[st], w), full_page=True)
         # a downloaded sheet dropped back changes nothing
-        async with pg.expect_download() as dl: await pg.locator("#view .stladdrow .stdown .lk").click()
+        async with pg.expect_download() as dl: await pg.locator("#view .stdown .lk").click()
         raw = open(await (await dl.value).path(), "rb").read(); before = await E(DATA)
         t = await E(FILE, [base64.b64encode(raw).decode(), "back.xlsx", st]); await E("if (typeof cmSheet !== 'undefined' && cmSheet) shClose()"); after = await E(DATA)
         chk("%d %s - the downloaded sheet dropped back changes nothing" % (w, st), [t, before == after], before == after and (t == "no change" or t.startswith("Nothing to change")))

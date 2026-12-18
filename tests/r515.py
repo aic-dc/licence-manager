@@ -95,7 +95,7 @@ async def main():
       await E("dnSel = null; dnAgSel = null; cdSel = null; goId('dnop')"); await pg.wait_for_timeout(500); await E("dnPick(1)"); await pg.wait_for_timeout(600); await E("dnAgOpen(1)"); await pg.wait_for_timeout(600)
       a2 = await E(SK % "#view .dnagopen .cdopen")
       await E("dnSel = null; dnAgSel = null; prSel = null; prEd = null; goId('prop')"); await pg.wait_for_timeout(400); await E("prPick(" + LUN + ".id)"); await pg.wait_for_timeout(500); await E("prSubOpen(['ag', 1])"); await pg.wait_for_timeout(600)
-      a3 = await E(SK % "#view .prcard .prsub .cdopen")
+      a3 = await E(SK % "#view .prcard .prbes.on .cdopen")
       chk("%d the rows the same on the three steps; term pointing only on Carrying the Licence" % w, [a1, a2, a3], len(a1) == 1 and [x[:3] + x[4:] for x in a1] == [x[:3] + x[4:] for x in a2] == [x[:3] + x[4:] for x in a3] and a1[0][3] and not a2[0][3] and not a3[0][3])
       if SHOT: await E("document.querySelector('#view .prcard').scrollIntoView({block: 'start'})"); await pg.wait_for_timeout(300); await pg.screenshot(path=SHOT + "/515 - built, the agreement in Propagation's card, %d.png" % w)
       errs += er; await pg.close()
