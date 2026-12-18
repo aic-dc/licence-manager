@@ -1,9 +1,10 @@
 # The Manager level with the Clauses as amended: produces or provides, the Open Envelope as Access's Parameter, a Capability's role, the versions; a licence kept under the Parameter's earlier name opens with nothing lost
 import json, os, re, subprocess, sys, zipfile; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _prwalk
+SHOT = os.environ.get("SHOT529")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OLD, NEW = "the per-person Allowance", "the Open Envelope"
-GONE = [("Does the Deployer produce this", r"Does the Deployer produce this"), ("the Deployment produces, alone", r"the Deployment produces(?! or provides)"), (OLD, re.escape(OLD)), ("Its part in the Deployment", r"Its part in the Deployment")]
+GONE = [("Does the Deployer produce this", r"Does the Deployer produce this"), ("the Deployment produces, alone", r"the Deployment produces(?! or provides)"), (OLD, re.escape(OLD)), ("produces the Deliverable", r"produces the Deliverable"), ("Its part in the Deployment", r"Its part in the Deployment")]
 # the Standard's own sentences, carried as they stand
 OWN = ["use and disposal of the Deliverable the Deployment produces, from its leaving", "is turned into what the Deployment produces: the rules"]
 def texts():
@@ -34,6 +35,8 @@ async def body(pg, E, chk, w):
   t = await E("[document.querySelector('.appcorner .cver').textContent, document.querySelector('.appcorner .cver').title]"); chk("%d the foot: the versions" % w, t, t[0] == "v0.9.18" and "Universal Terms v0.9.18" in t[1] and "Access v0.9.16" in t[1])
   t = await E("aiQuestion().querySelector('.lab').textContent"); chk("%d the question" % w, t, t.startswith("Does the Deployer produce or provide this Deliverable by developing, putting to work, or supplying one or more AI Capabilities?"))
   t = await E("SCHEMAS.declaration.properties.entries.properties.deliverable.title"); chk("%d the Deliverable's title" % w, t, t.endswith(" that the Deployment produces or provides"))
+  await E("S.at = 'deployer'; draw()"); await wait(300); t = await E("document.querySelector('#view').textContent"); chk("%d the help under Legal name (529)" % w, None, "The legal actor that produces or provides the Deliverable and will be bound by the Deployment Declaration." in t)
+  if w == 1440 and SHOT: await pg.screenshot(path=os.path.join(SHOT, "529 - built, 1440.png"))
   await E("remember(); saveNow()"); await wait(300)
   for nm, v in (("Kept with an Allowance", "500 queries per month"), ("Kept unlimited", "unlimited")):
     lic = "%s %d" % (nm, w); raw = await E(KEEP, [lic, v, OLD]); chk("%d %s: kept under the earlier name" % (w, nm), raw.count(OLD), raw.count(OLD) >= 6)

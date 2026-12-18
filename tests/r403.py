@@ -34,7 +34,8 @@ async def main():
         await pg.screenshot(path=SHOT + "/403 - built, %s.png" % nm)
     await pg.close()
     old = tempfile.NamedTemporaryFile(suffix=".html", delete=False)
-    old.write(subprocess.run(["git", "show", "beffd46:docs/index.html"], cwd=_T, capture_output=True).stdout); old.close()
+    was = subprocess.run(["git", "show", "beffd46:docs/index.html"], cwd=_T, capture_output=True).stdout; a0, a1 = b"The legal actor that produces the Deliverable", b"The legal actor that produces or provides the Deliverable"
+    chk("the help under Legal name, reworded since, is put into the earlier page so that its width and lines are compared too", was.count(a0), was.count(a0) == 1); old.write(was.replace(a0, a1)); old.close()
     pg1, A = await widths(b, PAGE, 420); pg2, B = await widths(b, old.name, 420)
     strip = lambda D: {k: [(x["t"], x["w"], x["lines"]) for x in v] for k, v in D.items()}
     chk("420 - every help as at beffd46", [k for k in STEPS if strip(A)[k] != strip(B)[k]], strip(A) == strip(B) and sum(len(v) for v in A.values()) >= 8)
