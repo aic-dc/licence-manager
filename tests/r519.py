@@ -17,7 +17,7 @@ async def body(pg, E, chk, w):
   await E("PRE_RELEASE = true; draw()")   # as the tool is given out: the whole of Issue is striped
   # something open on Propagation: its foot stops as before
   await E("goId('prop')"); await wait(400); t = await E("[prOpen().length > 0, !!document.querySelector('#view .nav .dk.n'), document.querySelector('#view .nav .dst').textContent]")
-  chk("%d something open on Propagation: its line, no way on" % w, t, t == [True, False, "Something in the value chain is still open; resolve it before you can go on."])
+  chk("%d something open on Propagation: its line, no way on" % w, t, t == [True, False, "3 Mismatches are still open here. They have to be resolved before you can go on."])
   dep = await E("JSON.stringify([S.deployment, S.decl.entries.profiles])"); n0 = await E("document.querySelectorAll('#steps button[data-step]').length")
   await E(CLOSE); await wait(400); t = await E("[prOpen().length, (document.querySelector('#view .nav .dk.n .nm') || {}).textContent]"); chk("%d nothing open: the foot shows End of this version at the right" % w, t, t == [0, "End of this version"])
   await pg.locator("#view .nav .dk.n").click(); await wait(1800); s = await E(SEEN)

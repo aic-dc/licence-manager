@@ -70,7 +70,7 @@ async def main():
       chk("an Operator lacking a required Profile: its row marked Mismatch, with the yes/no all the same (513)", t, ["Openness, required of Tęczowe Krasnale: they do not hold it", "Mismatch", True] in t)
       await E("prClose()"); await pg.wait_for_timeout(400)
       t = await E("[stepOK('declare'), document.querySelector('#view .prstop') && document.querySelector('#view .prstop').textContent, stepDone('prop')]")
-      chk("while any lane is amber: the next band not reached, the stop line", t, t == [False, "Something in the value chain is still open; resolve it before you can go on.", False])
+      chk("while any lane is amber: the next band not reached, the stop line", t, t == [False, "3 Mismatches are still open here. They have to be resolved before you can go on.", False])
       if w == 1440:
         await E("(() => { capsOf()[2].supplier.hand_matrix.S.core = true; capsOf()[3].supplier.hand_matrix.G.core = true; dnList()[0].hand_matrix.O.core = true; const P = S.deployment.propagation = S.deployment.propagation || {}; P['s:advisio'] = {'S:up': true, 'G:up': true}; P['o:tęczowe krasnale'] = {'O:down': true}; P['o:lunar logistics'] = {'O:down': true}; P['u:' + agId(cdAgs()[2])] = {'O:down': true}; remember(); draw(); })()"); await pg.wait_for_timeout(500)
         L = await lanes(E); t = await E("[stepOK('declare'), stepDone('prop'), !!document.querySelector('#view .prstop')]")
