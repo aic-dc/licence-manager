@@ -2304,18 +2304,12 @@ html{overflow-anchor:none}
 /* the closing screen after the Value Chain, and its mark in the bar's gap */
 .app>.rail #steps li.later button,.app>.rail #steps li.grp.later,.app>.rail #steps li.shut button{cursor:pointer}
 body:not(.atstart) #view>h1.vendh:not(.ctitle){font:400 26px/1.3 var(--serif);color:var(--ink);margin:34px 0 8px;letter-spacing:0}
-#view>.vendp{font:16px/1.6 var(--sans);color:var(--ink);max-width:760px;margin:0 0 20px}
-#view>.vendb{box-sizing:border-box;max-width:760px;border:1px solid #D5DCE4;border-radius:10px;background:#fff;padding:24px 16px 28px 32px;margin:0 0 36px;font:16px/1.6 var(--sans);color:var(--ink)}
-#view>.vendb>p{margin:0}
-#view>.vendb>.vendk{font:500 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#4B5563;margin:22px 0 6px;padding:0;border:0}
-#view>.vendb>ul{margin:0;padding:0 0 0 18px;list-style:disc}
-#view>.vendb>ul>li{margin:0;padding:2px 0}
-#view>.vendb>ul>li>b{font-weight:600}
+#view>.vendp{font:16px/1.6 var(--sans);color:var(--ink);max-width:760px;margin:0 0 36px}
 .app>.rail #steps>li.vend{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0;padding:8px 18px;font:12px/1.35 var(--sans);color:#4B5563;white-space:nowrap;background:none;border:0;min-height:0}
 .app>.rail #steps>li.vend::before,.app>.rail #steps>li.vend::after{content:none}
 .app>.rail #steps>li.vend>svg{display:block;flex:none}
 @media (min-width:60.01rem){.app>.rail #steps{position:relative}.app>.rail #steps>li.vend{position:absolute;align-items:center;padding:0;transform:translateX(-50%);pointer-events:none;width:max-content}}
-@media (max-width:640px){#view>.vendb{padding:20px 18px 22px}body:not(.atstart) #view>h1.vendh:not(.ctitle){margin-top:20px}}
+@media (max-width:640px){body:not(.atstart) #view>h1.vendh:not(.ctitle){margin-top:20px}}
 /* the folded bar, opened, lies over the page */
 .app>.rail.open{z-index:40}
 /* a party under several agreements: one head row, each agreement's name over its Profiles, a hairline between */
@@ -5462,11 +5456,9 @@ const GLYPH = {"\u00D7": "Close", "\u2715": "Close", "+": "Add", "\u2212": "Remo
 let lfN = 0, lfT; function labelFields(root) { (root || document).querySelectorAll("input:not([type=hidden]), select, textarea").forEach(e => { if (e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || (e.labels && e.labels.length)) return; const f = e.closest(".f, .prow"), lab = f && f.querySelector(":scope > label, :scope > span:first-child"); if (lab && lab.tagName === "LABEL" && !lab.htmlFor && !lab.querySelector("input, select, textarea")) { if (!e.id) e.id = "fld" + (++lfN); lab.htmlFor = e.id; } else if (lab && (lab.textContent || "").trim()) e.setAttribute("aria-label", lab.textContent.trim().slice(0, 120)); else if (e.placeholder) e.setAttribute("aria-label", e.placeholder); else if (e.title) e.setAttribute("aria-label", e.title); });
   (root || document).querySelectorAll("button, [role=button]").forEach(b => { if (b.getAttribute("aria-label") || /[A-Za-z0-9]/.test(b.textContent || "")) return; const t = (b.textContent || "").trim(); b.setAttribute("aria-label", b.title || GLYPH[t] || "More"); }); }
 try { new MutationObserver(() => { clearTimeout(lfT); lfT = setTimeout(() => { labelFields(document); try { linkClauses(document.getElementById("view")); } catch (e) {} }, 40); }).observe(document.documentElement, {childList: true, subtree: true}); } catch (e) {}
-function drawVEnd(v) { const st = steps(), i = st.findIndex(x => x.id === LATER_BEFORE), back = st.slice(0, i).reverse().find(x => canGo(x.id)) || st[0], nm = groupOf(LATER_BEFORE), li = (t, say) => h("li", {}, h("b", {}, t), ": " + say);
+function drawVEnd(v) { const st = steps(), i = st.findIndex(x => x.id === LATER_BEFORE), back = st.slice(0, i).reverse().find(x => canGo(x.id)) || st[0];
   R(v, h("h1", {class: "vendh"}, "This version of the Licence Manager ends here."),
-    h("p", {class: "vendp"}, "AIC-DC licences can be issued once the first edition of the Standard is published. The steps that lead to issuing a licence, and to looking after it once issued, will come with it."),
-    h("div", {class: "vendb"}, h("p", {}, "Your licence is saved on your drive as far as you have taken it. You can come back to any step and change it."), h("h2", {class: "vendk"}, "Still to come, in later versions"),
-      h("ul", {}, li(laterBands()[0][0], "what the Deployment covers."), li(laterBands()[1][0], "the records each Profile asks for."), li(nm, "the Deployment Declaration, signing it and publishing the licence."), li("After issue", "keeping the licence up to date, its changes and its end."))),
+    h("p", {class: "vendp"}, "AIC-DC licences can be issued once the first edition of the Standard is published. The version of the Licence Manager that enables issuing a licence, and managing it once issued, will be published together with the Standard."),
     h("div", {class: "nav dock"}, navEnd(back, "b", null, true, () => goId(back.id)), h("div", {class: "dst", role: "status"}), h("span"))); }
 function draw0() { window._paintBal = null; const v = document.getElementById("view"); whoPill(); if (!HOME) document.body.classList.remove("atstart");   onEdit = () => {}; closeFold(); if (!HOME && S && S.deployment && (syncDelivCap() | syncUpRR() | dnTidy()) && !S._asIssued) remember(); if (!HOME && S && S.at === "params" && S.mode !== "issued" && !held().length) S.at = "choose"; if (!HOME && S && S.at && mapHeld() && afterMap(S.at)) S.at = "map"; drawRail(); keepPlace(); paintLicHead(false); syncHash(); if (store.kind === "folder" && store.dir) { const d = store.dir; gone(d).then(g => { if (g && store.dir === d) leaveGone(); }); }   if (store.kind === "folder" && store.dir && (!store.safety || !store.me)) return drawSafety(v, !!store.safety);   if (HOME) return drawHome(v); paintLicHead(true); const at = S.at; v.className = "wrap" + (at === "decl" ? " full" : "");
 

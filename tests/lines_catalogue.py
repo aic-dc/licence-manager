@@ -127,8 +127,7 @@ STEPS = [
   ("vend", "After the Value Chain: the closing screen, not a step", [
     ("foot", ["End of this version"], "at the right of the last Value Chain step's foot, as a next step, once nothing there is open; also under the grey mark in the bar's gap and on the folded bar, on this screen only"),
     ("heading", ["This version of the Licence Manager ends here."], "26px in the serif"),
-    ("line", ["AIC-DC licences can be issued once the first edition of the Standard is published. The steps that lead to issuing a licence, and to looking after it once issued, will come with it."], "under the heading"),
-    ("box", ["Your licence is saved on your drive as far as you have taken it. You can come back to any step and change it.", "Still to come, in later versions", "Deployment Scope: what the Deployment covers.", "Records: the records each Profile asks for.", "Issue: the Deployment Declaration, signing it and publishing the licence.", "After issue: keeping the licence up to date, its changes and its end."], "the first three names are the bar's"),
+    ("line", ["AIC-DC licences can be issued once the first edition of the Standard is published. The version of the Licence Manager that enables issuing a licence, and managing it once issued, will be published together with the Standard."], "under the heading"),
     ("name card", [LATER, "Opens with the first edition of the Standard."], "the second, grey line under the name of a striped segment, hovered or focused, the second on Issue's; narrow, under the band's name in the bar's list; a click on any of them, or on a striped band's name, opens this screen")]),
   ("scope", "Deployment Scope", [("closed", [LATER], "on the band's clock and each of its segments")]),
   ("records", "Records (Reciprocity, Sustainability, Governance records, Licence Notes, Limits of law)", [("closed", [LATER], "on the band's clock and each of its segments")]),
