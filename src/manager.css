@@ -2053,6 +2053,7 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 #view .prcard .prpart>.prrow .pryn{display:block;min-width:0}
 #view .prcard .prpart>.prrow .pryn>.seg{width:180px}
 #view .prcard .prpart>.prrow:has(.seg>button[aria-pressed=true]){padding-bottom:30px}
+#view .prcard .prpart>.prrow .pryn>.seg>button.segclr{left:auto;right:0;top:calc(100% + 4px);bottom:auto}
 #view .prcard .prhw{display:none}
 #view .prcard .prdot{display:inline-block;margin-left:8px;color:#8A5300;font-size:12px;line-height:1;vertical-align:middle}#view .prcard .prdot::before{content:"\25CF";font-size:.6rem}
 #view .prdock.narrow .prcard .prhead,#view .prdock.narrow .prcard .prhead.noc{grid-template-columns:minmax(0,1fr)}
