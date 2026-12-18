@@ -10,7 +10,7 @@ async def main():
     await pg.route("http://localhost:9/**", lambda route: route.fulfill(path=PAGE, content_type="text/html")); await pg.goto("http://localhost:9/m.html"); await pg.wait_for_timeout(400)
     await pg.evaluate("""async()=>{const root=await navigator.storage.getDirectory(); for await (const [n] of root.entries()) await root.removeEntry(n,{recursive:true}); const a=await root.getDirectoryHandle('AIC-DC licences',{create:true}); await store.useDir(a); store.me='Amara'; store.safety={confirmed_on:'2026-12-10',by:'Amara',on_shared_drive:true,backed_up:true,more_than_one_person_can_open_it:true}; await newLicence(); draw();}""")
     await pg.wait_for_timeout(700); ok = True; E = pg.evaluate
-    shut = "[...document.querySelectorAll('#steps button[data-step]')].filter(b=>b.disabled).map(b=>b.dataset.step).join(' ')"
+    shut = "[...document.querySelectorAll('#steps button[data-step]')].filter(b=>b.disabled || b.closest('li').classList.contains('shut')).map(b=>b.dataset.step).join(' ')"
     s = await E(shut); print("shut at the start:", s); ok &= s == "choose pubpage agree map declare scan decl publish"
     f0 = await E("document.querySelector('#view .nav .dst').textContent.trim()"); print("foot before typing:", f0)
     await pg.locator("#view [data-k=deliverable] textarea").fill("Flowers in the Box"); await pg.wait_for_timeout(300)

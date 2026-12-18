@@ -25,7 +25,7 @@ async def main():
     assert await pg.locator(".todo-top .bar").count() == 0
     assert await pg.locator("#steps .rh", has_text="optional").count() == 0 and await pg.locator("#steps li.grp", has_text="Scope").count() == 1
     assert await pg.locator("#steps .rh", has_text="at release").count() == 0 and await pg.locator("#steps li.grp .glock:not(.gclock)").count() == 1
-    assert await pg.evaluate("['declare','scan','decl','publish'].every(id=>document.querySelector('#steps button[data-step='+id+']').disabled)")
+    assert await pg.evaluate("['declare','scan','decl','publish'].every(id=>{const b=document.querySelector('#steps button[data-step='+id+']'); return b.closest('li').classList.contains('shut') && !b.disabled && !stepOK(id)})")
     br = await pg.evaluate("(()=>{const r=getComputedStyle(document.querySelector('#steps li:not(.blocked) .n')); return [r.display, r.borderRadius]})()"); print("n mark:", br); assert br[0] == "block" and br[1].startswith("999px"), br
     assert await pg.locator("#brand svg.bhome").count() == 1
     assert await pg.locator(".todo-top").count() == 0

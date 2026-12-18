@@ -4,7 +4,7 @@ _T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _T)
 import _prwalk
 SHOT = os.environ.get("SHOT503")
 CARD = "(() => { const c = [...document.querySelectorAll('#stepname')].filter(x => !x.hidden && x.getClientRects().length), F = document.querySelector('.rail').getBoundingClientRect(); if (c.length !== 1) return [c.length]; const r = c[0].getBoundingClientRect(); return [1, c[0].textContent, Math.round(r.left - F.left), Math.round(F.right - r.right), Math.round(r.height), getComputedStyle(c[0]).pointerEvents]; })()"
-SEGS = "[...document.querySelectorAll('#steps button[data-step]')].map(b => { const r = b.getBoundingClientRect(); return [b.dataset.step, b.dataset.name, r.left + r.width / 2, r.top + r.height / 2, r.bottom, b.hasAttribute('title')]; })"
+SEGS = "[...document.querySelectorAll('#steps button[data-step]')].map(b => { const r = b.getBoundingClientRect(); return [b.dataset.step, b.dataset.name, r.left + r.width / 2, r.top + r.height / 2, r.bottom, (document.getElementById(b.getAttribute('aria-describedby')) || {textContent: ''}).textContent]; })"
 async def body(pg, E, chk, w):
   await pg.mouse.move(2, 600); await E("window.scrollTo(0, 0)"); await pg.wait_for_timeout(300)
   segs = await E(SEGS); bad = []; seen = []
@@ -12,10 +12,10 @@ async def body(pg, E, chk, w):
     t0 = time.monotonic(); await pg.mouse.move(x, y); c = await E(CARD); dt = (time.monotonic() - t0) * 1000
     top = await E("(document.querySelector('#stepname') || {getBoundingClientRect: () => ({top: 0})}).getBoundingClientRect().top")
     seen.append([st, c[1] if len(c) > 1 else None])
-    if not (c[0] == 1 and c[1] == nm and c[2] >= 12 and c[3] >= 12 and c[4] <= 32 and c[5] == "none" and abs(top - bot - 9) <= 1.5 and dt < 100): bad.append([st, nm, c, round(dt), round(top - bot, 1)])
-  chk("%d - every segment shows its full name at once, one card, 9px under it, inside the bar's frame by 12px, on one line, taking no pointer" % w, bad or len(seen), not bad and len(seen) == len(segs))
-  t = await E("[...document.querySelectorAll('#steps button[data-step]')].filter(b => b.hasAttribute('title') && !b.closest('li.later')).length")
-  chk("%d - no segment has a title but the striped ones, theirs the note (519)" % w, t, t == 0)
+    if not (c[0] == 1 and c[1] == nm + ti and c[2] >= 12 and c[3] >= 12 and c[4] <= (32 if not ti else 90) and c[5] == "none" and abs(top - bot - 9) <= 1.5 and dt < 100): bad.append([st, nm, c, round(dt), round(top - bot, 1)])
+  chk("%d - every segment shows its full name at once, one card, 9px under it, inside the bar's frame by 12px, on one line, a striped one with its note under it (522), taking no pointer" % w, bad or len(seen), not bad and len(seen) == len(segs))
+  t = await E("[...document.querySelectorAll('#steps button[data-step]')].filter(b => b.hasAttribute('title')).length")
+  chk("%d - no segment has a title" % w, t, t == 0)
   if SHOT and w == 1440:
     for st, nm, x, y, bot, ti in segs:
       if st in ("ident", "dnop", "decl") or st == segs[-1][0]: await pg.mouse.move(x, y); await pg.wait_for_timeout(150); await pg.screenshot(path=SHOT + "/503 - built, %s, 1440.png" % nm, clip={"x": 0, "y": 0, "width": 1440, "height": 520})

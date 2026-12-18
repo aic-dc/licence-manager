@@ -526,7 +526,7 @@ body.atstart .wrap{max-width:none}
 .rail li.done .n::after,.rail li button[aria-current=step] .n::before,.rail .n.pulse::after{content:none;display:none;animation:none}
 .rail li.done button{color:#5a5a58}
 .rail li button[aria-current=step]{background:#fff;box-shadow:none;border-left-color:var(--az);color:#181816;font-weight:600}
-.rail li button:disabled{color:#a9a9a4}
+.rail li button:disabled,.rail li.shut button{color:#a9a9a4}
 .rail li .rh{margin-left:auto;font-size:.76rem;font-weight:400;color:#8a8a85}
 
 .appbar .brand{display:inline-flex;align-items:center;gap:9px}.appbar .brand .bhome{flex:none;margin-top:-1px}
@@ -537,7 +537,7 @@ body.atstart .wrap{max-width:none}
 .rail li.done .n::after{content:"";display:block;position:absolute;left:3.2px;top:.6px;width:3.5px;height:7px;border:solid #fff;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);background:none}
 .rail li button[aria-current=step] .n{border-color:var(--az);border-width:1.8px}
 .rail li.opt .n{border-style:dashed}
-.rail li button:disabled .n{border-color:#d3d3ce}
+.rail li button:disabled .n,.rail li.shut button .n{border-color:#d3d3ce}
 .rail li.blocked .n,.rail li.blocked button[aria-current=step] .n{background:var(--warn);border-color:var(--warn);color:#fff;text-align:center}
 .rail.issued #steps .n{display:none}
 
@@ -762,7 +762,7 @@ body:not(.atstart) #view h1:not(.ctitle)+.lead{font-family:var(--sans);font-size
 .rail #steps li:not(.blocked) .n,.rail #steps li .n{display:block!important;position:relative;z-index:1;width:11px;min-width:11px;height:11px;margin:0;border:1.5px solid #c4c4bf;border-radius:50%;background:#fff;box-sizing:border-box;font-size:0}
 .rail #steps li.done .n{background:var(--az);border-color:var(--az)}
 .rail #steps li button[aria-current=step] .n{width:15px;min-width:15px;height:15px;margin-top:-2px;border:2.5px solid var(--az);background:#fff}
-.rail #steps li button:disabled .n{border-style:dashed;border-color:#ccccc6}
+.rail #steps li button:disabled .n,.rail #steps li.shut button .n{border-style:dashed;border-color:#ccccc6}
 .rail #steps li.blocked .n{background:var(--warn);border-color:var(--warn)}
 .rail #steps li.done button::after{content:none}
 .rail #steps li .rh{display:none}
@@ -807,12 +807,12 @@ body.atstart .app>main{padding-bottom:0}
 .app>.rail #steps li.part .n{background:#C9DBEE}
 .app>.rail #steps li button[aria-current=step] .n{width:100%;height:9px;margin:-1px 0 0;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--az)}
 .app>.rail #steps li.blocked .n{background:var(--warn)}
-.app>.rail #steps li button:disabled .n{border:0;background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
-.app>.rail #steps li.shut button:disabled .n{background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
+.app>.rail #steps li button:disabled .n,.app>.rail #steps li.shut button .n{border:0;background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
+.app>.rail #steps li.shut button .n{background:repeating-linear-gradient(-45deg,#E9E9E4 0 4px,#F6F6F3 4px 8px)}
 .app>.rail #steps li:not(.incur) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .app>.rail #steps li.incur .t{font-size:13px;color:#3a3a38;white-space:nowrap}
 .app>.rail #steps li.incur button[aria-current=step] .t{color:var(--az);font-weight:600}
-.app>.rail #steps li.incur button:disabled .t{color:#b0b0aa}
+.app>.rail #steps li.incur button:disabled .t,.app>.rail #steps li.incur.shut button .t{color:#b0b0aa}
 .app>.rail #steps li button:hover .n{filter:brightness(.93)}
 .app>.rail #steps li .n::after,.app>.rail #steps li .n::before{content:none!important;display:none!important}
 .app>.rail .glock .lockcard{left:auto;right:-12px;transform:none}
@@ -2101,8 +2101,7 @@ html{overflow-anchor:none}
 #view .prdock.narrow .prcard .prpart>.prrow .prsh{order:1;grid-column:1 / -1}
 #view .prdock.narrow .prcard .prpart>.prrow .pryn{order:2}
 /* the closing screen after the Value Chain, and its mark in the bar's gap */
-.app>.rail #steps li.later button,.app>.rail #steps li.grp.later,.app>.rail #steps li.shut,.app>.rail #steps li.shut button:disabled{cursor:pointer}
-.app>.rail #steps li.shut button:disabled{pointer-events:none}
+.app>.rail #steps li.later button,.app>.rail #steps li.grp.later,.app>.rail #steps li.shut button{cursor:pointer}
 body:not(.atstart) #view>h1.vendh:not(.ctitle){font:400 26px/1.3 var(--serif);color:var(--ink);margin:34px 0 8px;letter-spacing:0}
 #view>.vendp{font:16px/1.6 var(--sans);color:var(--ink);max-width:760px;margin:0 0 20px}
 #view>.vendb{box-sizing:border-box;max-width:760px;border:1px solid #D5DCE4;border-radius:10px;background:#fff;padding:24px 16px 28px 32px;margin:0 0 36px;font:16px/1.6 var(--sans);color:var(--ink)}
@@ -2122,3 +2121,8 @@ body:not(.atstart) #view>h1.vendh:not(.ctitle){font:400 26px/1.3 var(--serif);co
 #view .prcard .prpart>.prbk{font:600 14px/1.4 var(--sans);color:#181816;padding:12px 0 0;overflow-wrap:anywhere}
 #view .prcard .prpart>.prrow~.prbk{margin-top:4px;padding-top:18px;border-top:1px solid #CBD3DC}
 #view .prcard .prpart>.prrow:has(+.prbk){border-bottom:0}
+/* a striped band's note: a second, grey line in the name card; in the folded bar's list, under the band's name */
+#stepname.noted{white-space:normal;box-sizing:border-box;width:max-content;max-width:260px}
+#stepname .sn{display:block;margin-top:2px;font:400 12px/1.4 var(--sans);color:#6B7280}
+.app>.rail #steps li.grp>.gnote{display:none}
+@media (max-width:60rem){.app>.rail #steps li.grp>.gnote{display:block;margin-top:2px;font:400 12px/1.4 var(--sans);letter-spacing:0;text-transform:none;white-space:normal;color:#6B7280}}

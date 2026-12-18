@@ -48,8 +48,8 @@ async def body(pg, E, chk, w):
     for k in range(n):
       li = pg.locator("#steps li.later:not(.grp), #steps li.shut").nth(k)
       if k >= await pg.locator("#steps li.later:not(.grp), #steps li.shut").count(): break
-      r = await li.bounding_box(); ti = await li.evaluate("e => e.title || e.querySelector('button').title"); await pg.mouse.click(r["x"] + r["width"] / 2, r["y"] + 6); await wait(200); hit.append([await E("S.at"), ti]); await E("goId('agree')"); await wait(150)
-    chk("%d a click on each striped segment opens it, the note its title" % w, hit, len(hit) == n - 2 and all(x[0] == "vend" for x in hit) and {x[1] for x in hit} == {"Not yet included in this version of the Licence Manager.", "Opens with the first edition of the Standard."})
+      r = await li.bounding_box(); ti = await li.evaluate("e => document.getElementById(e.querySelector('button').getAttribute('aria-describedby')).textContent"); await pg.mouse.click(r["x"] + r["width"] / 2, r["y"] + 6); await wait(200); hit.append([await E("S.at"), ti]); await E("goId('agree')"); await wait(150)
+    chk("%d a click on each striped segment opens it, the note its description (522)" % w, hit, len(hit) == n - 2 and all(x[0] == "vend" for x in hit) and {x[1] for x in hit} == {"Not yet included in this version of the Licence Manager.", "Opens with the first edition of the Standard."})
     out = []
     for nm in ("Deployment Scope", "Records", "Issue"):
       await pg.locator("#steps li.grp", has_text=nm).last.focus(); await pg.keyboard.press("Enter"); await wait(200); out.append(await E("S.at")); await E("goId('agree')"); await wait(150)
