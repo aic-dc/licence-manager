@@ -4704,7 +4704,6 @@ function prAsk(P) { const rs = prReqs(P), agC = new Map(), agN = ag => { if (!ag
     blocks.forEach(b => { if (many) return part.append(h("div", {class: "prbk" + (alone(b) && !all ? " own" : "")}, alone(b) && !all ? [h("span", {}, b.agn), h("span", {class: "prch"}, own)] : b.agn), ...b.rs.map(r => row(r, {head: alone(b) ? own : into, id}, noC))); const a = alone(b) ? own : "Written into " + (P.un ? "these general terms" : b.k ? b.agn : "your agreement with " + P.who);
       part.append(head("Your licence's Requirement", com, a, noC), ...b.rs.map(r => row(r, {head: a, id}, noC))); }); part.append(prTerm(P, blocks)); out.push(part); }
   if (theirs.length) out.push(h("div", {class: "prpart prask theirs"}, head(P.who + "'s Requirement", "Your Commitment", null, false), ...theirs.map(r => row(r, null, false))));
-  if (!rs.length) out.push(h("p", {class: "qh prask"}, "No Requirement passes between them."));
   return out; }
 function prSubOk(P) { if (!Array.isArray(prEd)) return; if (prEd[0] === "ag" ? P.side === "down" && dnRows(P.p).some(d => { const g = dnAg(d.agreement); return g && g[1] === prEd[1]; }) : P.side === "up" && prSupIs(P)) return; prEd = "rec"; }
 const prSupIs = P => { const c = capsOf()[P.i], k = c && c.supplied === true && c.supplier && cmNew !== P.i ? supKey(c.supplier) : "", is = k ? supGroups().get(k) : null; return is && is.length ? [k, is] : null; };
