@@ -23,11 +23,11 @@ async def main():
       U = "Operators under API terms"
       t = await E(ST); chk("%d - three Operators and Unidentified Operators under API terms, none answered: To do" % w, t, all(t[x] == "todo" for x in ("Lunar Logistics", "Orbit A", "Orbit B", U)))
       await E(PICK + "('Lunar Logistics')"); await pg.wait_for_timeout(500)
-      t = await E(ROW); chk("%d - 1. asked once: the agreement's name, One answer for all 4" % w, t, t["q"] == "Openness, required of Lunar Logistics: in API terms" and t["sub"] == "One answer for all 4 Operators under API terms." and t["ans"] is None)
+      t = await E(ROW); chk("%d - 1. asked once: the agreement's name, One answer for every Operator" % w, t, t["q"] == "Openness, required of Lunar Logistics: in API terms" and t["sub"] == "One answer for every Operator under this agreement." and t["ans"] is None)
       if SHOT: await E("document.querySelector('#view .prwin').scrollIntoView({block: 'center'})"); await pg.wait_for_timeout(300); await pg.screenshot(path=SHOT + "/508 - built, asked once, %d.png" % w)
       await pg.locator("#view .prwin .prrow.ask .seg button", has_text="yes").click(); await pg.wait_for_timeout(500)
       t = await E(ST); chk("%d - yes in one window: every one under API terms that holds the Profile a Match" % w, t, all(t[x] == "ok" for x in ("Lunar Logistics", "Orbit A", "Orbit B", U)))
-      t = await E(ROW); chk("%d - 2. answered for all: Counts for all 4, and the link to answer alone" % w, t, t["sub"] == "Counts for all 4 Operators under API terms.Answer for Lunar Logistics alone" and t["ans"] == "yes")
+      t = await E(ROW); chk("%d - 2. answered for all: Counts for every Operator, and the link to answer alone" % w, t, t["sub"] == "Counts for every Operator under this agreement.Answer for Lunar Logistics alone" and t["ans"] == "yes")
       t = await E("prParties().filter(P => ['Orbit A', 'Operators under API terms'].includes(P.who)).map(P => [...document.querySelectorAll('#view [data-pr=\"' + P.id + '\"]')].map(e => (e.getAttribute('class') || '').match(/pr-(ok|todo|mis|unk)/)).filter(Boolean).map(m => m[1]))")
       chk("%d - the lanes follow at once: Orbit A's and Unidentified Operators' marked Match" % w, t, len(t) == 2 and all(x and all(y == "ok" for y in x) for x in t))
       if SHOT: await E("document.querySelector('#view .prwin').scrollIntoView({block: 'center'})"); await pg.wait_for_timeout(300); await pg.screenshot(path=SHOT + "/508 - built, answered for all, %d.png" % w)

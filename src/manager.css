@@ -2118,3 +2118,7 @@ body:not(.atstart) #view>h1.vendh:not(.ctitle){font:400 26px/1.3 var(--serif);co
 @media (max-width:640px){#view>.vendb{padding:20px 18px 22px}body:not(.atstart) #view>h1.vendh:not(.ctitle){margin-top:20px}}
 /* the folded bar, opened, lies over the page */
 .app>.rail.open{z-index:40}
+/* a party under several agreements: one head row, each agreement's name over its Profiles, a hairline between */
+#view .prcard .prpart>.prbk{font:600 14px/1.4 var(--sans);color:#181816;padding:12px 0 0;overflow-wrap:anywhere}
+#view .prcard .prpart>.prrow~.prbk{margin-top:4px;padding-top:18px;border-top:1px solid #CBD3DC}
+#view .prcard .prpart>.prrow:has(+.prbk){border-bottom:0}

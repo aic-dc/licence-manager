@@ -66,7 +66,7 @@ async def main():
       chk("%d answered alone: Written into its own contract" % w, t and t[0]["heads"], t and t[0]["heads"][0][2] == "Written into its own contract")
       await pg.locator("#view .prdock .prshl", has_text="Use the answer").first.click(); await pg.wait_for_timeout(400)
       await E("(() => { const o = dnList().find(o => o && o.name === 'Lunar Logistics'); o.deals.push({agreement: agId(cdAgs()[0]), signed_on: '2026-12-02'}); remember(); })()"); await E(PICK + "('Lunar Logistics')"); await pg.wait_for_timeout(500); t = await E(CARD)
-      chk("%d under two agreements: a block for each, each with its head" % w, t and t[0]["heads"], t and len(t) == 1 and [x[2] for x in t[0]["heads"]] == ["Written into API terms", "Written into Licence agreement"] and t[0]["heads"][1][0] == "" and len(t[0]["rows"]) == 2)
+      chk("%d under two agreements: one head, a block for each (521)" % w, t and t[0]["heads"], t and len(t) == 1 and [x[2] for x in t[0]["heads"]] == ["Written into the agreement"] and await E("[...document.querySelectorAll('#view .prcard .prbk')].map(e => e.textContent)") == ["API terms", "Licence agreement"] and len(t[0]["rows"]) == 2)
       await E(PICK + "('General terms of sale')"); await pg.wait_for_timeout(500); t = await E(CARD)
       chk("%d Unidentified Operators: Written into these general terms, no Commitment column" % w, t, t and len(t) == 1 and t[0]["heads"] == [["Your licence's Requirement", "Written into these general terms"]] and all(r["mark"] is None and r["seg"] for r in t[0]["rows"]))
       if SHOT: await E("document.querySelector('#view .prdock').scrollIntoView({block: 'start'})"); await pg.wait_for_timeout(300); await pg.screenshot(path=SHOT + "/513 - built, Unidentified Operators, %d.png" % w)

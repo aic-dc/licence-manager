@@ -49,13 +49,13 @@ async def body(pg, E, chk, w):
   # the fold does not take the focus from what was clicked
   await E(OPEN, "Lunar Logistics"); await wait(400); await E("prEdit()"); await wait(300); await NO.first.hover(); await wait(200); await pg.locator("#view .prrec .dnname").click(); await wait(250); await pg.keyboard.type("X"); await wait(200)
   t = [await E("document.activeElement.matches('.dnname')"), (await E(ST))["open"]]; chk("%d a click into a field of the record folds it and keeps the field" % w, t, t == [True, []])
-  # two agreements, each its own
+  # two agreements, one term for both (521)
   await E("S.deployment = JSON.parse(window._dep); (o => dnDealsW(o).push({agreement: agId(cdAgs()[0]), signed_on: '2026-12-01'}))(dnList().find(o => o.name === 'Lunar Logistics')); remember()")
   await E(OPEN, "Lunar Logistics"); await wait(500); n = await NO.count(); chk("%d two agreements: a no in each block" % w, n, n == 2)
   for k in range(n):
-    await away(); b = NO.nth(k); await b.evaluate("e => e.scrollIntoView({block: 'center'})"); await wait(200); await b.hover(); await wait(300); t = await E(ST); chk("%d two agreements: the no of block %d points to its own term" % (w, k + 1), [t["open"], t["pts"]], good(t, k)); await shot("two agreements, the term of the %s" % ("first", "second")[k])
+    await away(); b = NO.nth(k); await b.evaluate("e => e.scrollIntoView({block: 'center'})"); await wait(200); await b.hover(); await wait(300); t = await E(ST); chk("%d two agreements: the no of block %d points to the one term" % (w, k + 1), [t["open"], t["pts"]], good(t, 0)); await shot("two agreements, from the %s" % ("first", "second")[k])
   # with motion: the comet runs, the frame comes at its arrival
   await pg.emulate_media(reduced_motion="no-preference"); await E("S.deployment = JSON.parse(window._dep); remember()"); await E(OPEN, "Control Plane"); await wait(1800); await NO.first.evaluate("e => e.scrollIntoView({block: 'center'})"); await wait(400); await away()
   bx = await NO.first.bounding_box(); t = await E("""q => new Promise(ok => { const b = document.querySelector(q); b.dispatchEvent(new MouseEvent('mouseenter')); const o = []; const t0 = performance.now(), k = () => { o.push([performance.now() - t0, !!document.querySelector('#view .prcard .cdref.cdlit'), !!document.querySelector('#view .prd>svg.cdptr .comet'), !!document.querySelector('#view .prd>svg.cdptr path.pl')]); performance.now() - t0 < 1600 ? requestAnimationFrame(k) : ok(o); }; requestAnimationFrame(k); })""", "#view .prcard .prno")
   run = [x for x in t if x[0] < 380]; chk("%d with motion: the comet runs first, the frame at its arrival, the line stays" % w, [len(t), t[-1]], run and all(not x[1] and x[2] for x in run[1:]) and t[-1][1] and t[-1][3] and not t[-1][2])
-_prwalk.run("r517", body, (1440, 420))
+if __name__ == "__main__": _prwalk.run("r517", body, (1440, 420))

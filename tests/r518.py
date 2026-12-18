@@ -42,7 +42,7 @@ async def body(pg, E, chk, w):
   await shot("an Operator answered alone")
   await pg.locator("#view .prdock .prshl", has_text="Use the answer").first.click(); await wait(400)
   await E("dnList().find(o => o && o.name === 'Lunar Logistics').deals.push({agreement: agId(cdAgs()[0]), signed_on: '2026-12-02'}); remember()"); await at("Lunar Logistics")
-  await seen("an Operator under two agreements", [[[YR, OP, "Written into API terms"], ["", OP, "Written into Licence agreement"]]], [W + "Requirement" + inA("API terms"), W + "Requirement" + inA("Licence agreement")])
+  await seen("an Operator under two agreements", [[[YR, OP, "Written into the agreement"]]], [W + "Requirement into API terms and Licence agreement, the agreements that govern the supply of Moon Box to the Downstream Operators."])
   await shot("an Operator under two agreements")
   await at("General terms of sale"); await seen("Unidentified Operators", [[[YR, "Written into these general terms"]]], [W + "Requirement" + inA("General terms of sale")])
   await shot("Unidentified Operators")

@@ -73,7 +73,7 @@ async def main():
       chk("%d answered alone: the contract with the Operator" % w, t, len(t) == 1 and t[0]["title"] == "Suggested term for the contract with Lunar Logistics" and t[0]["txt"] == TO % "Orbit Works")
       await pg.locator("#view .prdock .prshl", has_text="Use the answer").first.click(); await pg.wait_for_timeout(400)
       await E("(() => { const o = dnList().find(o => o && o.name === 'Lunar Logistics'); o.deals.push({agreement: agId(cdAgs()[0]), signed_on: '2026-12-02'}); remember(); })()"); t = await terms(E, "Lunar Logistics")
-      chk("%d under two agreements: one in each block" % w, [x["title"] for x in t], [x["title"] for x in t] == ["Suggested term for API terms", "Suggested term for Licence agreement"] and all(x["txt"] == TO % "Orbit Works" for x in t))
+      chk("%d under two agreements: one, after the last block, naming both (521)" % w, [x["title"] for x in t], [x["title"] for x in t] == ["Suggested term for API terms and Licence agreement"] and all(x["txt"] == TO % "Orbit Works" for x in t))
       t = await terms(E, "General terms of sale")
       chk("%d Unidentified Operators: as an Operator's agreement" % w, t, len(t) == 1 and t[0]["title"] == "Suggested term for General terms of sale" and t[0]["txt"] == TO % "Orbit Works")
       await E("(() => { window.__dp = S.decl.entries.deployer.legal_name; S.decl.entries.deployer.legal_name = ''; remember(); })()"); await pg.wait_for_timeout(500); t = await E(TERMS)
