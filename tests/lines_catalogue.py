@@ -101,7 +101,7 @@ STEPS = [
   ] + LIST),
   ("prop", "Propagation", [
     ("foot", ["1 answer is still needed here before you can go on.", "{n} answers are still needed here before you can go on."], "there is no Mismatch and some yes/no in the first part of a card is not yes; an answer several Operators or Capabilities share counts once; a lane marked ? counts nothing; nothing after the step is reached"),
-    ("foot", ["1 Mismatch is still open here. It has to be resolved before you can go on.", "{n} Mismatches are still open here. They have to be resolved before you can go on."], "a Commitment on some line of a card is a Mismatch; it stands alone, the answers' line not shown; nothing after the step is reached"),
+    ("foot", ["1 Mismatch is still open here. It has to be resolved before you can go on.", "{n} Mismatches are still open here. They have to be resolved before you can go on."], "a Commitment is missing, counted once for who should hold it and which Profile, however many agreements, Capabilities or parties it shows under; it stands alone, the answers' line not shown; nothing after the step is reached"),
     ("foot", [OK], "every lane shows Match or ?; End of this version at the right"),
     ("lead", ["Commitments meeting Requirements along the value chain."], "under the step's name; ruled"),
     ("list head", ["{n} Upstream Suppliers'", "{n} Operators", "Find a Capability or a Supplier", "Find an Operator"], "a side's list box, from six parties on that side (first draft)"),

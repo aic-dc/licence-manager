@@ -29,7 +29,7 @@ async def body(pg, E, chk, w):
   await E("dnList()[0].hand_matrix.O.core = false; remember(); draw()"); await foot("two Mismatches with answers missing", M(2), "two Mismatches")
   await E(FULL); await E("capsOf()[1].supplier.hand_matrix.S.core = false; remember(); draw()"); await foot("one Mismatch, every answer yes", M(1))
   # what the party requires and is not held here is a Mismatch too
-  await E(FULL); await E("ensureP('O').core = false; remember(); draw()"); n = await E("prParties().filter(P => prSt(P) !== 'unk').reduce((a, P) => a + prReqs(P).filter(r => !r.set && r.fit === false).length, 0)"); chk("%d a Profile a party requires and this Deployment does not hold" % w, n, n >= 1); await foot("... counted as a Mismatch", M(n))
+  await E(FULL); await E("ensureP('O').core = false; remember(); draw()"); n = await E("prParties().filter(P => prSt(P) !== 'unk').reduce((a, P) => a + prReqs(P).filter(r => !r.set && r.fit === false).length, 0)"); chk("%d a Profile a party requires and this Deployment does not hold" % w, n, n >= 1); await foot("... counted as one Mismatch, however many require it", M(1))
   # the same while a card is open, and at once on an answer
   await E(FULL); await E("prPick(prParties().find(P => P.who === 'Anthropic').id)"); await wait(900); await pg.locator("#view .prcard .prpart.mine .seg button", has_text="no").first.click(); await foot("answered in an open card, the foot follows at once", A(1)); await E("prClose()"); await wait(500)
   # the catalogue
@@ -49,4 +49,4 @@ async def body(pg, E, chk, w):
   lack = [x[1] for x in need[1:] if x[1] not in met] + [x for x in ("Copy", "Downstream Operator", "Sync now") if x not in met] + [n for n, ok in (("a term for two agreements", any(t.startswith("Suggested term for ") and " and " in t for t in met)), ("a term for a contract alone", any("for the contract with" in t for t in met)), ("no licence", any("has issued no AIC-DC licence" in t for t in met))) if not ok]
   chk("%d among them each kind of line" % w, lack, not lack)
   t = LC.known("Something in the value chain is still open; resolve it before you can go on."); chk("%d the old line is in it no more" % w, t, not t and "Something in the value chain" not in await E("document.documentElement.outerHTML"))
-_prwalk.run("r523", body, (1440, 420))
+if __name__ == "__main__": _prwalk.run("r523", body, (1440, 420))

@@ -1784,10 +1784,10 @@ function drawDnop(v) { const dv = (S.decl.entries.deliverable || "").trim() || "
     navRow(undefined, undefined, stepFoot("dnop")));
   cdWatch(); ddAll(); stPaint("dnop"); }
 let prSel = null;
-// what stops the step, counted: the lines whose Commitment is a Mismatch, which stand alone; or else the answers not yet yes, an answer that several lines share once
-function prStop() { const ps = prOn() ? prParties().filter(P => prSt(P) !== "unk") : [], ans = new Set(); let mis = 0;
-  ps.forEach(P => prReqs(P).forEach(r => { if (r.fit === false) mis++; if (r.set && prAns(P, r) !== true) ans.add(!r.ag ? P.key + " " + prF(r) : prAlone(P, r) ? P.key + " " + prF(r) + "@" + r.ag : "a:" + r.ag + " " + prF(r)); }));
-  const n = mis || ans.size, one = n === 1; return !n ? null : mis ? n + (one ? " Mismatch is" : " Mismatches are") + " still open here. " + (one ? "It has" : "They have") + " to be resolved before you can go on." : n + (one ? " answer is" : " answers are") + " still needed here before you can go on."; }
+// what stops the step, counted: the Commitments that are missing, each once by who should hold it and which Profile, which stand alone; or else the answers not yet yes, an answer that several lines share once
+function prStop() { const ps = prOn() ? prParties().filter(P => prSt(P) !== "unk") : [], ans = new Set(), lack = new Set(), who = P => P.side === "down" ? "o:" + (P.p.name || "").trim().toLowerCase() : P.key;
+  ps.forEach(P => prReqs(P).forEach(r => { if (r.fit === false) lack.add((r.set ? who(P) : "us") + " " + r.l); if (r.set && prAns(P, r) !== true) ans.add(!r.ag ? P.key + " " + prF(r) : prAlone(P, r) ? P.key + " " + prF(r) + "@" + r.ag : "a:" + r.ag + " " + prF(r)); }));
+  const mis = lack.size, n = mis || ans.size, one = n === 1; return !n ? null : mis ? n + (one ? " Mismatch is" : " Mismatches are") + " still open here. " + (one ? "It has" : "They have") + " to be resolved before you can go on." : n + (one ? " answer is" : " answers are") + " still needed here before you can go on."; }
 const prOn = () => S.mode !== "issued" && !!S.deployment && prParties().length > 0;
 const ourMx = () => { const P = S.decl.entries.profiles || {}, m = mxNorm([]); LETTERS.forEach(l => { const p = P[l] || {}; m[l] = {upstream: !!p.upstream, core: !!p.core, downstream: !!p.downstream}; }); return m; };
 const mxFull6 = m => !m || typeof m !== "object" ? null : Object.fromEntries(LETTERS.map(l => [l, {upstream: !!(m[l] || {}).upstream, core: !!(m[l] || {}).core, downstream: !!(m[l] || {}).downstream}]));
