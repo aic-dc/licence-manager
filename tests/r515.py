@@ -12,8 +12,8 @@ PANEL = "(() => { const p = document.querySelector('#view .cdref.cdtrmp'); retur
 API = "agId(cdAgs()[1])"
 LUN = "prParties().find(P => P.who === 'Lunar Logistics')"
 HELP = "It can stand in any agreement: it binds only Recipients who supply Moon Box onward in a product or service of their own."
-T1 = "Throughout this agreement, a Recipient that integrates Moon Box into its own product or service supplied onward holds the Profile Openness as its own Commitment, under an AIC-DC licence issued for that product or service. Its failure to hold it is a breach that entitles Orbit Works to end this agreement."
-T2 = "Throughout this agreement, a Recipient that integrates Moon Box into its own product or service supplied onward holds the Profiles Openness and Value as its own Commitments, under an AIC-DC licence issued for that product or service. Its failure to hold any of them is a breach that entitles Orbit Works to end this agreement."
+T1 = "Throughout this agreement, a Recipient that integrates Moon Box into its own product or service supplied onward shall hold the Profile Openness as its own Commitment, under an AIC-DC licence issued for that product or service. Its failure to hold it is a breach that entitles Orbit Works to end this agreement."
+T2 = "Throughout this agreement, a Recipient that integrates Moon Box into its own product or service supplied onward shall hold the Profiles Openness and Value as its own Commitments, under an AIC-DC licence issued for that product or service. Its failure to hold any of them is a breach that entitles Orbit Works to end this agreement."
 
 async def main():
   async with async_playwright() as p:

@@ -32,7 +32,7 @@ async def body(pg, E, chk, w):
   await E("window._l = capsOf().find(c => c.name === 'Lingo').supplier; window._ln = _l.name; _l.name = 'Advisio'; remember()"); await at("Control Plane"); k = [x["help"] for x in await E(r514.TERMS)]
   chk("%d three: the Oxford comma" % w, k, k == [W + "Requirements into the agreement that governs the supply of Control Plane, Astral Plane, and Lingo by Advisio to your Deployment."]); await E("_l.name = _ln; remember()")
   # Operators
-  OP = "Lunar Logistics's Commitment"; inA = lambda a: " into %s, the agreement that governs the supply of Moon Box to the Operators under it." % a
+  OP = "Lunar Logistics's Commitment"; inA = lambda a: " into %s, the agreement that governs the supply of Moon Box to the Downstream Operators." % a
   await E("(() => { const L = S.deployment.downstream_operators, lu = L.find(o => o.name === 'Lunar Logistics'); L.push({name: 'Orbit A', has_own_licence: true, hand_matrix: JSON.parse(JSON.stringify(lu.hand_matrix)), deals: [{agreement: agId(cdAgs()[1]), signed_on: '2026-12-01'}]}); remember(); })()")
   await at("Lunar Logistics"); await seen("an Operator under a shared agreement, one Profile", [[[YR, OP, "Written into API terms"]]], [W + "Requirement" + inA("API terms")])
   await shot("an Operator")
