@@ -1846,12 +1846,13 @@ function cdTermQs(a) { const id = agId(a), ps = prParties().filter(P => P.side =
 const oxList = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a[a.length - 1];
 function prTerm(P, b, n) { const f = refFill(), ls = [...new Set(b.rs.map(r => r.l))], one = ls.length === 1, nm = oxList(ls.map(l => NAMES[l])), al = !!b.k && b.rs.every(r => prAlone(P, r));
   const hold = "holds the Profile" + (one ? " " : "s ") + nm + " as its own Commitment" + (one ? "" : "s"), fail = "Its failure to hold " + (one ? "it" : "any of them") + " is a breach that entitles " + f.dp + " to end this agreement.";
-  let title, txt;
+  let title, txt, into;
   if (P.side === "up") { const sk = supKey(P.p), cs = suppliedCaps().filter(([c]) => c && c.supplier && supKey(c.supplier) === sk).map(([c]) => (c.name || "").trim() || "[the AI Capability]"), sn = (P.p.name || "").trim() || "[the Supplier]";
-    title = "Suggested term for your agreement with " + sn; txt = "Throughout this agreement, " + sn + " " + hold + ", under " + (cs.length > 1 ? "AIC-DC licences issued for " : "an AIC-DC licence issued for ") + oxList(cs.length ? cs : ["[the AI Capability]"]) + ". " + fail; }
+    title = "Suggested term for your agreement with " + sn; into = "the agreement that governs the supply of " + oxList(cs.length ? cs : ["[the AI Capability]"]) + " by " + sn + " to your Deployment"; txt = "Throughout this agreement, " + sn + " " + hold + ", under " + (cs.length > 1 ? "AIC-DC licences issued for " : "an AIC-DC licence issued for ") + oxList(cs.length ? cs : ["[the AI Capability]"]) + ". " + fail; }
   else { title = "Suggested term for " + (al ? "the contract with " + P.who : b.k ? b.agn : P.un ? "their agreement" : "your agreement with " + P.who);
-    txt = dnTermTxt(ls); }
-  return copyPanel("prterm-" + P.id + "-" + n, title, "UT.7.1", "One term for everything you require of them. Put it into the agreement, then answer yes.", [txt], {}); }
+    const sup = "that governs the supply of " + f.dv + " to ";
+    into = al ? "the contract " + sup + P.who : b.k ? b.agn + ", the agreement " + sup + "the Operators under it" : "the agreement " + sup + (P.un ? "the Operators under it" : P.who); txt = dnTermTxt(ls); }
+  return copyPanel("prterm-" + P.id + "-" + n, title, "UT.7.1", "Write your licence's Requirement" + (one ? "" : "s") + " into " + into + ".", [txt], {}); }
 function prNo(b, id, key) { if (b.disabled) return; b.classList.add("cdpt", "prno"); if (cdPtr && cdPtr[1] === id && cdPtr[0].dataset.pt === key) b.classList.add("on"); b.dataset.pt = key; b.setAttribute("aria-describedby", id);
   b.addEventListener("mouseenter", ev => cdPtOn(ev.currentTarget, id, true)); b.addEventListener("mouseleave", ev => cdPtOff(ev.currentTarget)); b.addEventListener("focus", ev => cdPtOn(ev.currentTarget, id)); b.addEventListener("blur", ev => { if (ev.currentTarget.isConnected) cdPtOff(ev.currentTarget); }); }
 const prNoAt = (id, key) => [...document.querySelectorAll("#view .prcard .prno")].find(x => x.dataset.pt === key && x.getAttribute("aria-describedby") === id);
@@ -1867,14 +1868,14 @@ function prAsk(P) { const rs = prReqs(P), agC = new Map(), agN = ag => { if (!ag
   const row = (r, ask, noC) => { const a = ask ? prAns(P, r) : null, sg = ask ? ynSeg(a, x => { prSet(P, r, x); if (x === false) prNoAgain(ask.id, (r.ag || "") + ":" + r.l); }) : null; if (sg) { sg.setAttribute("aria-label", prWords(P, r)); prNo(sg.children[1], ask.id, (r.ag || "") + ":" + r.l); }
     return h("div", {class: "prrow" + (ask ? " ask" : "") + (noC ? " noc" : ""), "data-l": r.l, "data-dir": r.set ? r.dir : "received"},
       h("span", {class: "prq"}, h("span", {class: "prwc"}, h("span", {class: "prw"}, NAMES[r.l], ask && a !== true ? h("span", {class: "prdot", title: a === false ? "Answered no" : "Still to answer", "aria-hidden": "true"}) : null), ask ? prShare(P, r, agN) : null)),
-      noC ? null : h("span", {class: "prrm"}, hw(r.set ? "Their Commitment" : "Your Commitment"), fitMk(r)),
+      noC ? null : h("span", {class: "prrm"}, hw(r.set ? P.who + "'s Commitment" : "Your Commitment"), fitMk(r)),
       ask ? h("span", {class: "pryn"}, hw(ask.head), sg) : null); };
-  const head = (title, c, a, noC) => h("div", {class: "prhead" + (noC ? " noc" : "")}, h("span", {class: "prti"}, title), noC ? null : h("span", {class: "prch"}, c || ""), a ? h("span", {class: "prch"}, a) : null);
+  const head = (title, c, a, noC) => h("div", {class: "prhead" + (noC ? " noc" : "")}, h("span", {class: "prti"}, title), noC ? null : h("span", {class: "prch", title: c}, c), a ? h("span", {class: "prch", title: a}, a) : null);
   const mine = rs.filter(r => r.set), theirs = rs.filter(r => !r.set), noC = !!P.un;
   if (mine.length) { const blocks = []; mine.forEach(r => { const k = r.ag || ""; let b = blocks.find(x => x.k === k); if (!b) blocks.push(b = {k, agn: r.agn, rs: []}); b.rs.push(r); });
-    const part = h("div", {class: "prpart prask mine"}); blocks.forEach((b, n) => { const al = b.k && b.rs.every(r => prAlone(P, r)), a = P.un ? (b.k && P.ags.length > 1 ? "In " + b.agn : "In these general terms") : b.k ? (al ? "In its own contract" : "In " + b.agn) : "In your agreement";
-      part.append(head(n ? "" : "Required of " + P.who, "Their Commitment", a, noC), ...b.rs.map(r => row(r, {head: a, id: "prterm-" + P.id + "-" + n}, noC)), prTerm(P, b, n)); }); out.push(part); }
-  if (theirs.length) out.push(h("div", {class: "prpart prask theirs"}, head("Required of you by " + P.who, "Your Commitment", null, false), ...theirs.map(r => row(r, null, false))));
+    const part = h("div", {class: "prpart prask mine"}); blocks.forEach((b, n) => { const al = b.k && b.rs.every(r => prAlone(P, r)), a = "Written into " + (P.un ? (b.k && P.ags.length > 1 ? b.agn : "these general terms") : b.k ? (al ? "its own contract" : b.agn) : "your agreement with " + P.who);
+      part.append(head(n ? "" : "Your licence's Requirement", P.who + "'s Commitment", a, noC), ...b.rs.map(r => row(r, {head: a, id: "prterm-" + P.id + "-" + n}, noC)), prTerm(P, b, n)); }); out.push(part); }
+  if (theirs.length) out.push(h("div", {class: "prpart prask theirs"}, head(P.who + "'s Requirement", "Your Commitment", null, false), ...theirs.map(r => row(r, null, false))));
   if (!rs.length) out.push(h("p", {class: "qh prask"}, "No Requirement passes between them."));
   return out; }
 function prSubOk(P) { if (!Array.isArray(prEd)) return; if (prEd[0] === "ag" ? P.side === "down" && dnRows(P.p).some(d => { const g = dnAg(d.agreement); return g && g[1] === prEd[1]; }) : P.side === "up" && prSupIs(P)) return; prEd = "rec"; }

@@ -22,7 +22,7 @@ T2 = "Throughout this agreement, Advisio holds the Profiles Sustainability and O
 T1 = "Throughout this agreement, Advisio holds the Profile Sustainability as its own Commitment, under an AIC-DC licence issued for Control Plane. Its failure to hold it is a breach that entitles Orbit Works to end this agreement."
 TC = "Throughout this agreement, Advisio holds the Profiles Sustainability, Openness, Governance, and Access as its own Commitments, under AIC-DC licences issued for Control Plane and Astral Plane. Its failure to hold any of them is a breach that entitles Orbit Works to end this agreement."
 TO = "Throughout this agreement, a Recipient that integrates Moon Box into its own product or service supplied onward holds the Profile Openness as its own Commitment, under an AIC-DC licence issued for that product or service. Its failure to hold it is a breach that entitles %s to end this agreement."
-HELP = "One term for everything you require of them. Put it into the agreement, then answer yes."
+HELP = "Write your licence's Requirements into the agreement that governs the supply of Control Plane by Advisio to your Deployment."
 
 async def main():
   async with async_playwright() as p:
@@ -87,4 +87,4 @@ async def main():
       errs += er; await pg.close()
     chk("no errors", errs, not errs)
     await b.close(); print("r514", "PASS" if ok else "FAIL")
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

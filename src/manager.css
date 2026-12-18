@@ -2046,6 +2046,7 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 #view .prcard .prhead{padding:14px 0 6px}
 #view .prcard .prhead>.prti{font:600 15px/1.4 var(--sans);color:var(--ink)}
 #view .prcard .prhead>.prch{font:13px/1.4 var(--sans);color:#6B7280}
+#view .prcard .prhead>*{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 #view .prcard .prpart>.prrow{padding:12px 0;border-bottom:1px solid #EEF0F3}
 #view .prcard .prpart>.prrow:last-child{border-bottom:0}
 #view .prcard .prpart>.prrow .prrm{justify-self:start}
@@ -2087,3 +2088,15 @@ html.bymouse .cdbox:focus-visible,html.bymouse .cdd .dnbox button.dnop:focus-vis
 #view .prdock .prcmd .cmlic>.cmlicq:has(.seg>button[aria-pressed=true]){padding-bottom:30px}
 /* a redraw replaces what is on the page: the browser is not to look for it again and move the page */
 html{overflow-anchor:none}
+/* the board grown for the open card keeps its rows, so every box stays on its lane */
+#view .cdd.prd{align-content:start}
+/* an answer's Clear is as wide as its word, at the right under its yes/no */
+#view .prcard .seg>button.segclr{width:auto}
+/* narrow: the name and the Commitment on one row, the note on the Operators under it at the full width */
+#view .prdock.narrow .prcard .prpart>.prrow,#view .prdock.narrow .prcard .prpart>.prrow.noc{grid-template-columns:auto minmax(0,1fr)}
+#view .prdock.narrow .prcard .prpart>.prrow .prq,#view .prdock.narrow .prcard .prpart>.prrow .prwc{display:contents}
+#view .prdock.narrow .prcard .prpart>.prrow .prw{grid-column:1}
+#view .prdock.narrow .prcard .prpart>.prrow .prrm{grid-column:2;text-align:right}
+#view .prdock.narrow .prcard .prpart>.prrow .prrm .prmk{flex:none}
+#view .prdock.narrow .prcard .prpart>.prrow .prsh{order:1;grid-column:1 / -1}
+#view .prdock.narrow .prcard .prpart>.prrow .pryn{order:2}
